@@ -1,0 +1,399 @@
+{
+ "_note": "Measured values with provenance. 'text' = printed number; 'fig' = read from a figure (log axes calibrated on labelled ticks, about +-5 %); 'derived' = computed here from printed numbers (formula given). Densities in cm^-2, mobilities in cm^2/Vs, resistances in ohm.",
+ "Zheng B": {
+  "ref": "Zhang et al., Appl. Phys. Lett. 128, 202106 (2026)",
+  "x": 0.18,
+  "t_bar": 12.5,
+  "t_p": 90,
+  "Na_p": 3e+19,
+  "nMg_bar": 3700000000000.0,
+  "p2DHG": 2900000000000.0,
+  "p_src": "fig 4a",
+  "R_low": 44000.0,
+  "R_low_T": "minimum near 100 K",
+  "R_src": "fig 3b",
+  "trend": "insulating (R rises to about 1.8e5 at 20 K)",
+  "T_meas": 150,
+  "N_Mg_interface": 6.5e+18,
+  "N_int_src": "Zhang 2026 Fig. 2(b), read here from the SIMS figure (log axis calibrated on the 1e17 and 1e22 frame lines, depth on the labelled ticks) at the depth where Al rises; SIMS depth resolution of a few nm and the authors' calibration to nominal doping make this about +-30 %; Mg falls from about 3e19 to 1e19 over the last 10 nm of the cap"
+ },
+ "Zheng C": {
+  "ref": "Zhang et al. 2026",
+  "x": 0.2,
+  "t_bar": 15.0,
+  "t_p": 80,
+  "Na_p": 3.5e+19,
+  "nMg_bar": 5400000000000.0,
+  "p2DHG": 4700000000000.0,
+  "p_src": "fig 4a",
+  "R_low": 72000.0,
+  "R_low_T": "plateau 100-250 K",
+  "R_src": "fig 3b",
+  "trend": "insulating (R rises below about 80 K)",
+  "T_meas": 150,
+  "N_Mg_interface": 6e+18,
+  "N_int_src": "Zhang 2026 Fig. 2(c), read here from the SIMS figure (log axis calibrated on the 1e17 and 1e22 frame lines, depth on the labelled ticks) at the depth where Al rises; SIMS depth resolution of a few nm and the authors' calibration to nominal doping make this about +-30 %"
+ },
+ "Zheng D": {
+  "ref": "Zhang et al. 2026",
+  "x": 0.25,
+  "t_bar": 7.0,
+  "x_il": 1.0,
+  "t_il": 2.0,
+  "t_p": 95,
+  "Na_p": 5e+19,
+  "nMg_bar": 11000000000000.0,
+  "p2DHG": 9600000000000.0,
+  "p_src": "fig 4a",
+  "R_low": 24800.0,
+  "R_low_T": "minimum near 60-80 K; 3.07e4 at 20 K",
+  "R_src": "fig 3b",
+  "trend": "slight upturn below 60 K",
+  "T_meas": 150,
+  "N_Mg_interface": 1.4e+19,
+  "N_int_src": "Zhang 2026 Fig. 2(d), read here from the SIMS figure (log axis calibrated on the 1e17 and 1e22 frame lines, depth on the labelled ticks) at the depth where Al rises; SIMS depth resolution of a few nm and the authors' calibration to nominal doping make this about +-30 %"
+ },
+ "Zheng E / Ng": {
+  "ref": "Ng et al., Appl. Phys. Lett. 123, 142106 (2023); sample E of Zhang et al. 2026",
+  "x": 0.25,
+  "t_bar": 12.0,
+  "t_p": 85,
+  "Na_p": 3e+19,
+  "nMg_bar": 13000000000000.0,
+  "p2DHG": 12000000000000.0,
+  "p_src": "text (Ng)",
+  "mu_low": 34,
+  "mu_src": "text (Ng, below 100 K)",
+  "R_low": 15700.0,
+  "R_low_T": "20 K",
+  "R_src": "fig 3b (Zhang, 20 K); 15.3 kOhm derived from Ng p and mu",
+  "trend": "flat below about 70 K (Ng et al.: almost constant R_SH below 100 K)",
+  "T_meas": 150,
+  "N_Mg_interface": 1.2e+19,
+  "N_Mg_interface_range": [
+   8e+18,
+   1.5e+19
+  ],
+  "N_int_src": "Ng 2023 Fig. 3(a) (arbitrary units): Mg intensity at the Al rise is 0.35-0.5 of the cap average; scaled to the nominal 3e19 (Ng et al. themselves set the barrier Mg to half the cap value from this profile)"
+ },
+ "Patelli 860C": {
+  "ref": "Patelli et al., J. Mater. Chem. C (2026), DOI 10.1039/d5tc04494d",
+  "x": 0.2,
+  "t_bar": 18.0,
+  "t_p": 100,
+  "Na_p": 2e+19,
+  "p2DHG": 9100000000000.0,
+  "p_src": "SI table, Hall at 24 K: 9.12e17 cm^-3 x 100 nm (the cm^-3 values x 100 nm reproduce Table 1, 0.8e13 at 80 K)",
+  "mu_low": 53,
+  "mu_src": "text (Table 1, 80 K)",
+  "R_low": 11436.7,
+  "R_low_T": "24 K (SI table; lowest temperature printed)",
+  "R_src": "SI table",
+  "trend": "metallic (R falls monotonically from 80 to 24 K)",
+  "T_meas": 24,
+  "N_Mg_interface": 2e+19,
+  "N_int_src": "Patelli 2026 text: Mg signal uniform in p-GaN, falling sharply in AlGaN (SIMS not calibrated); nominal 2e19"
+ },
+ "Shao A": {
+  "ref": "Shao et al., Chin. Phys. B 34, 117301 (2025)",
+  "x": 0.35,
+  "t_bar": 15.0,
+  "t_uid": 10.0,
+  "t_p": 60,
+  "Na_p": 1e+19,
+  "p2DHG": 13000000000000.0,
+  "p_src": "text (below 180 K)",
+  "R_low": 10200.0,
+  "R_low_T": "77 K",
+  "R_src": "text",
+  "trend": "metallic to 77 K",
+  "T_meas": 77
+ },
+ "Chowdhury EDL 2019": {
+  "ref": "Chowdhury et al., IEEE Electron Device Lett., DOI 10.1109/LED.2019.2916253",
+  "x": 0.2,
+  "t_bar": 15.0,
+  "t_p": 70,
+  "Na_p": 3e+19,
+  "p2DHG": 4000000000000.0,
+  "p_src": "text (C-V and DC-IV, 300 K)",
+  "mu_RT": 7.5,
+  "T_meas": 300
+ },
+ "Chowdhury IEDM 2020": {
+  "ref": "Chowdhury et al., IEDM 2020, DOI 10.1109/IEDM13553.2020.9371963",
+  "x": 0.2,
+  "t_bar": 20.0,
+  "t_uid": 20.0,
+  "t_p": 50,
+  "Na_p": 1e+19,
+  "t_pp": 20,
+  "Na_pp": 1e+20,
+  "p_Hall_RT": 8000000000000.0,
+  "p_src": "text (Hall, 300 K, includes bulk p-GaN)",
+  "mu_RT": 11,
+  "T_meas": 300
+ },
+ "Nakajima 2010": {
+  "ref": "Nakajima et al., Appl. Phys. Express 3, 121004 (2010)",
+  "x": 0.23,
+  "t_bar": 47.0,
+  "t_uid": 10.0,
+  "t_p": 30,
+  "Na_p": 3e+19,
+  "p_Hall_RT": 11000000000000.0,
+  "p_src": "text (Hall, 300 K; Mg holes estimated 9e11)",
+  "mu_RT": 16,
+  "T_meas": 300
+ },
+ "Chaudhuri A": {
+  "ref": "Chaudhuri et al., Science 365, 1454 (2019)",
+  "gan_on_aln": true,
+  "t_gan": 13.0,
+  "p2DHG": 50000000000000.0,
+  "p_src": "text (about 5e13)",
+  "R_low": 1000.0,
+  "R_low_T": "10 K",
+  "R_src": "text (about 1 kOhm)",
+  "trend": "metallic",
+  "mu_low": 190,
+  "T_meas": 300
+ },
+ "Chaudhuri B": {
+  "ref": "Chaudhuri et al. 2019",
+  "gan_on_aln": true,
+  "t_gan": 13.0,
+  "Mg_top_nm": 10.0,
+  "Mg_sheet": 5000000000000.0,
+  "p2DHG": 50000000000000.0,
+  "p_src": "text (similar to A)",
+  "R_low": 2000.0,
+  "R_low_T": "20 K",
+  "R_src": "text (about 2 kOhm)",
+  "trend": "metallic",
+  "mu_low": 120,
+  "T_meas": 300
+ },
+ "Wu 2024": {
+  "ref": "Wu et al., Appl. Phys. Lett. 125, 252103 (2024)",
+  "stack": "p-GaN (Mg about 3e19) / GaN channel 2 (high V/III) / AlN / AlGaN (Al about 27 %) / AlN / GaN channel 1, MOCVD on Si",
+  "N_Mg_gas_max": 3e+18,
+  "N_src": "text: Mg 3e18 at the p-GaN/GaN channel 2 interface, diffusing through channel 2 (SIMS, Fig. 3a)",
+  "p2DHG": 800000000000.0,
+  "p_src": "fig 4a: low-temperature plateau about 8e11 (their dashed line), text: 2DHG estimated > 5e11",
+  "R_low": 180000.0,
+  "R_low_T": "100 K (fig 4c, high V/III sample); about 7e5 near 2 K",
+  "R_src": "fig 4c",
+  "mu_low": 55,
+  "mu_src": "fig 4b, 2-10 K, high V/III sample",
+  "trend": "insulating (R rises monotonically on cooling)",
+  "T_meas": 100
+ },
+ "Patelli pristine": {
+  "ref": "Patelli et al., J. Mater. Chem. C (2026), supplementary tables",
+  "x": 0.2,
+  "t_bar": 18.0,
+  "t_p": 100,
+  "Na_p": 2e+19,
+  "N_Mg_interface": 2e+19,
+  "p2DHG": 6800000000000.0,
+  "p_src": "SI table, 24 K: 6.83e17 x 100 nm",
+  "R_low": 13686.4,
+  "R_low_T": "16 K",
+  "trend": "metallic (R falls from 80 to 16 K)",
+  "T_meas": 16
+ },
+ "Patelli 780C": {
+  "ref": "Patelli et al., J. Mater. Chem. C (2026), supplementary tables",
+  "x": 0.2,
+  "t_bar": 18.0,
+  "t_p": 100,
+  "Na_p": 2e+19,
+  "N_Mg_interface": 2e+19,
+  "p2DHG": 7000000000000.0,
+  "p_src": "SI table, 8-16 K: 7.0e17 x 100 nm",
+  "R_low": 16539.6,
+  "R_low_T": "40 K (minimum); 17454.6 at 4.4 K",
+  "trend": "slight upturn below 40 K (+5.5 % at 4.4 K)",
+  "T_meas": 4.4,
+  "R_lowest_T": 17454.6
+ },
+ "Patelli 900C": {
+  "ref": "Patelli et al., J. Mater. Chem. C (2026), supplementary tables",
+  "x": 0.2,
+  "t_bar": 18.0,
+  "t_p": 100,
+  "Na_p": 2e+19,
+  "N_Mg_interface": 2e+19,
+  "p2DHG": 7400000000000.0,
+  "p_src": "SI table, 24 K: 7.42e17 x 100 nm",
+  "R_low": 15640.6,
+  "R_low_T": "40 K (minimum); 15819.5 at 24 K",
+  "trend": "slight upturn below 40 K (+1.1 % at 24 K)",
+  "T_meas": 24,
+  "R_lowest_T": 15819.5
+ },
+ "Pardon 2026": {
+  "ref": "Pardon et al., Appl. Phys. Lett. 128, 202107 (2026)",
+  "stack": "p-GaN 30 nm (Mg 3e19) / 20 nm UID GaN / Al0.2Ga0.8N / 1 um GaN",
+  "p2DHG": 5000000000000.0,
+  "mu_max": 20,
+  "p_src": "abstract: 5e12 cm^-2 hole density, Hall mobility up to 20 cm^2/Vs (77-300 K)",
+  "note": "g <= p e mu h/e^2 = 0.41; temperature of the maximum not read; not plotted"
+ },
+ "Patelli_SI_tables": {
+  "src": "Patelli et al. 2026, supplementary tables (Rs in Ohm/sq; hole concentration printed in cm^-3, x 100 nm gives cm^-2)",
+  "pristine": [
+   [
+    16,
+    13686.4
+   ],
+   [
+    24,
+    13987.5
+   ],
+   [
+    32,
+    14327.5
+   ],
+   [
+    40,
+    14711.3
+   ],
+   [
+    48,
+    15149.2
+   ],
+   [
+    56,
+    15629.3
+   ],
+   [
+    64,
+    16150
+   ],
+   [
+    72,
+    16733.1
+   ],
+   [
+    80,
+    17382.7
+   ]
+  ],
+  "780C": [
+   [
+    4.437,
+    17454.6
+   ],
+   [
+    8,
+    17242.4
+   ],
+   [
+    16,
+    17183.5
+   ],
+   [
+    24,
+    17100.1
+   ],
+   [
+    32,
+    16742.7
+   ],
+   [
+    40,
+    16539.6
+   ],
+   [
+    48,
+    16553.4
+   ],
+   [
+    56,
+    16862.4
+   ],
+   [
+    64,
+    17171.1
+   ],
+   [
+    72,
+    17400.9
+   ],
+   [
+    80,
+    17750.9
+   ]
+  ],
+  "860C": [
+   [
+    24,
+    11436.7
+   ],
+   [
+    32,
+    12333.8
+   ],
+   [
+    40,
+    13019.3
+   ],
+   [
+    48,
+    13216
+   ],
+   [
+    56,
+    13291.5
+   ],
+   [
+    64,
+    13391.2
+   ],
+   [
+    72,
+    13545.1
+   ],
+   [
+    80,
+    13800.3
+   ]
+  ],
+  "900C": [
+   [
+    24,
+    15819.5
+   ],
+   [
+    32,
+    15700.3
+   ],
+   [
+    40,
+    15640.6
+   ],
+   [
+    48,
+    15687.9
+   ],
+   [
+    56,
+    15887.9
+   ],
+   [
+    64,
+    16222.5
+   ],
+   [
+    72,
+    16570.4
+   ],
+   [
+    80,
+    17052.2
+   ]
+  ]
+ }
+}
