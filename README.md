@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816269 (version 1.0.0; all versions: https://doi.org/10.5281/zenodo.24816268)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.1.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -31,15 +31,21 @@ The code here
 1. solves the Schroedinger and Poisson equations across each stack, with Mg as
    an acceptor of finite depth, compensating donors, the Mg measured in the
    barrier by mass spectrometry (SIMS), the lower Mg that SIMS shows in the last
-   10 nm of the cap, and optionally the barrier Mg ionized by the barrier field.
-   With the measured profiles and field-ionized barrier Mg the computed hole
-   densities agree with the measured ones to within 6 per cent;
+   10 nm of the cap, and the barrier Mg ionized by the barrier field, either
+   fully (an upper bound) or with the Mg level lowered by the local field
+   (Poole-Frenkel, a one-step estimate). With the measured profiles the
+   computed hole densities are 82 to 104 per cent of the measured ones with the
+   field-lowered level and 94 to 106 per cent with full ionization;
 2. computes the low-temperature conductance limited by each kind of scatterer:
    ionized Mg in the barrier and charged centres in the gas (exact partial
    waves with two-band screening), neutral Mg in the gas (Erginsoy) and
    interface roughness;
 3. computes what a single-field Hall measurement reports for a gas with heavy
-   and light holes.
+   and light holes;
+4. tests, within one annealed wafer, whether the leftover scattering behaves
+   like neutral centres (mobility independent of density) or like interface
+   roughness (mobility falling as p^-2.2), and fits how the two insulating
+   samples become more resistive on cooling.
 
 ## 2. Layout
 
@@ -64,6 +70,7 @@ python3 -m pytest -q tests
 python3 scripts/run_density_all.py        # densities, uniform cap
 python3 scripts/run_density_sims.py       # densities with the SIMS cap profile, zero-field and field-ionized barrier Mg
 python3 scripts/run_density_fieldion.py   # field-ionized barrier Mg, uniform cap
+python3 scripts/run_density_pf.py         # barrier Mg level lowered by the local field (one-step estimate)
 python3 scripts/check_sampleD_aln.py      # both placements of the AlN layer of sample D
 python3 scripts/run_band_profile.py       # band edge and densities of sample E
 python3 scripts/run_g_breakdown.py        # exact partial waves for charged centres (slow)
@@ -74,6 +81,8 @@ python3 scripts/run_hall_ratio.py         # Hall density against the light/heavy
 python3 scripts/run_spacer_design.py      # stacks with an undoped spacer and no barrier Mg
 python3 scripts/run_iedm_lowT.py          # prediction for the 20 nm spacer stack, 300 to 77 K
 python3 scripts/run_thin_spacer.py        # thin undoped layer between cap and barrier
+python3 scripts/fit_anneal_scaling.py     # Hall mobility against density in the annealed wafer
+python3 scripts/fit_hopping.py            # how samples B and C rise on cooling, 20 to 70 K
 python3 scripts/make_figures.py           # figures (1000 dpi) into figures/
 ```
 
@@ -85,11 +94,14 @@ code (Zenodo record above) and is run from that code's directory.
 | Quantity | Value | Script / file |
 |---|---|---|
 | Crossover sheet conductance | between 1.65 and 1.89 e^2/h (14 to 16 kOhm) | `data/samples.json` |
-| Model density / measured, samples B to E, SIMS cap and field-ionized barrier Mg | 0.94 to 1.06 | `run_density_sims.py` |
+| Model density / measured, samples B to E, SIMS cap, field-lowered barrier Mg level | 0.82 to 1.04 | `run_density_pf.py` |
+| Same, barrier Mg fully ionized (upper bound) | 0.94 to 1.06 | `run_density_sims.py` |
 | Holes within 1.3 nm of the interface (sample E) | 90 per cent; centroid 0.67 nm | `run_band_profile.py` |
 | g limited by ionized barrier Mg alone | 16 to 39 | `run_budget.py` |
 | g limited by all identified scatterers | 1.1 to 6.7 (measured 0.36 to 2.26) | `run_budget.py` |
 | Single-field Hall density / true density | 0.93 to 1.00 | `run_hall_ratio.py`, `run_budget.py` |
+| Annealed wafer, Hall mobility against density, mu ~ p^k | k = -0.23 +/- 0.37 (24 K), -0.30 +/- 0.15 (80 K); roughness alone gives -2.2 | `fit_anneal_scaling.py` |
+| Sample C, 20 to 70 K | close to activated, T0 = 66 K (5.7 meV) | `fit_hopping.py` |
 
 ## 5. Limits
 
@@ -97,7 +109,11 @@ The Erginsoy rate for neutral Mg is a three-dimensional result applied to a
 gas 1.2 to 1.9 nm thick; its size is taken uncertain by a factor of 1 to 4.
 Sheet resistances read from figures carry about 5 per cent reading error and
 SIMS readings about 30 per cent. The insulating samples lie outside the range
-where a sum of independent scattering rates applies.
+where a sum of independent scattering rates applies. The field-lowered Mg level
+is a one-step estimate, because a fully self-consistent loop with
+field-dependent levels oscillates in this solver. The anneal-series test uses
+four points over a factor of 1.4 in density, and the anneals may change more
+than the density.
 
 ## 6. Citation and licence
 
