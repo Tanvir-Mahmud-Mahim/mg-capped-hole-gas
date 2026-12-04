@@ -2,13 +2,15 @@
 
 For each sample the low-temperature (Drude) conductance g = sigma/(e^2/h) is computed for each
 kind of scatterer alone and for all known ones together:
-  - ionized Mg in the barrier and charged compensation centres in the gas: band mobilities
-    from the exact partial-wave calculation (results/g_breakdown.json);
-  - neutral Mg in the gas: Erginsoy rate 1/tau = s 20 N0 a_B hbar / m per band, with
-    N0 = N_int - N_D, N_int the Mg read from SIMS at the interface (data/samples.json),
-    N_D = 1.4e18 cm^-3 the compensating donors fitted by Ng et al. (2023), s = 1, 2 or 4
-    (s = 2 for the shallower real Mg level; carrying the 3D cross section into the thin gas
-    with the Born rule multiplies the rate by pi/(k_F w), 2 to 4 here);
+  - ionized Mg in the barrier and charged centres in the gas (ionized Mg and compensating donors):
+    band mobilities from the exact partial-wave calculation with the self-consistent profiles
+    (results/charged_sc.json, run_charged_sc.py);
+  - neutral Mg on both sides of the interface: exact 2D partial waves for hydrogen-like targets
+    in the thin gas (results/neutral_2d.json, run_neutral_2d.py), for acceptor radii of 0.29 and
+    0.41 nm; Erginsoy's rate (s = 1, N0 = N_int - N_D) is kept for comparison;
+  - alloy disorder in the AlGaN (the holes reach into the barrier): 1/tau = m Omega U^2 x(1-x)
+    int_AlGaN |psi|^4 dz / hbar^3, Omega = sqrt(3) a^2 c / 4 per cation, U = 0.6 or 0.8 eV
+    (the AlN/GaN valence-band offset, 0.70 +- 0.24 eV, Martin et al. 1996);
   - interface roughness (Gaussian, height Delta, correlation length Lambda) with the same
     two-band screening, effective field e p / (2 eps): the Delta needed for the known
     scatterers plus roughness to give the measured g is reported for Lambda = 1.5 and 2 nm.
@@ -30,10 +32,13 @@ EPS0, ER, A0 = 8.8541878128e-12, 10.4, 0.0529177e-9
 H_E2 = 2 * PI * HBAR / Q ** 2
 N_D = 1.4e18                     # cm^-3, Ng et al. 2023 fit
 R = os.path.join(HERE, "..", "results")
+NEU = json.load(open(os.path.join(HERE, "..", "results", "neutral_2d.json")))
+A_KEYS = {"lo": "from E_A 0.41 nm", "hi": "hydrogenic 0.29 nm"}   # lo = more scattering (lower g)
+U_ALLOY = {"lo": 0.8, "hi": 0.6}
 SAMP = json.load(open(os.path.join(HERE, "..", "data", "samples.json")))
-BD = json.load(open(os.path.join(R, "g_breakdown.json")))
+CH = json.load(open(os.path.join(R, "charged_sc.json")))
 SH = json.load(open(os.path.join(R, "sixband_shares.json")))
-NAMES = ["Zheng B", "Zheng C", "Zheng D", "Zheng E / Ng", "Patelli 860C"]
+NAMES = ["Zheng B", "Zheng C", "Zheng D", "Zheng D AlN below", "Zheng E / Ng", "Patelli 860C"]
 
 
 def bands_of(name, p):
@@ -65,6 +70,13 @@ def ir_rate(bands, p, delta, lam):
     return out
 
 
+def alloy_rate(bands, x, i4):
+    """Alloy-disorder rate (1/s) per band for U = 1 eV; scale by U^2."""
+    a, c = 0.3189e-9, (1 - x) * 0.5185e-9 + x * 0.4982e-9
+    om = np.sqrt(3) * a * a * c / 4
+    return [b["m_over_m0"] * M0 * om * Q ** 2 * x * (1 - x) * i4 / HBAR ** 3 for b in bands]
+
+
 def g_of(bands, rates):
     return sum(b["n_s_cm2"] * 1e4 * Q ** 2 / (b["m_over_m0"] * M0 * r) for b, r in zip(bands, rates)) * H_E2
 
@@ -75,13 +87,14 @@ def erginsoy(bands, n0_cm3, s):
 
 out = {}
 for name in NAMES:
-    s = SAMP[name]
+    base = name.replace(" AlN below", "")
+    s = SAMP[base]
     p = s["p2DHG"]
     g_meas = H_E2 / s["R_low"]
-    bands = bands_of(name, p)
+    bands = bands_of(base, p)
     nb = len(bands)
-    r_bar = rates_from_mu(BD[name]["barrier Mg only (exact)"]["mu"][:nb], bands)
-    r_cmp = rates_from_mu(BD[name]["compensation only"]["mu"][:nb], bands)
+    r_bar = rates_from_mu(CH[name]["mu_barrier"][:nb], bands)
+    r_cmp = rates_from_mu(CH[name]["mu_cap_charged"][:nb], bands)
     n0 = max(s["N_Mg_interface"] - N_D, 0.0)
     row = {"p": p, "g_meas": g_meas, "N_int": s["N_Mg_interface"], "N0": n0,
            "g_barrier": g_of(bands, r_bar), "g_compensation": g_of(bands, r_cmp)}
@@ -92,35 +105,67 @@ for name in NAMES:
         row["r_barrier"] = (mh * r_bar[0]) / (ml * r_bar[1])
         rn = erginsoy(bands, n0, 1)
         row["r_neutral"] = (mh * rn[0]) / (ml * rn[1])
-    for sf in (1, 2, 4):
-        r_n = erginsoy(bands, n0, sf)
-        row["g_neutral_s%d" % sf] = g_of(bands, r_n)
-        r_known = [a + b + c for a, b, c in zip(r_bar, r_cmp, r_n)]
-        row["g_known_s%d" % sf] = g_of(bands, r_known)
+    nk = NEU[name]
+    i4 = nk["int_psi4_AlGaN_per_m"]
+    ra1 = alloy_rate(bands, nk["x_al"], i4)
+    row["share_in_AlGaN"] = nk["share_in_AlGaN"]
+    rn_e = erginsoy(bands, n0, 1)
+    row["g_erginsoy_s1"] = g_of(bands, rn_e)
+    for lab in ("lo", "hi"):
+        r_n = nk[A_KEYS[lab]]["rates_per_band"][:nb]
+        r_a = [U_ALLOY[lab] ** 2 * v for v in ra1]
+        row["g_neutral_" + lab] = g_of(bands, r_n)
+        row["g_alloy_" + lab] = g_of(bands, r_a)
+        r_known = [a + b + c + d for a, b, c, d in zip(r_bar, r_cmp, r_n, r_a)]
+        row["g_known_" + lab] = g_of(bands, r_known)
+        if nb == 2:
+            row["r_neutral_" + lab] = (bands[0]["m_over_m0"] * r_n[0]) / (bands[1]["m_over_m0"] * r_n[1])
+            row["r_alloy"] = (bands[0]["m_over_m0"] * ra1[0]) / (bands[1]["m_over_m0"] * ra1[1])
+            mus = [1 / (b["m_over_m0"] * rr) for b, rr in zip(bands, r_known)]
+            row["r_known_" + lab] = mus[1] / mus[0]
         for lam in (1.5e-9, 2.0e-9):
-            r1 = ir_rate(bands, p, 1e-9, lam)             # rates scale as Delta^2
+            r1 = ir_rate(bands, p, 1e-9, lam)
             row["g_IR_D0.3_L%.1f" % (lam * 1e9)] = g_of(bands, [x * 0.09 for x in r1])
-            if nb == 2:
-                mus = [1 / (b["m_over_m0"] * rr) for b, rr in zip(bands, r_known)]
-                row["r_known_s%d" % sf] = mus[1] / mus[0]
-            if row["g_known_s%d" % sf] <= g_meas:
-                row["Delta_needed_s%d_L%.1f" % (sf, lam * 1e9)] = 0.0
+            kk = "Delta_needed_%s_L%.1f" % (lab, lam * 1e9)
+            if row["g_known_" + lab] <= g_meas:
+                row[kk] = 0.0
                 continue
             lo, hi = 0.0, 5.0
             for _ in range(60):
                 mid = 0.5 * (lo + hi)
                 g = g_of(bands, [a + mid ** 2 * b for a, b in zip(r_known, r1)])
                 lo, hi = (mid, hi) if g > g_meas else (lo, mid)
-            row["Delta_needed_s%d_L%.1f" % (sf, lam * 1e9)] = 0.5 * (lo + hi)
-            if nb == 2:                 # mobility ratio once roughness closes the gap
-                dl = 0.5 * (lo + hi)
-                tot = [a + dl ** 2 * b for a, b in zip(r_known, r1)]
+            row[kk] = 0.5 * (lo + hi)
+            if nb == 2:
+                tot = [a + row[kk] ** 2 * b for a, b in zip(r_known, r1)]
                 mus = [1 / (b["m_over_m0"] * rr) for b, rr in zip(bands, tot)]
-                row["r_with_IR_s%d_L%.1f" % (sf, lam * 1e9)] = mus[1] / mus[0]
+                row["r_with_IR_%s_L%.1f" % (lab, lam * 1e9)] = mus[1] / mus[0]
+    # lower limit: every neutral Mg within 3 nm of the interface (cap side only for P3) at the 2D
+    # s-wave quantum limit 4 hbar / m, plus alloy disorder (U = 0.6 eV) and the charged centres, in a
+    # heavy band holding all the holes (counting the light holes would only raise g)
+    zz, n3 = np.array(nk["z_nm"]), np.array(nk["neutral_Mg_per_nm3"])
+    lo_z = 0.0 if base == "Patelli 860C" else -3.0
+    n2 = float(n3[(zz > lo_z) & (zz < 3)].sum() * (zz[1] - zz[0]) * 1e14)
+    mh = bands[0]["m_over_m0"]
+    r_lim = 4 * HBAR / (mh * M0) * n2 * 1e4 + 0.36 * ra1[0] + r_bar[0] + r_cmp[0]
+    row["neutral_Mg_in_gas_cm2"] = n2
+    row["g_quantum_limit"] = p * 1e4 * Q ** 2 / (mh * M0 * r_lim) * H_E2
+    # factor on the neutral rates of both bands that would give the measured g
+    for lab in ("lo", "hi"):
+        r_n = nk[A_KEYS[lab]]["rates_per_band"][:nb]
+        r_a = [U_ALLOY[lab] ** 2 * v for v in ra1]
+        a_, b_ = 1.0, 1000.0
+        for _ in range(80):
+            f_ = np.sqrt(a_ * b_)
+            gg = g_of(bands, [w1 + w2 + f_ * w3 + w4 for w1, w2, w3, w4 in zip(r_bar, r_cmp, r_n, r_a)])
+            a_, b_ = (f_, b_) if gg > g_meas else (a_, f_)
+        row["neutral_factor_needed_" + lab] = f_
     out[name] = row
-    print("%-13s p=%.1e g_meas=%.2f N_int=%.1e | barrier %.1f comp %.1f neutral %.1f-%.1f IR(0.3nm,1.5) %.1f "
-          "known %.2f-%.2f (s=4: %.2f) | Delta needed (L=1.5) %.2f-%.2f nm"
-          % (name, p, g_meas, s["N_Mg_interface"], row["g_barrier"], row["g_compensation"], row["g_neutral_s2"],
-             row["g_neutral_s1"], row["g_IR_D0.3_L1.5"], row["g_known_s2"], row["g_known_s1"], row["g_known_s4"],
-             row["Delta_needed_s2_L1.5"], row["Delta_needed_s1_L1.5"]), flush=True)
+    print("%-13s p=%.1e g_meas=%.2f | barrier %.1f comp %.1f neutral %.1f-%.1f (Erginsoy s=1 %.1f) alloy %.1f-%.1f "
+          "(%.0f%% of holes in AlGaN) | known %.2f-%.2f | quantum limit %.2f | neutral x %.1f-%.1f | Delta needed (L=1.5) %.2f-%.2f nm"
+          % (name, p, g_meas, row["g_barrier"], row["g_compensation"], row["g_neutral_lo"], row["g_neutral_hi"],
+             row["g_erginsoy_s1"], row["g_alloy_lo"], row["g_alloy_hi"], 100 * row["share_in_AlGaN"],
+             row["g_known_lo"], row["g_known_hi"], row["g_quantum_limit"], row["neutral_factor_needed_lo"],
+             row["neutral_factor_needed_hi"], row["Delta_needed_lo_L1.5"], row["Delta_needed_hi_L1.5"]),
+          flush=True)
 json.dump(out, open(os.path.join(R, "budget.json"), "w"), indent=1)

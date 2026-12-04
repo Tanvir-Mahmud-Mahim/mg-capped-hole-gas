@@ -1,4 +1,4 @@
-"""Figures of the Letter (fig1-fig3) and of the Supplemental Material (figS1-figS4).
+"""Figures of the Letter (fig1-fig3) and of the Supplemental Material (figS1-figS5).
 
 Inputs (produced by the scripts in this folder, or copied from the papers with their sources):
   data/samples.json                          measured values with provenance
@@ -7,9 +7,11 @@ Inputs (produced by the scripts in this folder, or copied from the papers with t
   results/budget.json                        run_budget.py
   results/sixband_shares.json                run_sixband_shares.py
   results/density_all.json, density_sims.json, check_sampleD_aln.json
-  results/density_pf.json                    run_density_pf.py
+  results/density_pf_sc.json                 run_density_pf_sc.py
   results/spacer_design.json                 run_spacer_design.py
   results/anneal_scaling.json                fit_anneal_scaling.py
+  results/neutral_sigma_E.json               run_neutral_sigma_E.py
+  results/scaling_p.json, overlap_sixband.json  run_scaling_p.py, run_overlap_sixband.py
 usage: python3 scripts/make_figures.py  -> figures/*.pdf, *.png (1000 dpi)
 """
 import json
@@ -136,7 +138,9 @@ def device(ax, aspect=1.0):
     ax.add_patch(Rectangle((bx0, ybot), wx, ytop - ybot, fc="none", ec="0.35", lw=0.6, zorder=6))
     for yy in (ytop, ybot):
         ax.plot([x1, bx0], [6.3, yy], color="0.55", lw=0.5, ls=(0, (2, 2)), zorder=0)
-    ax.add_patch(Rectangle((bx0, yI), wx, 1.3 * s, fc=C_HOLE, alpha=0.13, ec="none", zorder=1))
+    L90 = next(L for L in np.arange(0.5, 4.0, 0.1) if ph[np.abs(z) < L].sum() / ph.sum() >= 0.9)
+    L90 = round(float(L90), 1)                              # 90 % of the holes within |z| < L90
+    ax.add_patch(Rectangle((bx0, yI - L90 * s), wx, 2 * L90 * s, fc=C_HOLE, alpha=0.13, ec="none", zorder=1))
     rng = np.random.default_rng(7)
     placed = []
 
@@ -160,8 +164,8 @@ def device(ax, aspect=1.0):
         neutral_mg(ax, *put(zz))
     for zz in sample(ni, bar & (z < -0.5) & (z > -4.6), n_bar_ion):
         ionized_mg(ax, *put(zz))
-    for _ in range(n_bar0):
-        neutral_mg(ax, *put(-0.4))
+    for zz in sample(na - ni, bar & (z < -0.3) & (z > -4.6), n_bar0):
+        neutral_mg(ax, *put(zz))
     for zz in sample(ph, win & (np.abs(z) > 0.25), n_h):
         hole(ax, *put(zz))
     # the interface, drawn as one dash per fixed polarization charge (-sigma)
@@ -171,14 +175,18 @@ def device(ax, aspect=1.0):
         ax.plot([xa, xa + 0.6 * seg], [yI, yI], color="0.15", lw=1.6, solid_capstyle="butt", zorder=6)
     ax.text(bx0 + 0.08, ytop - 0.1, "cap", fontsize=6.0, va="top")
     ax.text(bx0 + 0.08, ybot + 0.08, "barrier", fontsize=6.0, va="bottom")
-    # 1.3 nm bracket and 5 nm scale bar on the right of the box
+    # bracket for the band holding 90 % of the holes (right of the box); 5 nm scale bar below the box
     xr = bx1 + 0.12
-    ax.plot([xr, xr], [yI, yI + 1.3 * s], color=C_HOLE, lw=0.8)
-    ax.text(xr + 0.08, yI + 0.65 * s, "1.3 nm", fontsize=5.5, ha="left", va="center", color=C_HOLE)
-    ax.plot([xr, xr], [ybot, ybot + 5 * s], color="0.3", lw=0.8)
-    for yy in (ybot, ybot + 5 * s):
-        ax.plot([xr - 0.06, xr + 0.06], [yy, yy], color="0.3", lw=0.8)
-    ax.text(xr + 0.08, ybot + 2.5 * s, "5 nm", fontsize=5.5, ha="left", va="center", color="0.3")
+    ax.plot([xr, xr], [yI - L90 * s, yI + L90 * s], color=C_HOLE, lw=0.8)
+    for yy in (yI - L90 * s, yI + L90 * s):
+        ax.plot([xr - 0.06, xr + 0.06], [yy, yy], color=C_HOLE, lw=0.8)
+    ax.text(xr + 0.08, yI + 0.12, "90%", fontsize=5.5, ha="left", va="bottom", color=C_HOLE)
+    ax.text(xr + 0.08, yI - 0.12, "\u00b1%.1f nm" % L90, fontsize=5.5, ha="left", va="top", color=C_HOLE)
+    ysb = ybot - 0.28
+    ax.plot([bx1 - 5 * s * aspect, bx1], [ysb, ysb], color="0.3", lw=0.8)
+    for xx in (bx1 - 5 * s * aspect, bx1):
+        ax.plot([xx, xx], [ysb - 0.06, ysb + 0.06], color="0.3", lw=0.8)
+    ax.text(bx1 - 5 * s * aspect - 0.08, ysb, "5 nm", fontsize=5.5, ha="right", va="center", color="0.3")
     ly1, ly2 = 1.05, 0.4
     lx, lx2 = bx0 + 0.05, bx0 + 1.95
     hole(ax, lx + 0.1, ly1)
@@ -316,56 +324,75 @@ def fig2():
 # ---------------------------------------------------------------- Fig. 3
 def fig3():
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.6), gridspec_kw={"width_ratios": [1.35, 1.0], "wspace": 0.3})
-    names = [("Zheng B", "B"), ("Zheng C", "C"), ("Zheng D", "D"), ("Zheng E / Ng", "E"), ("Patelli 860C", "P3")]
+    names = [(["Zheng B"], "B"), (["Zheng C"], "C"), (["Zheng D", "Zheng D AlN below"], "D"),
+             (["Zheng E / Ng"], "E"), (["Patelli 860C"], "P3")]
     xs = np.arange(len(names))
-    w = 0.19
-    c_bar, c_cmp, c_neu, c_all = "#56B4E9", "#CC79A7", "#009E73", "0.35"
-    for i, (n, lab) in enumerate(names):
-        r = BUD[n]
-        a.bar(i - 1.5 * w, r["g_barrier"], w, color=c_bar, lw=0)
-        a.bar(i - 0.5 * w, r["g_compensation"], w, color=c_cmp, lw=0)
-        a.bar(i + 0.5 * w, r["g_neutral_s1"] - r["g_neutral_s4"], w, bottom=r["g_neutral_s4"], color=c_neu, lw=0)
-        a.bar(i + 1.5 * w, r["g_known_s1"] - r["g_known_s4"], w, bottom=r["g_known_s4"], color=c_all, lw=0)
-        a.plot(i + 1.5 * w, r["g_meas"], "_", color="k", ms=8, mew=1.6)
+    w = 0.16
+    cols = [("ionized Mg in barrier", "#56B4E9", ("g_barrier", "g_barrier")),
+            ("charged centres in gas", "#CC79A7", ("g_compensation", "g_compensation")),
+            ("neutral Mg", "#009E73", ("g_neutral_lo", "g_neutral_hi")),
+            ("alloy disorder", "#E69F00", ("g_alloy_lo", "g_alloy_hi")),
+            ("all of these", "0.35", ("g_known_lo", "g_known_hi"))]
+    top = 2e4                                             # bars above this are cut and marked with an arrow
+    for i, (keys, lab) in enumerate(names):
+        rows = [BUD[k] for k in keys]
+        for jx, (_, c, (klo, khi)) in enumerate(cols):
+            lo = min(min(r[klo], r[khi]) for r in rows)
+            hi = max(max(r[klo], r[khi]) for r in rows)
+            cut = hi > top
+            lo, hi = min(lo, top), min(hi, top)
+            if hi / lo < 1.08:                              # a single value: draw a short bar of visible height
+                lo, hi = lo / 1.04, hi * 1.04
+            a.bar(i + (jx - 2) * w, hi - lo, w, bottom=lo, color=c, lw=0)
+            if cut:
+                a.annotate("", xy=(i + (jx - 2) * w, top * 2.2), xytext=(i + (jx - 2) * w, top * 1.05),
+                           arrowprops=dict(arrowstyle="-|>", color=c, lw=0.8, mutation_scale=5))
+        a.plot(i + 2 * w, rows[0]["g_meas"], "_", color="k", ms=8, mew=1.6)
     a.axhline(1.0, color="0.45", lw=0.6, ls="--")
     a.set_yscale("log")
-    a.set_ylim(0.2, 1500)
+    a.set_ylim(0.2, 3e6)
     a.set_xlim(-0.6, len(names) - 0.4)
     a.set_xticks(xs)
     a.set_xticklabels([lab for _, lab in names])
     a.tick_params(axis="x", top=False)
     a.set_ylabel(r"Conductance $g$")
-    h = [Patch(color=c_bar, label="ionized Mg in barrier"), Patch(color=c_cmp, label="charged centres in gas"),
-         Patch(color=c_neu, label="neutral Mg at interface"), Patch(color=c_all, label="all of these"),
-         Line2D([], [], marker="_", ls="", color="k", ms=8, mew=1.6, label="measured")]
+    h = [Patch(color=c, label=l) for l, c, _ in cols] + \
+        [Line2D([], [], marker="_", ls="", color="k", ms=8, mew=1.6, label="measured")]
     a.legend(handles=h, loc="upper left", frameon=False, fontsize=6.0, ncol=3, columnspacing=0.9, handlelength=1.2,
              borderaxespad=0.3)
+    a.yaxis.set_major_locator(FixedLocator([1, 10, 100, 1e3, 1e4]))
+    a.yaxis.set_major_formatter(FixedFormatter(["1", "10", r"$10^2$", r"$10^3$", r"$10^4$"]))
+    a.yaxis.set_minor_formatter(NullFormatter())
     F.label(a, "(a)", x=-0.13)
 
-    # (b) Hall density against the light/heavy mobility ratio
-    r = np.logspace(-1, 2.3, 400)
-    f = SH["Zheng E / Ng"]["light_share"]
-    b.plot(r, (1 - f + f * r) ** 2 / (1 - f + f * r ** 2), "-", color="k", lw=0.9)
-    b.text(12, 0.47, "sample E,\n%.0f%% light holes" % (100 * f), fontsize=6.0, va="center")
-    lo = (12.0 / 13.0) / 1.3                            # p_Hall / (1.3 n_Mg,Br) for E, SIMS error 30 %
-    b.axhspan(lo, 1.02, color="#CFE6C8", lw=0, zorder=0)
-    b.text(5.5, 0.725, "allowed by\ncharge balance", fontsize=6.0, color="0.25", va="bottom", ha="left")
-    e = BUD["Zheng E / Ng"]
-    r_lo = e["r_known_s4"]
-    r_hi = max(e["r_known_s1"], e["r_with_IR_s1_L1.5"])
-    b.axvspan(r_lo, r_hi, color="#56B4E9", alpha=0.3, lw=0, zorder=0)
-    b.text(np.sqrt(r_lo * r_hi), 0.25, "all\nscatterers\nof Fig. 3(a)", fontsize=6.0, va="bottom", ha="center",
-           color="0.2")
-    for val, lab in ((e["r_barrier"], "charged centres alone"), (e["r_IR"], "roughness alone")):
-        b.axvline(val, color="0.5", lw=0.6, ls=":")
-        b.text(val / 1.1, 0.18, lab, fontsize=6.0, va="bottom", ha="right", rotation=90, color="0.25")
-    b.set_xscale("log")
-    b.set_xlim(0.1, 200)
-    b.set_ylim(0.15, 1.05)
-    b.xaxis.set_major_locator(FixedLocator([0.1, 1, 10, 100]))
-    b.xaxis.set_major_formatter(FixedFormatter(["0.1", "1", "10", "100"]))
-    b.set_xlabel(r"Light-hole / heavy-hole mobility")
-    b.set_ylabel(r"Hall density / true density")
+    # (b) how strongly one neutral Mg scatters a heavy hole, against its height, sample E
+    d = load("neutral_sigma_E.json")
+    z0 = np.array(d["z0_nm"])
+    zp = np.array(d["profile_z_nm"])
+    ps = np.array(d["psi2_per_nm"])
+    nm = np.array(d["neutral_Mg_per_nm3"])
+    b.fill_between(zp, 0, ps / ps.max(), color=C_HOLE, alpha=0.18, lw=0, label="holes (shape)")
+    b2 = b.twinx()
+    b2.plot(zp, nm * 1e21 / 1e19, color=C_MG0, lw=0.8, ls=(0, (1.5, 1)))
+    b2.set_ylim(0, 2.6)
+    b2.set_ylabel(r"Neutral Mg ($10^{19}$ cm$^{-3}$)", color=C_MG0)
+    b2.tick_params(axis="y", colors=C_MG0)
+    b.tick_params(right=False)
+    lo = np.minimum(d["hydrogenic 0.29 nm"]["average"], d["from E_A 0.41 nm"]["average"])
+    hi = np.maximum(d["hydrogenic 0.29 nm"]["average"], d["from E_A 0.41 nm"]["average"])
+    b.fill_between(z0, lo, hi, color="k", alpha=0.35, lw=0)
+    b.plot(z0, 0.5 * (lo + hi), color="k", lw=0.9, label="one neutral Mg, exact")
+    b.plot([], [], color=C_MG0, lw=0.8, ls=(0, (1.5, 1)), label="neutral Mg (right axis)")
+    b.axhline(1.0, color="#D55E00", lw=0.8)
+    b.text(-3.85, 1.03, "quantum limit", fontsize=6.0, color="#D55E00", ha="left", va="bottom")
+    b.axvline(0, color="0.5", lw=0.5)
+    b.text(-0.15, 1.52, "barrier", fontsize=6.0, color="0.3", ha="right", va="center")
+    b.text(0.15, 1.52, "cap", fontsize=6.0, color="0.3", ha="left", va="center")
+    b.set_xlim(-4, 6)
+    b.set_ylim(0, 1.6)
+    b.set_xlabel("Height of the Mg atom, $z_0$ (nm)")
+    b.set_ylabel("Scattering strength / quantum limit")
+    b.legend(loc="upper right", frameon=False, fontsize=5.8, handlelength=1.6, borderaxespad=0.3)
     F.label(b, "(b)", x=-0.2)
     F.save(fig, "fig3")
 
@@ -376,7 +403,7 @@ def figS1():
     fig, ax = plt.subplots(figsize=(3.4, 3.0))
     den = load("density_all.json")
     sims = load("density_sims.json")
-    pf = load("density_pf.json")
+    pf = load("density_pf_sc.json")
     dal = load("check_sampleD_aln.json")
     names = [("Zheng B", "B"), ("Zheng C", "C"), ("Zheng D", "D"), ("Zheng E / Ng", "E")]
     for n, lab in names:
@@ -388,7 +415,7 @@ def figS1():
               for k in ([n] + (["Zheng D AlN below"] if n == "Zheng D" else []))]
         v2 = [sims["%s_%s_fieldion" % (k, c)]["p2DHG"] for c in ("BFV", "HSE")
               for k in ([n] + (["Zheng D AlN below"] if n == "Zheng D" else []))]
-        v2 += [pf["%s_%s" % (k, c)]["p_PF_estimate"] for c in ("BFV", "HSE")
+        v2 += [pf["%s_%s" % (k, c)]["p_sc"] for c in ("BFV", "HSE")
                for k in ([n] + (["Zheng D AlN below"] if n == "Zheng D" else []))]
         for v, c, mk, dx in ((v0, "0.6", "s", 0.94), (v1, F.C["orange"], "D", 1.0), (v2, F.C["ecr"], "o", 1.06)):
             y = np.sqrt(min(v) * max(v))
@@ -439,7 +466,7 @@ def figS2():
     F.save(fig, "figS2")
 
 
-def figS4():
+def figS5():
     """Spacer design map: hole density with no Mg in the barrier."""
     fig, ax = plt.subplots(figsize=(3.4, 2.5))
     sd = load("spacer_design.json")
@@ -463,7 +490,7 @@ def figS4():
     hs += [Line2D([], [], marker="*", ls="", color="k", ms=6), Line2D([], [], marker="o", ls="", color="k", mfc="white", ms=4)]
     ls_ += ["model, reference stacks", "measured, Nakajima"]
     ax.legend(hs, ls_, loc="lower right", frameon=False, fontsize=5.8, ncol=2, columnspacing=0.8)
-    F.save(fig, "figS4")
+    F.save(fig, "figS5")
 
 
 def figS3():
@@ -485,16 +512,47 @@ def figS3():
                 below = l_ in ("P2", "P4")
                 ax.text(x_, y_ + (-3.2 if below else 2.0), l_, fontsize=6.0, ha="center",
                         va="top" if below else "bottom")
-    mref, pref = 40.0, 6.6          # reference slope only; placed clear of the data and labels
+    sc = load("scaling_p.json")["k"]
     pp = np.linspace(6.0, 9.6, 50)
-    ax.plot(pp, mref * (pp / pref) ** an["k_roughness"], ls=(0, (3, 1.5)), color="0.4", lw=0.8,
-            label="roughness, $p^{-2.2}$")
+    ax.plot(pp, 33.0 * (pp / 6.6) ** an["k_roughness"], ls=(0, (3, 1.5)), color="0.4", lw=0.8,
+            label="roughness, $p^{%.1f}$" % an["k_roughness"])   # reference slopes only; positions arbitrary
+    ax.plot(pp, 46.0 * (pp / 6.0) ** sc["alloy"], ls=(0, (5, 1.5, 1, 1.5)), color="#E69F00", lw=0.8,
+            label="alloy disorder, $p^{%.1f}$" % sc["alloy"])
+    kn = 0.5 * (sc["neutral hydrogenic 0.29 nm"] + sc["neutral from E_A 0.41 nm"])
+    ax.plot(pp, 76.0 * (pp / 6.0) ** kn, ls=(0, (1, 1.2)), color="#009E73", lw=0.9,
+            label="neutral Mg, $p^{+%.1f}$" % kn)
     ax.set_xlabel(r"Hole density $p$ ($10^{12}$ cm$^{-2}$)")
     ax.set_ylabel(r"Hall mobility (cm$^2$/Vs)")
     ax.set_xlim(6.0, 9.6)
-    ax.set_ylim(20, 80)
-    ax.legend(loc="upper right", frameon=False, fontsize=6.0)
+    ax.set_ylim(10, 112)
+    ax.legend(loc="upper left", frameon=False, fontsize=5.8, ncol=2, columnspacing=0.8, handlelength=1.8)
     F.save(fig, "figS3")
+
+
+def figS4():
+    """Single-field Hall density against the light/heavy mobility ratio, sample E."""
+    fig, ax = plt.subplots(figsize=(3.4, 2.4))
+    r = np.logspace(-1, 2.3, 400)
+    ov = load("overlap_sixband.json")
+    for name, ls in (("Zheng E / Ng", "-"), ("Zheng D", (0, (3, 1.5)))):
+        f = ov[name]["n_light"] / (ov[name]["n_light"] + ov[name]["n_heavy"])
+        ax.plot(r, (1 - f + f * r) ** 2 / (1 - f + f * r ** 2), ls=ls, color="k", lw=0.9,
+                label="%s, %.0f%% light holes" % (name.split()[1] if name != "Zheng E / Ng" else "E", 100 * f))
+    lo = (12.0 / 13.0) / 1.3                            # p_Hall / (1.3 n_Mg,Br) for E, SIMS error 30 %
+    ax.axhspan(lo, 1.02, color="#CFE6C8", lw=0, zorder=0)
+    ax.text(0.12, 0.75, "allowed by\ncharge balance", fontsize=6.0, color="0.25", va="bottom", ha="left")
+    rs = ov["Zheng E / Ng"]["mu_light_over_heavy_short_range_with_interband"]
+    ax.axvline(rs, color="#009E73", lw=0.8, ls=":")
+    ax.text(rs * 1.15, 0.58, "neutral Mg and alloy,\nbands mixed (Born)", fontsize=5.8, color="0.2", va="bottom")
+    ax.set_xscale("log")
+    ax.set_xlim(0.1, 200)
+    ax.set_ylim(0.15, 1.05)
+    ax.xaxis.set_major_locator(FixedLocator([0.1, 1, 10, 100]))
+    ax.xaxis.set_major_formatter(FixedFormatter(["0.1", "1", "10", "100"]))
+    ax.set_xlabel("Light-hole / heavy-hole mobility")
+    ax.set_ylabel("Hall density / true density")
+    ax.legend(loc="lower left", bbox_to_anchor=(0.0, 0.08), frameon=False, fontsize=5.8)
+    F.save(fig, "figS4")
 
 
 if __name__ == "__main__":
@@ -505,4 +563,5 @@ if __name__ == "__main__":
     figS2()
     figS3()
     figS4()
+    figS5()
     print("figures written to", F.FIG)
