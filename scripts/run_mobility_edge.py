@@ -11,7 +11,8 @@ the edge is left out, so the rise at the lowest temperatures is overestimated.
 g_D is chosen so that g(T) matches the measured g at the resistance minimum; (k l)_c is the only
 parameter. It is fitted to the rise of B and of C between 30 and 90 K (Zhang et al. Fig. 3(b)),
 and the range found is then used for D, E and the Patelli anneal series (printed tables), and to predict
-the rise of the spacer gas of Pardon et al. (2026), measured only down to 77 K.
+the rise of the spacer gas of Pardon et al. (2026), measured only down to 77 K, and its thermopower
+(measured 0.3 to 0.4 mV/K from 65 to 300 K), with and without the edge.
 usage: python3 scripts/run_mobility_edge.py -> results/mobility_edge.json"""
 import json
 import os
@@ -39,6 +40,17 @@ def frac(T, EF, Ec):
     x = np.clip((E - mu) / kT, -300, 300)
     mdf = np.exp(x) / (kT * (1 + np.exp(x)) ** 2)
     return np.trapezoid(np.where(E >= Ec, E, 0.0) * mdf, E) / EF
+
+
+def seebeck(T, EF, Ec):
+    """Thermopower (uV/K) of holes conducting above Ec, tau independent of energy, fixed density:
+    S = (1/eT) <E - mu> weighted by E (-df/dE) above Ec (Mott-Cutler form, 2D)."""
+    kT = KB * T
+    mu = kT * np.log(np.expm1(EF / kT)) if EF / kT < 600 else EF
+    E = np.linspace(0.0, EF + Ec + 60 * kT, 200000)
+    x = np.clip((E - mu) / kT, -300, 300)
+    s = E * np.exp(x) / (kT * (1 + np.exp(x)) ** 2) * (E >= Ec)
+    return np.trapezoid((E - mu) * s, E) / np.trapezoid(s, E) / kT * 86.173
 
 
 def model_R(Ts, EF, g_meas, T_min, klc):
@@ -103,6 +115,15 @@ def main():
                                         "T_min_K": 77.0, "measured_rise": None,
                                         "model": {"klc=%.2f" % k: predict(EF, g, 77.0, 20.0, k) for k in ks},
                                         "model_40K": {"klc=%.2f" % k: predict(EF, g, 77.0, 40.0, k) for k in ks}}
+    # thermopower of the Pardon gas (measured 0.3 to 0.4 mV/K, nearly constant from 65 to 300 K): with the
+    # edge fixed by g at 77 K, and without an edge; density +-11 per cent (E_F 6.07 to 7.57 meV)
+    th = {}
+    for ef in (0.89 * EF, EF, 1.11 * EF):
+        for k in ks:
+            gd = brentq(lambda x: x * frac(77.0, ef, k * ef / x) - g, g, 50 * g)
+            th["EF=%.2f, klc=%.2f" % (ef, k)] = {T: r3(seebeck(T, ef, k * ef / gd)) for T in (65.0, 77.0, 150.0, 300.0)}
+        th["EF=%.2f, no edge" % ef] = {T: r3(seebeck(T, ef, 0.0)) for T in (65.0, 77.0, 150.0, 300.0)}
+    pred["Pardon 2026 (prediction)"]["thermopower_uV_per_K"] = th
     out["predictions"] = pred
     for k, v in out.items():
         print(k, json.dumps(v, indent=None))
