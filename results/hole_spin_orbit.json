@@ -1,0 +1,171 @@
+{
+ "bulk_check_vs_prb_code_max_dev_eV": 2.475400329160493e-09,
+ "bulk_with_A7": {
+  "A7=0.046 eV A": {
+   "k_nm": [
+    0.05,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "splittings_meV_bands_top_to_bottom": [
+    [
+     0.015,
+     0.4656,
+     0.4505
+    ],
+    [
+     0.1104,
+     1.051,
+     0.9401
+    ],
+    [
+     0.4205,
+     2.571,
+     2.151
+    ],
+    [
+     0.3614,
+     3.016,
+     2.654
+    ]
+   ],
+   "heavy_hole_power_of_k": 2.405,
+   "second_band_alpha_meV_nm_at_k0.05": 4.656,
+   "third_band_alpha_meV_nm_at_k0.05": 4.505
+  },
+  "A7=0.19 eV A": {
+   "k_nm": [
+    0.05,
+    0.1,
+    0.2,
+    0.4
+   ],
+   "splittings_meV_bands_top_to_bottom": [
+    [
+     0.03904,
+     1.896,
+     1.857
+    ],
+    [
+     0.29,
+     4.143,
+     3.853
+    ],
+    [
+     1.658,
+     10.43,
+     8.776
+    ],
+    [
+     1.348,
+     10.1,
+     8.748
+    ]
+   ],
+   "heavy_hole_power_of_k": 2.704,
+   "second_band_alpha_meV_nm_at_k0.05": 18.96,
+   "third_band_alpha_meV_nm_at_k0.05": 18.57
+  }
+ },
+ "sample_E_top_subband_at_kF": {
+  "A7=+0 eV A": {
+   "split_meV": {
+    "0 deg": 0.1773,
+    "15 deg": 0.1773,
+    "30 deg": 0.1773
+   },
+   "alpha_eff_meV_nm": 0.1021
+  },
+  "A7=+0.046 eV A": {
+   "split_meV": {
+    "0 deg": 0.09466,
+    "15 deg": 0.09466,
+    "30 deg": 0.09466
+   },
+   "alpha_eff_meV_nm": 0.05453
+  },
+  "A7=-0.046 eV A": {
+   "split_meV": {
+    "0 deg": 0.2619,
+    "15 deg": 0.2619,
+    "30 deg": 0.2619
+   },
+   "alpha_eff_meV_nm": 0.1509
+  },
+  "A7=+0.19 eV A": {
+   "split_meV": {
+    "0 deg": 0.1713,
+    "15 deg": 0.1713,
+    "30 deg": 0.1713
+   },
+   "alpha_eff_meV_nm": 0.09868
+  },
+  "A7=-0.19 eV A": {
+   "split_meV": {
+    "0 deg": 0.5618,
+    "15 deg": 0.5618,
+    "30 deg": 0.5618
+   },
+   "alpha_eff_meV_nm": 0.3236
+  }
+ },
+ "grid_and_window_checks_meV": {
+  "dz 0.05": {
+   "A7=0": 0.178,
+   "A7=+0.046": 0.09467,
+   "A7=-0.046": 0.2633
+  },
+  "window -12..12": {
+   "A7=0": 0.1773,
+   "A7=+0.046": 0.09466,
+   "A7=-0.046": 0.2619
+  },
+  "window -8..6": {
+   "A7=0": 0.1763,
+   "A7=+0.046": 0.09374,
+   "A7=-0.046": 0.2609
+  }
+ },
+ "split_vs_k_meV": {
+  "k_nm": [
+   0.2,
+   0.4,
+   0.6,
+   0.868,
+   1.0
+  ],
+  "A7=+0": [
+   0.08277,
+   0.2108,
+   0.2116,
+   0.1773,
+   0.1603
+  ],
+  "A7=+0.046": [
+   0.0302,
+   0.0941,
+   0.1064,
+   0.09466,
+   0.08623
+  ],
+  "A7=-0.046": [
+   0.1342,
+   0.3286,
+   0.3189,
+   0.2619,
+   0.2363
+  ]
+ },
+ "sample_E_AlGaN_barrier_split_meV": {
+  "check_x0_equals_uniform_meV": 0.1773,
+  "no A7": 0.1803,
+  "A7 Rinke, +": 0.08168,
+  "A7 Rinke, -": 0.2806,
+  "no A7, barrier spin-orbit 0.036 eV": 0.1946,
+  "no A7, barrier with bowing": 0.3462,
+  "A7 Rinke, +, barrier with bowing": 0.2445,
+  "A7 Rinke, -, barrier with bowing": 0.4528,
+  "no A7, dz 0.05": 0.1808
+ }
+}
