@@ -127,5 +127,15 @@
    "g_c": 5.46,
    "rms_lnR": 0.219
   }
+ },
+ "parallel_path_10_70K": {
+  "z_nu": 1.35,
+  "g_c": 1.46,
+  "rms_lnR": 0.0807,
+  "n_points": 76,
+  "R_parallel_kOhm": {
+   "B": 214.0,
+   "C": 2170.0
+  }
  }
 }
