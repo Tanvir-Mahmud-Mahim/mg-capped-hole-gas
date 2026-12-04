@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.2.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.3.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -99,6 +99,8 @@ python3 scripts/run_iedm_lowT.py          # prediction for the 20 nm spacer stac
 python3 scripts/run_thin_spacer.py        # thin undoped layer between cap and barrier
 python3 scripts/fit_anneal_scaling.py     # Hall mobility against density in the annealed wafer
 python3 scripts/fit_hopping.py            # how samples B and C rise on cooling, 20 to 70 K
+python3 scripts/run_extra_checks.py       # dislocations, compensation, phonon bound, second subband, uneven density (about 15 min)
+python3 scripts/run_closure.py            # can the Mg reach the data at the edge of three uncertainties
 python3 scripts/make_figures.py           # figures (1000 dpi) into figures/
 ```
 
@@ -121,6 +123,13 @@ profiles used by the transport scripts.
 | Same with every neutral Mg in the gas at the quantum limit | 2.0 to 3.6 | `run_budget.py` |
 | Mobility exponent mu ~ p^k: neutral / alloy / roughness / measured | +0.1 / -1.6 / -2.2 / -0.2 to -0.3 | `run_scaling_p.py`, `fit_anneal_scaling.py` |
 | Light/heavy mobility, short-range centres with band mixing (Born) | 4.5 to 5.2 | `run_overlap_sixband.py` |
+| Dislocations, 1e10 cm^-2, one charge per c | g above 100 (B) to 800 (E) | `run_extra_checks.py` |
+| Compensating donors needed in the gas (D, E) | 50 to 70 times the Mg there | `run_extra_checks.py` |
+| Phonon share of the resistance at 80 K (upper bound, anneal series) | 9 per cent | `run_extra_checks.py` |
+| Gap to the second subband / Fermi energy | 39 to 59 meV / 4 to 13 meV | `run_extra_checks.py` |
+| rms density variation from charged centres; density over percolation density | 16 to 50 per cent; 3.4 to 10 | `run_extra_checks.py` |
+| Extra quantum-limit centres needed in D, E | 0.9 to 1.3e13 cm^-2 | `run_extra_checks.py` |
+| Quantum-limit g with twice the SIMS cap Mg at the interface: D, E (data with corrections of 0.5 to 1) | 1.5 to 1.8, 2.0 (1.55 to 2.0, 2.2 to 2.6) | `run_closure.py` |
 | Sample C, 20 to 70 K | close to activated, T0 = 66 K (5.7 meV) | `fit_hopping.py` |
 
 ## 5. Limits
@@ -134,9 +143,14 @@ there is no calibrated barrier SIMS, so its barrier Mg is set to give the
 measured density and only cap Mg is counted as neutral scatterers. Sheet
 resistances read from figures carry about 5 per cent reading error and SIMS
 readings about 30 per cent. The identified scatterers leave the conductance of
-samples D and E two to three times too high even at the quantum limit; the extra
-short-range centres are not identified. The insulating samples lie outside the
-range where a sum of independent scattering rates applies. The anneal-series
+samples D and E two to three times too high even at the quantum limit. The Mg
+reaches the data only at the edge of three uncertainties together (quantum
+corrections of 0.5 to 1 in units of e^2/h, twice the SIMS reading of the cap Mg
+at the interface, every neutral Mg at the quantum limit; `run_closure.py`); the
+size of the quantum corrections is an estimate, (1/pi) ln(L_phi/l) for
+L_phi/l = 5 to 20. The percolation density uses the classical estimate of
+Fogler (2004). Sample C lies outside the range where a sum of independent
+scattering rates applies. The anneal-series
 test uses four points over a factor of 1.4 in density.
 
 ## 6. Citation and licence

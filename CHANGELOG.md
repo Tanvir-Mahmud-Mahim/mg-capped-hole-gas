@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0 (2026-12)
+
+- Further checks (`run_extra_checks.py`): threading dislocations (screened line charge,
+  exact partial waves), compensating donors needed in the gas, a phonon bound from the
+  printed mobilities of the anneal series, the gap to the second subband, and the
+  uneven hole density from the charged centres with the percolation estimate of
+  Fogler (2004).
+- Closure test (`run_closure.py`): the quantum-limit conductance with twice the SIMS cap
+  Mg at the interface, against the data with quantum corrections of 0.5 to 1.
+- `gas_profiles.py` also returns the hole subband energies.
+
 ## 1.2.0 (2026-12)
 
 - Field-lowered Mg levels solved self-consistently (`build.field_lowered_levels`,
