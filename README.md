@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.1.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.2.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -30,29 +30,38 @@ The code here
 
 1. solves the Schroedinger and Poisson equations across each stack, with Mg as
    an acceptor of finite depth, compensating donors, the Mg measured in the
-   barrier by mass spectrometry (SIMS), the lower Mg that SIMS shows in the last
-   10 nm of the cap, and the barrier Mg ionized by the barrier field, either
-   fully (an upper bound) or with the Mg level lowered by the local field
-   (Poole-Frenkel, a one-step estimate). With the measured profiles the
-   computed hole densities are 82 to 104 per cent of the measured ones with the
-   field-lowered level and 94 to 106 per cent with full ionization;
-2. computes the low-temperature conductance limited by each kind of scatterer:
-   ionized Mg in the barrier and charged centres in the gas (exact partial
-   waves with two-band screening), neutral Mg in the gas (Erginsoy) and
-   interface roughness;
-3. computes what a single-field Hall measurement reports for a gas with heavy
-   and light holes;
-4. tests, within one annealed wafer, whether the leftover scattering behaves
-   like neutral centres (mobility independent of density) or like interface
-   roughness (mobility falling as p^-2.2), and fits how the two insulating
-   samples become more resistive on cooling.
+   barrier by mass spectrometry (SIMS) and the lower Mg that SIMS shows in the
+   last 10 nm of the cap. The Mg level in the barrier is lowered by the local
+   field (Poole-Frenkel), self-consistently (a damped update of the levels inside
+   the Schroedinger-Poisson loop). The computed hole densities are 86 to 104 per
+   cent of the measured ones (94 to 106 per cent with the barrier Mg fully
+   ionized). The barrier Mg within about 1.5 nm of the interface, where the
+   field is weakest, stays neutral;
+2. computes the low-temperature conductance limited by each kind of scatterer,
+   with the hole and Mg profiles of step 1:
+   - ionized Mg and other charged centres: exact partial waves with two-band
+     screening;
+   - neutral Mg: a hydrogen-like target (singlet well and triplet step fitted to
+     accurate electron-hydrogen phase shifts), projected onto the thin gas and
+     solved exactly in two dimensions. The strongest Mg atoms reach three
+     quarters of the 2D quantum (unitary) limit, and the result is within a factor
+     0.6 to 1.3 of Erginsoy's formula;
+   - alloy disorder for the holes that reach into the AlGaN;
+   - interface roughness;
+3. tests, within one annealed wafer, how each scatterer makes the mobility depend
+   on density (neutral Mg p^+0.1, alloy p^-1.6, roughness p^-2.2, measured about
+   p^-0.3), and fits how the two insulating samples become more resistive on
+   cooling;
+4. computes what a single-field Hall measurement reports for heavy and light
+   holes, with the light/heavy band mixing taken from the six-band solver of the
+   companion code.
 
 ## 2. Layout
 
 | Path | Content |
 |---|---|
-| `src/holegas/stack.py` | 1D Schroedinger-Poisson solver with Mg acceptors of finite depth |
-| `src/holegas/build.py` | p-GaN/(undoped GaN)/AlGaN/GaN stacks; GaN on AlN |
+| `src/holegas/stack.py` | 1D Schroedinger-Poisson solver with Mg acceptors of finite depth (optional hook for potential-dependent levels) |
+| `src/holegas/build.py` | p-GaN/(undoped GaN)/AlGaN/GaN stacks; GaN on AlN; field-lowered Mg levels |
 | `src/holegas/materials.py` | coherent AlGaN on GaN, two sets of polarization constants |
 | `src/holegas/transport.py` | exact partial-wave cross sections, conductance, Erginsoy rate |
 | `src/holegas/prb/` | screening and constants from the companion PRB code |
@@ -70,11 +79,18 @@ python3 -m pytest -q tests
 python3 scripts/run_density_all.py        # densities, uniform cap
 python3 scripts/run_density_sims.py       # densities with the SIMS cap profile, zero-field and field-ionized barrier Mg
 python3 scripts/run_density_fieldion.py   # field-ionized barrier Mg, uniform cap
-python3 scripts/run_density_pf.py         # barrier Mg level lowered by the local field (one-step estimate)
+python3 scripts/run_density_pf.py         # barrier Mg level lowered by the local field (one-step estimate, superseded)
+python3 scripts/run_density_pf_sc.py      # the same, self-consistent
 python3 scripts/check_sampleD_aln.py      # both placements of the AlN layer of sample D
 python3 scripts/run_band_profile.py       # band edge and densities of sample E
 python3 scripts/run_g_breakdown.py        # exact partial waves for charged centres (slow)
-python3 scripts/run_budget.py             # conductance budget with the measured interface Mg
+python3 scripts/fit_neutral_model.py      # neutral-Mg model fitted to electron-hydrogen phase shifts
+python3 scripts/run_neutral_2d.py         # neutral Mg in the thin gas, exact 2D partial waves (about 10 min)
+python3 scripts/run_neutral_sigma_E.py    # one neutral Mg against its height, sample E (Fig. 3b)
+python3 scripts/run_charged_sc.py         # charged centres with the self-consistent profiles
+python3 scripts/run_budget.py             # conductance budget: charged, neutral, alloy, roughness
+python3 scripts/run_scaling_p.py          # how each scatterer depends on density (annealed-wafer stack)
+python3 scripts/check_light_pocket.py     # light-hole Fermi energy against the level broadening; Hall ratio
 python3 scripts/check_lfc.py              # weaker (Hubbard) screening check
 python3 scripts/check_ir_density.py       # roughness and neutral-Mg conductance versus density
 python3 scripts/run_hall_ratio.py         # Hall density against the light/heavy mobility ratio
@@ -86,34 +102,42 @@ python3 scripts/fit_hopping.py            # how samples B and C rise on cooling,
 python3 scripts/make_figures.py           # figures (1000 dpi) into figures/
 ```
 
-`scripts/run_sixband_shares.py` needs the six-band solver of the companion PRB
-code (Zenodo record above) and is run from that code's directory.
+`scripts/run_sixband_shares.py` and `scripts/run_overlap_sixband.py` (light/heavy
+band overlaps) need the six-band solver of the companion PRB code (Zenodo record
+above) and are run from that code's directory. `scripts/gas_profiles.py` holds the
+profiles used by the transport scripts.
 
 ## 4. Main numbers
 
 | Quantity | Value | Script / file |
 |---|---|---|
 | Crossover sheet conductance | between 1.65 and 1.89 e^2/h (14 to 16 kOhm) | `data/samples.json` |
-| Model density / measured, samples B to E, SIMS cap, field-lowered barrier Mg level | 0.82 to 1.04 | `run_density_pf.py` |
+| Model density / measured, samples B to E, SIMS cap, field-lowered barrier Mg level (self-consistent) | 0.86 to 1.04 | `run_density_pf_sc.py` |
 | Same, barrier Mg fully ionized (upper bound) | 0.94 to 1.06 | `run_density_sims.py` |
-| Holes within 1.3 nm of the interface (sample E) | 90 per cent; centroid 0.67 nm | `run_band_profile.py` |
-| g limited by ionized barrier Mg alone | 16 to 39 | `run_budget.py` |
-| g limited by all identified scatterers | 1.1 to 6.7 (measured 0.36 to 2.26) | `run_budget.py` |
-| Single-field Hall density / true density | 0.93 to 1.00 | `run_hall_ratio.py`, `run_budget.py` |
-| Annealed wafer, Hall mobility against density, mu ~ p^k | k = -0.23 +/- 0.37 (24 K), -0.30 +/- 0.15 (80 K); roughness alone gives -2.2 | `fit_anneal_scaling.py` |
+| Holes within 1.4 nm of the interface (sample E) | 90 per cent; 12 per cent in the barrier | `run_band_profile.py` |
+| Strongest neutral Mg / 2D quantum limit (heavy holes) | 0.55 to 0.76 | `run_neutral_2d.py` |
+| Thin-gas neutral-Mg rate / Erginsoy (s = 1) | 0.6 to 1.3 | `run_neutral_2d.py` |
+| g limited by all identified scatterers | 3.1 to 11 (measured 0.36 to 2.26) | `run_budget.py` |
+| Same with every neutral Mg in the gas at the quantum limit | 2.0 to 3.6 | `run_budget.py` |
+| Mobility exponent mu ~ p^k: neutral / alloy / roughness / measured | +0.1 / -1.6 / -2.2 / -0.2 to -0.3 | `run_scaling_p.py`, `fit_anneal_scaling.py` |
+| Light/heavy mobility, short-range centres with band mixing (Born) | 4.5 to 5.2 | `run_overlap_sixband.py` |
 | Sample C, 20 to 70 K | close to activated, T0 = 66 K (5.7 meV) | `fit_hopping.py` |
 
 ## 5. Limits
 
-The Erginsoy rate for neutral Mg is a three-dimensional result applied to a
-gas 1.2 to 1.9 nm thick; its size is taken uncertain by a factor of 1 to 4.
-Sheet resistances read from figures carry about 5 per cent reading error and
-SIMS readings about 30 per cent. The insulating samples lie outside the range
-where a sum of independent scattering rates applies. The field-lowered Mg level
-is a one-step estimate, because a fully self-consistent loop with
-field-dependent levels oscillates in this solver. The anneal-series test uses
-four points over a factor of 1.4 in density, and the anneals may change more
-than the density.
+The neutral-Mg target is built on the hydrogen analogy (two short-range wells
+fitted to electron-hydrogen phase shifts) and scaled by an acceptor radius of
+0.29 or 0.41 nm; it is projected onto one subband of the gas. The alloy strength
+is taken as the AlN/GaN valence-band offset, 0.6 to 0.8 eV. The band mixing of
+light and heavy holes is used in the Born approximation. For the annealed wafer
+there is no calibrated barrier SIMS, so its barrier Mg is set to give the
+measured density and only cap Mg is counted as neutral scatterers. Sheet
+resistances read from figures carry about 5 per cent reading error and SIMS
+readings about 30 per cent. The identified scatterers leave the conductance of
+samples D and E two to three times too high even at the quantum limit; the extra
+short-range centres are not identified. The insulating samples lie outside the
+range where a sum of independent scattering rates applies. The anneal-series
+test uses four points over a factor of 1.4 in density.
 
 ## 6. Citation and licence
 
