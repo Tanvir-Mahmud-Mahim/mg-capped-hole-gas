@@ -13,7 +13,8 @@ Inputs (produced by the scripts in this folder, or copied from the papers with t
   results/neutral_sigma_E.json               run_neutral_sigma_E.py
   results/scaling_p.json, overlap_sixband.json  run_scaling_p.py, run_overlap_sixband.py
   results/scaling_fit.json                   run_scaling_theory.py
-  results/microscopic.json                   run_microscopic.py (its model is called for Fig. S4)
+  results/microscopic.json                   run_microscopic.py
+  results/microscopic_ext.json, friedel_shape.json  run_microscopic_ext.py, run_friedel_shape.py (model called for Fig. S4)
 usage: python3 scripts/make_figures.py  -> figures/*.pdf, *.png (1000 dpi)
 """
 import json
@@ -602,49 +603,66 @@ def figS3():
 
 
 def figS4():
-    """Microscopic model of the six gases with g > 1 (results/microscopic.json, run_microscopic.py)."""
-    import run_microscopic as rm
-    mic = load("microscopic.json")
-    b = mic["best_20_70K"]
+    """Microscopic model (results/microscopic_ext.json, run_microscopic_ext.py): (a) the six gases above
+    g = 1, one F and alpha; (b) B and C with localized low-energy holes; (c) the two corrections for E."""
+    import run_microscopic_ext as rx
+    mx = load("microscopic_ext.json")
+    b = mx["six_all_refinements_10_70K"]
+    bc = mx["B_C_own_F"]
+    kw = dict(loops=True, shape="3.5")
     Fv, al = b["F"], b["alpha_meV_nm"]
     rt = S["Patelli_SI_tables"]
     dz = json.load(open(os.path.join(F.ROOT, "data", "zhang2026_fig3b_RT_digitized.json")))
-    cur = {k: np.array([q for q in dz[k] if 10 <= q[0] <= 70]) for k in ("D", "E")}
+    cur = {k: np.array([q for q in dz[k] if 10 <= q[0] <= 70]) for k in ("B", "C", "D", "E")}
     for lab, key in (("P1", "pristine"), ("P2", "780C"), ("P3", "860C"), ("P4", "900C")):
         cur[lab] = np.array([q for q in rt[key] if q[0] <= 56])
     tr = {lab: t for _, lab, t in SAMPLES}
-    fig, (a, c) = plt.subplots(1, 2, figsize=(6.6, 2.5), gridspec_kw={"wspace": 0.3})
+    fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.4), gridspec_kw={"wspace": 0.42})
     order = ["D", "P2", "P4", "E", "P1", "P3"]
     for i, lab in enumerate(order):
         off = 0.45 * i
         arr = cur[lab]
-        mark(a, arr[:, 0], H_E2 / arr[:, 1] + off, tr[lab], ms=2.8, zorder=2)
-        T = np.linspace(4.0 if lab == "P2" else (10.0 if lab in ("D", "E") else 16.0), 70.0, 60)
-        gm = H_E2 / rm.model_R(lab, T, b["g_D"][lab], Fv, al)
+        mark(a, arr[:, 0], H_E2 / arr[:, 1] + off, tr[lab], ms=2.6, zorder=2)
+        T = np.linspace(4.0 if lab == "P2" else (10.0 if lab in ("D", "E") else 16.0), 70.0, 45)
+        gm = H_E2 / rx.model_R(lab, T, b["g_D"][lab], Fv, al, 1.0, **kw)
         a.plot(T, gm + off, "-", color="0.25", lw=0.7, zorder=1)
         a.text(72, gm[-1] + off, lab + (" +%.2f" % off if off else ""), fontsize=6.0, va="center", ha="left")
-    a.set_xlim(0, 92)
+    a.set_xlim(0, 100)
     a.set_xlabel(r"$T$ (K)")
     a.set_ylabel(r"$g$ (curves offset)")
-    F.label(a, "(a)", x=-0.15)
-    # (b) the two corrections for E
-    ef, gd = rm.EF["E"], b["g_D"]["E"]
-    so = rm.tau_so_ratio("E", gd, al)
-    T = np.linspace(8.0, 75.0, 60)
-    res = np.array([rm.g_model(t, ef, gd, Fv, so=so)[:4] for t in T])
+    F.label(a, "(a)", x=-0.25)
+    for lab in ("B", "C"):
+        arr = cur[lab]
+        sel = arr[:, 0] >= 20
+        mark(bb, arr[sel, 0], arr[sel, 1] / 1e3, tr[lab], ms=2.6, zorder=2)
+        mark(bb, arr[~sel, 0], arr[~sel, 1] / 1e3, "X", ms=2.6, zorder=2)
+        T = np.linspace(15.0, 70.0, 45)
+        kb = dict(kw, klc=bc["klc"])
+        bb.plot(T, rx.model_R(lab, T, bc["g_D"][lab], bc["F"], bc["alpha_meV_nm"], 1.0, **kb) / 1e3, "-", color="0.25", lw=0.7)
+        bb.text(71, rx.model_R(lab, [70.0], bc["g_D"][lab], bc["F"], bc["alpha_meV_nm"], 1.0, **kb)[0] / 1e3, lab,
+                fontsize=6.0, va="center")
+    bb.set_yscale("log")
+    bb.set_xlim(0, 80)
+    bb.set_xlabel(r"$T$ (K)")
+    bb.set_ylabel(r"$R_{\rm sh}$ (k$\Omega$)")
+    F.label(bb, "(b)", x=-0.25)
+    ef, gd = rx.EF["E"], b["g_D"]["E"]
+    so = rx.rm.tau_so_ratio("E", gd, al)
+    T = np.linspace(8.0, 75.0, 45)
+    res = np.array([rx.g_model(t, ef, gd, Fv, so=so, loops=True, shape="3.5")[:4] for t in T])
     c.axhline(gd, color="0.5", lw=0.6, ls="--")
     c.text(9, gd + 0.04, "Drude, $g_D$", fontsize=6.0, va="bottom")
-    c.plot(T, gd + res[:, 2], "-", color=COL["I"], lw=0.9, label="with interference only")
-    c.plot(T, res[:, 0], "-", color="k", lw=1.0, label="with both")
-    c.plot(T, gd + res[:, 3], "-", color=COL["M"], lw=0.9, label="with interaction only")
+    c.plot(T, gd + res[:, 2], "-", color=COL["I"], lw=0.9, label="interference only")
+    c.plot(T, res[:, 0], "-", color="k", lw=1.0, label="both")
+    c.plot(T, gd + res[:, 3], "-", color=COL["M"], lw=0.9, label="interaction only")
     arr = cur["E"]
-    mark(c, arr[:, 0], H_E2 / arr[:, 1], "F", ms=2.8, zorder=3)
+    mark(c, arr[:, 0], H_E2 / arr[:, 1], "F", ms=2.6, zorder=3)
     c.set_xlim(0, 80)
     c.set_ylim(0.8, 3.0)
     c.set_xlabel(r"$T$ (K)")
     c.set_ylabel(r"$g$ of E")
-    c.legend(loc="lower left", frameon=False, fontsize=6.0)
-    F.label(c, "(b)", x=-0.15)
+    c.legend(loc="lower left", frameon=False, fontsize=5.8)
+    F.label(c, "(c)", x=-0.25)
     F.save(fig, "figS4")
 
 
