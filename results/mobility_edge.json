@@ -167,6 +167,38 @@
      "rise_low_over_min": 1.02
     }
    }
+  },
+  "Pardon 2026 (prediction)": {
+   "EF_meV": 6.82,
+   "TF_K": 79.1,
+   "g_meas": 0.496,
+   "T_low_K": 20.0,
+   "T_min_K": 77.0,
+   "measured_rise": null,
+   "model": {
+    "klc=1.24": {
+     "g_drude": 0.736,
+     "edge_above_EF_meV": 4.67,
+     "rise_low_over_min": 5.67
+    },
+    "klc=1.63": {
+     "g_drude": 0.838,
+     "edge_above_EF_meV": 6.45,
+     "rise_low_over_min": 11.8
+    }
+   },
+   "model_40K": {
+    "klc=1.24": {
+     "g_drude": 0.736,
+     "edge_above_EF_meV": 4.67,
+     "rise_low_over_min": 1.66
+    },
+    "klc=1.63": {
+     "g_drude": 0.838,
+     "edge_above_EF_meV": 6.45,
+     "rise_low_over_min": 2.04
+    }
+   }
   }
  }
 }
