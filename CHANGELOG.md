@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.13.0 (2026-12)
+
+- New `run_scaling_theory.py`: the standard scaling law of a 2D metal-insulator transition,
+  R = R_c exp(A T^(-1/(z nu))), fitted to all eight low-temperature R(T) curves at once (shared R_c and
+  z nu, one A per curve): g_c = 1.50, z nu = 1.52, rms 0.060 in ln R; leave-one-out, other temperature
+  windows, g_c held at 1.42 and z nu held at 1, 2, 3, 5.46 and others.
+- `make_figures.py`: new Fig. S6, the scaling collapse.
+
 ## 1.12.0 (2026-12)
 
 - New `run_closure_vs_edge.py`: the closure test of `run_closure.py` with the Drude g of the mobility-edge

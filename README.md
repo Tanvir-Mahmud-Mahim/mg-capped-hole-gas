@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.12.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.13.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -111,6 +111,7 @@ python3 scripts/run_pid_check.py          # how many Mg-rich pyramidal defects D
 python3 scripts/run_mg_in_aln.py          # sample D with and without its share of the barrier Mg in the 2 nm AlN (about 15 min)
 python3 scripts/run_small_bounds.py       # roughness bound at a GaN/AlN interface; spin-relaxation range
 python3 scripts/run_closure_vs_edge.py    # closure test against the Drude g of the mobility-edge picture (after run_mobility_edge.py, run_mg_in_aln.py)
+python3 scripts/run_scaling_theory.py     # one scaling law R = R_c exp(A T^(-1/(z nu))) fitted to all eight low-temperature curves
 python3 scripts/make_figures.py           # figures (1000 dpi) into figures/
 ```
 
@@ -124,6 +125,7 @@ profiles used by the transport scripts.
 | Quantity | Value | Script / file |
 |---|---|---|
 | Crossover sheet conductance | between 1.65 and 1.89 e^2/h (14 to 16 kOhm) | `data/samples.json` |
+| Scaling law fitted to all eight R(T) curves: critical conductance g_c; exponent product z nu; rms in ln R | 1.50 (1.45 to 1.57); 1.52 (1.44 to 1.70); 0.060. Noninteracting spin-orbit class: g_c = 1.42, z nu = 5.46 (rms 0.22 if imposed); Si MOSFETs z nu = 1.6 +- 0.1 | `run_scaling_theory.py` |
 | Model density / measured, samples B to E, SIMS cap, field-lowered barrier Mg level (self-consistent) | 0.86 to 1.04 | `run_density_pf_sc.py` |
 | Same, barrier Mg fully ionized (upper bound) | 0.94 to 1.06 | `run_density_sims.py` |
 | Holes within 1.4 nm of the interface (sample E) | 90 per cent; 12 per cent in the barrier | `run_band_profile.py` |
@@ -176,7 +178,7 @@ hydrogen-like Mg can do) and the largest cap Mg the SIMS step allows; they stay
 corrections is an estimate, (1/pi) ln(tau_phi/tau) for tau_phi/tau = 5 to 20. The percolation density uses the classical estimate of
 Fogler (2004). Sample C lies outside the range where a sum of independent
 scattering rates applies. The anneal-series
-test uses four points over a factor of 1.4 in density. The mobility-edge picture leaves out
+test uses four points over a factor of 1.4 in density. The scaling law is fitted to curves from five wafers (not one gated sample), each over a factor of 3 to 4 in temperature (20 to 70 K for B to E, up to 56 K for P1 to P4); below 20 K the rise of B and C levels off, as a parallel defect-band path would cause. The mobility-edge picture leaves out
 hopping below the edge and has one order-one constant; it is a sketch, not a
 theory of the crossover. The warm runs for D, E and P3 treat only the charged
 centres inside the gas (their ionized barrier Mg gives g of 54 or more), and the
