@@ -90,3 +90,29 @@ def gan_on_aln(t_gan=13.0, t_aln=200.0, phi_B=2.2, T=300.0, consts="BFV", dz=0.1
                   n_states=30, classical_outside=True, holes=True)
     s.z_bot, s.z_top = t_aln, t_aln
     return s
+
+
+def field_lowered_levels(s, alpha=0.3, floor=0.02):
+    """Hook for Structure.solve: the Mg depth in the barrier follows the local field,
+    E_A(z) = max(E_A0 - sqrt(e F / (pi eps)), floor) (Poole-Frenkel lowering), with the field
+    F = |d phi / dz| taken from the electrostatic potential before each outer iteration and
+    each depth moved a fraction alpha of the way to its target (damping). Returns the hook."""
+    import numpy as np
+    bar = (s.z > s.z_bot) & (s.z < s.z_top) & s.inc_acc & (s.Na > 0)
+    ea0 = s.Ea[bar].copy()
+    eps = s.eps[bar]                                   # absolute permittivity (F/m)
+    e = 1.602176634e-19
+    s.Ea[bar] = floor                                  # start from full ionization
+    s.pf_history = []
+
+    def hook(structure, phi):
+        F = np.abs(np.gradient(phi, structure.z * 1e-9))[bar]
+        target = np.clip(ea0 - np.sqrt(e * F / (np.pi * eps)), floor, None)
+        new = structure.Ea[bar] + alpha * (target - structure.Ea[bar])
+        dmax = float(np.max(np.abs(new - structure.Ea[bar])))
+        structure.Ea[bar] = new
+        structure.pf_history.append(dmax)
+        return dmax
+
+    hook.mask = bar
+    return hook

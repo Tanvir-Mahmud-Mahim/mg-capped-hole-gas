@@ -248,8 +248,11 @@ class Structure:
             dn[sel] += g[j] * (0.5 * (1 - np.tanh(0.5 * x))) * v2[:, j] * sign
         return n, dn
 
-    def solve(self, tol=1e-6, max_outer=200, verbose=False):
-        """Self-consistent solution. Returns band edges, densities and sheet densities."""
+    def solve(self, tol=1e-6, max_outer=200, verbose=False, hook=None):
+        """Self-consistent solution. Returns band edges, densities and sheet densities.
+        hook(structure, phi), if given, is called before each outer iteration (from the second
+        on) and may update level depths that depend on the potential; it returns the largest
+        change it made (eV), which must also fall below tol for convergence."""
         dzm = self.dz * 1e-9
         sheet_rho = self.sheet / dzm
         phi_top = self.Ec0[-1] - self.phi_B          # Ec(L) = phi_B with Ec = Ec0 - phi
@@ -269,7 +272,10 @@ class Structure:
         phi = solve_banded((1, 1), self._banded(A), b)
         hist = []
         zero_states = (self.inq, np.zeros(0), np.zeros((self.inq.sum(), 0)), np.zeros(0))
+        dh = 0.0
         for it in range(max_outer):
+            if hook is not None and it > 0:
+                dh = hook(self, phi)
             se = self._subbands(self.Ec0 - phi, self.me)
             sh = self._subbands(-(self.Ev0 - phi), self.mh, self.mh_dos) if self.holes else zero_states
             phi_k = phi.copy()
@@ -293,8 +299,8 @@ class Structure:
             d = np.max(np.abs(phi - phi_k))
             hist.append(d)
             if verbose:
-                print(it, d)
-            if d < tol:
+                print(it, d, dh)
+            if d < tol and dh < tol:
                 break
         se = self._subbands(self.Ec0 - phi, self.me)
         sh = self._subbands(-(self.Ev0 - phi), self.mh, self.mh_dos) if self.holes else zero_states
