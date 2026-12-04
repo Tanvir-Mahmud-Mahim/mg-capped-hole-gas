@@ -28,23 +28,25 @@ def layer(name, t, x, consts="BFV", Na=0.0, Nd=0.0, Ea=0.17, mh3d=1.6, a_sub=Non
 def stack(x_bar, t_bar, t_p, Na_p, t_uid=0.0, Na_bar=0.0, Ea_bar=None, Nd_comp_frac=0.07,
           t_pp=0.0, Na_pp=0.0, t_buf=300.0, Nd_buf=0.0, phi_B=2.2, T=300.0, consts="BFV",
           dz=0.1, mh3d=1.6, win_below=25.0, win_above=15.0, x_interlayer=None, t_interlayer=0.0,
-          interlayer_below=False, t_pint=0.0, Na_pint=0.0):
+          interlayer_below=False, t_pint=0.0, Na_pint=0.0, Na_interlayer=0.0):
     """x_bar, t_bar: barrier Al fraction and thickness (nm); t_p, Na_p: p-GaN thickness
     and Mg (cm^-3); t_uid: undoped GaN spacer between barrier and p-GaN; Na_bar: Mg in
     the barrier (cm^-3, uniform); Nd_comp_frac: compensating donors in p-GaN as a
     fraction of Mg; t_pp, Na_pp: optional p++ contact layer; phi_B: E_c - E_F at the
     surface (eV). Optional AlN-like interlayer (x_interlayer) above the barrier, or below
     it (next to the GaN channel) with interlayer_below=True. Optional lower-doped bottom part
-    of the cap (t_pint nm with Mg Na_pint, as in SIMS profiles), taken out of t_p."""
+    of the cap (t_pint nm with Mg Na_pint, as in SIMS profiles), taken out of t_p. Na_interlayer:
+    Mg in the interlayer (cm^-3, default none), with the Mg depth of AlN-rich material."""
     if Ea_bar is None:
         Ea_bar = 0.17 + x_bar * (0.51 - 0.17)       # linear between GaN and AlN Mg depths
     L = [layer("buffer", t_buf, 0.0, consts, Nd=Nd_buf)]
     il = x_interlayer is not None and t_interlayer > 0
+    ea_il = 0.17 + (x_interlayer or 0.0) * (0.51 - 0.17)
     if il and interlayer_below:
-        L.append(layer("interlayer", t_interlayer, x_interlayer, consts))
+        L.append(layer("interlayer", t_interlayer, x_interlayer, consts, Na=Na_interlayer, Ea=ea_il, mh3d=mh3d))
     L.append(layer("barrier", t_bar, x_bar, consts, Na=Na_bar, Ea=Ea_bar, mh3d=mh3d))
     if il and not interlayer_below:
-        L.append(layer("interlayer", t_interlayer, x_interlayer, consts))
+        L.append(layer("interlayer", t_interlayer, x_interlayer, consts, Na=Na_interlayer, Ea=ea_il, mh3d=mh3d))
     if t_uid > 0:
         L.append(layer("uid", t_uid, 0.0, consts, mh3d=mh3d))
     if t_pint > 0:
