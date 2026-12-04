@@ -271,9 +271,12 @@ def fig2():
     a.text(1.3e13 * 1.12, H_E2 / S["Shao A"]["R_low"], "S (77 K)", fontsize=6.5, va="center")
     mark(a, S["Wu 2024"]["p2DHG"], H_E2 / S["Wu 2024"]["R_low"], "X")
     a.text(S["Wu 2024"]["p2DHG"] * 1.12, H_E2 / S["Wu 2024"]["R_low"], "W (100 K)", fontsize=6.5, va="center")
-    for name, lab, dy in (("Chaudhuri A", "GaN/AlN", 1.0), ("Chaudhuri B", "GaN/AlN, Mg 10 nm away", 1.0)):
+    for name, lab, dy in (("Chaudhuri A", "GaN/AlN", 1.0), ("Chaudhuri B", "GaN/AlN, Mg 3 nm away", 1.0)):
         a.plot(S[name]["p2DHG"], g_of(name), "o", color="k", ms=4.5)
         a.text(S[name]["p2DHG"] * 0.85, g_of(name) * dy, lab, fontsize=6.0, va="center", ha="right")
+    yu = S["Yu 2024 N-polar"]
+    a.plot(yu["p2DHG"], H_E2 / yu["R_low"], "s", color="k", ms=4.0)
+    a.text(yu["p2DHG"] * 1.15, H_E2 / yu["R_low"], "N-polar, Mg 5 nm away (10 K)", fontsize=6.0, va="center", ha="left")
     a.set_xscale("log")
     a.set_yscale("log")
     a.set_xlim(5e11, 1.2e14)
