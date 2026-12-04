@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.17.0 (2026-12)
+
+- New `run_hole_spin_orbit.py`: the six-band Hamiltonian written afresh in the Cartesian basis, with the
+  k-linear parameter A7 (Takhtamirov form). Bulk check against the companion PRB code (2.5e-9 eV); in E the
+  same 0.1773 meV as kpenvelope. With A7 = 0.046 eV A (Rinke et al. 2008) the light bands split with
+  alpha = 4.5 and 4.7 meV nm and the heavy hole has no linear term. Top subband of E at k_F: 0.08 to 0.45 meV
+  (alpha 0.05 to 0.26 meV nm) for either sign of A7 and an Al0.25Ga0.75N barrier (linear or with the bowing
+  of Singh et al. 2025); 0.56 meV with A7 = 0.19 eV A (Dugdale et al. 2000).
+- New `run_so_dephasing.py`: grid of spin-orbit strength (0.15 to 5 meV nm) and dephasing rate (0.5 to 16
+  times the standard estimate), 10 to 70 K. Best fits: rate 4 to 8 times, alpha 1 to 3 meV nm, F = -0.336 to
+  -0.359. B and C at those pairs: F = -0.33 to -0.35; all eight with one F: -0.336 to -0.343. Gated plan with
+  the rate free: F +-0.004, alpha +-4 to 10 per cent, rate +-7 to 15 per cent.
+- New `run_tool_checks.py`: hamop against a direct Green-function inversion with exact lead self-energies
+  (0.06 per cent; clean strips give the open-channel count); labplan against hand-made error bars (4 per
+  cent), cross fits (same chi^2 excess, 333.1) and 300 simulated data sets (300 rejections).
+
 ## 1.16.0 (2026-12)
 
 - New `run_followups.py`: (1) B and C refitted under every variant of the model for warm, partly localized
