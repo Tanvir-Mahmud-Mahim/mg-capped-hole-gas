@@ -1,0 +1,412 @@
+{
+ "six_baseline": {
+  "F": -0.369,
+  "alpha_meV_nm": 0.515,
+  "phonon_factor": 0.0,
+  "klc": null,
+  "rms_lnR": 0.0456,
+  "n_points": 46,
+  "g_D": {
+   "D": 1.86,
+   "E": 2.66,
+   "P1": 2.82,
+   "P2": 2.51,
+   "P3": 3.11,
+   "P4": 2.65
+  }
+ },
+ "six_four_loop_interference": {
+  "F": -0.369,
+  "alpha_meV_nm": 0.67,
+  "phonon_factor": 0.0,
+  "klc": null,
+  "rms_lnR": 0.0471,
+  "n_points": 46,
+  "g_D": {
+   "D": 1.93,
+   "E": 2.66,
+   "P1": 2.8,
+   "P2": 2.49,
+   "P3": 3.1,
+   "P4": 2.64
+  }
+ },
+ "six_friedel_shape_qs_2.5": {
+  "F": -0.374,
+  "alpha_meV_nm": 0.484,
+  "phonon_factor": 0.0,
+  "klc": null,
+  "rms_lnR": 0.0466,
+  "n_points": 46,
+  "g_D": {
+   "D": 1.88,
+   "E": 2.68,
+   "P1": 2.83,
+   "P2": 2.53,
+   "P3": 3.15,
+   "P4": 2.67
+  }
+ },
+ "six_friedel_shape_qs_3.5": {
+  "F": -0.373,
+  "alpha_meV_nm": 0.506,
+  "phonon_factor": 0.0,
+  "klc": null,
+  "rms_lnR": 0.0465,
+  "n_points": 46,
+  "g_D": {
+   "D": 1.87,
+   "E": 2.67,
+   "P1": 2.82,
+   "P2": 2.52,
+   "P3": 3.13,
+   "P4": 2.66
+  }
+ },
+ "six_friedel_shape_qs_5.0": {
+  "F": -0.372,
+  "alpha_meV_nm": 0.486,
+  "phonon_factor": 0.0,
+  "klc": null,
+  "rms_lnR": 0.0463,
+  "n_points": 46,
+  "g_D": {
+   "D": 1.87,
+   "E": 2.67,
+   "P1": 2.83,
+   "P2": 2.53,
+   "P3": 3.13,
+   "P4": 2.66
+  }
+ },
+ "six_phonons_at_bound": {
+  "F": -0.366,
+  "alpha_meV_nm": 0.51,
+  "phonon_factor": 1.0,
+  "klc": null,
+  "rms_lnR": 0.0455,
+  "n_points": 46,
+  "g_D": {
+   "D": 1.86,
+   "E": 2.66,
+   "P1": 2.82,
+   "P2": 2.51,
+   "P3": 3.11,
+   "P4": 2.64
+  }
+ },
+ "six_phonon_factor_fitted": {
+  "F": -0.367,
+  "alpha_meV_nm": 0.54,
+  "phonon_factor": 0.363,
+  "klc": null,
+  "rms_lnR": 0.0455,
+  "n_points": 46,
+  "g_D": {
+   "D": 1.85,
+   "E": 2.65,
+   "P1": 2.8,
+   "P2": 2.5,
+   "P3": 3.1,
+   "P4": 2.63
+  }
+ },
+ "six_all_refinements_phonons_at_bound": {
+  "F": -0.375,
+  "alpha_meV_nm": 0.499,
+  "phonon_factor": 1.0,
+  "klc": null,
+  "rms_lnR": 0.0476,
+  "n_points": 46,
+  "g_D": {
+   "D": 1.98,
+   "E": 2.72,
+   "P1": 2.88,
+   "P2": 2.57,
+   "P3": 3.19,
+   "P4": 2.72
+  }
+ },
+ "six_all_refinements_10_70K": {
+  "F": -0.369,
+  "alpha_meV_nm": 0.907,
+  "phonon_factor": 1.0,
+  "klc": null,
+  "rms_lnR": 0.0514,
+  "n_points": 50,
+  "g_D": {
+   "D": 1.93,
+   "E": 2.62,
+   "P1": 2.76,
+   "P2": 2.42,
+   "P3": 3.07,
+   "P4": 2.61
+  }
+ },
+ "T_tau_phi_equals_tau_so": {
+  "20-70 K": {
+   "alpha_meV_nm": 0.499,
+   "T_K": {
+    "D": 1.5,
+    "E": 2.43,
+    "P1": 2.51,
+    "P2": 2.15,
+    "P3": 2.89,
+    "P4": 2.31
+   }
+  },
+  "10-70 K": {
+   "alpha_meV_nm": 0.907,
+   "T_K": {
+    "D": 4.87,
+    "E": 7.75,
+    "P1": 7.94,
+    "P2": 6.64,
+    "P3": 9.23,
+    "P4": 7.36
+   }
+  }
+ },
+ "phonon_share_at_bound": {
+  "D": {
+   "40.0": 0.00428,
+   "56.0": 0.00724,
+   "70.0": 0.00966
+  },
+  "E": {
+   "40.0": 0.0054,
+   "56.0": 0.0091,
+   "70.0": 0.0121
+  },
+  "P1": {
+   "40.0": 0.0118,
+   "56.0": 0.0178,
+   "70.0": 0.0225
+  },
+  "P2": {
+   "40.0": 0.00985,
+   "56.0": 0.015,
+   "70.0": 0.0191
+  },
+  "P3": {
+   "40.0": 0.00907,
+   "56.0": 0.0143,
+   "70.0": 0.0183
+  },
+  "P4": {
+   "40.0": 0.00981,
+   "56.0": 0.0151,
+   "70.0": 0.0191
+  }
+ },
+ "fit_above_20K_predict_below": {
+  "fit": {
+   "F": -0.364,
+   "alpha_meV_nm": 1.18,
+   "phonon_factor": 1.0,
+   "klc": null,
+   "rms_lnR": 0.0494,
+   "n_points": 42,
+   "g_D": {
+    "D": 1.85,
+    "E": 2.56,
+    "P1": 2.67,
+    "P2": 2.42,
+    "P3": 2.98,
+    "P4": 2.53
+   }
+  },
+  "predictions": {
+   "D": {
+    "T": [
+     10.0,
+     15.0
+    ],
+    "residual_lnR": [
+     0.0245,
+     0.0202
+    ]
+   },
+   "E": {
+    "T": [
+     10.0,
+     15.0
+    ],
+    "residual_lnR": [
+     -0.059,
+     -0.0412
+    ]
+   },
+   "P2": {
+    "T": [
+     4.437,
+     8.0,
+     16.0
+    ],
+    "residual_lnR": [
+     -0.18,
+     -0.127,
+     -0.0763
+    ]
+   }
+  },
+  "rms_all_predicted": 0.0929
+ },
+ "cross_group": {
+  "fit_on_P1_P4": {
+   "F": -0.37,
+   "alpha_meV_nm": 0.561,
+   "phonon_factor": 1.0,
+   "klc": null,
+   "rms_lnR": 0.024,
+   "n_points": 24,
+   "g_D": {
+    "P1": 2.83,
+    "P2": 2.53,
+    "P3": 3.14,
+    "P4": 2.67
+   }
+  },
+  "D_E_with_F_alpha_from_P": {
+   "F": -0.37,
+   "alpha_meV_nm": 0.561,
+   "phonon_factor": 1.0,
+   "klc": null,
+   "rms_lnR": 0.0649,
+   "n_points": 22,
+   "g_D": {
+    "D": 1.96,
+    "E": 2.69
+   }
+  },
+  "D_E_own_fit": {
+   "F": -0.364,
+   "alpha_meV_nm": 1.21,
+   "phonon_factor": 1.0,
+   "klc": null,
+   "rms_lnR": 0.0645,
+   "n_points": 22,
+   "g_D": {
+    "D": 1.85,
+    "E": 2.55
+   }
+  },
+  "P1_P4_with_F_alpha_from_D_E": {
+   "F": -0.364,
+   "alpha_meV_nm": 1.21,
+   "phonon_factor": 1.0,
+   "klc": null,
+   "rms_lnR": 0.0423,
+   "n_points": 24,
+   "g_D": {
+    "P1": 2.66,
+    "P2": 2.32,
+    "P3": 2.97,
+    "P4": 2.52
+   }
+  }
+ },
+ "B_C_own_F": {
+  "F": -0.33,
+  "alpha_meV_nm": 0.499,
+  "phonon_factor": 1.0,
+  "klc": 1.06,
+  "rms_lnR": 0.0673,
+  "n_points": 22,
+  "g_D": {
+   "B": 0.835,
+   "C": 0.695
+  }
+ },
+ "B_C_with_F_of_six": {
+  "F": -0.375,
+  "alpha_meV_nm": 0.499,
+  "phonon_factor": 1.0,
+  "klc": 1.48,
+  "rms_lnR": 0.136,
+  "n_points": 22,
+  "g_D": {
+   "B": 1.07,
+   "C": 0.862
+  }
+ },
+ "all_eight_one_F": {
+  "F": -0.336,
+  "alpha_meV_nm": 1.31,
+  "phonon_factor": 1.0,
+  "klc": 1.15,
+  "rms_lnR": 0.0629,
+  "n_points": 68,
+  "g_D": {
+   "B": 0.85,
+   "C": 0.713,
+   "D": 1.8,
+   "E": 2.44,
+   "P1": 2.49,
+   "P2": 2.22,
+   "P3": 2.82,
+   "P4": 2.37
+  }
+ },
+ "scaling_of_eight_model_curves": {
+  "z_nu": 1.56,
+  "R_c_ohm": 17000.0,
+  "g_c": 1.52,
+  "rms_lnR": 0.0331,
+  "n_points": 68,
+  "A": {
+   "B": 16.5,
+   "C": 27.2,
+   "D": 4.3,
+   "E": -0.911,
+   "P1": -1.39,
+   "P2": 0.0108,
+   "P3": -2.97,
+   "P4": -0.788
+  }
+ },
+ "scaling_of_eight_data": {
+  "z_nu": 1.52,
+  "R_c_ohm": 17200.0,
+  "g_c": 1.5,
+  "rms_lnR": 0.0596,
+  "n_points": 68,
+  "A": {
+   "B": 17.4,
+   "C": 28.6,
+   "D": 4.47,
+   "E": -1.04,
+   "P1": -1.56,
+   "P2": -0.0121,
+   "P3": -3.29,
+   "P4": -0.896
+  }
+ },
+ "scaling_of_model_curves_other_windows": {
+  "20-70 K": {
+   "z_nu": 1.55,
+   "g_c": 1.49,
+   "rms_lnR": 0.033
+  },
+  "10-70 K": {
+   "z_nu": 1.48,
+   "g_c": 1.55,
+   "rms_lnR": 0.0646
+  },
+  "30-90 K": {
+   "z_nu": 1.41,
+   "g_c": 1.42,
+   "rms_lnR": 0.0459
+  },
+  "20-100 K": {
+   "z_nu": 1.45,
+   "g_c": 1.45,
+   "rms_lnR": 0.0605
+  },
+  "5-50 K": {
+   "z_nu": 1.35,
+   "g_c": 1.56,
+   "rms_lnR": 0.137
+  }
+ }
+}
