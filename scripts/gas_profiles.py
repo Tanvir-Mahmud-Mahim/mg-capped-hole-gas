@@ -3,7 +3,8 @@ cap profile and the barrier Mg level lowered by the local field (build.field_low
 Returns z (nm, 0 at the cap/barrier interface, cap at z > 0), |psi|^2 (nm^-1, the normalized
 hole density), neutral Mg (nm^-3), the model sheet density (cm^-2), the grid step (nm) and the
 barrier mask with its Al fraction (for alloy scattering), ionized Mg and donors (nm^-3), and the
-hole subband energies (eV, measured from the Fermi level, positive = empty)."""
+hole subband energies (eV, measured from the Fermi level, positive = empty).
+mg_in_il=True (sample D): the barrier Mg of SIMS spread evenly over the AlGaN and its AlN layer."""
 import json
 import os
 import sys
@@ -17,7 +18,7 @@ from holegas import build as B  # noqa: E402
 SAMP = json.load(open(os.path.join(HERE, "..", "data", "samples.json")))
 
 
-def profile(name, below=False, p_target=None):
+def profile(name, below=False, p_target=None, mg_in_il=False):
     s = SAMP[name]
     if name == "Patelli 860C":             # no barrier SIMS: uniform barrier Mg set to give the measured p
         lo, hi = 1e18, 2e19
@@ -36,6 +37,9 @@ def profile(name, below=False, p_target=None):
                   Na_bar=s["nMg_bar"] / (s["t_bar"] * 1e-7), t_pint=10.0, Na_pint=s["N_Mg_interface"])
         if s.get("x_il"):
             kw.update(x_interlayer=s["x_il"], t_interlayer=s["t_il"], interlayer_below=below)
+            if mg_in_il:            # barrier Mg spread evenly over AlGaN and AlN (same total as SIMS)
+                nb = s["nMg_bar"] / ((s["t_bar"] + s["t_il"]) * 1e-7)
+                kw.update(Na_bar=nb, Na_interlayer=nb)
         st = B.stack(**kw)
         r = st.solve(tol=1e-5, max_outer=400, hook=B.field_lowered_levels(st))
         x_al = s["x"]
