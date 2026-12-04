@@ -9,9 +9,20 @@
    1.1,
    1.54
   ],
-  "g_limit_cap_Mg_x1": 1.97,
-  "g_limit_cap_Mg_x2": 1.07,
-  "closes_with_all_three": true
+  "barrier_Mg_avg_cm3": 2.96e+18,
+  "cap_Mg_at_interface_cm3": 6.5e+18,
+  "largest_cap_factor_from_SIMS_step": 1.54,
+  "g_limit": 1.97,
+  "g_limit_with_cap_factor": 1.35,
+  "too_conductive_by_at_limit": [
+   1.28,
+   1.79
+  ],
+  "too_conductive_by_at_limit_with_cap_factor": [
+   0.876,
+   1.23
+  ],
+  "reached": true
  },
  "Zheng C": {
   "g_meas": 0.359,
@@ -19,9 +30,20 @@
    0.871,
    1.31
   ],
-  "g_limit_cap_Mg_x1": 3.33,
-  "g_limit_cap_Mg_x2": 1.84,
-  "closes_with_all_three": false
+  "barrier_Mg_avg_cm3": 3.6e+18,
+  "cap_Mg_at_interface_cm3": 6e+18,
+  "largest_cap_factor_from_SIMS_step": 1.4,
+  "g_limit": 3.33,
+  "g_limit_with_cap_factor": 2.51,
+  "too_conductive_by_at_limit": [
+   2.54,
+   3.82
+  ],
+  "too_conductive_by_at_limit_with_cap_factor": [
+   1.92,
+   2.89
+  ],
+  "reached": false
  },
  "Zheng D": {
   "g_meas": 1.04,
@@ -29,9 +51,20 @@
    1.55,
    1.99
   ],
-  "g_limit_cap_Mg_x1": 3.56,
-  "g_limit_cap_Mg_x2": 1.79,
-  "closes_with_all_three": true
+  "barrier_Mg_avg_cm3": 1.22e+19,
+  "cap_Mg_at_interface_cm3": 1.4e+19,
+  "largest_cap_factor_from_SIMS_step": 1.13,
+  "g_limit": 3.56,
+  "g_limit_with_cap_factor": 3.16,
+  "too_conductive_by_at_limit": [
+   1.78,
+   2.29
+  ],
+  "too_conductive_by_at_limit_with_cap_factor": [
+   1.58,
+   2.03
+  ],
+  "reached": false
  },
  "Zheng D AlN below": {
   "g_meas": 1.04,
@@ -39,9 +72,20 @@
    1.55,
    1.99
   ],
-  "g_limit_cap_Mg_x1": 2.7,
-  "g_limit_cap_Mg_x2": 1.54,
-  "closes_with_all_three": true
+  "barrier_Mg_avg_cm3": 1.22e+19,
+  "cap_Mg_at_interface_cm3": 1.4e+19,
+  "largest_cap_factor_from_SIMS_step": 1.13,
+  "g_limit": 2.7,
+  "g_limit_with_cap_factor": 2.47,
+  "too_conductive_by_at_limit": [
+   1.35,
+   1.74
+  ],
+  "too_conductive_by_at_limit_with_cap_factor": [
+   1.24,
+   1.59
+  ],
+  "reached": false
  },
  "Zheng E / Ng": {
   "g_meas": 1.64,
@@ -49,9 +93,20 @@
    2.16,
    2.6
   ],
-  "g_limit_cap_Mg_x1": 3.27,
-  "g_limit_cap_Mg_x2": 2.01,
-  "closes_with_all_three": true
+  "barrier_Mg_avg_cm3": 1.08e+19,
+  "cap_Mg_at_interface_cm3": 1.2e+19,
+  "largest_cap_factor_from_SIMS_step": 1.1,
+  "g_limit": 3.27,
+  "g_limit_with_cap_factor": 3.08,
+  "too_conductive_by_at_limit": [
+   1.26,
+   1.52
+  ],
+  "too_conductive_by_at_limit_with_cap_factor": [
+   1.19,
+   1.43
+  ],
+  "reached": false
  },
  "Patelli 860C": {
   "g_meas": 2.26,
@@ -59,8 +114,19 @@
    2.77,
    3.21
   ],
-  "g_limit_cap_Mg_x1": 2.15,
-  "g_limit_cap_Mg_x2": 1.13,
-  "closes_with_all_three": true
+  "barrier_Mg_avg_cm3": 0.0,
+  "cap_Mg_at_interface_cm3": 2e+19,
+  "largest_cap_factor_from_SIMS_step": 2.0,
+  "g_limit": 2.15,
+  "g_limit_with_cap_factor": 1.13,
+  "too_conductive_by_at_limit": [
+   0.669,
+   0.776
+  ],
+  "too_conductive_by_at_limit_with_cap_factor": [
+   0.352,
+   0.408
+  ],
+  "reached": true
  }
 }
