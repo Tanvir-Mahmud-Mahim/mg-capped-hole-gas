@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 (2026-12)
+
+- `run_closure.py`: also the SIMS calibration (1.3 times all neutral Mg in the gas) and, for
+  sample D, the phonon bound of `run_extra_checks.py` (9 per cent at most at its 60 to 80 K
+  minimum).
+
 ## 1.4.0 (2026-12)
 
 - `run_closure.py` rewritten: the largest cap Mg at the interface that the SIMS step allows
