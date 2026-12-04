@@ -1,0 +1,12 @@
+{
+ "Zheng B": {
+  "g_ionized_RPA": 7.585199192145778,
+  "g_ionized_Hubbard": 6.239248860586854,
+  "g_meas": 0.59
+ },
+ "Zheng E / Ng": {
+  "g_ionized_RPA": 22.54249413982698,
+  "g_ionized_Hubbard": 16.1456775256383,
+  "g_meas": 1.65
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "t_uid=0": {
+  "converged": true,
+  "n2DEG": 1.1080487674695673e-52,
+  "p2DHG": 7826300340018.972,
+  "p_bulk": 708044990.7177613,
+  "NaBar_ion": 9719370260743.379,
+  "NaCap_ion": 34260188522076.848,
+  "share_of_holes_in_undoped_layer": 0.0,
+  "centroid_nm": 0.5595939074633665
+ },
+ "t_uid=2": {
+  "converged": true,
+  "n2DEG": 1.091092385602584e-52,
+  "p2DHG": 8229494616339.678,
+  "p_bulk": 684315737.9048102,
+  "NaBar_ion": 9716310835034.207,
+  "NaCap_ion": 34246418494730.004,
+  "share_of_holes_in_undoped_layer": 0.8337092766625968,
+  "centroid_nm": 0.5673629889128848
+ },
+ "t_uid=3": {
+  "converged": true,
+  "n2DEG": 1.0928876634182875e-52,
+  "p2DHG": 8408275965710.514,
+  "p_bulk": 672617062.1976175,
+  "NaBar_ion": 9716636887050.324,
+  "NaCap_ion": 34214862091022.652,
+  "share_of_holes_in_undoped_layer": 0.8489665051606553,
+  "centroid_nm": 0.5802006686674679
+ },
+ "t_uid=5": {
+  "converged": true,
+  "n2DEG": 1.0953137019443809e-52,
+  "p2DHG": 8703342257350.525,
+  "p_bulk": 649344257.6331023,
+  "NaBar_ion": 9717076687485.26,
+  "NaCap_ion": 34089465305943.06,
+  "share_of_holes_in_undoped_layer": 0.8551147721344712,
+  "centroid_nm": 0.6074010664396968
+ }
+}

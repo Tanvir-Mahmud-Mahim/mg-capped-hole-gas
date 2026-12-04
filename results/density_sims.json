@@ -1,0 +1,182 @@
+{
+ "Zheng E / Ng_BFV_zerofield": {
+  "converged": true,
+  "n2DEG": 1.1022133886747335e-52,
+  "p2DHG": 8572959123427.644,
+  "p_bulk": 710071963.2487981,
+  "NaBar_ion": 9718322442286.963,
+  "NaCap_ion": 33747897145071.383,
+  "p_meas": 12000000000000.0
+ },
+ "Zheng E / Ng_HSE_zerofield": {
+  "converged": true,
+  "n2DEG": 1.7772483527811173e-43,
+  "p2DHG": 9112445760284.8,
+  "p_bulk": 710071656.0204772,
+  "NaBar_ion": 10257772584231.467,
+  "NaCap_ion": 33747933644784.734,
+  "p_meas": 12000000000000.0
+ },
+ "Zheng E / Ng_BFV_fieldion": {
+  "converged": true,
+  "n2DEG": 8.035016389517663e-56,
+  "p2DHG": 11574521178140.564,
+  "p_bulk": 710052349.8414273,
+  "NaBar_ion": 12717547322621.826,
+  "NaCap_ion": 33750234301256.02,
+  "p_meas": 12000000000000.0
+ },
+ "Zheng E / Ng_HSE_fieldion": {
+  "converged": true,
+  "n2DEG": 9.810441464814272e-46,
+  "p2DHG": 11639974533652.146,
+  "p_bulk": 710054415.7351506,
+  "NaBar_ion": 12783247510185.822,
+  "NaCap_ion": 33749987479777.645,
+  "p_meas": 12000000000000.0
+ },
+ "Zheng B_BFV_zerofield": {
+  "converged": true,
+  "n2DEG": 2.7011512147104615e-46,
+  "p2DHG": 2282633780470.5933,
+  "p_bulk": 769005066.2504003,
+  "NaBar_ion": 3235972132364.202,
+  "NaCap_ion": 34683714361064.81,
+  "p_meas": 2900000000000.0
+ },
+ "Zheng B_HSE_zerofield": {
+  "converged": true,
+  "n2DEG": 1.1242921244584282e-38,
+  "p2DHG": 2337978776537.187,
+  "p_bulk": 769015426.2845693,
+  "NaBar_ion": 3292224024614.5444,
+  "NaCap_ion": 34682807476476.055,
+  "p_meas": 2900000000000.0
+ },
+ "Zheng B_BFV_fieldion": {
+  "converged": true,
+  "n2DEG": 1.0950869472609936e-46,
+  "p2DHG": 2712144651596.532,
+  "p_bulk": 769037680.3381654,
+  "NaBar_ion": 3668331284274.856,
+  "NaCap_ion": 34680866115991.652,
+  "p_meas": 2900000000000.0
+ },
+ "Zheng B_HSE_fieldion": {
+  "converged": true,
+  "n2DEG": 5.3717277010591064e-39,
+  "p2DHG": 2712041877080.2783,
+  "p_bulk": 769043182.2976172,
+  "NaBar_ion": 3668707081416.4473,
+  "NaCap_ion": 34680387549968.535,
+  "p_meas": 2900000000000.0
+ },
+ "Zheng C_BFV_zerofield": {
+  "converged": true,
+  "n2DEG": 1.398759086054458e-32,
+  "p2DHG": 3816029533867.666,
+  "p_bulk": 659725242.940748,
+  "NaBar_ion": 4758701911852.304,
+  "NaCap_ion": 36491936824002.5,
+  "p_meas": 4700000000000.0
+ },
+ "Zheng C_HSE_zerofield": {
+  "converged": true,
+  "n2DEG": 1.8683368315118515e-22,
+  "p2DHG": 3903484455629.3955,
+  "p_bulk": 659729968.8533704,
+  "NaBar_ion": 4846770636261.905,
+  "NaCap_ion": 36491323027389.195,
+  "p_meas": 4700000000000.0
+ },
+ "Zheng C_BFV_fieldion": {
+  "converged": true,
+  "n2DEG": 4.363603372023707e-33,
+  "p2DHG": 4415899618055.572,
+  "p_bulk": 659731870.1236647,
+  "NaBar_ion": 5359432513793.033,
+  "NaCap_ion": 36491076317432.305,
+  "p_meas": 4700000000000.0
+ },
+ "Zheng C_HSE_fieldion": {
+  "converged": true,
+  "n2DEG": 7.494105215966072e-23,
+  "p2DHG": 4416342257082.901,
+  "p_bulk": 659735389.542558,
+  "NaBar_ion": 5360331475879.285,
+  "NaCap_ion": 36490619998228.195,
+  "p_meas": 4700000000000.0
+ },
+ "Zheng D_BFV_zerofield": {
+  "converged": true,
+  "n2DEG": 7.454989836192924e-11,
+  "p2DHG": 9613600007187.95,
+  "p_bulk": 846937522.643384,
+  "NaBar_ion": 10842857142857.145,
+  "NaCap_ion": 53173244262861.195,
+  "p_meas": 9600000000000.0
+ },
+ "Zheng D_HSE_zerofield": {
+  "converged": true,
+  "n2DEG": 119.47749325592918,
+  "p2DHG": 9613487489184.086,
+  "p_bulk": 846937730.6951191,
+  "NaBar_ion": 10842857142857.145,
+  "NaCap_ion": 53173131743586.875,
+  "p_meas": 9600000000000.0
+ },
+ "Zheng D_BFV_fieldion": {
+  "converged": true,
+  "n2DEG": 7.450923211760852e-11,
+  "p2DHG": 9613617306490.027,
+  "p_bulk": 846937490.6637158,
+  "NaBar_ion": 10842857142857.145,
+  "NaCap_ion": 53173261560867.37,
+  "p_meas": 9600000000000.0
+ },
+ "Zheng D_HSE_fieldion": {
+  "converged": true,
+  "n2DEG": 119.41231477951084,
+  "p2DHG": 9613504797491.232,
+  "p_bulk": 846937698.6918975,
+  "NaBar_ion": 10842857142857.145,
+  "NaCap_ion": 53173149050612.91,
+  "p_meas": 9600000000000.0
+ },
+ "Zheng D AlN below_BFV_zerofield": {
+  "converged": true,
+  "n2DEG": 7756790.824939538,
+  "p2DHG": 6637330158767.733,
+  "p_bulk": 846902092.892608,
+  "NaBar_ion": 8004105683154.455,
+  "NaCap_ion": 53192768009871.4,
+  "p_meas": 9600000000000.0
+ },
+ "Zheng D AlN below_HSE_zerofield": {
+  "converged": true,
+  "n2DEG": 766902622850.6606,
+  "p2DHG": 7603598456077.415,
+  "p_bulk": 846901642.3052732,
+  "NaBar_ion": 8137997944986.799,
+  "NaCap_ion": 53193021067007.74,
+  "p_meas": 9600000000000.0
+ },
+ "Zheng D AlN below_BFV_fieldion": {
+  "converged": true,
+  "n2DEG": 40768.218027875235,
+  "p2DHG": 9565090126824.277,
+  "p_bulk": 846897342.2419049,
+  "NaBar_ion": 10929291357803.973,
+  "NaCap_ion": 53195442408194.69,
+  "p_meas": 9600000000000.0
+ },
+ "Zheng D AlN below_HSE_fieldion": {
+  "converged": true,
+  "n2DEG": 517317861498.7745,
+  "p2DHG": 10144751904756.082,
+  "p_bulk": 846897151.1618208,
+  "NaBar_ion": 10928417117578.459,
+  "NaCap_ion": 53195550262315.19,
+  "p_meas": 9600000000000.0
+ }
+}
