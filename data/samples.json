@@ -238,8 +238,14 @@
   "stack": "p-GaN 30 nm (Mg 3e19) / 20 nm UID GaN / Al0.2Ga0.8N / 1 um GaN",
   "p2DHG": 5000000000000.0,
   "mu_max": 20,
-  "p_src": "abstract: 5e12 cm^-2 hole density, Hall mobility up to 20 cm^2/Vs (77-300 K)",
-  "note": "g <= p e mu h/e^2 = 0.41; temperature of the maximum not read; not plotted"
+  "p_src": "text: 5e12 cm^-2 (+-11 %), constant from 77 to 300 K, no freeze-out",
+  "note": "g = 0.50 at 77 K; p e mu gives 62 kOhm (g = 0.41), within the +-11 % density error; full text read from the TU Delft repository copy",
+  "mu_src": "text: Hall mobility 8 cm^2/Vs at 300 K, saturating at 20 cm^2/Vs at 150 K and below",
+  "R_low": 52000.0,
+  "R_low_T": "77 K (lowest temperature of the transport data)",
+  "R_src": "text: 131 kOhm/sq at 300 K, 52 kOhm/sq at 77 K",
+  "trend": "falls from 300 to about 150 K, then nearly flat to 77 K (Hall mobility saturates at 20 cm^2/Vs below 150 K)",
+  "T_meas": 77
  },
  "Patelli_SI_tables": {
   "src": "Patelli et al. 2026, supplementary tables (Rs in Ohm/sq; hole concentration printed in cm^-3, x 100 nm gives cm^-2)",
