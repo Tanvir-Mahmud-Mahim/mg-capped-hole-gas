@@ -1,0 +1,176 @@
+{
+ "phonon_bound_from_E": {
+  "E_base_ohm_10_60K": 15600.0,
+  "Zheng B": {
+   "T_K": 90.0,
+   "E_rise_ohm": 262.0,
+   "scale_E_to_sample": 1.77,
+   "R_phonon_max_ohm": 464.0,
+   "R_low_ohm": 44000.0,
+   "phonon_share_max": 0.0105
+  },
+  "Zheng C": {
+   "T_K": 110.0,
+   "E_rise_ohm": 1420.0,
+   "scale_E_to_sample": 1.6,
+   "R_phonon_max_ohm": 2280.0,
+   "R_low_ohm": 72000.0,
+   "phonon_share_max": 0.0317
+  },
+  "Zheng D": {
+   "T_K": 70.0,
+   "E_rise_ohm": 0.0,
+   "scale_E_to_sample": 1.13,
+   "R_phonon_max_ohm": 0.0,
+   "R_low_ohm": 24800.0,
+   "phonon_share_max": 0.0
+  }
+ },
+ "Zheng B": {
+  "EF_heavy_meV": 4.43,
+  "TF_heavy_K": 51.4,
+  "g_barrier_T0": 16.7,
+  "g_barrier_T0_charged_sc": 16.7,
+  "g_cap_charged_T0": 10000.0,
+  "quantum_limit_check": {
+   "g_thermal": 2.97,
+   "pi_p_over_2n": 3.14
+  },
+  "T=90 K": {
+   "T_over_TF": 1.75,
+   "g_barrier": 32.6,
+   "g_cap_charged": 85.8,
+   "barrier_rate_ratio": 0.513,
+   "cap_rate_ratio": 117.0
+  }
+ },
+ "Zheng E / Ng": {
+  "EF_heavy_meV": 13.4,
+  "TF_heavy_K": 156.0,
+  "g_barrier_T0": 505.0,
+  "g_barrier_T0_charged_sc": 505.0,
+  "g_cap_charged_T0": 1550.0,
+  "quantum_limit_check": {
+   "g_thermal": 3.21,
+   "pi_p_over_2n": 3.14
+  },
+  "T=20 K": {
+   "T_over_TF": 0.128,
+   "g_barrier": null,
+   "g_cap_charged": 1170.0,
+   "barrier_rate_ratio": null,
+   "cap_rate_ratio": 1.32
+  }
+ },
+ "Zheng C": {
+  "EF_heavy_meV": 6.41,
+  "TF_heavy_K": 74.4,
+  "g_barrier_T0": 32.3,
+  "g_barrier_T0_charged_sc": 32.3,
+  "g_cap_charged_T0": 3320.0,
+  "quantum_limit_check": {
+   "g_thermal": 3.02,
+   "pi_p_over_2n": 3.14
+  },
+  "T=110 K": {
+   "T_over_TF": 1.48,
+   "g_barrier": 58.2,
+   "g_cap_charged": 161.0,
+   "barrier_rate_ratio": 0.555,
+   "cap_rate_ratio": 20.6
+  },
+  "T=250 K": {
+   "T_over_TF": 3.36,
+   "g_barrier": 84.0,
+   "g_cap_charged": 119.0,
+   "barrier_rate_ratio": 0.384,
+   "cap_rate_ratio": 28.0
+  }
+ },
+ "Patelli 860C": {
+  "EF_heavy_meV": 10.7,
+  "TF_heavy_K": 124.0,
+  "g_barrier_T0": 11100.0,
+  "g_barrier_T0_charged_sc": 11100.0,
+  "g_cap_charged_T0": 824.0,
+  "quantum_limit_check": {
+   "g_thermal": 3.26,
+   "pi_p_over_2n": 3.14
+  },
+  "T=24 K": {
+   "T_over_TF": 0.193,
+   "g_barrier": null,
+   "g_cap_charged": 445.0,
+   "barrier_rate_ratio": null,
+   "cap_rate_ratio": 1.85
+  }
+ },
+ "summary_closure_warm": {
+  "Zheng B": {
+   "T_K": 90.0,
+   "g_limit_all_allowances_cold": 1.14,
+   "g_limit_all_allowances_warm_charges": 1.16
+  },
+  "Zheng C": {
+   "T_K": 110.0,
+   "g_limit_all_allowances_cold": 2.1,
+   "g_limit_all_allowances_warm_charges": 2.14
+  },
+  "Zheng D": {
+   "T_K": 70.0,
+   "g_limit_all_allowances_cold": 2.46,
+   "g_limit_all_allowances_warm_charges": 2.45
+  },
+  "Zheng D AlN below": {
+   "T_K": 70.0,
+   "g_limit_all_allowances_cold": 2.0,
+   "g_limit_all_allowances_warm_charges": 1.99
+  },
+  "Zheng E / Ng": {
+   "T_K": 20.0,
+   "g_limit_all_allowances_cold": 2.46,
+   "g_limit_all_allowances_warm_charges": 2.46
+  },
+  "Patelli 860C": {
+   "T_K": 24.0,
+   "g_limit_all_allowances_cold": 0.989,
+   "g_limit_all_allowances_warm_charges": 0.988
+  }
+ },
+ "Zheng D": {
+  "EF_heavy_meV": 11.1,
+  "TF_heavy_K": 128.0,
+  "g_barrier_T0": 573.0,
+  "g_barrier_T0_charged_sc": 573.0,
+  "g_cap_charged_T0": 1250.0,
+  "quantum_limit_check": {
+   "g_thermal": 2.83,
+   "pi_p_over_2n": 3.14
+  },
+  "T=70 K": {
+   "T_over_TF": 0.545,
+   "g_barrier": null,
+   "g_cap_charged": 370.0,
+   "barrier_rate_ratio": null,
+   "cap_rate_ratio": 3.36
+  }
+ },
+ "Zheng D AlN below": {
+  "EF_heavy_meV": 11.1,
+  "TF_heavy_K": 128.0,
+  "g_barrier_T0": 53.9,
+  "g_barrier_T0_charged_sc": 53.9,
+  "g_cap_charged_T0": 1250.0,
+  "quantum_limit_check": {
+   "g_thermal": 2.83,
+   "pi_p_over_2n": 3.14
+  },
+  "T=70 K": {
+   "T_over_TF": 0.545,
+   "g_barrier": null,
+   "g_cap_charged": 370.0,
+   "barrier_rate_ratio": null,
+   "cap_rate_ratio": 3.36
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "width_nm": 5.4,
+ "slab_nm": 7.2,
+ "Zheng D": {
+  "ka": 1.99,
+  "sigma_tr_nm": 9.17,
+  "g_all_allowances": 2.46,
+  "target 1.66": {
+   "PIDs_needed_cm2": 1750000000000.0,
+   "PIDs_needed_cm3": 2.43e+18,
+   "over_literature_at_6.7e19": [
+    27.3,
+    128.0
+   ]
+  },
+  "target 2.1": {
+   "PIDs_needed_cm2": 623000000000.0,
+   "PIDs_needed_cm3": 8.65e+17,
+   "over_literature_at_6.7e19": [
+    9.72,
+    45.5
+   ]
+  }
+ },
+ "Zheng D AlN below": {
+  "ka": 1.99,
+  "sigma_tr_nm": 9.17,
+  "g_all_allowances": 2.0,
+  "target 1.66": {
+   "PIDs_needed_cm2": 915000000000.0,
+   "PIDs_needed_cm3": 1.27e+18,
+   "over_literature_at_6.7e19": [
+    14.3,
+    66.9
+   ]
+  },
+  "target 2.1": {
+   "PIDs_needed_cm2": 0.0,
+   "PIDs_needed_cm3": 0.0,
+   "over_literature_at_6.7e19": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "Zheng E / Ng": {
+  "ka": 2.21,
+  "sigma_tr_nm": 8.97,
+  "g_all_allowances": 2.46,
+  "target 2.16": {
+   "PIDs_needed_cm2": 581000000000.0,
+   "PIDs_needed_cm3": 8.07e+17,
+   "over_literature_at_6.7e19": [
+    9.07,
+    42.5
+   ]
+  },
+  "target 2.6": {
+   "PIDs_needed_cm2": 0.0,
+   "PIDs_needed_cm3": 0.0,
+   "over_literature_at_6.7e19": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

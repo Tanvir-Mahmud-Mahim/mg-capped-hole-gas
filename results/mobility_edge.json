@@ -1,0 +1,172 @@
+{
+ "fits": {
+  "Zheng B": {
+   "EF_meV": 4.43,
+   "g_meas": 0.587,
+   "T_min_K": 90.0,
+   "klc_best": 1.63,
+   "rms_lnR": 0.0399
+  },
+  "Zheng C": {
+   "EF_meV": 6.41,
+   "g_meas": 0.359,
+   "T_min_K": 90.0,
+   "klc_best": 1.24,
+   "rms_lnR": 0.0479
+  }
+ },
+ "klc_range": [
+  1.24,
+  1.63
+ ],
+ "predictions": {
+  "Zheng B": {
+   "EF_meV": 4.43,
+   "g_meas": 0.587,
+   "T_low_K": 20.0,
+   "measured_rise": 3.82,
+   "model": {
+    "klc=1.24": {
+     "g_drude": 0.711,
+     "edge_above_EF_meV": 3.29,
+     "rise_low_over_min": 3.18
+    },
+    "klc=1.63": {
+     "g_drude": 0.773,
+     "edge_above_EF_meV": 4.92,
+     "rise_low_over_min": 5.98
+    }
+   }
+  },
+  "Zheng C": {
+   "EF_meV": 6.41,
+   "g_meas": 0.359,
+   "T_low_K": 20.0,
+   "measured_rise": 13.8,
+   "model": {
+    "klc=1.24": {
+     "g_drude": 0.577,
+     "edge_above_EF_meV": 7.38,
+     "rise_low_over_min": 19.3
+    },
+    "klc=1.63": {
+     "g_drude": 0.662,
+     "edge_above_EF_meV": 9.38,
+     "rise_low_over_min": 47.0
+    }
+   }
+  },
+  "Zheng D": {
+   "EF_meV": 11.1,
+   "g_meas": 1.04,
+   "T_low_K": 20.0,
+   "measured_rise": 1.09,
+   "model": {
+    "klc=1.24": {
+     "g_drude": 1.29,
+     "edge_above_EF_meV": -0.438,
+     "rise_low_over_min": 1.2
+    },
+    "klc=1.63": {
+     "g_drude": 1.44,
+     "edge_above_EF_meV": 1.49,
+     "rise_low_over_min": 1.86
+    }
+   }
+  },
+  "Zheng E / Ng": {
+   "EF_meV": 13.4,
+   "g_meas": 1.64,
+   "T_low_K": 10.0,
+   "measured_rise": 0.986,
+   "model": {
+    "klc=1.24": {
+     "g_drude": 1.74,
+     "edge_above_EF_meV": -3.86,
+     "rise_low_over_min": 0.951
+    },
+    "klc=1.63": {
+     "g_drude": 1.94,
+     "edge_above_EF_meV": -2.16,
+     "rise_low_over_min": 0.898
+    }
+   }
+  },
+  "P1": {
+   "EF_meV": 8.0,
+   "g_meas": 1.89,
+   "T_low_K": 16.0,
+   "T_min_K": 16.0,
+   "measured_rise": 1.0,
+   "model": {
+    "klc=1.24": {
+     "g_drude": 1.98,
+     "edge_above_EF_meV": -2.98,
+     "rise_low_over_min": 1.0
+    },
+    "klc=1.63": {
+     "g_drude": 2.13,
+     "edge_above_EF_meV": -1.89,
+     "rise_low_over_min": 1.0
+    }
+   }
+  },
+  "P2": {
+   "EF_meV": 8.23,
+   "g_meas": 1.56,
+   "T_low_K": 4.437,
+   "T_min_K": 40.0,
+   "measured_rise": 1.06,
+   "model": {
+    "klc=1.24": {
+     "g_drude": 1.75,
+     "edge_above_EF_meV": -2.4,
+     "rise_low_over_min": 0.893
+    },
+    "klc=1.63": {
+     "g_drude": 1.89,
+     "edge_above_EF_meV": -1.15,
+     "rise_low_over_min": 0.857
+    }
+   }
+  },
+  "P3": {
+   "EF_meV": 10.7,
+   "g_meas": 2.26,
+   "T_low_K": 24.0,
+   "T_min_K": 24.0,
+   "measured_rise": 1.0,
+   "model": {
+    "klc=1.24": {
+     "g_drude": 2.32,
+     "edge_above_EF_meV": -4.99,
+     "rise_low_over_min": 1.0
+    },
+    "klc=1.63": {
+     "g_drude": 2.43,
+     "edge_above_EF_meV": -3.53,
+     "rise_low_over_min": 1.0
+    }
+   }
+  },
+  "P4": {
+   "EF_meV": 8.7,
+   "g_meas": 1.65,
+   "T_low_K": 24.0,
+   "T_min_K": 40.0,
+   "measured_rise": 1.01,
+   "model": {
+    "klc=1.24": {
+     "g_drude": 1.83,
+     "edge_above_EF_meV": -2.8,
+     "rise_low_over_min": 0.99
+    },
+    "klc=1.63": {
+     "g_drude": 1.97,
+     "edge_above_EF_meV": -1.51,
+     "rise_low_over_min": 1.02
+    }
+   }
+  }
+ }
+}
