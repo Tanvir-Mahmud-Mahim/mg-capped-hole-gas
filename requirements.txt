@@ -2,3 +2,5 @@ numpy>=2.0
 scipy>=1.13
 matplotlib>=3.8.4
 pytest>=7.0
+# optional, only for run_followups.py and run_flow_check.py (TaN-MM-Org):
+# kpenvelope==0.38.1, labplan==0.8.0, hamop==0.17.1

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.16.0 (2026-12)
+
+- New `run_followups.py`: (1) B and C refitted under every variant of the model for warm, partly localized
+  gases; F = -0.29 to -0.34, as wide as the gap to the six-gas value. (2) Profile of the misfit against the
+  spin-orbit strength, 10 to 70 K: alpha = 1.0 (0.9 to 1.2 at one standard deviation) meV nm, spin relaxation
+  overtakes dephasing below 5 to 16 K. (3) Six-band k.p (kpenvelope 0.38.1, GaN set of Rinke et al. 2008) in
+  the self-consistent potential of E: spin splitting 0.177 meV at k_F, alpha_SIA = 0.10 meV nm. (4) Phonon
+  profile for longitudinal and transverse sound (Polian et al. 1996): the six curves allow up to 6 times the
+  bound from E at two standard deviations; F stays -0.36 to -0.375. (5) A plan for one gated sample with
+  labplan 0.8.0: F to +-0.004 and alpha to +-5 per cent, and near-certain rejection of a true transition if
+  the model holds (and the reverse).
+- New `run_flow_check.py`: localization flow of the 2D Anderson model from the recursive Green function of
+  hamop 0.17.1 (L = 16 to 64, contact resistance removed), against the interpolation used for B and C;
+  chi^2 per point 1.16 over 21 slopes.
+
 ## 1.15.0 (2026-12)
 
 - New `run_friedel_shape.py`: thermal smearing of the density ripple around short-range centres screened
