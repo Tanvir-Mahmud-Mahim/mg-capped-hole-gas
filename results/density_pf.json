@@ -1,0 +1,182 @@
+{
+ "Zheng B_BFV": {
+  "p_bound": 2712144619405.8037,
+  "p_PF_estimate": 2712144619405.8037,
+  "p_meas": 2900000000000.0,
+  "barrier_Mg_ionized_bound": 3668331286241.05,
+  "barrier_Mg_ionized_PF": 3668331286241.05,
+  "barrier_Mg_ionized_zero_field_level_same_potential": 3206273594941.823,
+  "field_MV_cm_min_mean_max": [
+   1.1004556916523207,
+   1.3952781681144344,
+   1.6928037803559208
+  ],
+  "PF_level_eV_min_max": [
+   0.02,
+   0.02
+  ],
+  "zero_field_level_eV": 0.23120000000000002
+ },
+ "Zheng B_HSE": {
+  "p_bound": 2712041844231.8296,
+  "p_PF_estimate": 2712041844231.8296,
+  "p_meas": 2900000000000.0,
+  "barrier_Mg_ionized_bound": 3668707083041.6523,
+  "barrier_Mg_ionized_PF": 3668707083041.6523,
+  "barrier_Mg_ionized_zero_field_level_same_potential": 3271082340107.185,
+  "field_MV_cm_min_mean_max": [
+   1.2835693244110085,
+   1.5787594140943826,
+   1.8763065108808517
+  ],
+  "PF_level_eV_min_max": [
+   0.02,
+   0.02
+  ],
+  "zero_field_level_eV": 0.23120000000000002
+ },
+ "Zheng C_BFV": {
+  "p_bound": 4415899593417.462,
+  "p_PF_estimate": 4415899593417.462,
+  "p_meas": 4700000000000.0,
+  "barrier_Mg_ionized_bound": 5359432518097.858,
+  "barrier_Mg_ionized_PF": 5359432518097.858,
+  "barrier_Mg_ionized_zero_field_level_same_potential": 4709274219668.512,
+  "field_MV_cm_min_mean_max": [
+   1.010587938917926,
+   1.44561201057127,
+   1.8863482984930229
+  ],
+  "PF_level_eV_min_max": [
+   0.02,
+   0.02
+  ],
+  "zero_field_level_eV": 0.238
+ },
+ "Zheng C_HSE": {
+  "p_bound": 4416342231085.701,
+  "p_PF_estimate": 4416342231085.701,
+  "p_meas": 4700000000000.0,
+  "barrier_Mg_ionized_bound": 5360331479400.111,
+  "barrier_Mg_ionized_PF": 5360331479400.111,
+  "barrier_Mg_ionized_zero_field_level_same_potential": 4813670823844.013,
+  "field_MV_cm_min_mean_max": [
+   1.2132877604198278,
+   1.649148058022304,
+   2.0899249992910196
+  ],
+  "PF_level_eV_min_max": [
+   0.02,
+   0.02
+  ],
+  "zero_field_level_eV": 0.238
+ },
+ "Zheng D_BFV": {
+  "p_bound": 9613617080762.826,
+  "p_PF_estimate": 9613617080762.826,
+  "p_meas": 9600000000000.0,
+  "barrier_Mg_ionized_bound": 10842857142857.145,
+  "barrier_Mg_ionized_PF": 10842857142857.145,
+  "barrier_Mg_ionized_zero_field_level_same_potential": 10842857142857.145,
+  "field_MV_cm_min_mean_max": [
+   0.6240490971660805,
+   1.450253496932213,
+   2.276457896698265
+  ],
+  "PF_level_eV_min_max": [
+   0.02,
+   0.0684177847638896
+  ],
+  "zero_field_level_eV": 0.255
+ },
+ "Zheng D_HSE": {
+  "p_bound": 9613504571638.318,
+  "p_PF_estimate": 9613504571638.318,
+  "p_meas": 9600000000000.0,
+  "barrier_Mg_ionized_bound": 10842857142857.145,
+  "barrier_Mg_ionized_PF": 10842857142857.145,
+  "barrier_Mg_ionized_zero_field_level_same_potential": 10842857142857.145,
+  "field_MV_cm_min_mean_max": [
+   0.8775055181619453,
+   1.7037099179281767,
+   2.529914317694168
+  ],
+  "PF_level_eV_min_max": [
+   0.02,
+   0.03374871917564337
+  ],
+  "zero_field_level_eV": 0.255
+ },
+ "Zheng D AlN below_BFV": {
+  "p_bound": 9565090126824.277,
+  "p_PF_estimate": 9005698626165.69,
+  "p_meas": 9600000000000.0,
+  "barrier_Mg_ionized_bound": 10929291357803.969,
+  "barrier_Mg_ionized_PF": 10369899857145.38,
+  "barrier_Mg_ionized_zero_field_level_same_potential": 7049613422472.652,
+  "field_MV_cm_min_mean_max": [
+   0.6500462357316488,
+   1.4664456944845126,
+   2.303997949623089
+  ],
+  "PF_level_eV_min_max": [
+   0.02,
+   0.06457104276275785
+  ],
+  "zero_field_level_eV": 0.255
+ },
+ "Zheng D AlN below_HSE": {
+  "p_bound": 10144751904756.082,
+  "p_PF_estimate": 9941312465301.973,
+  "p_meas": 9600000000000.0,
+  "barrier_Mg_ionized_bound": 10928417117578.457,
+  "barrier_Mg_ionized_PF": 10724977678124.348,
+  "barrier_Mg_ionized_zero_field_level_same_potential": 7467989718182.26,
+  "field_MV_cm_min_mean_max": [
+   0.8012137906688273,
+   1.6180959252509337,
+   2.455731155988779
+  ],
+  "PF_level_eV_min_max": [
+   0.02,
+   0.043585352508229896
+  ],
+  "zero_field_level_eV": 0.255
+ },
+ "Zheng E / Ng_BFV": {
+  "p_bound": 11574521489299.252,
+  "p_PF_estimate": 9869736859533.902,
+  "p_meas": 12000000000000.0,
+  "barrier_Mg_ionized_bound": 12717547679296.014,
+  "barrier_Mg_ionized_PF": 11012763049530.664,
+  "barrier_Mg_ionized_zero_field_level_same_potential": 8483680234939.028,
+  "field_MV_cm_min_mean_max": [
+   0.29462137075093625,
+   1.2828665652607576,
+   2.3235056472422886
+  ],
+  "PF_level_eV_min_max": [
+   0.02,
+   0.12679853492194418
+  ],
+  "zero_field_level_eV": 0.255
+ },
+ "Zheng E / Ng_HSE": {
+  "p_bound": 11639974762153.318,
+  "p_PF_estimate": 10823847717969.473,
+  "p_meas": 12000000000000.0,
+  "barrier_Mg_ionized_bound": 12783247796908.809,
+  "barrier_Mg_ionized_PF": 11967120752724.963,
+  "barrier_Mg_ionized_zero_field_level_same_potential": 9483054279287.494,
+  "field_MV_cm_min_mean_max": [
+   0.5308248958185816,
+   1.5351083902027927,
+   2.576962068505077
+  ],
+  "PF_level_eV_min_max": [
+   0.02,
+   0.08291757917206033
+  ],
+  "zero_field_level_eV": 0.255
+ }
+}
