@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.0 (2026-12)
+
+- New `run_closure_vs_edge.py`: the closure test of `run_closure.py` with the Drude g of the mobility-edge
+  picture (fitted only to B and C) as the target instead of quantum corrections of 0.51 to 0.95. D and E then
+  stay 1.26 to 1.41 times too conductive (D with the AlN on top 1.5 to 1.7); P3 is still reached.
+
 ## 1.11.0 (2026-12)
 
 - `run_mobility_edge.py`: thermopower of the spacer gas of Pardon et al. (2026) with only the holes above
