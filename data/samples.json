@@ -434,5 +434,18 @@
     6.823e+17
    ]
   }
+ },
+ "Yu 2024 N-polar": {
+  "ref": "Yu et al., Appl. Phys. Lett. 125, 232101 (2024)",
+  "stack": "N-polar Al0.26Ga0.74N 26 nm / 5 nm undoped GaN / 300 nm GaN:Mg (2.5e18 cm^-3) on GaN substrate",
+  "N_Mg_buffer": 2.5e+18,
+  "spacer_nm": 5.0,
+  "p2DHG": 7500000000000.0,
+  "mu_low": 273,
+  "T_meas": 10,
+  "p_src": "text, 26 nm barrier sample, 10 K",
+  "R_low": 3048.4,
+  "R_src": "derived from p and Hall mobility at 10 K (R = 1/(p e mu))",
+  "trend": "metallic (mobility rises monotonically on cooling, density nearly constant)"
  }
 }
