@@ -1,0 +1,290 @@
+{
+ "Zheng B": {
+  "p_cm2": 2900000000000.0,
+  "subbands": {
+   "EF_above_E1_meV": -16.4,
+   "E2_minus_E1_meV": 38.7,
+   "EF_heavy_at_measured_p_meV": 4.43
+  },
+  "dislocations_f1": {
+   "1e+09": {
+    "g": 1050.0,
+    "heavy_sigma_tr_nm": 40.6,
+    "heavy_s_wave_limit_nm": 9.37
+   },
+   "1e+10": {
+    "g": 105.0,
+    "heavy_sigma_tr_nm": 40.6,
+    "heavy_s_wave_limit_nm": 9.37
+   }
+  },
+  "puddles": {
+   "charged_centres_within_40nm_cm2": 16200000000000.0,
+   "hole_centroid_nm": 0.938,
+   "effective_distance_nm": 5.57,
+   "density_rms_cm2": 1440000000000.0,
+   "percolation_density_cm2": 866000000000.0,
+   "p_over_percolation": 3.35,
+   "rms_potential_linear_meV": 1.95,
+   "rms_potential_over_EF": 0.441
+  },
+  "extra_unitary_centres_cm2_lo": 6320000000000.0,
+  "extra_unitary_centres_cm2_hi": 6620000000000.0,
+  "neutral_Mg_in_gas_cm2": 2080000000000.0,
+  "SIMS_cap_Mg_last_3nm_cm2": 1950000000000.0,
+  "SIMS_cap_Mg_last_10nm_cm2": 6500000000000.0,
+  "SIMS_barrier_Mg_cm2": 3700000000000.0,
+  "donors_needed_cm2_lo": 1200000000000000.0,
+  "compensation_needed_lo": 927.0,
+  "donors_needed_cm2_hi": 1260000000000000.0,
+  "compensation_needed_hi": 971.0,
+  "g_per_1e12_donors_in_gas": 869.0,
+  "g_with_D_E_ratio_at_unitary": [
+   0.677,
+   0.976
+  ]
+ },
+ "Zheng C": {
+  "p_cm2": 4700000000000.0,
+  "subbands": {
+   "EF_above_E1_meV": -8.81,
+   "E2_minus_E1_meV": 43.0,
+   "EF_heavy_at_measured_p_meV": 6.41
+  },
+  "dislocations_f1": {
+   "1e+09": {
+    "g": 2160.0,
+    "heavy_sigma_tr_nm": 25.3,
+    "heavy_s_wave_limit_nm": 7.37
+   },
+   "1e+10": {
+    "g": 216.0,
+    "heavy_sigma_tr_nm": 25.3,
+    "heavy_s_wave_limit_nm": 7.37
+   }
+  },
+  "puddles": {
+   "charged_centres_within_40nm_cm2": 20000000000000.0,
+   "hole_centroid_nm": 0.812,
+   "effective_distance_nm": 5.75,
+   "density_rms_cm2": 1550000000000.0,
+   "percolation_density_cm2": 930000000000.0,
+   "p_over_percolation": 5.06,
+   "rms_potential_linear_meV": 1.91,
+   "rms_potential_over_EF": 0.298
+  },
+  "extra_unitary_centres_cm2_lo": 19100000000000.0,
+  "extra_unitary_centres_cm2_hi": 19400000000000.0,
+  "neutral_Mg_in_gas_cm2": 1920000000000.0,
+  "SIMS_cap_Mg_last_3nm_cm2": 1800000000000.0,
+  "SIMS_cap_Mg_last_10nm_cm2": 6000000000000.0,
+  "SIMS_barrier_Mg_cm2": 5400000000000.0,
+  "donors_needed_cm2_lo": 685000000000000.0,
+  "compensation_needed_lo": 571.0,
+  "donors_needed_cm2_hi": 698000000000000.0,
+  "compensation_needed_hi": 582.0,
+  "g_per_1e12_donors_in_gas": 265.0,
+  "g_with_D_E_ratio_at_unitary": [
+   1.19,
+   1.71
+  ]
+ },
+ "Zheng D": {
+  "p_cm2": 9600000000000.0,
+  "subbands": {
+   "EF_above_E1_meV": 5.31,
+   "E2_minus_E1_meV": 58.7,
+   "EF_heavy_at_measured_p_meV": 11.1
+  },
+  "dislocations_f1": {
+   "1e+09": {
+    "g": 5850.0,
+    "heavy_sigma_tr_nm": 15.1,
+    "heavy_s_wave_limit_nm": 5.43
+   },
+   "1e+10": {
+    "g": 585.0,
+    "heavy_sigma_tr_nm": 15.1,
+    "heavy_s_wave_limit_nm": 5.43
+   }
+  },
+  "puddles": {
+   "charged_centres_within_40nm_cm2": 32600000000000.0,
+   "hole_centroid_nm": 0.797,
+   "effective_distance_nm": 5.88,
+   "density_rms_cm2": 1940000000000.0,
+   "percolation_density_cm2": 1160000000000.0,
+   "p_over_percolation": 8.26,
+   "rms_potential_linear_meV": 2.25,
+   "rms_potential_over_EF": 0.204
+  },
+  "extra_unitary_centres_cm2_lo": 12600000000000.0,
+  "extra_unitary_centres_cm2_hi": 13000000000000.0,
+  "neutral_Mg_in_gas_cm2": 4480000000000.0,
+  "SIMS_cap_Mg_last_3nm_cm2": 4200000000000.0,
+  "SIMS_cap_Mg_last_10nm_cm2": 14000000000000.0,
+  "SIMS_barrier_Mg_cm2": 11000000000000.0,
+  "donors_needed_cm2_lo": 193000000000000.0,
+  "compensation_needed_lo": 69.0,
+  "donors_needed_cm2_hi": 199000000000000.0,
+  "compensation_needed_hi": 71.2,
+  "g_per_1e12_donors_in_gas": 232.0
+ },
+ "Zheng D AlN below": {
+  "p_cm2": 9600000000000.0,
+  "subbands": {
+   "EF_above_E1_meV": 4.23,
+   "E2_minus_E1_meV": 56.2,
+   "EF_heavy_at_measured_p_meV": 11.1
+  },
+  "dislocations_f1": {
+   "1e+09": {
+    "g": 5850.0,
+    "heavy_sigma_tr_nm": 15.1,
+    "heavy_s_wave_limit_nm": 5.43
+   },
+   "1e+10": {
+    "g": 585.0,
+    "heavy_sigma_tr_nm": 15.1,
+    "heavy_s_wave_limit_nm": 5.43
+   }
+  },
+  "puddles": {
+   "charged_centres_within_40nm_cm2": 32100000000000.0,
+   "hole_centroid_nm": 0.575,
+   "effective_distance_nm": 4.07,
+   "density_rms_cm2": 2780000000000.0,
+   "percolation_density_cm2": 1670000000000.0,
+   "p_over_percolation": 5.76,
+   "rms_potential_linear_meV": 3.24,
+   "rms_potential_over_EF": 0.292
+  },
+  "extra_unitary_centres_cm2_lo": 11700000000000.0,
+  "extra_unitary_centres_cm2_hi": 12400000000000.0,
+  "neutral_Mg_in_gas_cm2": 4760000000000.0,
+  "SIMS_cap_Mg_last_3nm_cm2": 4200000000000.0,
+  "SIMS_cap_Mg_last_10nm_cm2": 14000000000000.0,
+  "SIMS_barrier_Mg_cm2": 11000000000000.0,
+  "donors_needed_cm2_lo": 180000000000000.0,
+  "compensation_needed_lo": 64.4,
+  "donors_needed_cm2_hi": 191000000000000.0,
+  "compensation_needed_hi": 68.2,
+  "g_per_1e12_donors_in_gas": 232.0
+ },
+ "Zheng E / Ng": {
+  "p_cm2": 12000000000000.0,
+  "subbands": {
+   "EF_above_E1_meV": 6.56,
+   "E2_minus_E1_meV": 56.4,
+   "EF_heavy_at_measured_p_meV": 13.4
+  },
+  "dislocations_f1": {
+   "1e+09": {
+    "g": 7990.0,
+    "heavy_sigma_tr_nm": 12.7,
+    "heavy_s_wave_limit_nm": 4.9
+   },
+   "1e+10": {
+    "g": 799.0,
+    "heavy_sigma_tr_nm": 12.7,
+    "heavy_s_wave_limit_nm": 4.9
+   }
+  },
+  "puddles": {
+   "charged_centres_within_40nm_cm2": 24600000000000.0,
+   "hole_centroid_nm": 0.545,
+   "effective_distance_nm": 5.13,
+   "density_rms_cm2": 1930000000000.0,
+   "percolation_density_cm2": 1160000000000.0,
+   "p_over_percolation": 10.4,
+   "rms_potential_linear_meV": 2.22,
+   "rms_potential_over_EF": 0.165
+  },
+  "extra_unitary_centres_cm2_lo": 9010000000000.0,
+  "extra_unitary_centres_cm2_hi": 9770000000000.0,
+  "neutral_Mg_in_gas_cm2": 5110000000000.0,
+  "SIMS_cap_Mg_last_3nm_cm2": 3600000000000.0,
+  "SIMS_cap_Mg_last_10nm_cm2": 12000000000000.0,
+  "SIMS_barrier_Mg_cm2": 13000000000000.0,
+  "donors_needed_cm2_lo": 118000000000000.0,
+  "compensation_needed_lo": 49.2,
+  "donors_needed_cm2_hi": 128000000000000.0,
+  "compensation_needed_hi": 53.3,
+  "g_per_1e12_donors_in_gas": 247.0
+ },
+ "Patelli 860C": {
+  "p_cm2": 9100000000000.0,
+  "subbands": {
+   "EF_above_E1_meV": 3.62,
+   "E2_minus_E1_meV": 54.9,
+   "EF_heavy_at_measured_p_meV": 10.7
+  },
+  "dislocations_f1": {
+   "1e+09": {
+    "g": 5470.0,
+    "heavy_sigma_tr_nm": 15.3,
+    "heavy_s_wave_limit_nm": 5.54
+   },
+   "1e+10": {
+    "g": 547.0,
+    "heavy_sigma_tr_nm": 15.3,
+    "heavy_s_wave_limit_nm": 5.54
+   }
+  },
+  "puddles": {
+   "charged_centres_within_40nm_cm2": 20100000000000.0,
+   "hole_centroid_nm": 0.442,
+   "effective_distance_nm": 5.33,
+   "density_rms_cm2": 1680000000000.0,
+   "percolation_density_cm2": 1010000000000.0,
+   "p_over_percolation": 9.03,
+   "rms_potential_linear_meV": 1.86,
+   "rms_potential_over_EF": 0.174
+  },
+  "extra_unitary_centres_cm2_lo": 3070000000000.0,
+  "extra_unitary_centres_cm2_hi": 4020000000000.0,
+  "neutral_Mg_in_gas_cm2": 6000000000000.0,
+  "SIMS_cap_Mg_last_3nm_cm2": 6000000000000.0,
+  "SIMS_cap_Mg_last_10nm_cm2": 20000000000000.0,
+  "SIMS_barrier_Mg_cm2": null,
+  "donors_needed_cm2_lo": 47000000000000.0,
+  "compensation_needed_lo": 11.8,
+  "donors_needed_cm2_hi": 61600000000000.0,
+  "compensation_needed_hi": 15.4,
+  "g_per_1e12_donors_in_gas": 219.0,
+  "g_with_D_E_ratio_at_unitary": [
+   0.737,
+   1.06
+  ]
+ },
+ "unitary_centres_per_neutral_Mg_needed_D_E": [
+  2.24,
+  3.23
+ ],
+ "phonon_bound_Patelli": {
+  "pristine": {
+   "mu24": 65.38731,
+   "mu80": 59.66879,
+   "mu_phonon_80K_lower_bound": 682.0,
+   "phonon_share_at_80K_upper_bound": 0.0875
+  },
+  "780C": {
+   "mu24": 57.064,
+   "mu80": 56.39834,
+   "mu_phonon_80K_lower_bound": 4830.0,
+   "phonon_share_at_80K_upper_bound": 0.0117
+  },
+  "860C": {
+   "mu24": 55.5765,
+   "mu80": 53.17108,
+   "mu_phonon_80K_lower_bound": 1230.0,
+   "phonon_share_at_80K_upper_bound": 0.0433
+  },
+  "900C": {
+   "mu24": 53.23575,
+   "mu80": 53.71854,
+   "mu_phonon_80K_lower_bound": null,
+   "phonon_share_at_80K_upper_bound": 0.0
+  }
+ }
+}

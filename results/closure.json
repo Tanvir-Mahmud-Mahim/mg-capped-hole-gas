@@ -1,0 +1,66 @@
+{
+ "quantum_correction_range": [
+  0.512,
+  0.954
+ ],
+ "Zheng B": {
+  "g_meas": 0.587,
+  "drude_target": [
+   1.1,
+   1.54
+  ],
+  "g_limit_cap_Mg_x1": 1.97,
+  "g_limit_cap_Mg_x2": 1.07,
+  "closes_with_all_three": true
+ },
+ "Zheng C": {
+  "g_meas": 0.359,
+  "drude_target": [
+   0.871,
+   1.31
+  ],
+  "g_limit_cap_Mg_x1": 3.33,
+  "g_limit_cap_Mg_x2": 1.84,
+  "closes_with_all_three": false
+ },
+ "Zheng D": {
+  "g_meas": 1.04,
+  "drude_target": [
+   1.55,
+   1.99
+  ],
+  "g_limit_cap_Mg_x1": 3.56,
+  "g_limit_cap_Mg_x2": 1.79,
+  "closes_with_all_three": true
+ },
+ "Zheng D AlN below": {
+  "g_meas": 1.04,
+  "drude_target": [
+   1.55,
+   1.99
+  ],
+  "g_limit_cap_Mg_x1": 2.7,
+  "g_limit_cap_Mg_x2": 1.54,
+  "closes_with_all_three": true
+ },
+ "Zheng E / Ng": {
+  "g_meas": 1.64,
+  "drude_target": [
+   2.16,
+   2.6
+  ],
+  "g_limit_cap_Mg_x1": 3.27,
+  "g_limit_cap_Mg_x2": 2.01,
+  "closes_with_all_three": true
+ },
+ "Patelli 860C": {
+  "g_meas": 2.26,
+  "drude_target": [
+   2.77,
+   3.21
+  ],
+  "g_limit_cap_Mg_x1": 2.15,
+  "g_limit_cap_Mg_x2": 1.13,
+  "closes_with_all_three": true
+ }
+}
