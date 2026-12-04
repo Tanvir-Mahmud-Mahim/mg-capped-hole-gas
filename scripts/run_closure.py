@@ -1,17 +1,23 @@
-"""Can the Mg alone reach the measured conductance of D and E at the edge of every uncertainty?
+"""Can the Mg alone reach the measured conductance, granting it every benefit of the doubt?
 
-Three uncertainties, each taken at its edge:
-  (a) quantum corrections. Near g = 1 to 2 interference and interaction corrections to the Drude
-      conductance are of order (1/pi) ln(L_phi / l) in units of e^2/h (Lee and Ramakrishnan, Rev. Mod.
-      Phys. 57, 287 (1985)); for L_phi / l = 5 to 20 this is 0.51 to 0.95. If negative, as the
-      upturn of D suggests, the Drude g to compare with is g_meas + 0.51 to 0.95.
-  (b) SIMS at the interface. Depth smearing of a few nm makes a SIMS reading at a step about half of
-      the value just above it, so the cap Mg in the last nanometres may be up to twice the reading.
-  (c) strength. Every neutral Mg in the gas scattering at the 2D quantum limit (4 hbar / m each),
-      instead of 0.55 to 0.76 of it in the hydrogen-analogy model.
-With all three: the quantum-limit g of run_budget.py (every neutral Mg in the gas at 4 hbar/m, a heavy
-band holding all holes, alloy disorder with U = 0.6 eV and the charged centres), with the cap-side
-neutral Mg multiplied by x = 1 or 2: 1/g(x) = 1/g(1) + (x - 1) 2 n_cap / (pi p).
+Two allowances, each taken at its edge:
+  (a) Quantum corrections. Near g = 1 to 2, interference and interaction corrections to the Drude
+      conductance are of order (1/pi) ln(tau_phi / tau) in units of e^2/h (Lee and Ramakrishnan,
+      Rev. Mod. Phys. 57, 287 (1985)), 0.51 to 0.95 for a phase-breaking time tau_phi of 5 to 20
+      scattering times. If they lower g, the Drude g behind the data is g_meas + 0.51 to 0.95.
+      (GaN/AlGaN/GaN hole gases show weak antilocalization below about 40 mT, Yamada et al., Appl.
+      Phys. Lett. 124, 262102 (2024): spin-orbit coupling reverses the interference correction only
+      beyond a length of tens of nm, so it is taken here as lowering g.)
+  (b) Strength. Every neutral Mg in the gas scatters at the 2D quantum limit (4 hbar / m each). The
+      hydrogen-like model gives the strongest ones 0.55 to 0.76 of it (run_neutral_2d.py), and at most
+      0.89 with an interaction-enhanced hole mass (run_strength_scan.py), so this goes beyond what a
+      Mg atom can do.
+The quantum-limit g is that of run_budget.py (a heavy band holding all holes, alloy disorder with
+U = 0.6 eV and the charged centres). Also tested: more cap Mg at the interface than the SIMS reading.
+Depth smearing makes SIMS read the average of the two sides of a step, so the cap Mg just above the
+interface is at most 2 N_int - N_bar, with N_bar the barrier Mg averaged over the barrier
+(nMg_bar / t_bar); for P3 the Mg falls sharply in the AlGaN (Patelli et al.), N_bar = 0. The cap-side
+neutral Mg is multiplied by x = (2 N_int - N_bar) / N_int (at least 1): 1/g(x) = 1/g(1) + (x - 1) 2 n_cap / (pi p).
 usage: python3 scripts/run_closure.py  (needs results of run_budget.py, run_neutral_2d.py)
 -> results/closure.json"""
 import json
@@ -23,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "..", "results")
 BUD = json.load(open(os.path.join(R, "budget.json")))
 NEU = json.load(open(os.path.join(R, "neutral_2d.json")))
+SAMP = json.load(open(os.path.join(HERE, "..", "data", "samples.json")))
 QC = (1 / np.pi * np.log(5.0), 1 / np.pi * np.log(20.0))
 
 
@@ -33,12 +40,22 @@ def r3(x):
 out = {"quantum_correction_range": [r3(q) for q in QC]}
 for key in ("Zheng B", "Zheng C", "Zheng D", "Zheng D AlN below", "Zheng E / Ng", "Patelli 860C"):
     b = BUD[key]
+    s = SAMP[key.replace(" AlN below", "")]
     p, gm = b["p"], b["g_meas"]
     n_cap = NEU[key]["neutral_Mg_sheet_cm2_within_gas"]["cap side 0-3 nm"]
-    row = {"g_meas": r3(gm), "drude_target": [r3(gm + q) for q in QC]}
-    for x in (1, 2):
-        row["g_limit_cap_Mg_x%d" % x] = r3(1 / (1 / b["g_quantum_limit"] + (x - 1) * 2 * n_cap / (np.pi * p)))
-    row["closes_with_all_three"] = bool(row["g_limit_cap_Mg_x2"] <= row["drude_target"][1])
+    t_bar = s["t_bar"] + s.get("t_il", 0.0)
+    n_bar_avg = s["nMg_bar"] / (t_bar * 1e-7) if "nMg_bar" in s else 0.0
+    x = max(1.0, (2 * s["N_Mg_interface"] - n_bar_avg) / s["N_Mg_interface"])
+    target = [gm + q for q in QC]
+    g1 = b["g_quantum_limit"]
+    gx = 1 / (1 / g1 + (x - 1) * 2 * n_cap / (np.pi * p))
+    row = {"g_meas": r3(gm), "drude_target": [r3(t) for t in target],
+           "barrier_Mg_avg_cm3": r3(n_bar_avg), "cap_Mg_at_interface_cm3": s["N_Mg_interface"],
+           "largest_cap_factor_from_SIMS_step": r3(x),
+           "g_limit": r3(g1), "g_limit_with_cap_factor": r3(gx),
+           "too_conductive_by_at_limit": [r3(g1 / target[1]), r3(g1 / target[0])],
+           "too_conductive_by_at_limit_with_cap_factor": [r3(gx / target[1]), r3(gx / target[0])],
+           "reached": bool(gx <= target[1])}
     out[key] = row
     print(key, row)
 json.dump(out, open(os.path.join(R, "closure.json"), "w"), indent=1)
