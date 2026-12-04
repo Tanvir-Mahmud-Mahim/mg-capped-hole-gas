@@ -58,6 +58,8 @@ def stack(x_bar, t_bar, t_p, Na_p, t_uid=0.0, Na_bar=0.0, Ea_bar=None, Nd_comp_f
     s = Structure(L, phi_B=phi_B, dz=dz, T=T, quantum_window=win, n_states=30,
                   classical_outside=True, holes=True)
     s.z_bot, s.z_top = z_bot, z_top
+    if il:                       # AlGaN/AlN boundary inside [z_bot, z_top]
+        s.z_il = z_bot + (t_interlayer if interlayer_below else t_bar)
     return s
 
 
