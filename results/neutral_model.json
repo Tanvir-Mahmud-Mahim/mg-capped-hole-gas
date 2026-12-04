@@ -1,0 +1,48 @@
+{
+ "singlet": {
+  "U_Ha": 0.2036925503589691,
+  "R_a": 3.232270621844676,
+  "rms_rad": 0.01257603213240918,
+  "bound_states": 1,
+  "scattering_length_a": 6.15371715089286
+ },
+ "triplet": {
+  "U_Ha": -0.7971084849719069,
+  "R_a": 2.8999665847787575,
+  "rms_rad": 0.01573385460714666,
+  "scattering_length_a": 2.10900947156549
+ },
+ "check_3d": [
+  {
+   "k": 0.1,
+   "model_sigma_tr": 138.57648126300504,
+   "accurate_s_wave_only": 134.9400656815713,
+   "erginsoy_20_over_k": 200.0
+  },
+  {
+   "k": 0.2,
+   "model_sigma_tr": 98.9342287866371,
+   "accurate_s_wave_only": 100.63303776395128,
+   "erginsoy_20_over_k": 100.0
+  },
+  {
+   "k": 0.3,
+   "model_sigma_tr": 66.96341018234523,
+   "accurate_s_wave_only": 71.87510307255042,
+   "erginsoy_20_over_k": 66.66666666666667
+  },
+  {
+   "k": 0.4,
+   "model_sigma_tr": 45.648139372918806,
+   "accurate_s_wave_only": 52.25799875814678,
+   "erginsoy_20_over_k": 50.0
+  },
+  {
+   "k": 0.5,
+   "model_sigma_tr": 33.754739445824654,
+   "accurate_s_wave_only": 38.859456004929726,
+   "erginsoy_20_over_k": 40.0
+  }
+ ],
+ "source": "e-H s-wave phase shifts, Servais and Dohet-Eraly arXiv:2404.04191 Table II"
+}

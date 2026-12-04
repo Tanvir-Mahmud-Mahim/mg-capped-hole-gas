@@ -1,0 +1,26 @@
+{
+ "Zheng E / Ng": {
+  "light_Fermi_energy_meV": 8.52862382639082,
+  "broadening_meV": 18.00545847902297,
+  "mu_cm2Vs": 34.0,
+  "light_share": 0.1147502190413123,
+  "hall_ratio_short_range_mixed": 0.5487251352903907,
+  "r_max_for_hall_ratio_0.71": 3.605
+ },
+ "Zheng D": {
+  "light_Fermi_energy_meV": 5.919077853927291,
+  "broadening_meV": 23.668782557608434,
+  "mu_cm2Vs": 26.21601593775522,
+  "light_share": 0.10186748994053664,
+  "hall_ratio_short_range_mixed": 0.578380943403597,
+  "r_max_for_hall_ratio_0.71": 3.693
+ },
+ "Patelli 860C": {
+  "light_Fermi_energy_meV": 4.03858681623164,
+  "broadening_meV": 11.247569105024501,
+  "mu_cm2Vs": 55.5765,
+  "light_share": 0.08886563085390065,
+  "hall_ratio_short_range_mixed": 0.6369132845116663,
+  "r_max_for_hall_ratio_0.71": 3.807
+ }
+}
