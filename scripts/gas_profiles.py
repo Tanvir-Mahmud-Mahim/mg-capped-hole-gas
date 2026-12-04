@@ -2,7 +2,8 @@
 cap profile and the barrier Mg level lowered by the local field (build.field_lowered_levels).
 Returns z (nm, 0 at the cap/barrier interface, cap at z > 0), |psi|^2 (nm^-1, the normalized
 hole density), neutral Mg (nm^-3), the model sheet density (cm^-2), the grid step (nm) and the
-barrier mask with its Al fraction (for alloy scattering), ionized Mg and donors (nm^-3)."""
+barrier mask with its Al fraction (for alloy scattering), ionized Mg and donors (nm^-3), and the
+hole subband energies (eV, measured from the Fermi level, positive = empty)."""
 import json
 import os
 import sys
@@ -52,4 +53,5 @@ def profile(name, below=False, p_target=None):
     nd_ion = np.nan_to_num(st.Nd * 1e-27)            # donors in the cap (compensation), taken as ionized
     return {"z": z, "w": w, "n0": np.clip(n0, 0, None), "p_model": B.sheets(st, r)["p2DHG"], "dz": st.dz,
             "alloy_mask": alloy, "x_al": x_al, "na_ion": np.nan_to_num(r["Na_ionized"] * 1e-27), "nd": nd_ion,
-            "barrier": (r["z"] > st.z_bot) & (r["z"] < st.z_top)}
+            "barrier": (r["z"] > st.z_bot) & (r["z"] < st.z_top),
+            "Eh_eV": np.asarray(r["Eh"]), "Ev_minus_EF_eV": np.asarray(r["Ev"])}
