@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.10.0 (2026-12)
+
+- `data/samples.json`: the spacer gas of Pardon et al. (Appl. Phys. Lett. 128, 202107 (2026)) read from the
+  full text: 52 kOhm at 77 K (g = 0.50), 131 kOhm at 300 K, Hall mobility saturating at 20 cm^2/Vs below
+  150 K, density 5e12 cm^-2 constant from 77 to 300 K.
+- `make_figures.py`: Fig. 2(a) shows that gas (grey, read only down to 77 K, as the gas of Shao et al.).
+- `run_mobility_edge.py`: prediction for that gas, a rise of 1.7 to 2.0 times by 40 K and 6 to 12 times
+  by 20 K if its scatterers are short-range; other numbers unchanged.
+
 ## 1.9.0 (2026-12)
 
 - `build.stack`: optional Mg in the interlayer (`Na_interlayer`, Mg depth 0.51 eV for AlN, lowered
