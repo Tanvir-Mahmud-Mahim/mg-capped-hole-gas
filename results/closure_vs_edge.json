@@ -1,0 +1,97 @@
+{
+ "Zheng E / Ng": {
+  "g_lowest_from_Mg": 2.46,
+  "target_quantum_corrections": [
+   2.16,
+   2.6
+  ],
+  "ratio_quantum_corrections": [
+   0.946,
+   1.14
+  ],
+  "target_mobility_edge": [
+   1.74,
+   1.94
+  ],
+  "ratio_mobility_edge": [
+   1.27,
+   1.41
+  ]
+ },
+ "Zheng D, AlN below": {
+  "g_lowest_from_Mg": 2.0,
+  "target_quantum_corrections": [
+   1.66,
+   2.1
+  ],
+  "ratio_quantum_corrections": [
+   0.952,
+   1.2
+  ],
+  "target_mobility_edge": [
+   1.42,
+   1.58
+  ],
+  "ratio_mobility_edge": [
+   1.26,
+   1.41
+  ]
+ },
+ "Zheng D, AlN on top": {
+  "g_lowest_from_Mg": 2.46,
+  "target_quantum_corrections": [
+   1.66,
+   2.1
+  ],
+  "ratio_quantum_corrections": [
+   1.17,
+   1.48
+  ],
+  "target_mobility_edge": [
+   1.42,
+   1.58
+  ],
+  "ratio_mobility_edge": [
+   1.55,
+   1.74
+  ]
+ },
+ "Zheng D, AlN on top, Mg in AlN": {
+  "g_lowest_from_Mg": 2.31,
+  "target_quantum_corrections": [
+   1.66,
+   2.1
+  ],
+  "ratio_quantum_corrections": [
+   1.1,
+   1.39
+  ],
+  "target_mobility_edge": [
+   1.42,
+   1.58
+  ],
+  "ratio_mobility_edge": [
+   1.46,
+   1.63
+  ]
+ },
+ "Patelli 860C": {
+  "g_lowest_from_Mg": 0.989,
+  "target_quantum_corrections": [
+   2.77,
+   3.21
+  ],
+  "ratio_quantum_corrections": [
+   0.308,
+   0.357
+  ],
+  "target_mobility_edge": [
+   2.32,
+   2.43
+  ],
+  "ratio_mobility_edge": [
+   0.407,
+   0.426
+  ]
+ }
+}
