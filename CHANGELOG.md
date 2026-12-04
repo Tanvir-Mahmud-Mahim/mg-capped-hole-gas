@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0 (2026-12)
+
+- `run_closure.py` rewritten: the largest cap Mg at the interface that the SIMS step allows
+  (2 N_int - mean barrier Mg), the quantum corrections written with tau_phi/tau (the earlier
+  docstring used L_phi/l by mistake; the numbers 0.51 to 0.95 are unchanged), and how far each
+  sample stays from its data at the quantum limit.
+- New `run_strength_scan.py`: the strongest neutral Mg against the acceptor radius and against
+  an interaction-enhanced hole mass.
+
 ## 1.3.0 (2026-12)
 
 - Further checks (`run_extra_checks.py`): threading dislocations (screened line charge,
