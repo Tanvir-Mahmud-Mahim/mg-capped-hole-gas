@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0 (2026-12)
+
+- `data/samples.json`: the N-polar hole gas of Yu et al. (Appl. Phys. Lett. 125, 232101 (2024)),
+  5 nm of undoped GaN above Mg-doped GaN, 7.5e12 cm^-2 and 273 cm^2/Vs at 10 K (g = 8.5).
+- `make_figures.py`: Fig. 2(a) shows that gas; the label of the second GaN/AlN point now reads
+  "Mg 3 nm away" (Mg in the top 10 nm of 13 nm GaN, as in the caption).
+
 ## 1.5.0 (2026-12)
 
 - `run_closure.py`: also the SIMS calibration (1.3 times all neutral Mg in the gas) and, for
