@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0 (2026-12)
+
+- New `run_screened_mg.py`: Mg inside the gas as a charge -e screened by the holes (form factors of
+  the computed profile, static two-band screening, exact partial waves), with the 2D Friedel sum
+  for a Mg at the hole centroid and the strength with that sum enforced to one.
+- New `run_aplus.py`: the bound state of the fitted singlet well (0.0253 Ha*, H- 0.0277 Ha*) and the
+  second hole bound to a neutral Mg in the gas.
+
 ## 1.6.0 (2026-12)
 
 - `data/samples.json`: the N-polar hole gas of Yu et al. (Appl. Phys. Lett. 125, 232101 (2024)),

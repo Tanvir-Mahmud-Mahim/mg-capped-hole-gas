@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.6.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.7.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -102,6 +102,8 @@ python3 scripts/fit_hopping.py            # how samples B and C rise on cooling,
 python3 scripts/run_extra_checks.py       # dislocations, compensation, phonon bound, second subband, uneven density (about 15 min)
 python3 scripts/run_closure.py            # can the Mg reach the data with every allowance granted
 python3 scripts/run_strength_scan.py      # strongest neutral Mg against acceptor radius and hole mass (about 10 min)
+python3 scripts/run_screened_mg.py        # Mg in the gas as a charge screened by the holes, Friedel sum (about 15 min per sample)
+python3 scripts/run_aplus.py              # second hole bound to a neutral Mg (H- analogue), check of the neutral-Mg model
 python3 scripts/make_figures.py           # figures (1000 dpi) into figures/
 ```
 
@@ -133,12 +135,14 @@ profiles used by the transport scripts.
 | Largest cap Mg at the interface that the SIMS step allows (B, C, D, E, P3) | 1.54, 1.40, 1.13, 1.10, 2 times the reading | `run_closure.py` |
 | Quantum-limit g with that cap Mg: D, E (data with corrections of 0.5 to 1) | 2.5 to 3.2, 3.1 (1.55 to 2.0, 2.2 to 2.6): 1.2 to 2.0 times too conductive | `run_closure.py` |
 | Adding the 30 per cent SIMS calibration and phonons for D (9 per cent at most) | E and D (AlN below) reach their data; D (AlN on top) 1.2 to 1.5 times too conductive | `run_closure.py` |
+| Mg in the gas as a screened charge: strength at the hole centroid; g against the atom picture | 0.84 to 0.97 (0.90 to 1.0 with the Friedel sum rule); within 40 per cent for D, E, P3, about half for B, C | `run_screened_mg.py` |
+| Second hole bound to a neutral Mg (model) / H- | 0.0253 / 0.0277 Ha*; 6 to 12 meV in bulk, 13 to 27 meV at the hole centroid | `run_aplus.py` |
 | Strongest neutral Mg / quantum limit: radius 0.29 to 0.41 nm, hole mass up to 2.3 times | at most 0.89; the limit needs a radius of about 0.7 nm | `run_strength_scan.py` |
 | Sample C, 20 to 70 K | close to activated, T0 = 66 K (5.7 meV) | `fit_hopping.py` |
 
 ## 5. Limits
 
-The neutral-Mg target is built on the hydrogen analogy (two short-range wells
+The neutral-Mg target is built on the hydrogen analogy (cross-checked by picturing the Mg in the gas as a charge screened by the holes, `run_screened_mg.py`, which uses linear screening; its Friedel sum is 1.3 to 1.5, 2.6 for C) (two short-range wells
 fitted to electron-hydrogen phase shifts) and scaled by an acceptor radius of
 0.29 or 0.41 nm; it is projected onto one subband of the gas. The alloy strength
 is taken as the AlN/GaN valence-band offset, 0.6 to 0.8 eV. The band mixing of
