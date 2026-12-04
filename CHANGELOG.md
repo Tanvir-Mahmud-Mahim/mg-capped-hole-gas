@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.9.0 (2026-12)
+
+- `build.stack`: optional Mg in the interlayer (`Na_interlayer`, Mg depth 0.51 eV for AlN, lowered
+  by the local field like the rest of the barrier); default unchanged (no Mg).
+- `gas_profiles.profile(..., mg_in_il=True)`: for sample D, the SIMS barrier Mg spread evenly over the
+  AlGaN and its 2 nm AlN layer.
+- New `run_mg_in_aln.py`: sample D with and without Mg in its AlN, both placements of the AlN; model
+  density, neutral Mg in the gas, charged centres, quantum-limit g with every allowance, and the
+  hydrogen-like neutral-Mg g. Reproduces budget.json and closure.json for the default case.
+- New `run_small_bounds.py`: roughness bound at a GaN/AlN interface from the undoped GaN/AlN gas, and
+  the spin-relaxation range from the spin splitting of Yamada et al. (2024).
+
 ## 1.8.0 (2026-12)
 
 - New `run_hot_gas.py`: B and C are read above their Fermi temperatures. Thermal average of the

@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.8.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.9.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -108,6 +108,8 @@ python3 scripts/run_hot_gas.py            # warm gases: thermal average with fin
 python3 scripts/run_hot_gas.py --cap-only "Zheng E / Ng" "Patelli 860C" "Zheng D" "Zheng D AlN below"   # colder gases, charges in the gas only
 python3 scripts/run_mobility_edge.py      # mobility-edge picture of the insulating rise, (kl)_c fitted to B and C
 python3 scripts/run_pid_check.py          # how many Mg-rich pyramidal defects D and E would need
+python3 scripts/run_mg_in_aln.py          # sample D with and without its share of the barrier Mg in the 2 nm AlN (about 15 min)
+python3 scripts/run_small_bounds.py       # roughness bound at a GaN/AlN interface; spin-relaxation range
 python3 scripts/make_figures.py           # figures (1000 dpi) into figures/
 ```
 
@@ -145,6 +147,8 @@ profiles used by the transport scripts.
 | Warm gases B, C: ionized barrier Mg g cold to warm; quantum-limit g with every allowance | 17 to 33, 32 to 58; 1.16 and 2.14 (cold 1.14 and 2.10) | `run_hot_gas.py` |
 | Phonon share of the lowest R_sh, bounded by the resistance of E | B 1, C 3 per cent; D below the reading error | `run_hot_gas.py` |
 | Mobility edge: (kl)_c fitted to B, C; rise to 20 K measured / picture | 1.63, 1.24; B 3.8 / 3.2 to 6.0, C 14 / 19 to 47, D 1.09 / 1.2 to 1.9, E flat / flat | `run_mobility_edge.py` |
+| D, AlN on top: lowest g with every allowance, AlN without / with its share of the barrier Mg | 2.48 / 2.31 (1.2 to 1.5 / 1.1 to 1.4 times too conductive); AlN below 1.99 / 2.03 | `run_mg_in_aln.py` |
+| Roughness-limited g at a GaN/AlN interface at the density of D (if all GaN/AlN scattering were roughness); spin-relaxation time / scattering time | above 280; 3 to 1600 | `run_small_bounds.py` |
 | Pyramidal defects D would need / found at 6.7e19 cm^-3 Mg | 0.9 to 2.4e18 / 1.9 to 8.9e16 cm^-3 | `run_pid_check.py` |
 | Strongest neutral Mg / quantum limit: radius 0.29 to 0.41 nm, hole mass up to 2.3 times | at most 0.89; the limit needs a radius of about 0.7 nm | `run_strength_scan.py` |
 | Sample C, 20 to 70 K | close to activated, T0 = 66 K (5.7 meV) | `fit_hopping.py` |
@@ -164,7 +168,7 @@ samples D and E two to three times too high even at the quantum limit. The Mg
 does not reach the data of D and E even with quantum corrections of 0.5 to 1 in
 units of e^2/h, every neutral Mg at the quantum limit (beyond what a
 hydrogen-like Mg can do) and the largest cap Mg the SIMS step allows; they stay
-1.2 to 2.0 times too conductive (`run_closure.py`). With the SIMS calibration and phonons also at their edges, E and D with the AlN below are reached and D with the AlN on top stays 1.2 to 1.5 times too conductive. The size of the quantum
+1.2 to 2.0 times too conductive (`run_closure.py`). With the SIMS calibration and phonons also at their edges, E and D with the AlN below are reached and D with the AlN on top stays 1.2 to 1.5 times too conductive (1.1 to 1.4 if its 2 nm AlN, which SIMS cannot resolve, holds its share of the barrier Mg; `run_mg_in_aln.py`). The size of the quantum
 corrections is an estimate, (1/pi) ln(tau_phi/tau) for tau_phi/tau = 5 to 20. The percolation density uses the classical estimate of
 Fogler (2004). Sample C lies outside the range where a sum of independent
 scattering rates applies. The anneal-series
