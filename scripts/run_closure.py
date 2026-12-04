@@ -18,6 +18,12 @@ Depth smearing makes SIMS read the average of the two sides of a step, so the ca
 interface is at most 2 N_int - N_bar, with N_bar the barrier Mg averaged over the barrier
 (nMg_bar / t_bar); for P3 the Mg falls sharply in the AlGaN (Patelli et al.), N_bar = 0. The cap-side
 neutral Mg is multiplied by x = (2 N_int - N_bar) / N_int (at least 1): 1/g(x) = 1/g(1) + (x - 1) 2 n_cap / (pi p).
+Then the remaining input uncertainties, also at their edges: the SIMS calibration (to the nominal doping,
+about 30 per cent), taken as 1.3 times all neutral Mg in the gas, and phonons for D, whose lowest
+resistance is reached at 60 to 80 K: at most 9 per cent of the resistance at 80 K (bound from the printed
+mobilities of Patelli et al., run_extra_checks.py), so its impurity-limited g is g_meas / 0.91. For E
+(20 K), P3 (24 K) the phonon share is taken as zero; B and C reach their lowest resistance at 80 to
+250 K, where the bound does not apply, and are left without it.
 usage: python3 scripts/run_closure.py  (needs results of run_budget.py, run_neutral_2d.py)
 -> results/closure.json"""
 import json
@@ -56,6 +62,13 @@ for key in ("Zheng B", "Zheng C", "Zheng D", "Zheng D AlN below", "Zheng E / Ng"
            "too_conductive_by_at_limit": [r3(g1 / target[1]), r3(g1 / target[0])],
            "too_conductive_by_at_limit_with_cap_factor": [r3(gx / target[1]), r3(gx / target[0])],
            "reached": bool(gx <= target[1])}
+    n_all = sum(NEU[key]["neutral_Mg_sheet_cm2_within_gas"].values()) if key != "Patelli 860C" else n_cap
+    g_all = 1 / (1 / gx + 0.3 * 2 * n_all / (np.pi * p))
+    f_ph = 0.09 if key.startswith("Zheng D") else 0.0
+    target2 = [gm / (1 - f_ph) + q for q in QC]
+    row.update({"g_limit_all_allowances": r3(g_all), "drude_target_with_phonons": [r3(t) for t in target2],
+                "too_conductive_by_all_allowances": [r3(g_all / target2[1]), r3(g_all / target2[0])],
+                "reached_all_allowances": bool(g_all <= target2[1])})
     out[key] = row
     print(key, row)
 json.dump(out, open(os.path.join(R, "closure.json"), "w"), indent=1)
