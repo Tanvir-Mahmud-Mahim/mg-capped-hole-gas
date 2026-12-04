@@ -10,7 +10,8 @@ with the chemical potential set by the fixed density, n = D kT ln(1 + exp(mu / k
 the edge is left out, so the rise at the lowest temperatures is overestimated.
 g_D is chosen so that g(T) matches the measured g at the resistance minimum; (k l)_c is the only
 parameter. It is fitted to the rise of B and of C between 30 and 90 K (Zhang et al. Fig. 3(b)),
-and the range found is then used for D, E and the Patelli anneal series (printed tables).
+and the range found is then used for D, E and the Patelli anneal series (printed tables), and to predict
+the rise of the spacer gas of Pardon et al. (2026), measured only down to 77 K.
 usage: python3 scripts/run_mobility_edge.py -> results/mobility_edge.json"""
 import json
 import os
@@ -93,6 +94,15 @@ def main():
         pred[lab] = {"EF_meV": r3(EF), "g_meas": r3(g), "T_low_K": float(T_low), "T_min_K": float(T_min),
                      "measured_rise": r3(arr[0, 1] / Rmin),
                      "model": {"klc=%.2f" % k: predict(EF, g, T_min, T_low, k) for k in ks}}
+    # Pardon et al. (2026): spacer gas, 5e12 cm^-2, 52 kOhm at 77 K (lowest temperature measured), nearly
+    # flat from 150 to 77 K. E_F scaled from C (same heavy-band mass at 4.7e12). Prediction of the rise to 20 K.
+    pa = SAMP["Pardon 2026"]
+    EF = EXTRA["Zheng C"]["subbands"]["EF_heavy_at_measured_p_meV"] * pa["p2DHG"] / SAMP["Zheng C"]["p2DHG"]
+    g = 25812.807 / pa["R_low"]
+    pred["Pardon 2026 (prediction)"] = {"EF_meV": r3(EF), "TF_K": r3(EF / KB), "g_meas": r3(g), "T_low_K": 20.0,
+                                        "T_min_K": 77.0, "measured_rise": None,
+                                        "model": {"klc=%.2f" % k: predict(EF, g, 77.0, 20.0, k) for k in ks},
+                                        "model_40K": {"klc=%.2f" % k: predict(EF, g, 77.0, 40.0, k) for k in ks}}
     out["predictions"] = pred
     for k, v in out.items():
         print(k, json.dumps(v, indent=None))

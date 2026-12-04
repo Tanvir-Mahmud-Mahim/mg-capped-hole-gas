@@ -269,6 +269,8 @@ def fig2():
             a.text(x_ * fx, y_ * fy, lab, fontsize=6.5, va="center", ha="left")
     a.plot(1.3e13, H_E2 / S["Shao A"]["R_low"], "o", color="0.45", ms=5)
     a.text(1.3e13 * 1.12, H_E2 / S["Shao A"]["R_low"], "S (77 K)", fontsize=6.5, va="center")
+    a.plot(S["Pardon 2026"]["p2DHG"], H_E2 / S["Pardon 2026"]["R_low"], "o", color="0.45", ms=5)
+    a.text(S["Pardon 2026"]["p2DHG"] * 1.12, H_E2 / S["Pardon 2026"]["R_low"], "Pa (77 K)", fontsize=6.5, va="center")
     mark(a, S["Wu 2024"]["p2DHG"], H_E2 / S["Wu 2024"]["R_low"], "X")
     a.text(S["Wu 2024"]["p2DHG"] * 1.12, H_E2 / S["Wu 2024"]["R_low"], "W (100 K)", fontsize=6.5, va="center")
     for name, lab, dy in (("Chaudhuri A", "GaN/AlN", 1.0), ("Chaudhuri B", "GaN/AlN, Mg 3 nm away", 1.0)):
