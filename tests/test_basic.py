@@ -27,3 +27,23 @@ def test_erginsoy_closed_form():
     g = p * 1e4 * Q ** 2 / (m * M0 * rate) * T.H_OVER_E2
     a_b = 0.0529177e-9 * 10.4 / m
     assert math.isclose(g, math.pi * p * 1e4 / (10 * a_b * n3 * 1e6), rel_tol=2e-3)
+
+
+def test_unitary_limit_2d():
+    # an isotropic scatterer at resonance (delta_0 = pi/2, all other phases zero) has sigma_tr = 4/k
+    import numpy as np
+    k = 7.5e8
+    d = np.zeros(6)
+    d[0] = np.pi / 2
+    assert math.isclose(T.sigma_tr(k, d), 4.0 / k, rel_tol=1e-12)
+
+
+def test_field_lowered_levels_converge():
+    # sample E (Ng et al.): self-consistent field-lowered barrier Mg levels, BFV constants
+    from holegas import build as B
+    st = B.stack(x_bar=0.25, t_bar=12.0, t_p=85.0, Na_p=3e19, Na_bar=1.3e13 / 12e-7, T=150.0,
+                 t_buf=250.0, t_pint=10.0, Na_pint=1.2e19)
+    r = st.solve(tol=1e-5, max_outer=400, hook=B.field_lowered_levels(st))
+    p = B.sheets(st, r)["p2DHG"]
+    assert st.pf_history[-1] < 1e-5
+    assert abs(p / 1.029e13 - 1) < 0.01
