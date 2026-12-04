@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.7.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.8.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -104,6 +104,10 @@ python3 scripts/run_closure.py            # can the Mg reach the data with every
 python3 scripts/run_strength_scan.py      # strongest neutral Mg against acceptor radius and hole mass (about 10 min)
 python3 scripts/run_screened_mg.py        # Mg in the gas as a charge screened by the holes, Friedel sum (about 15 min per sample)
 python3 scripts/run_aplus.py              # second hole bound to a neutral Mg (H- analogue), check of the neutral-Mg model
+python3 scripts/run_hot_gas.py            # warm gases: thermal average with finite-temperature screening, phonon bound from E (about 40 min per sample)
+python3 scripts/run_hot_gas.py --cap-only "Zheng E / Ng" "Patelli 860C" "Zheng D" "Zheng D AlN below"   # colder gases, charges in the gas only
+python3 scripts/run_mobility_edge.py      # mobility-edge picture of the insulating rise, (kl)_c fitted to B and C
+python3 scripts/run_pid_check.py          # how many Mg-rich pyramidal defects D and E would need
 python3 scripts/make_figures.py           # figures (1000 dpi) into figures/
 ```
 
@@ -137,6 +141,11 @@ profiles used by the transport scripts.
 | Adding the 30 per cent SIMS calibration and phonons for D (9 per cent at most) | E and D (AlN below) reach their data; D (AlN on top) 1.2 to 1.5 times too conductive | `run_closure.py` |
 | Mg in the gas as a screened charge: strength at the hole centroid; g against the atom picture | 0.84 to 0.97 (0.90 to 1.0 with the Friedel sum rule); within 40 per cent for D, E, P3, about half for B, C | `run_screened_mg.py` |
 | Second hole bound to a neutral Mg (model) / H- | 0.0253 / 0.0277 Ha*; 6 to 12 meV in bulk, 13 to 27 meV at the hole centroid | `run_aplus.py` |
+| Fermi temperature / temperature of the lowest R_sh | B 51 K / 75 to 90 K, C 74 K / 110 K, D 128 K / 60 to 80 K, E 156 K / 20 K | `run_hot_gas.py` |
+| Warm gases B, C: ionized barrier Mg g cold to warm; quantum-limit g with every allowance | 17 to 33, 32 to 58; 1.16 and 2.14 (cold 1.14 and 2.10) | `run_hot_gas.py` |
+| Phonon share of the lowest R_sh, bounded by the resistance of E | B 1, C 3 per cent; D below the reading error | `run_hot_gas.py` |
+| Mobility edge: (kl)_c fitted to B, C; rise to 20 K measured / picture | 1.63, 1.24; B 3.8 / 3.2 to 6.0, C 14 / 19 to 47, D 1.09 / 1.2 to 1.9, E flat / flat | `run_mobility_edge.py` |
+| Pyramidal defects D would need / found at 6.7e19 cm^-3 Mg | 0.9 to 2.4e18 / 1.9 to 8.9e16 cm^-3 | `run_pid_check.py` |
 | Strongest neutral Mg / quantum limit: radius 0.29 to 0.41 nm, hole mass up to 2.3 times | at most 0.89; the limit needs a radius of about 0.7 nm | `run_strength_scan.py` |
 | Sample C, 20 to 70 K | close to activated, T0 = 66 K (5.7 meV) | `fit_hopping.py` |
 
@@ -159,7 +168,11 @@ hydrogen-like Mg can do) and the largest cap Mg the SIMS step allows; they stay
 corrections is an estimate, (1/pi) ln(tau_phi/tau) for tau_phi/tau = 5 to 20. The percolation density uses the classical estimate of
 Fogler (2004). Sample C lies outside the range where a sum of independent
 scattering rates applies. The anneal-series
-test uses four points over a factor of 1.4 in density.
+test uses four points over a factor of 1.4 in density. The mobility-edge picture leaves out
+hopping below the edge and has one order-one constant; it is a sketch, not a
+theory of the crossover. The warm runs for D, E and P3 treat only the charged
+centres inside the gas (their ionized barrier Mg gives g of 54 or more), and the
+thermal average returns the quantum-limit g within 10 per cent.
 
 ## 6. Citation and licence
 

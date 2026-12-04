@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.0 (2026-12)
+
+- New `run_hot_gas.py`: B and C are read above their Fermi temperatures. Thermal average of the
+  conductance with the finite-temperature static polarizability (Maldague), exact partial waves at
+  each energy; phonon bound for B, C and D from the measured resistance of E (constant Hall density).
+- New `run_mobility_edge.py`: holes conduct only above the energy where k l = (kl)_c; (kl)_c fitted
+  to the rise of B and C, then applied to D, E and the anneal series.
+- New `run_pid_check.py`: density of Mg-rich pyramidal inversion domains that D and E would need,
+  against the TEM densities of Papamichail et al. (2022).
+
 ## 1.7.0 (2026-12)
 
 - New `run_screened_mg.py`: Mg inside the gas as a charge -e screened by the holes (form factors of
