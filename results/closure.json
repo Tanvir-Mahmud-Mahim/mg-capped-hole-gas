@@ -22,7 +22,17 @@
    0.876,
    1.23
   ],
-  "reached": true
+  "reached": true,
+  "g_limit_all_allowances": 1.14,
+  "drude_target_with_phonons": [
+   1.1,
+   1.54
+  ],
+  "too_conductive_by_all_allowances": [
+   0.739,
+   1.04
+  ],
+  "reached_all_allowances": true
  },
  "Zheng C": {
   "g_meas": 0.359,
@@ -43,7 +53,17 @@
    1.92,
    2.89
   ],
-  "reached": false
+  "reached": false,
+  "g_limit_all_allowances": 2.1,
+  "drude_target_with_phonons": [
+   0.871,
+   1.31
+  ],
+  "too_conductive_by_all_allowances": [
+   1.6,
+   2.41
+  ],
+  "reached_all_allowances": false
  },
  "Zheng D": {
   "g_meas": 1.04,
@@ -64,7 +84,17 @@
    1.58,
    2.03
   ],
-  "reached": false
+  "reached": false,
+  "g_limit_all_allowances": 2.46,
+  "drude_target_with_phonons": [
+   1.66,
+   2.1
+  ],
+  "too_conductive_by_all_allowances": [
+   1.18,
+   1.49
+  ],
+  "reached_all_allowances": false
  },
  "Zheng D AlN below": {
   "g_meas": 1.04,
@@ -85,7 +115,17 @@
    1.24,
    1.59
   ],
-  "reached": false
+  "reached": false,
+  "g_limit_all_allowances": 2.0,
+  "drude_target_with_phonons": [
+   1.66,
+   2.1
+  ],
+  "too_conductive_by_all_allowances": [
+   0.953,
+   1.21
+  ],
+  "reached_all_allowances": true
  },
  "Zheng E / Ng": {
   "g_meas": 1.64,
@@ -106,7 +146,17 @@
    1.19,
    1.43
   ],
-  "reached": false
+  "reached": false,
+  "g_limit_all_allowances": 2.46,
+  "drude_target_with_phonons": [
+   2.16,
+   2.6
+  ],
+  "too_conductive_by_all_allowances": [
+   0.948,
+   1.14
+  ],
+  "reached_all_allowances": true
  },
  "Patelli 860C": {
   "g_meas": 2.26,
@@ -127,6 +177,16 @@
    0.352,
    0.408
   ],
-  "reached": true
+  "reached": true,
+  "g_limit_all_allowances": 0.989,
+  "drude_target_with_phonons": [
+   2.77,
+   3.21
+  ],
+  "too_conductive_by_all_allowances": [
+   0.308,
+   0.357
+  ],
+  "reached_all_allowances": true
  }
 }
