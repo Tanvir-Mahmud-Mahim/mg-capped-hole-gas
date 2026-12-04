@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.11.0 (2026-12)
+
+- `run_mobility_edge.py`: thermopower of the spacer gas of Pardon et al. (2026) with only the holes above
+  the edge carrying current (energy-independent scattering time, fixed density), and without an edge, for
+  the +-11 per cent density range: 0.23 to 0.31 mV/K and nearly flat from 65 to 300 K with the edge, 0.15 to
+  0.30 mV/K rising 1.8 times without it; measured 0.3 to 0.4 mV/K, nearly constant. Other results unchanged.
+
 ## 1.10.0 (2026-12)
 
 - `data/samples.json`: the spacer gas of Pardon et al. (Appl. Phys. Lett. 128, 202107 (2026)) read from the
