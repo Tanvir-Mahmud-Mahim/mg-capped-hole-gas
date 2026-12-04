@@ -1,0 +1,106 @@
+{
+ "AlN on top, no Mg in AlN": {
+  "p_model": 9610000000000.0,
+  "p_measured": 9600000000000.0,
+  "neutral_Mg_sheet_cm2": {
+   "barrier side": 140000000000.0,
+   "cap side 0-3 nm": 4200000000000.0
+  },
+  "neutral_Mg_within_3nm_cm2": 4200000000000.0,
+  "g_barrier_charged": 573.0,
+  "g_cap_charged": 1250.0,
+  "share_in_AlGaN": 2.18e-17,
+  "g_quantum_limit": 3.56,
+  "g_all_allowances": 2.48,
+  "drude_target_with_phonons": [
+   1.66,
+   2.1
+  ],
+  "too_conductive_by": [
+   1.18,
+   1.5
+  ],
+  "reached": false,
+  "g_neutral_hydrogenic 0.29 nm": 10.2,
+  "g_neutral_from E_A 0.41 nm": 7.99
+ },
+ "AlN on top, Mg in AlN": {
+  "p_model": 9610000000000.0,
+  "p_measured": 9600000000000.0,
+  "neutral_Mg_sheet_cm2": {
+   "barrier side": 140000000000.0,
+   "cap side 0-3 nm": 4200000000000.0
+  },
+  "neutral_Mg_within_3nm_cm2": 4200000000000.0,
+  "g_barrier_charged": 41.7,
+  "g_cap_charged": 1250.0,
+  "share_in_AlGaN": 1.91e-17,
+  "g_quantum_limit": 3.22,
+  "g_all_allowances": 2.31,
+  "drude_target_with_phonons": [
+   1.66,
+   2.1
+  ],
+  "too_conductive_by": [
+   1.1,
+   1.4
+  ],
+  "reached": false,
+  "g_neutral_hydrogenic 0.29 nm": 10.2,
+  "g_neutral_from E_A 0.41 nm": 7.99
+ },
+ "AlN below, no Mg in AlN": {
+  "p_model": 9130000000000.0,
+  "p_measured": 9600000000000.0,
+  "neutral_Mg_sheet_cm2": {
+   "barrier side": 642000000000.0,
+   "cap side 0-3 nm": 4200000000000.0
+  },
+  "neutral_Mg_within_3nm_cm2": 4700000000000.0,
+  "g_barrier_charged": 53.9,
+  "g_cap_charged": 1250.0,
+  "share_in_AlGaN": 0.103,
+  "g_quantum_limit": 2.7,
+  "g_all_allowances": 1.99,
+  "drude_target_with_phonons": [
+   1.66,
+   2.1
+  ],
+  "too_conductive_by": [
+   0.95,
+   1.2
+  ],
+  "reached": true,
+  "g_neutral_hydrogenic 0.29 nm": 10.2,
+  "g_neutral_from E_A 0.41 nm": 7.85
+ },
+ "AlN below, Mg in AlN": {
+  "p_model": 9180000000000.0,
+  "p_measured": 9600000000000.0,
+  "neutral_Mg_sheet_cm2": {
+   "barrier side": 592000000000.0,
+   "cap side 0-3 nm": 4200000000000.0
+  },
+  "neutral_Mg_within_3nm_cm2": 4650000000000.0,
+  "g_barrier_charged": 73.6,
+  "g_cap_charged": 1250.0,
+  "share_in_AlGaN": 0.104,
+  "g_quantum_limit": 2.77,
+  "g_all_allowances": 2.03,
+  "drude_target_with_phonons": [
+   1.66,
+   2.1
+  ],
+  "too_conductive_by": [
+   0.969,
+   1.23
+  ],
+  "reached": true,
+  "g_neutral_hydrogenic 0.29 nm": 10.5,
+  "g_neutral_from E_A 0.41 nm": 8.02
+ },
+ "check_against_closure": {
+  "AlN on top": 2.46,
+  "AlN below": 2.0
+ }
+}

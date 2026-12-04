@@ -1,0 +1,13 @@
+{
+ "roughness_GaN_AlN": {
+  "mu_GaN_AlN_cm2Vs": 190.0,
+  "p_GaN_AlN_cm2": 50000000000000.0,
+  "exponent": -2.2,
+  "mu_IR_at_D_cm2Vs_min": 7170.0,
+  "g_IR_at_D_min": 285.0
+ },
+ "spin_relaxation": {
+  "tau_s_over_tau_min": 3.36,
+  "tau_s_over_tau_max": 1600.0
+ }
+}
