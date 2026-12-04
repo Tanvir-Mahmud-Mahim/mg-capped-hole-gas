@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.14.0 (2026-12)
+
+- New `run_microscopic.py`: a microscopic model of the six gases with g > 1 (D, E, P1 to P4). Weak
+  localization with spin-orbit coupling (Hikami-Larkin-Nagaoka, Rashba splitting 2 alpha k_F), dephasing by
+  hole-hole collisions (Altshuler-Aronov-Khmelnitsky), the Zala-Narozhny-Aleiner interaction term
+  K g k_B T / E_F with K = 1 + 3F/(1+F); F and alpha shared, the Drude g fitted per gas. F = -0.369,
+  alpha = 0.52 meV nm, rms 0.046 in ln R; checks over windows, dephasing x0.5 and x2, leave-one-out,
+  T <= 0.35 T_F, no spin-orbit coupling, no interaction term, F fixed. Quantum corrections 0.84 to 1.04;
+  closure against the lowest g the Mg can give; balance point T*, g*; the scaling law fitted to the model
+  curves; predicted interference magnetoconductance at 20 K.
+- `run_scaling_theory.py`: added the 10 to 70 K fit with a constant parallel conductance for B and C
+  (z nu = 1.35, g_c = 1.46, rms 0.081).
+- `make_figures.py`: new Fig. S4 (microscopic model); supplementary figures renumbered in the order they
+  appear (S3 scaling, S4 model, S5 anneal series, S6 Hall ratio, S7 spacer design).
+
 ## 1.13.0 (2026-12)
 
 - New `run_scaling_theory.py`: the standard scaling law of a 2D metal-insulator transition,
