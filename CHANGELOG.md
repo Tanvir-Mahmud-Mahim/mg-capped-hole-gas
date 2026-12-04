@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.15.0 (2026-12)
+
+- New `run_friedel_shape.py`: thermal smearing of the density ripple around short-range centres screened
+  with the finite-temperature static polarizability (Maldague), Born scattering, at q_s/2k_F = 2.5, 3.5, 5.
+  Shape S(t) of the interaction correction, S/t = 0.99 at t = 0.3, 0.93 to 0.96 at 0.6, 0.75 to 0.80 at 1.
+- New `run_microscopic_ext.py`: the microscopic model with the four-loop weak-localization series
+  (Wegner 1989; no t^3, t^4 terms), the shape S(t), and phonons at the upper bound set by E at 90 K
+  (Bloch-Grueneisen, v = 8 km/s, scaled m^2 b/p); F stays -0.364 to -0.375. Out-of-sample tests (fit above
+  20 K, predict below; fit on P1-P4 and describe D and E). B and C with holes below (k l)_c localized
+  (F = -0.33, (k l)_c = 1.06). The scaling law fitted to the eight model curves gives g_c = 1.52,
+  z nu = 1.56, and 1.35 to 1.55 on other windows.
+- `make_figures.py`: Fig. S4 now has three panels (six gases, B and C, the two corrections for E).
+
 ## 1.14.0 (2026-12)
 
 - New `run_microscopic.py`: a microscopic model of the six gases with g > 1 (D, E, P1 to P4). Weak

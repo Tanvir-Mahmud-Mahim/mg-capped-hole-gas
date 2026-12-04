@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.14.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.15.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -113,6 +113,8 @@ python3 scripts/run_small_bounds.py       # roughness bound at a GaN/AlN interfa
 python3 scripts/run_closure_vs_edge.py    # closure test against the Drude g of the mobility-edge picture (after run_mobility_edge.py, run_mg_in_aln.py)
 python3 scripts/run_scaling_theory.py     # one scaling law R = R_c exp(A T^(-1/(z nu))) fitted to all eight low-temperature curves
 python3 scripts/run_microscopic.py        # microscopic model of the six gases above g = 1: interference + dephasing + interaction correction (about 8 min)
+python3 scripts/run_friedel_shape.py      # shape of the interaction correction at any T/T_F (thermal smearing of the density ripple, about 6 min)
+python3 scripts/run_microscopic_ext.py    # the model with four-loop interference, that shape and phonons; out-of-sample tests; B and C; scaling of model curves (about 15 min)
 python3 scripts/make_figures.py           # figures (1000 dpi) into figures/
 ```
 
@@ -128,6 +130,9 @@ profiles used by the transport scripts.
 | Crossover sheet conductance | between 1.65 and 1.89 e^2/h (14 to 16 kOhm) | `data/samples.json` |
 | Scaling law fitted to all eight R(T) curves: separatrix g_c; exponent product z nu; rms in ln R | 1.50 (1.45 to 1.57); 1.52 (1.35 to 1.70, the lower value with a parallel path for B and C over 10 to 70 K); 0.060 | `run_scaling_theory.py` |
 | Microscopic model, six gases above g = 1 (weak localization with spin-orbit coupling, dephasing by hole-hole collisions, Zala-Narozhny-Aleiner interaction term): Fermi-liquid constant F; Rashba alpha; rms in ln R | F = -0.369 (-0.364 to -0.374 over windows, dephasing x0.5 to x2, leave-one-out, T <= 0.35 T_F); alpha = 0.37 to 0.75 meV nm; 0.046 (scaling law 0.048 on the same points); without the interaction term 0.070 | `run_microscopic.py` |
+| Model refinements: four-loop interference / Friedel shape at any T/T_F / phonons at their upper bound / all, 10 to 70 K | F = -0.369 / -0.372 to -0.374 / -0.366 / -0.369 (rms 0.051); phonons at most 2.3 per cent of R_sh at 70 K | `run_microscopic_ext.py` |
+| Out-of-sample tests: fit above 20 K, predict below; fit on P1-P4, describe D and E | D, E within 6 per cent, P2 within 8 to 18 per cent; F = -0.370, D and E rms 0.065 (own fit 0.065) | `run_microscopic_ext.py` |
+| B and C with holes below k l = (k l)_c localized; scaling law fitted to the eight model curves | F = -0.33, (k l)_c = 1.06, rms 0.067; g_c = 1.52, z nu = 1.56 (data 1.50, 1.52); other windows z nu 1.35 to 1.55 | `run_microscopic_ext.py` |
 | Quantum corrections (Drude g minus measured g), six gases; balance point T*, g* at 40 K | 0.84 to 1.04; T* = 14 to 29 K, g* = 0.98 to 1.64; the model curves give the same separatrix as the data (g_c = 1.53) | `run_microscopic.py` |
 | Model density / measured, samples B to E, SIMS cap, field-lowered barrier Mg level (self-consistent) | 0.86 to 1.04 | `run_density_pf_sc.py` |
 | Same, barrier Mg fully ionized (upper bound) | 0.94 to 1.06 | `run_density_sims.py` |
@@ -177,7 +182,7 @@ samples D and E two to three times too high even at the quantum limit. The Mg
 does not reach the data of D and E even with quantum corrections of 0.5 to 1 in
 units of e^2/h, every neutral Mg at the quantum limit (beyond what a
 hydrogen-like Mg can do) and the largest cap Mg the SIMS step allows; they stay
-1.2 to 2.0 times too conductive (`run_closure.py`). With the SIMS calibration and phonons also at their edges, E and D with the AlN below are reached and D with the AlN on top stays 1.2 to 1.5 times too conductive (1.1 to 1.4 if its 2 nm AlN, which SIMS cannot resolve, holds its share of the barrier Mg; `run_mg_in_aln.py`). Zhang et al. list every other stack from the top (p-GaN/AlGaN/GaN), so their "Al0.25Ga0.75N (7 nm)/AlN (2 nm)" most likely places the AlN below the AlGaN; both placements are kept. The microscopic model (`run_microscopic.py`) fixes the quantum corrections at 0.84 to 1.04; with them E is reached (0.87 to 0.99 of its Drude g), D with the AlN below comes to 0.99 to 1.17 and D with the AlN on top stays 1.22 to 1.44 times too conductive. That model uses the ballistic interaction term at k_B T tau/hbar = 0.06 to 0.85 and T/T_F up to 0.6, and weak localization at g = 1 to 2.3, both at the edge of where they are controlled; B and C (g < 1, T up to T_F) are outside it. Phonons are not in it. The percolation density uses the classical estimate of
+1.2 to 2.0 times too conductive (`run_closure.py`). With the SIMS calibration and phonons also at their edges, E and D with the AlN below are reached and D with the AlN on top stays 1.2 to 1.5 times too conductive (1.1 to 1.4 if its 2 nm AlN, which SIMS cannot resolve, holds its share of the barrier Mg; `run_mg_in_aln.py`). Zhang et al. list every other stack from the top (p-GaN/AlGaN/GaN), so their "Al0.25Ga0.75N (7 nm)/AlN (2 nm)" most likely places the AlN below the AlGaN; both placements are kept. The microscopic model (`run_microscopic.py`) fixes the quantum corrections at 0.84 to 1.04; with them E is reached (0.87 to 0.99 of its Drude g), D with the AlN below comes to 0.99 to 1.17 and D with the AlN on top stays 1.22 to 1.44 times too conductive. That model uses the ballistic interaction term at k_B T tau/hbar = 0.06 to 0.85 and T/T_F up to 0.6, and weak localization at g = 1 to 2.3; `run_microscopic_ext.py` tests both (higher-order weak localization below 5 per cent at g >= 1.6, interaction shape within 7 per cent of linear up to 0.6 T_F) and adds phonons at their upper bound. B and C need a slightly weaker F (-0.33 against -0.37), which the model does not explain; the phonon bound rests on E alone and v = 8 km/s. The percolation density uses the classical estimate of
 Fogler (2004). Sample C lies outside the range where a sum of independent
 scattering rates applies. The anneal-series
 test uses four points over a factor of 1.4 in density. The scaling law is fitted to curves from five wafers (not one gated sample), each over a factor of 3 to 4 in temperature (20 to 70 K for B to E, up to 56 K for P1 to P4); below 20 K the rise of B and C levels off, as a parallel defect-band path would cause. The mobility-edge picture leaves out
