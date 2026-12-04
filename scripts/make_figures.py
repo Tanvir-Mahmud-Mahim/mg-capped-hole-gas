@@ -1,4 +1,4 @@
-"""Figures of the Letter (fig1-fig3) and of the Supplemental Material (figS1-figS5).
+"""Figures of the Letter (fig1-fig3) and of the Supplemental Material (figS1-figS6).
 
 Inputs (produced by the scripts in this folder, or copied from the papers with their sources):
   data/samples.json                          measured values with provenance
@@ -12,6 +12,7 @@ Inputs (produced by the scripts in this folder, or copied from the papers with t
   results/anneal_scaling.json                fit_anneal_scaling.py
   results/neutral_sigma_E.json               run_neutral_sigma_E.py
   results/scaling_p.json, overlap_sixband.json  run_scaling_p.py, run_overlap_sixband.py
+  results/scaling_fit.json                   run_scaling_theory.py
 usage: python3 scripts/make_figures.py  -> figures/*.pdf, *.png (1000 dpi)
 """
 import json
@@ -560,6 +561,44 @@ def figS4():
     F.save(fig, "figS4")
 
 
+def figS6():
+    """Scaling collapse of the low-temperature R(T) curves (results/scaling_fit.json, run_scaling_theory.py)."""
+    sf = load("scaling_fit.json")["best"]
+    zv, rc = sf["z_nu"], sf["R_c_ohm"]
+    rt = S["Patelli_SI_tables"]
+    dz = json.load(open(os.path.join(F.ROOT, "data", "zhang2026_fig3b_RT_digitized.json")))
+    cur = {k: np.array(dz[k]) for k in ("B", "C", "D", "E")}
+    for lab, key in (("P1", "pristine"), ("P2", "780C"), ("P3", "860C"), ("P4", "900C")):
+        cur[lab] = np.array(rt[key])
+    win = {k: (20, 70) for k in ("B", "C", "D", "E")}
+    win.update({k: (0, 56) for k in ("P1", "P2", "P3", "P4")})
+    tr = {lab: t for _, lab, t in SAMPLES}
+    fig, ax = plt.subplots(figsize=(3.3, 2.4))
+    x = np.geomspace(0.05, 60, 200)
+    ax.plot(x, np.exp(x ** (-1 / zv)), "-", color="0.4", lw=0.7, zorder=1)
+    ax.plot(x, np.exp(-x ** (-1 / zv)), "-", color="0.4", lw=0.7, zorder=1)
+    ax.axhline(1.0, color="0.6", lw=0.5, ls="--", zorder=0)
+    for lab, a in cur.items():
+        A = sf["A"][lab]
+        if abs(A) < 0.5:
+            continue
+        m = (a[:, 0] >= win[lab][0]) & (a[:, 0] <= win[lab][1])
+        T0 = abs(A) ** zv
+        mark(ax, a[m, 0] / T0, a[m, 1] / rc, tr[lab], ms=3.2, zorder=2)
+        if lab in ("B", "C", "D"):
+            ax.annotate(lab, xy=(a[m, 0][0] / T0, a[m, 1][0] / rc), xytext=(-7, 2), textcoords="offset points",
+                        fontsize=6.5, va="bottom", ha="right")
+    ax.text(30, 0.62, "P1, P3, P4, E", fontsize=6.5, ha="right", va="top")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(0.05, 60)
+    ax.set_ylim(0.3, 300)
+    ax.set_xlabel(r"$T/T_0$")
+    ax.set_ylabel(r"$R_{\rm sh}/R_c$")
+    ax.text(0.97, 0.95, "z\u03bd = %.2f,  R$_c$ = %.1f k\u03a9" % (zv, rc / 1e3), transform=ax.transAxes,
+            ha="right", va="top", fontsize=6.5)
+    F.save(fig, "figS6")
+
 if __name__ == "__main__":
     fig1()
     fig2()
@@ -569,4 +608,5 @@ if __name__ == "__main__":
     figS3()
     figS4()
     figS5()
+    figS6()
     print("figures written to", F.FIG)
