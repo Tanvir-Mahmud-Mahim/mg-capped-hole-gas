@@ -10,7 +10,9 @@ P1 to P4 from the printed tables of Patelli et al. (up to 56 K, above which phon
 Reported: the best fit, leave-one-curve-out values, other temperature windows, R_c held at the
 noninteracting spin-orbit value (1.42 e^2/h, Markos and Schweitzer 2006), z nu held at 2 x 2.73
 (noninteracting spin-orbit class with the length set by phase breaking, tau_phi ~ 1/T), at 1
-(simple activation) and at other values, and the rms profile against z nu.
+(simple activation) and at other values, and the rms profile against z nu. Last, 10 to 70 K with a
+temperature-independent parallel conductance for B and C (the defect-band path that Zhang et al.
+report below about 20 K), one extra parameter for each of the two curves.
 usage: python3 scripts/run_scaling_theory.py -> results/scaling_fit.json"""
 import json
 import os
@@ -61,6 +63,23 @@ def fit(cur, names, rc=None, x=None):
             "n_points": int(res.fun.size), "A": {n: r3(a) for n, a in zip(names, amp)}}
 
 
+def fit_parallel(cur, names):
+    """Scaling law plus a constant parallel conductance G_p for B and C: R = 1 / (1/R_scaling + G_p)."""
+    def resid(p):
+        x, rc, amp, gp = p[0], np.exp(p[1]), p[2:2 + len(names)], np.exp(p[2 + len(names):])
+        out = []
+        for j, n in enumerate(names):
+            rr = rc * np.exp(amp[j] * cur[n][:, 0] ** (-x))
+            if n in ("B", "C"):
+                rr = 1.0 / (1.0 / rr + gp[("B", "C").index(n)])
+            out.append(np.log(rr / cur[n][:, 1]))
+        return np.concatenate(out)
+    p0 = [0.66, np.log(17000.0)] + [0.0] * len(names) + [np.log(1 / 2e5), np.log(1 / 2e6)]
+    res = least_squares(resid, p0)
+    return {"z_nu": r3(1 / res.x[0]), "g_c": r3(H_E2 / np.exp(res.x[1])), "rms_lnR": r3(np.sqrt(np.mean(res.fun ** 2))),
+            "n_points": int(res.fun.size), "R_parallel_kOhm": {"B": r3(np.exp(-res.x[-2]) / 1e3), "C": r3(np.exp(-res.x[-1]) / 1e3)}}
+
+
 def main():
     cur = curves()
     names = list(cur)
@@ -81,6 +100,8 @@ def main():
         f = fit(cur, names, x=1 / zv)
         fixed["%g" % zv] = {k: f[k] for k in ("g_c", "rms_lnR")}
     out["z_nu_fixed"] = fixed
+    c = curves((10.0, 70.0), 56.0)
+    out["parallel_path_10_70K"] = fit_parallel(c, list(c))
     for k, v in out.items():
         print(k, v)
     json.dump(out, open(os.path.join(R, "scaling_fit.json"), "w"), indent=1)

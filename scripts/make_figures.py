@@ -1,4 +1,4 @@
-"""Figures of the Letter (fig1-fig3) and of the Supplemental Material (figS1-figS6).
+"""Figures of the Letter (fig1-fig3) and of the Supplemental Material (figS1-figS7).
 
 Inputs (produced by the scripts in this folder, or copied from the papers with their sources):
   data/samples.json                          measured values with provenance
@@ -13,6 +13,7 @@ Inputs (produced by the scripts in this folder, or copied from the papers with t
   results/neutral_sigma_E.json               run_neutral_sigma_E.py
   results/scaling_p.json, overlap_sixband.json  run_scaling_p.py, run_overlap_sixband.py
   results/scaling_fit.json                   run_scaling_theory.py
+  results/microscopic.json                   run_microscopic.py (its model is called for Fig. S4)
 usage: python3 scripts/make_figures.py  -> figures/*.pdf, *.png (1000 dpi)
 """
 import json
@@ -472,7 +473,7 @@ def figS2():
     F.save(fig, "figS2")
 
 
-def figS5():
+def figS7():
     """Spacer design map: hole density with no Mg in the barrier."""
     fig, ax = plt.subplots(figsize=(3.4, 2.5))
     sd = load("spacer_design.json")
@@ -496,10 +497,10 @@ def figS5():
     hs += [Line2D([], [], marker="*", ls="", color="k", ms=6), Line2D([], [], marker="o", ls="", color="k", mfc="white", ms=4)]
     ls_ += ["model, reference stacks", "measured, Nakajima"]
     ax.legend(hs, ls_, loc="lower right", frameon=False, fontsize=5.8, ncol=2, columnspacing=0.8)
-    F.save(fig, "figS5")
+    F.save(fig, "figS7")
 
 
-def figS3():
+def figS5():
     """Anneal series of Patelli et al.: Hall mobility against hole density, with the slopes
     expected for neutral centres (0) and interface roughness (-2.2)."""
     an = load("anneal_scaling.json")
@@ -532,10 +533,10 @@ def figS3():
     ax.set_xlim(6.0, 9.6)
     ax.set_ylim(10, 112)
     ax.legend(loc="upper left", frameon=False, fontsize=5.8, ncol=2, columnspacing=0.8, handlelength=1.8)
-    F.save(fig, "figS3")
+    F.save(fig, "figS5")
 
 
-def figS4():
+def figS6():
     """Single-field Hall density against the light/heavy mobility ratio, sample E."""
     fig, ax = plt.subplots(figsize=(3.4, 2.4))
     r = np.logspace(-1, 2.3, 400)
@@ -558,10 +559,10 @@ def figS4():
     ax.set_xlabel("Light-hole / heavy-hole mobility")
     ax.set_ylabel("Hall density / true density")
     ax.legend(loc="lower left", bbox_to_anchor=(0.0, 0.08), frameon=False, fontsize=5.8)
-    F.save(fig, "figS4")
+    F.save(fig, "figS6")
 
 
-def figS6():
+def figS3():
     """Scaling collapse of the low-temperature R(T) curves (results/scaling_fit.json, run_scaling_theory.py)."""
     sf = load("scaling_fit.json")["best"]
     zv, rc = sf["z_nu"], sf["R_c_ohm"]
@@ -597,7 +598,55 @@ def figS6():
     ax.set_ylabel(r"$R_{\rm sh}/R_c$")
     ax.text(0.97, 0.95, "z\u03bd = %.2f,  R$_c$ = %.1f k\u03a9" % (zv, rc / 1e3), transform=ax.transAxes,
             ha="right", va="top", fontsize=6.5)
-    F.save(fig, "figS6")
+    F.save(fig, "figS3")
+
+
+def figS4():
+    """Microscopic model of the six gases with g > 1 (results/microscopic.json, run_microscopic.py)."""
+    import run_microscopic as rm
+    mic = load("microscopic.json")
+    b = mic["best_20_70K"]
+    Fv, al = b["F"], b["alpha_meV_nm"]
+    rt = S["Patelli_SI_tables"]
+    dz = json.load(open(os.path.join(F.ROOT, "data", "zhang2026_fig3b_RT_digitized.json")))
+    cur = {k: np.array([q for q in dz[k] if 10 <= q[0] <= 70]) for k in ("D", "E")}
+    for lab, key in (("P1", "pristine"), ("P2", "780C"), ("P3", "860C"), ("P4", "900C")):
+        cur[lab] = np.array([q for q in rt[key] if q[0] <= 56])
+    tr = {lab: t for _, lab, t in SAMPLES}
+    fig, (a, c) = plt.subplots(1, 2, figsize=(6.6, 2.5), gridspec_kw={"wspace": 0.3})
+    order = ["D", "P2", "P4", "E", "P1", "P3"]
+    for i, lab in enumerate(order):
+        off = 0.45 * i
+        arr = cur[lab]
+        mark(a, arr[:, 0], H_E2 / arr[:, 1] + off, tr[lab], ms=2.8, zorder=2)
+        T = np.linspace(4.0 if lab == "P2" else (10.0 if lab in ("D", "E") else 16.0), 70.0, 60)
+        gm = H_E2 / rm.model_R(lab, T, b["g_D"][lab], Fv, al)
+        a.plot(T, gm + off, "-", color="0.25", lw=0.7, zorder=1)
+        a.text(72, gm[-1] + off, lab + (" +%.2f" % off if off else ""), fontsize=6.0, va="center", ha="left")
+    a.set_xlim(0, 92)
+    a.set_xlabel(r"$T$ (K)")
+    a.set_ylabel(r"$g$ (curves offset)")
+    F.label(a, "(a)", x=-0.15)
+    # (b) the two corrections for E
+    ef, gd = rm.EF["E"], b["g_D"]["E"]
+    so = rm.tau_so_ratio("E", gd, al)
+    T = np.linspace(8.0, 75.0, 60)
+    res = np.array([rm.g_model(t, ef, gd, Fv, so=so)[:4] for t in T])
+    c.axhline(gd, color="0.5", lw=0.6, ls="--")
+    c.text(9, gd + 0.04, "Drude, $g_D$", fontsize=6.0, va="bottom")
+    c.plot(T, gd + res[:, 2], "-", color=COL["I"], lw=0.9, label="with interference only")
+    c.plot(T, res[:, 0], "-", color="k", lw=1.0, label="with both")
+    c.plot(T, gd + res[:, 3], "-", color=COL["M"], lw=0.9, label="with interaction only")
+    arr = cur["E"]
+    mark(c, arr[:, 0], H_E2 / arr[:, 1], "F", ms=2.8, zorder=3)
+    c.set_xlim(0, 80)
+    c.set_ylim(0.8, 3.0)
+    c.set_xlabel(r"$T$ (K)")
+    c.set_ylabel(r"$g$ of E")
+    c.legend(loc="lower left", frameon=False, fontsize=6.0)
+    F.label(c, "(b)", x=-0.15)
+    F.save(fig, "figS4")
+
 
 if __name__ == "__main__":
     fig1()
@@ -609,4 +658,5 @@ if __name__ == "__main__":
     figS4()
     figS5()
     figS6()
+    figS7()
     print("figures written to", F.FIG)
