@@ -76,7 +76,11 @@ def r_phonon(name, T):
     return R_PH_E_90 * scale * r_bg(T, name) / r_bg(90.0, "E")
 
 
-def g_model(T, ef, gd, F, so=np.inf, cphi=1.0, shape=None, loops=False, klc=None, n_it=60):
+def g_model(T, ef, gd, F, so=np.inf, cphi=1.0, shape=None, loops=False, klc=None, n_it=60, smag=0.0,
+            trip_sup=False):
+    """smag = tau/tau_s, spin-flip (magnetic) scattering in units of the momentum rate, temperature
+    independent: it adds 2 s to the singlet and 2 s/3 to the triplet Cooperon (Hikami-Larkin-Nagaoka).
+    trip_sup: also cut the triplet part of the interaction term by k T / (k T + hbar/tau_s) (rough)."""
     kT = KB * T
     S = shape_fn(shape)(kT / ef)
     mu = kT * np.log(np.expm1(ef / kT)) if ef / kT < 600 else ef
@@ -84,7 +88,8 @@ def g_model(T, ef, gd, F, so=np.inf, cphi=1.0, shape=None, loops=False, klc=None
     xx = np.clip((E - mu) / kT, -300, 300)
     mdf = np.exp(xx) / (kT * (1 + np.exp(xx)) ** 2)
     mdf /= np.trapezoid(mdf, E)
-    K = 1 + 3 * F / (1 + F)
+    hts = smag * 2 * ef / gd
+    K = 1 + 3 * F / (1 + F) * (kT / (kT + hts) if trip_sup else 1.0)
     g0E = gd * E / ef
     loc = (g0E < klc) if klc is not None else np.zeros_like(E, dtype=bool)
     g = gd
@@ -92,7 +97,7 @@ def g_model(T, ef, gd, F, so=np.inf, cphi=1.0, shape=None, loops=False, klc=None
         gg = max(g, 1e-9)
         tphi_tau = max((2 * ef / gd) / (cphi * kT * np.log1p(gg / 2) / gg), 1.0)
         x, y = 1 / tphi_tau, (0.0 if not np.isfinite(so) else 1 / so)
-        corr = -(1 / np.pi) * (1.5 * np.log1p(1 / (x + 4 * y / 3)) - 0.5 * np.log1p(1 / x))
+        corr = -(1 / np.pi) * (1.5 * np.log1p(1 / (x + 4 * y / 3 + 2 * smag / 3)) - 0.5 * np.log1p(1 / (x + 2 * smag)))
         if loops:
             t = 1 / (np.pi * max(gg, 0.6))
             corr *= 1 + 6 * Z3 * t ** 3 - 6.75 * Z4 * t ** 4
