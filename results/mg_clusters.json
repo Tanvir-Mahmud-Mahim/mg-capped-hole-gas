@@ -200,5 +200,55 @@
     ]
    }
   }
+ },
+ "charged": {
+  "Mg_per_cluster": 92.0,
+  "max_factor": 53.3,
+  "samples": {
+   "Zheng D": {
+    "g_barrier": 573.0,
+    "factor_needed": [
+     480.0,
+     495.0
+    ],
+    "short_by": [
+     9.0,
+     9.28
+    ]
+   },
+   "Zheng D AlN below": {
+    "g_barrier": 53.9,
+    "factor_needed": [
+     42.8,
+     45.3
+    ],
+    "short_by": [
+     0.803,
+     0.85
+    ]
+   },
+   "Zheng E / Ng": {
+    "g_barrier": 505.0,
+    "factor_needed": [
+     243.0,
+     263.0
+    ],
+    "short_by": [
+     4.55,
+     4.93
+    ]
+   },
+   "Patelli 860C": {
+    "g_barrier": 11100.0,
+    "factor_needed": [
+     2380.0,
+     3110.0
+    ],
+    "short_by": [
+     44.6,
+     58.4
+    ]
+   }
+  }
  }
 }
