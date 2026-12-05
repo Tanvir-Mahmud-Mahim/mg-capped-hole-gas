@@ -215,3 +215,8 @@ def test_mg_clusters():
         for d, v in c["scattering"][lab].items():
             if d.startswith("d="):
                 assert min(v["short_by_max"]) > 5
+    # charged clusters in the barrier: even fully charged, too weak for E, D (AlN on top) and P3
+    ch = c["charged"]
+    assert abs(ch["Mg_per_cluster"] - 92) < 1
+    for key in ("Zheng D", "Zheng E / Ng", "Patelli 860C"):
+        assert min(ch["samples"][key]["short_by"]) > 4
