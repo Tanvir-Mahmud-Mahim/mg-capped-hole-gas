@@ -47,3 +47,18 @@ def test_field_lowered_levels_converge():
     p = B.sheets(st, r)["p2DHG"]
     assert st.pf_history[-1] < 1e-5
     assert abs(p / 1.029e13 - 1) < 0.01
+
+
+def test_antilocalization_dip_condition_and_yamada_formula():
+    # the small-field dip condition of the interference form and the Yamada et al. estimate
+    import os
+    import sys
+    import numpy as np
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+    import run_wal_check as W
+    for xx, s in ((1e-3, 0.0), (0.01, 0.1)):
+        yc = ((np.sqrt(3) - 1) * xx + (2 * np.sqrt(3) - 2 / 3) * s) / (4 / 3)
+        assert W.dg_curve(np.array([1e-6]), xx, 1.3 * yc, s)[0] < 0      # dip
+        assert W.dg_curve(np.array([1e-6]), xx, 0.7 * yc, s)[0] > 0      # no dip
+    a = np.sqrt(W.HB ** 3 * W.QE * 0.040) / (1.2 * W.M0) / W.QE * 1e12    # meV nm
+    assert abs(a - 0.53) < 0.05
