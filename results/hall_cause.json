@@ -183,5 +183,77 @@
    "alpha_meV_nm": 33.5,
    "rms_lnR": 0.737
   }
+ },
+ "parallel_path": {
+  "P1": {
+   "g_24K": 1.85,
+   "g_48K": 1.7,
+   "pH_24K_over_48K": 1.18,
+   "ratio_for_constant_path_g_0.05_0.15": [
+    0.995,
+    0.985
+   ],
+   "constant_path_needed": "no constant path gives the rise",
+   "growing_path_g_at_24K_if_absent_at_48K": 0.147,
+   "electron_path_g_at_24K": {
+    "-300.0": 0.0356,
+    "-1000.0": 0.0135,
+    "-5000.0": 0.00295
+   }
+  },
+  "P2": {
+   "g_24K": 1.51,
+   "g_48K": 1.56,
+   "pH_24K_over_48K": 1.04,
+   "ratio_for_constant_path_g_0.05_0.15": [
+    1.0,
+    1.01
+   ],
+   "constant_path_needed": {
+    "g_path": 0.613,
+    "share_of_current_at_48K": 0.393
+   },
+   "growing_path_g_at_24K_if_absent_at_48K": 0.0323,
+   "electron_path_g_at_24K": {
+    "-300.0": 0.00752,
+    "-1000.0": 0.00279,
+    "-5000.0": 0.000607
+   }
+  },
+  "P3": {
+   "g_24K": 2.26,
+   "g_48K": 1.95,
+   "pH_24K_over_48K": 1.08,
+   "ratio_for_constant_path_g_0.05_0.15": [
+    0.993,
+    0.978
+   ],
+   "constant_path_needed": "no constant path gives the rise",
+   "growing_path_g_at_24K_if_absent_at_48K": 0.0844,
+   "electron_path_g_at_24K": {
+    "-300.0": 0.0269,
+    "-1000.0": 0.00991,
+    "-5000.0": 0.00215
+   }
+  },
+  "P4": {
+   "g_24K": 1.63,
+   "g_48K": 1.65,
+   "pH_24K_over_48K": 1.07,
+   "ratio_for_constant_path_g_0.05_0.15": [
+    1.0,
+    1.0
+   ],
+   "constant_path_needed": {
+    "g_path": 1.31,
+    "share_of_current_at_48K": 0.797
+   },
+   "growing_path_g_at_24K_if_absent_at_48K": 0.0538,
+   "electron_path_g_at_24K": {
+    "-300.0": 0.0186,
+    "-1000.0": 0.00679,
+    "-5000.0": 0.00147
+   }
+  }
  }
 }
