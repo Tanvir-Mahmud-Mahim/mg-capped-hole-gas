@@ -1,0 +1,383 @@
+{
+ "data": {
+  "g_at_minimum": 0.645,
+  "g_at_20K": 0.348,
+  "rise_20K_over_90K": 1.85,
+  "Hall_R_over_read_R_41_to_80K": [
+   1.01,
+   0.976,
+   1.01,
+   0.999,
+   0.979
+  ],
+  "Hall_density_41_145K_mean_min_max": [
+   15100000000000.0,
+   12200000000000.0,
+   18100000000000.0
+  ],
+  "Hall_angle_at_0.7T": 0.000893,
+  "E_F_meV_mean_min_max_density": [
+   17.6,
+   14.1,
+   21.2
+  ]
+ },
+ "trace_20_100K": [
+  [
+   20.0,
+   25.0,
+   30.0,
+   35.0,
+   40.0,
+   45.0,
+   50.0,
+   55.0,
+   60.0,
+   65.0,
+   70.0,
+   75.0,
+   80.0,
+   85.0,
+   90.0,
+   95.0,
+   100.0
+  ],
+  [
+   74270.0,
+   65090.0,
+   57230.0,
+   51970.0,
+   47890.0,
+   45900.0,
+   44150.0,
+   44540.0,
+   41910.0,
+   41530.0,
+   40840.0,
+   41170.0,
+   40840.0,
+   39610.0,
+   40220.0,
+   41840.0,
+   39400.0
+  ]
+ ],
+ "edge_picture_30_90K": {
+  "p=1.2e+13, T_min=85": {
+   "E_F_meV": 14.1,
+   "klc_best": 0.91,
+   "rms_lnR": 0.0271,
+   "g_drude": 0.863,
+   "edge_above_EF_meV": 0.761,
+   "rise_20K_predicted": 1.6,
+   "rise_20K_with_klc_of_C_1.24": 4.02,
+   "rise_20K_with_klc_of_B_1.63": 10.9
+  },
+  "p=1.2e+13, T_min=90": {
+   "E_F_meV": 14.1,
+   "klc_best": 0.847,
+   "rms_lnR": 0.0381,
+   "g_drude": 0.825,
+   "edge_above_EF_meV": 0.382,
+   "rise_20K_predicted": 1.47,
+   "rise_20K_with_klc_of_C_1.24": 4.79,
+   "rise_20K_with_klc_of_B_1.63": 13.9
+  },
+  "p=1.5e+13, T_min=85": {
+   "E_F_meV": 17.6,
+   "klc_best": 0.948,
+   "rms_lnR": 0.0293,
+   "g_drude": 0.908,
+   "edge_above_EF_meV": 0.786,
+   "rise_20K_predicted": 1.58,
+   "rise_20K_with_klc_of_C_1.24": 3.81,
+   "rise_20K_with_klc_of_B_1.63": 11.1
+  },
+  "p=1.5e+13, T_min=90": {
+   "E_F_meV": 17.6,
+   "klc_best": 0.882,
+   "rms_lnR": 0.0407,
+   "g_drude": 0.864,
+   "edge_above_EF_meV": 0.359,
+   "rise_20K_predicted": 1.44,
+   "rise_20K_with_klc_of_C_1.24": 4.61,
+   "rise_20K_with_klc_of_B_1.63": 14.5
+  },
+  "p=1.8e+13, T_min=85": {
+   "E_F_meV": 21.2,
+   "klc_best": 0.983,
+   "rms_lnR": 0.0303,
+   "g_drude": 0.947,
+   "edge_above_EF_meV": 0.799,
+   "rise_20K_predicted": 1.56,
+   "rise_20K_with_klc_of_C_1.24": 3.5,
+   "rise_20K_with_klc_of_B_1.63": 10.8
+  },
+  "p=1.8e+13, T_min=90": {
+   "E_F_meV": 21.2,
+   "klc_best": 0.92,
+   "rms_lnR": 0.0421,
+   "g_drude": 0.902,
+   "edge_above_EF_meV": 0.417,
+   "rise_20K_predicted": 1.43,
+   "rise_20K_with_klc_of_C_1.24": 4.26,
+   "rise_20K_with_klc_of_B_1.63": 14.2
+  },
+  "measured_rise_20K": 1.85
+ },
+ "models_20_70K": {
+  "p=1.2e+13": {
+   "six metallic gases, F=-0.453, no edge": {
+    "g_D": 1.85,
+    "rms_lnR_20_70K": 0.0986,
+    "rise_20K_over_90K": 1.7
+   },
+   "all eight, F=-0.409, edge 0.936": {
+    "g_D": 1.48,
+    "rms_lnR_20_70K": 0.185,
+    "rise_20K_over_90K": 1.23
+   },
+   "edge alone, g_D free": {
+    "rms_lnR_20_70K": 0.0369,
+    "klc": 0.95,
+    "g_D": 0.874,
+    "edge_over_EF": 1.09
+   }
+  },
+  "p=1.5e+13": {
+   "six metallic gases, F=-0.453, no edge": {
+    "g_D": 1.9,
+    "rms_lnR_20_70K": 0.107,
+    "rise_20K_over_90K": 1.55
+   },
+   "all eight, F=-0.409, edge 0.936": {
+    "g_D": 1.53,
+    "rms_lnR_20_70K": 0.193,
+    "rise_20K_over_90K": 1.1
+   },
+   "edge alone, g_D free": {
+    "rms_lnR_20_70K": 0.0317,
+    "klc": 1.05,
+    "g_D": 0.969,
+    "edge_over_EF": 1.08
+   }
+  },
+  "p=1.8e+13": {
+   "six metallic gases, F=-0.453, no edge": {
+    "g_D": 1.93,
+    "rms_lnR_20_70K": 0.114,
+    "rise_20K_over_90K": 1.47
+   },
+   "all eight, F=-0.409, edge 0.936": {
+    "g_D": 1.58,
+    "rms_lnR_20_70K": 0.191,
+    "rise_20K_over_90K": 1.07
+   },
+   "edge alone, g_D free": {
+    "rms_lnR_20_70K": 0.0266,
+    "klc": 1.1,
+    "g_D": 1.03,
+    "edge_over_EF": 1.07
+   }
+  }
+ },
+ "hopping_bound": {
+  "E_A_from_R_eV": 0.181,
+  "R_167K_measured": 55900000.0,
+  "R_167K_activated_extrapolation": 73900000.0,
+  "parallel_path_bound_50nm_ohm": 55900000.0,
+  "parallel_path_bound_scaled_to_100nm_ohm": 28000000.0,
+  "path_needed_at_24K_ohm": {
+   "P1": 216000.0,
+   "P2": 940000.0,
+   "P3": 256000.0,
+   "P4": 360000.0
+  },
+  "margin": {
+   "P1": 129.0,
+   "P2": 29.7,
+   "P3": 109.0,
+   "P4": 77.6
+  }
+ },
+ "centres_needed_cm2": {
+  "p=1.2e+13, g_D=0.86": 21900000000000.0,
+  "p=1.2e+13, g_D=0.95": 19800000000000.0,
+  "p=1.2e+13, g_D=1.03": 18300000000000.0,
+  "p=1.5e+13, g_D=0.86": 27400000000000.0,
+  "p=1.5e+13, g_D=0.95": 24800000000000.0,
+  "p=1.5e+13, g_D=1.03": 22900000000000.0,
+  "p=1.8e+13, g_D=0.86": 32900000000000.0,
+  "p=1.8e+13, g_D=0.95": 29800000000000.0,
+  "p=1.8e+13, g_D=1.03": 27500000000000.0,
+  "neutral_Mg_within_3nm_cap_side_at_nominal_4e19": 12000000000000.0
+ },
+ "pardon_with_this_edge": {
+  "klc=0.85": {
+   "rise_40K": 1.31,
+   "rise_20K": 2.36,
+   "thermopower_uV_per_K": {
+    "EF=6.07": {
+     "65.0": 211.0,
+     "77.0": 217.0,
+     "150.0": 253.0,
+     "300.0": 303.0
+    },
+    "EF=6.82": {
+     "65.0": 206.0,
+     "77.0": 211.0,
+     "150.0": 245.0,
+     "300.0": 294.0
+    },
+    "EF=7.57": {
+     "65.0": 201.0,
+     "77.0": 206.0,
+     "150.0": 238.0,
+     "300.0": 285.0
+    }
+   }
+  },
+  "klc=1.00": {
+   "rise_40K": 1.44,
+   "rise_20K": 3.35,
+   "thermopower_uV_per_K": {
+    "EF=6.07": {
+     "65.0": 221.0,
+     "77.0": 225.0,
+     "150.0": 256.0,
+     "300.0": 304.0
+    },
+    "EF=6.82": {
+     "65.0": 216.0,
+     "77.0": 220.0,
+     "150.0": 249.0,
+     "300.0": 295.0
+    },
+    "EF=7.57": {
+     "65.0": 212.0,
+     "77.0": 215.0,
+     "150.0": 242.0,
+     "300.0": 287.0
+    }
+   }
+  },
+  "with B and C values": {
+   "klc=1.24": 5.67,
+   "klc=1.63": 11.8
+  }
+ },
+ "density_model": {
+  "BFV, barrier Mg 0 cm^-3, cap nominal": {
+   "n2DEG": 2670000000000.0,
+   "p2DHG": 298000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 0.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "BFV, barrier Mg 5e+18 cm^-3, cap nominal": {
+   "n2DEG": 923000000.0,
+   "p2DHG": 3910000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 6390000000000.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "BFV, barrier Mg 1e+19 cm^-3, cap nominal": {
+   "n2DEG": 7.75e-31,
+   "p2DHG": 7550000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 10000000000000.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "BFV, barrier Mg 2e+19 cm^-3, cap nominal": {
+   "n2DEG": 1.18e-63,
+   "p2DHG": 8870000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 11300000000000.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "HSE, barrier Mg 0 cm^-3, cap nominal": {
+   "n2DEG": 3960000000000.0,
+   "p2DHG": 1530000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 0.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "HSE, barrier Mg 5e+18 cm^-3, cap nominal": {
+   "n2DEG": 1000000000000.0,
+   "p2DHG": 4960000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 6400000000000.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "HSE, barrier Mg 1e+19 cm^-3, cap nominal": {
+   "n2DEG": 4.92e-12,
+   "p2DHG": 8300000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 10800000000000.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "HSE, barrier Mg 2e+19 cm^-3, cap nominal": {
+   "n2DEG": 3e-51,
+   "p2DHG": 10100000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 12500000000000.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "BFV, barrier Mg 1e+19 cm^-3 field-ionized, cap nominal": {
+   "n2DEG": 8.9e-39,
+   "p2DHG": 11000000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 13400000000000.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "BFV, barrier Mg 2e+19 cm^-3 field-ionized, cap nominal": {
+   "n2DEG": 1.21e-74,
+   "p2DHG": 12800000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 15200000000000.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "BFV, barrier Mg 2e+19 cm^-3 field-ionized, cap lowered to 1.2e19 over its last 10 nm": {
+   "n2DEG": 1.21e-74,
+   "p2DHG": 13900000000000.0,
+   "p_bulk": 639000.0,
+   "NaBar_ion": 15200000000000.0,
+   "NaCap_ion": 44600000000000.0,
+   "converged": true
+  },
+  "HSE, barrier Mg 1e+19 cm^-3 field-ionized, cap nominal": {
+   "n2DEG": 2.77e-18,
+   "p2DHG": 11600000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 14000000000000.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "HSE, barrier Mg 2e+19 cm^-3 field-ionized, cap nominal": {
+   "n2DEG": 3.75e-62,
+   "p2DHG": 13800000000000.0,
+   "p_bulk": 638000.0,
+   "NaBar_ion": 16300000000000.0,
+   "NaCap_ion": 45500000000000.0,
+   "converged": true
+  },
+  "HSE, barrier Mg 2e+19 cm^-3 field-ionized, cap lowered to 1.2e19 over its last 10 nm": {
+   "n2DEG": 3.75e-62,
+   "p2DHG": 14900000000000.0,
+   "p_bulk": 639000.0,
+   "NaBar_ion": 16300000000000.0,
+   "NaCap_ion": 44700000000000.0,
+   "converged": true
+  }
+ }
+}

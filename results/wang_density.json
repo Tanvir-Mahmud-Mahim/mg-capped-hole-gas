@@ -1,0 +1,114 @@
+{
+ "BFV, barrier Mg 0 cm^-3, cap nominal": {
+  "n2DEG": 2670000000000.0,
+  "p2DHG": 298000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 0.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "BFV, barrier Mg 5e+18 cm^-3, cap nominal": {
+  "n2DEG": 923000000.0,
+  "p2DHG": 3910000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 6390000000000.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "BFV, barrier Mg 1e+19 cm^-3, cap nominal": {
+  "n2DEG": 7.75e-31,
+  "p2DHG": 7550000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 10000000000000.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "BFV, barrier Mg 2e+19 cm^-3, cap nominal": {
+  "n2DEG": 1.18e-63,
+  "p2DHG": 8870000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 11300000000000.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "HSE, barrier Mg 0 cm^-3, cap nominal": {
+  "n2DEG": 3960000000000.0,
+  "p2DHG": 1530000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 0.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "HSE, barrier Mg 5e+18 cm^-3, cap nominal": {
+  "n2DEG": 1000000000000.0,
+  "p2DHG": 4960000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 6400000000000.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "HSE, barrier Mg 1e+19 cm^-3, cap nominal": {
+  "n2DEG": 4.92e-12,
+  "p2DHG": 8300000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 10800000000000.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "HSE, barrier Mg 2e+19 cm^-3, cap nominal": {
+  "n2DEG": 3e-51,
+  "p2DHG": 10100000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 12500000000000.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "BFV, barrier Mg 1e+19 cm^-3 field-ionized, cap nominal": {
+  "n2DEG": 8.9e-39,
+  "p2DHG": 11000000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 13400000000000.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "BFV, barrier Mg 2e+19 cm^-3 field-ionized, cap nominal": {
+  "n2DEG": 1.21e-74,
+  "p2DHG": 12800000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 15200000000000.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "BFV, barrier Mg 2e+19 cm^-3 field-ionized, cap lowered to 1.2e19 over its last 10 nm": {
+  "n2DEG": 1.21e-74,
+  "p2DHG": 13900000000000.0,
+  "p_bulk": 639000.0,
+  "NaBar_ion": 15200000000000.0,
+  "NaCap_ion": 44600000000000.0,
+  "converged": true
+ },
+ "HSE, barrier Mg 1e+19 cm^-3 field-ionized, cap nominal": {
+  "n2DEG": 2.77e-18,
+  "p2DHG": 11600000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 14000000000000.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "HSE, barrier Mg 2e+19 cm^-3 field-ionized, cap nominal": {
+  "n2DEG": 3.75e-62,
+  "p2DHG": 13800000000000.0,
+  "p_bulk": 638000.0,
+  "NaBar_ion": 16300000000000.0,
+  "NaCap_ion": 45500000000000.0,
+  "converged": true
+ },
+ "HSE, barrier Mg 2e+19 cm^-3 field-ionized, cap lowered to 1.2e19 over its last 10 nm": {
+  "n2DEG": 3.75e-62,
+  "p2DHG": 14900000000000.0,
+  "p_bulk": 639000.0,
+  "NaBar_ion": 16300000000000.0,
+  "NaCap_ion": 44700000000000.0,
+  "converged": true
+ }
+}
