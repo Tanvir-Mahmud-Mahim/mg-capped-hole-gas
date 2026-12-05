@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.20.0 (2026-12)
+
+- New `run_inplane_check.py`: a magnetic field also aligns the spins of the neutral Mg (g_par = 2.06 to 2.08,
+  g_perp = 1.99 to 2.01 in Mg-doped GaN films; 2.18 and 0.28 in unstrained free-standing crystals; Sunay et
+  al., J. Phys.: Condens. Matter 31, 345702 (2019)), and aligned spins cannot flip. The interference
+  correction with spin-1/2 defects polarized by the field follows Kashuba, Glazman and Fal'ko, Phys. Rev. B
+  93, 045206 (2016), Eqs. (8), (9), (11) (the square root uses the spin-flip parts only, as their zero-field
+  limit requires); at B = 0 it reproduces our model exactly (tested). In-plane field (heavy holes,
+  J_z = +-3/2, are hardly split; orbital rate 0.002 to 0.004 meV at 9 T in a 1.8 nm gas, changing g by under
+  0.002 without flips): with the spin-flip fits g falls at 9 T by 0.02 to 0.06 at 10 K, 0.25 to 0.36 at 4 K
+  and 0.51 to 0.72 at 2 K (below the fitted range); under 0.002 at 10 K if g_perp = 0.28. Perpendicular
+  field at 10 K: orbital rise and Mg alignment nearly cancel (-0.03 to +0.13 at 9 T for a hole g along c of
+  0 to 4); the hole Zeeman splitting can add up to +0.07 to +0.21 through the interaction term (upper bound,
+  two of three triplet channels removed). So the perpendicular-field statement of 1.19.0 (a rise of 0.02 to
+  0.14 at 9 T telling the pictures apart) holds for the orbital part only; the in-plane field is the clean
+  test.
+- `tests/test_basic.py`: the zero-field limit and the sign of the in-plane effect.
+
 ## 1.19.0 (2026-12)
 
 - New `run_wal_check.py`: (1) Yamada et al. (Appl. Phys. Lett. 124, 262102, 2024) estimate alpha =
