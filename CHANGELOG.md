@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.29.0 (2026-12)
+
+- `run_hall_cause.py --charged` (also run by default): screened charged centres as the cause of the Hall rise.
+  Das Sarma and Hwang (Phys. Rev. Lett. 95, 016401 (2005)) proposed them for the Hall rise of dilute GaAs holes.
+  Here they make 0.8 to 5 % of the Drude resistance (5 % only for D with its AlN below), and the Hall factor
+  r_H = <tau^2>/<tau>^2 moves only as the square of that share: computed exactly for a degenerate 2D gas with a
+  charged rate from E to E^-3, the Hall density changes by under 0.3 % between 24 and 48 K (P3) or 20 and
+  70 K (D, E), against 4 to 18 % measured. Charged centres alone would give 10 % or more. Writes
+  `screened_charges` to `results/hall_cause.json`.
+- `tests/test_basic.py`: the new results and a check of the Hall-factor routine.
+
 ## 1.28.0 (2026-12)
 
 - `run_mg_clusters.py`: charged clusters. In N-implanted GaN part of the Mg in clusters acts as acceptors
