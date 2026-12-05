@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.19.0 (2026-12)
+
+- New `run_wal_check.py`: (1) Yamada et al. (Appl. Phys. Lett. 124, 262102, 2024) estimate alpha =
+  sqrt(hbar^3 e B_min)/m* from the conductance minimum at B_min = 40 mT (0.53 meV nm for 1.2 m0); the formula
+  reproduces their numbers (0.50, 1.49). In the interference form of our model (tau/tau_so = (2 alpha k_F
+  tau/hbar)^2, D = v^2 tau/2, B_so = 2 alpha^2 m^2/(e hbar^3)) the minimum lies at 3.4 to 4.8 B_so, so 40 mT
+  means alpha = 0.10 to 0.12 meV nm for the measured heavy-hole mass 1.9 m0 (0.16 to 0.19 for 1.2 m0),
+  inside the six-band range 0.05 to 0.26. Their printed Hall values give g = 0.65 and 0.09. (2) Small-field
+  condition for an antilocalization dip with spin flips: tau/tau_so > 0.55 tau/tau_phi + 2.1 tau/tau_s
+  (checked numerically). (3) Magnetoconductance of D, E, P3 from the interference term of the fitted model:
+  no dip with the fitted spin flips; below 0.005 deep without; B_tr = 19 to 95 T, so the full correction
+  (0.3 to 0.9) needs tens of tesla; at 9 T and 10 K the rise is 0.02 to 0.14 (spin flips), 0.04 to 0.05
+  (standard rate) and below 0.005 (collisions 4 to 8 times faster). This corrects the earlier statement
+  (from `run_microscopic.py`) that the correction is removed over B_phi = 1.7 to 3.4 T; B_phi is the onset,
+  not the scale of full removal.
+
 ## 1.18.0 (2026-12)
 
 - New `run_spin_flip.py`: a neutral Mg carries the spin of its bound hole, and the singlet and triplet phase
