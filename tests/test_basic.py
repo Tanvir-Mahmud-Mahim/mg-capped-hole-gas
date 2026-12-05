@@ -191,3 +191,12 @@ def test_t_reading_mass_and_hall_cause():
     for k in ("F_24K_held_at_-0.62", "F_24K_held_at_-0.73", "F_24K_held_at_-0.85"):
         assert f[k]["rms_lnR"] > 0.25
     assert h["P3_two_runs"]["R_Hall_run_over_printed_R"][0] == [24, 1.08]
+    pp = h["parallel_path"]
+    for n in ("P1", "P3"):                       # gases that grow more conductive on cooling
+        assert pp[n]["constant_path_needed"] == "no constant path gives the rise"
+        assert max(pp[n]["ratio_for_constant_path_g_0.05_0.15"]) < 1
+    for n in ("P2", "P4"):
+        assert pp[n]["constant_path_needed"]["share_of_current_at_48K"] > 0.3
+    for n in pp:
+        assert pp[n]["growing_path_g_at_24K_if_absent_at_48K"] < 0.2
+        assert max(pp[n]["electron_path_g_at_24K"].values()) < 0.05
