@@ -28,7 +28,16 @@ run_wang_check.py) hopping in a Mg-doped cap. Here:
    g = (h/e^2) s of a few hundredths to 0.15 (holes hopping, or electrons with a Hall voltage of their own,
    from run_hall_paths.py); spread over the sample, such a path is far below g = 1 and conducts less on
    cooling, not more.
-usage: python3 scripts/run_hall_cause.py [--paths] -> results/hall_cause.json (about 30 min; --paths seconds)"""
+5. Screened charged centres ('--charged'). Das Sarma and Hwang (Phys. Rev. Lett. 95, 016401 (2005)) showed
+   that screened charged impurities make the Hall coefficient of a dilute 2D hole gas change with
+   temperature, through the energy dependence of the collision time, and proposed this for the GaAs rise of
+   Gao et al. Here the charged centres are a small share eps of the scattering (results/hot_gas.json,
+   results/budget.json; eps is taken against the Drude resistance, g_D = g_meas + 1.3, the largest the
+   model allows). With 1/tau = a [1 + eps psi(E)], <psi> = 1, the Hall factor is
+   r_H = <tau^2>/<tau>^2 = 1 + eps^2 var(psi) + ..., second order in eps. It is computed exactly for a 2D
+   degenerate gas (weight E (-df/dE), constant density of states) with psi ~ (E/E_F)^(-n), n = -1 to 3,
+   at 24 and 48 K (P3) or 20 and 70 K (D, E), and compared with the measured rise of the Hall density.
+usage: python3 scripts/run_hall_cause.py [--paths] [--charged] -> results/hall_cause.json (about 30 min; --paths seconds)"""
 import json
 import os
 import sys
@@ -171,7 +180,50 @@ def part_parallel_path():
     return out
 
 
+def hall_factor(eps, n, t):
+    """r_H for 1/tau = 1 + eps psi(E), psi = x^-n normalized, x = E/E_F, t = T/T_F; 2D, constant DOS."""
+    x = np.linspace(1e-4, 1 + 40 * t, 40001)
+    mu = t * np.log(np.expm1(1 / t))                # 2D chemical potential, constant density of states
+    z = np.clip((x - mu) / t, -700, 700)
+    w = x * np.exp(z) / (t * (1 + np.exp(z)) ** 2)
+    w /= np.trapezoid(w, x)
+    psi = x ** (-float(n))
+    psi /= np.trapezoid(w * psi, x)
+    tau = 1.0 / (1.0 + eps * psi)
+    return np.trapezoid(w * tau ** 2, x) / np.trapezoid(w * tau, x) ** 2
+
+
+def part_charged_hall():
+    hot = json.load(open(os.path.join(R, "hot_gas.json")))
+    bud = json.load(open(os.path.join(R, "budget.json")))
+    ef = {k: v["subbands"]["EF_heavy_at_measured_p_meV"] for k, v in EXTRA.items() if isinstance(v, dict) and "subbands" in v}
+    out = {}
+    for key, (tl, th) in (("Patelli 860C", (24, 48)), ("Zheng D", (20, 70)), ("Zheng D AlN below", (20, 70)),
+                          ("Zheng E / Ng", (20, 70))):
+        h = hot[key]
+        gT = [v for k, v in h.items() if k.startswith("T=") and isinstance(v, dict)][0]["g_cap_charged"]
+        g_ch = 1.0 / (1.0 / h["g_barrier_T0"] + 1.0 / min(gT, h["g_cap_charged_T0"]))
+        gd = bud[key]["g_meas"] + 1.3
+        eps = gd / g_ch
+        tf = ef[key] / 0.08617
+        worst = 0.0
+        for n in np.linspace(-1, 3, 17):
+            rl, rh = hall_factor(eps, n, tl / tf), hall_factor(eps, n, th / tf)
+            worst = max(worst, abs(rh / rl - 1))
+        out[key] = {"charged_share_of_drude_resistance": r3(eps), "T_F_K": r3(tf),
+                    "max_change_of_Hall_density_between_%d_and_%d_K" % (tl, th): float("%.2g" % worst)}
+    out["measured_rise_P1_P4_24K_over_48K"] = [r3(v["pH_24K_over_48K"]) for v in part_parallel_path().values()]
+    return out
+
+
 def main():
+    if "--charged" in sys.argv:
+        f = os.path.join(R, "hall_cause.json")
+        out = json.load(open(f))
+        out["screened_charges"] = part_charged_hall()
+        print(json.dumps(out["screened_charges"], indent=1))
+        json.dump(out, open(f, "w"), indent=1)
+        return
     if "--paths" in sys.argv:
         f = os.path.join(R, "hall_cause.json")
         out = json.load(open(f))
@@ -184,6 +236,7 @@ def main():
     out["P3_two_runs"] = part_p3_runs()
     out["F_changing_with_T"] = part_flowing_F()
     out["parallel_path"] = part_parallel_path()
+    out["screened_charges"] = part_charged_hall()
     json.dump(out, open(os.path.join(R, "hall_cause.json"), "w"), indent=1)
 
 
