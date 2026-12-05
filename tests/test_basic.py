@@ -116,3 +116,25 @@ def test_full_interaction_results():
     bc = json.load(open(os.path.join(R, "bc_robust.json")))
     for n in ("B", "C"):
         assert bc[n]["edge_alone"]["rms_lnR"] < 0.07
+
+
+def test_hall_temperature_and_bracket_results():
+    import json
+    import os
+    R = os.path.join(os.path.dirname(__file__), "..", "results")
+    h = json.load(open(os.path.join(R, "hall_temperature.json")))
+    for n in ("P1", "P2", "P3", "P4"):
+        d = h["data"][n]
+        assert d["scatter_48_80K_rms"] < 0.03
+        assert max(d["Hall_angle_at_0.8T"]) < 0.01
+        assert h["interaction_correction"][n]["F_needed_at_24K"] < -0.6
+    lh = h["light_hole_share"]
+    assert lh["order_of_rise_at_24K"]["measured"] != lh["order_of_rise_at_24K"]["light holes, r=3.6"]
+    assert abs(h["P3_with_resistance_of_its_Hall_run"]["F"] - h["P3_with_resistance_of_its_Hall_run"]["printed_R_fit_F"]) < 0.01
+    b = json.load(open(os.path.join(R, "bracket_checks.json")))
+    t = b["t_forced_to_printed_small_x_limit"]
+    for F, v in t["limit_check"].items():
+        assert abs(v["fitted_linear_and_xlnx"][0] - v["printed"][0]) < 0.05 * abs(v["printed"][0]) + 0.02
+    assert -0.56 < t["standard collisions"]["F"] < -0.48
+    for r in ("r=2.0", "r=4.5"):
+        assert -0.49 < b["thermal_light_holes_in_conductance"][r]["F"] < -0.44
