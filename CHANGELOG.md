@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.22.1 (2026-12)
+
+- `data/samples.json`: corrected the note on the 860 C table; 1/(e mu p) differs from the printed sheet resistance
+  by 0.4 to 7.7 % (not 1.4 to 7.7 %; 0.4 % at 48 K, 7.7 % at 24 K). No number computed from the data changes.
+
 ## 1.22.0 (2026-12)
 
 - `data/samples.json`: the Hall tables of Patelli et al. (supplementary, 4 to 128 K) for all four pieces, verbatim
