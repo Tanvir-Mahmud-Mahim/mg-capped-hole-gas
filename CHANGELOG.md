@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.25.0 (2026-12)
+
+- `run_bracket_checks.py --mass`: also the heavy-hole mass from photoemission, 1.61 +- 0.20 m0 (Della Valle et al.,
+  Commun. Mater. 7, 225 (2026)): F = -0.447 (rms 0.052); with 2.6 m0, -0.469. F spans -0.45 to -0.47 across the
+  measured masses.
+- `make_figures.py`: Supplemental figures S1 to S7 drawn at the size they are printed (7 pt tick labels, 6.8 to
+  8 pt other text); labels moved off data points; plainer legends (S1), direct line labels instead of legends (S5,
+  S7); S7 drops the off-grid Nakajima point (shown in S1).
+- `tests/test_basic.py`: the 1.61 m0 result.
+
 ## 1.24.0 (2026-12)
 
 - `run_bracket_checks.py`: the printed integral for the crossover function t (Zala, Narozhny and Aleiner 2001,

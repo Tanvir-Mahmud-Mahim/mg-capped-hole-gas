@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.24.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.25.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -127,7 +127,7 @@ python3 scripts/run_full_interaction.py   # interaction correction in its full f
 python3 scripts/run_bc_robust.py          # B and C with the localization edge alone, no interaction theory (a few minutes)
 python3 scripts/run_hall_paths.py         # parallel path that the rise of the Hall density on cooling requires (seconds)
 python3 scripts/run_hall_temperature.py   # Hall density at every printed temperature; interaction, light holes, energy-dependent tau (about 10 min)
-python3 scripts/run_bracket_checks.py     # crossover function t: the other reading of one printed coefficient; thermal light holes; 2.6 m0 heavy mass (about 1 hour)
+python3 scripts/run_bracket_checks.py     # crossover function t: the other reading of one printed coefficient; thermal light holes; 2.6 and 1.61 m0 heavy masses (about 1 hour)
 python3 scripts/run_hall_cause.py         # Hall rise: density patches, an F that changes with temperature, the two runs of P3 (about 30 min)
 python3 scripts/run_wang_check.py         # the newest gas (Wang et al. 2026), not used to build the model; hopping bound (a few minutes; --density adds the solver runs)
 python3 scripts/run_full_followups.py     # tests of the model repeated with the full form; balance; scaling; gated plan (about 15 min)
@@ -181,7 +181,7 @@ profiles used by the transport scripts.
 | Antilocalization dip and magnetoconductance of D, E, P3 | dip needs tau/tau_so > 0.55 tau/tau_phi + 2.1 tau/tau_s: none with the fitted spin flips, below 0.005 without; B_tr = 19 to 95 T; at 9 T, 10 K the rise is 0.02 to 0.14 (spin flips), 0.04 to 0.05 (standard rate), below 0.005 (4 to 8 times faster collisions) | `run_wal_check.py` |
 | In-plane field: Mg spins aligned (g_perp = 1.99 to 2.01 in films, 0.28 in unstrained crystals; Sunay et al. 2019), rates of Kashuba, Glazman and Fal'ko (2016) | with spin flips g falls at 9 T by 0.02 to 0.06 (10 K), 0.25 to 0.36 (4 K), 0.51 to 0.72 (2 K, extrapolated); without flips under 0.002 (orbital rate 0.002 to 0.004 meV); zero-field form reproduced exactly | `run_inplane_check.py` |
 | Perpendicular field at 10 K with Mg alignment (g_par 2.07) | orbital rise and Mg alignment nearly cancel: -0.03 to +0.13 at 9 T for hole g 0 to 4; hole Zeeman on the interaction term up to +0.07 to +0.21 | `run_inplane_check.py` |
-| Interaction correction in its full form (Zala, Narozhny and Aleiner 2001, ballistic + logarithm + crossover functions; k T tau/hbar = 0.06 to 0.9 here) | six gases, 10 to 70 K: F = -0.453 +- 0.006 (rms 0.053), -0.397 with t = f, -0.482 with the other reading of one printed coefficient of t (h5 term (1/2 - F/2)(1+F)^2 for (1/2 - 2F)(1+F)^2, which gives the printed small-x limit; rms 0.051; spin flips -0.46 to -0.47); -0.469 with the 2.6 m0 cyclotron mass; leave-one-out -0.448 to -0.459; T <= 0.30 T_F only -0.30 to -0.41; high-T form -0.36 to -0.38; spin flips -0.39 to -0.44 | `run_full_interaction.py` |
+| Interaction correction in its full form (Zala, Narozhny and Aleiner 2001, ballistic + logarithm + crossover functions; k T tau/hbar = 0.06 to 0.9 here) | six gases, 10 to 70 K: F = -0.453 +- 0.006 (rms 0.053), -0.397 with t = f, -0.482 with the other reading of one printed coefficient of t (h5 term (1/2 - F/2)(1+F)^2 for (1/2 - 2F)(1+F)^2, which gives the printed small-x limit; rms 0.051; spin flips -0.46 to -0.47); -0.469 with the 2.6 m0 cyclotron mass and -0.447 with the 1.61 m0 photoemission mass; leave-one-out -0.448 to -0.459; T <= 0.30 T_F only -0.30 to -0.41; high-T form -0.36 to -0.38; spin flips -0.39 to -0.44 | `run_full_interaction.py` |
 | Tests with the full form | F from P1-P4 alone (-0.46) gives D, E rms 0.073 (own 0.066); predictions below 20 K within 1 to 18 % for five of six variants; g at balance (40 K) 1.45 to 2.3; scaling of model curves g_c 1.46, z nu 1.48 (data 1.50, 1.52); gated plan F +- 0.003 | `run_full_followups.py` |
 | B and C without interaction theory (they reach T_F = 51, 74 K) | localization edge alone rms 0.059, 0.049 (20 to 70 K) | `run_bc_robust.py` |
 | Newest gas, Wang et al. 2026 (p-GaN-gate stack, not used to build the model) | g = 0.65 at its minimum, rises 1.85 times to 20 K; Hall density 1.5e13 (1.2 to 1.8e13) needs barrier Mg (model 0.3 to 1.5e12 without, 1.1 to 1.5e13 with 1 to 2e19 field-ionized); edge picture (30-90 K) (k l)_c = 0.85 to 0.98, rms 0.03 to 0.04, while the B and C values give a rise of 3.5 to 14.5; edge alone 20-70 K rms 0.027 to 0.037; metallic-gas model rms 0.10 to 0.19; Pardon prediction with this edge 2.4 to 3.4 times by 20 K | `run_wang_check.py` |
