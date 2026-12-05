@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.27.0 (2026-12)
+
+- New `run_mg_clusters.py`: Mg-rich clusters seen by atom probe in Mg-doped AlGaN/GaN (Lanjani et al., J. Appl.
+  Phys. 139, 095305 (2026): about 1e17 cm^-3, 1 to 9 nm, mean 2.8 nm, 58 % of the Mg). Even scattering as strongly
+  as a target of their size can, they fall 8 to 40 times short of the missing scattering in D and E (14 to 130
+  times as hard discs). With only 42 % (70 %) of the barrier and interface Mg as single acceptors the model gives
+  28 to 47 % (59 to 69 %) of the measured densities, so nearly all of that Mg must act as single acceptors unless
+  clusters also give up holes. Writes `results/mg_clusters.json`.
+- `tests/test_basic.py`: the new results.
+
 ## 1.26.0 (2026-12)
 
 - `run_hall_cause.py --paths` (also run by default): any parallel path as the cause of the Hall rise of P1-P4. A
