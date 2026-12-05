@@ -14,8 +14,9 @@
    printed expansion is right; 't_alt' here). Both readings are fitted; t = f stays as the outer bracket.
 1c. The heavy-hole mass. Cyclotron resonance in a GaN/AlN hole gas gives 2.6 +- 0.2 m_0 for the heavy holes
    (J. Wang et al., Appl. Phys. Lett. 126, 213102 (2025)) against 1.92 +- 0.16 m_0 from quantum oscillations
-   (Chang et al. 2026) and our six-band 1.85 to 1.9 m_0. The six gases are refitted with every Fermi energy
-   scaled by 1.9/2.6 ('--mass').
+   (Chang et al. 2026), 1.61 +- 0.20 m_0 from photoemission (Della Valle et al., Commun. Mater. 7, 225 (2026))
+   and our six-band 1.85 to 1.9 m_0. The six gases are refitted with every Fermi energy scaled by 1.9/m for
+   m = 2.6 and 1.61 ('--mass').
 2. Thermal light holes in the conductance. Two parabolic bands with the six-band masses and an edge
    offset set by the six-band light-hole share; the light share at each temperature and density, with
    light holes r times more mobile than heavy ones (r = 2 and 4.5), multiplies the conductance by
@@ -99,12 +100,12 @@ def part_t_alt():
     return out
 
 
-def part_mass():
+def part_mass(m=2.6):
     ext = st.curves((10.0, 70.0), 56.0)
     old = dict(rm.EF)
     try:
         for n in rm.MET:
-            rm.EF[n] *= 1.9 / 2.6
+            rm.EF[n] *= 1.9 / m
         o = fi.fit(ext, rm.MET, mode="full")[0]
     finally:
         rm.EF.update(old)
@@ -184,7 +185,9 @@ def main():
         out["t_forced_to_printed_small_x_limit"] = part_t()
         out["thermal_light_holes_in_conductance"] = part_light()
     if "--mass" in sys.argv:
-        out["heavy_mass_2.6"] = part_mass()
+        for m in (2.6, 1.61):
+            out["heavy_mass_%s" % m] = part_mass(m)
+            print(m, out["heavy_mass_%s" % m], flush=True)
     else:
         out["t_alt_h5_single_coefficient"] = part_t_alt()
     json.dump(out, open(f, "w"), indent=1)

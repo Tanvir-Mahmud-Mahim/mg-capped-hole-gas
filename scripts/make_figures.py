@@ -415,9 +415,16 @@ def fig3():
 
 
 # ---------------------------------------------------------------- SM figures
+# SM figures are drawn at the size they are printed (widths in inches below), so that
+# tick labels are 7 pt and other text 6.5 to 8 pt on paper.
+SM_FONT = {"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
+           "legend.fontsize": 6.8}
+TXT = 6.8                                           # in-plot text, pt
+
+
 def figS1():
     """Density: model against measured for samples B to E, four model versions (3 and 4 shown as one range)."""
-    fig, ax = plt.subplots(figsize=(3.4, 3.0))
+    fig, ax = plt.subplots(figsize=(3.25, 2.75))
     den = load("density_all.json")
     sims = load("density_sims.json")
     pf = load("density_pf_sc.json")
@@ -434,19 +441,23 @@ def figS1():
               for k in ([n] + (["Zheng D AlN below"] if n == "Zheng D" else []))]
         v2 += [pf["%s_%s" % (k, c)]["p_sc"] for c in ("BFV", "HSE")
                for k in ([n] + (["Zheng D AlN below"] if n == "Zheng D" else []))]
-        for v, c, mk, dx in ((v0, "0.6", "s", 0.94), (v1, F.C["orange"], "D", 1.0), (v2, F.C["ecr"], "o", 1.06)):
+        for v, c, mk, dx in ((v0, "0.6", "s", 0.93), (v1, F.C["orange"], "D", 1.0), (v2, F.C["ecr"], "o", 1.07)):
             y = np.sqrt(min(v) * max(v))
-            ax.errorbar(meas * dx, y, yerr=[[y - min(v)], [max(v) - y]], fmt=mk, color=c, ms=3.5, capsize=1.5,
+            ax.errorbar(meas * dx, y, yerr=[[y - min(v)], [max(v) - y]], fmt=mk, color=c, ms=3.6, capsize=1.5,
                         elinewidth=0.7)
-        ax.text(meas * 1.15, meas * 0.62, lab, fontsize=6.5, va="center")
+        ax.text(meas * 1.17, meas * 0.62, lab, fontsize=TXT + 0.4, va="center")
     for n, lab in (("Nakajima 2010", "Nakajima"), ("Chaudhuri A", "GaN/AlN")):
         meas = S[n].get("p2DHG", 1.01e13)
         if n == "Nakajima 2010":
             meas = 1.1e13 - 9e11
         v = [den[n]["%s_noMg" % c]["p2DHG"] for c in ("BFV", "HSE")]
         y = np.sqrt(min(v) * max(v))
-        ax.errorbar(meas, y, yerr=[[y - min(v)], [max(v) - y]], fmt="^", color="k", ms=3.5, capsize=1.5, elinewidth=0.7)
-        ax.text(meas * 0.88, y * 1.25, lab, fontsize=6.0, ha="right", va="center")
+        ax.errorbar(meas, y, yerr=[[y - min(v)], [max(v) - y]], fmt="^", color="k", ms=3.6, capsize=1.5, elinewidth=0.7)
+        if lab == "Nakajima":
+            ax.annotate(lab, xy=(meas, y * 1.04), xytext=(2.7e13, 3.4e12), fontsize=TXT, ha="center", va="top",
+                        arrowprops=dict(arrowstyle="-", color="0.4", lw=0.5, shrinkA=1, shrinkB=3))
+        else:
+            ax.text(meas * 0.88, y * 1.25, lab, fontsize=TXT, ha="right", va="center")
     t = np.array([1e12, 1e14])
     ax.plot(t, t, "k", lw=0.6)
     ax.fill_between(t, t / 1.1, t * 1.1, color="0.88", lw=0)
@@ -460,22 +471,22 @@ def figS1():
         axis.set_minor_formatter(NullFormatter())
     ax.set_xlabel(r"Measured $p$ (cm$^{-2}$)")
     ax.set_ylabel(r"Model $p$ (cm$^{-2}$)")
-    h = [Line2D([], [], marker="s", ls="", color="0.6", ms=3.5, label="uniform cap Mg, zero-field Mg level"),
-         Line2D([], [], marker="D", ls="", color=F.C["orange"], ms=3.5, label="cap Mg from SIMS, zero-field level"),
-         Line2D([], [], marker="o", ls="", color=F.C["ecr"], ms=3.5, label="cap Mg from SIMS, field-lowered level"),
-         Line2D([], [], marker="^", ls="", color="k", ms=3.5, label="undoped references")]
-    ax.legend(handles=h, loc="upper left", frameon=False, fontsize=5.8, borderaxespad=0.3)
+    h = [Line2D([], [], marker="s", ls="", color="0.6", ms=3.6, label="(1) even cap Mg"),
+         Line2D([], [], marker="D", ls="", color=F.C["orange"], ms=3.6, label="(2) measured cap Mg"),
+         Line2D([], [], marker="o", ls="", color=F.C["ecr"], ms=3.6, label="(3)-(4) Mg level lowered by the field"),
+         Line2D([], [], marker="^", ls="", color="k", ms=3.6, label="no Mg (references)")]
+    ax.legend(handles=h, loc="upper left", frameon=False, borderaxespad=0.3, handletextpad=0.3)
     F.save(fig, "figS1")
 
 
 def figS2():
     """Light-hole share from the six-band calculation."""
-    fig, ax = plt.subplots(figsize=(3.4, 2.3))
+    fig, ax = plt.subplots(figsize=(3.25, 2.05))
     for n, lab, tr in (("Zheng B", "B", "I"), ("Zheng C", "C", "I"), ("Zheng D", "D", "U"), ("Zheng E / Ng", "E", "F"),
-                       ("Patelli 860C", "P", "M"), ("Shao A", "S", "M")):
+                       ("Patelli 860C", "P3", "M"), ("Shao A", "S", "M")):
         d = SH[n]
-        mark(ax, d["p"] / 1e13, 100 * d["light_share"], tr)
-        ax.text(d["p"] / 1e13 + 0.03, 100 * d["light_share"] + 0.7, lab, fontsize=6.5)
+        mark(ax, d["p"] / 1e13, 100 * d["light_share"], tr, ms=4.5)
+        ax.text(d["p"] / 1e13 + 0.03, 100 * d["light_share"] + 0.8, lab, fontsize=TXT + 0.4)
     ax.set_xlabel(r"Hole density $p$ ($10^{13}$ cm$^{-2}$)")
     ax.set_ylabel("Light-hole share (%)")
     ax.set_xlim(0, 1.5)
@@ -484,42 +495,37 @@ def figS2():
 
 
 def figS7():
-    """Spacer design map: hole density with no Mg in the barrier."""
-    fig, ax = plt.subplots(figsize=(3.4, 2.5))
+    """Thick spacer, no Mg in the barrier: calculated hole density."""
+    fig, ax = plt.subplots(figsize=(2.27, 1.85))
     sd = load("spacer_design.json")
     cols = {0.20: "#56B4E9", 0.25: "#0072B2", 0.30: "#009E73", 0.35: "#E69F00"}
     for x in (0.20, 0.25, 0.30, 0.35):
         rows = [r for r in sd["grid"] if abs(r["x"] - x) < 1e-6]
-        ax.plot([r["t_bar"] for r in rows], [r["p2DHG"] for r in rows], "-o", color=cols[x], ms=3, label=r"$x=%.2f$" % x)
+        tt, pp = [r["t_bar"] for r in rows], [r["p2DHG"] for r in rows]
+        ax.plot(tt, pp, "-o", color=cols[x], ms=2.4, lw=0.9)
+        ax.text(tt[0] - 0.8, pp[0], "%.2f" % x, fontsize=TXT - 0.6, color=cols[x], ha="right", va="center")
+    ax.text(12.6, 1.6e13, "Al fraction", fontsize=TXT - 0.6, ha="left", va="center")
     ref = sd["refs"]
-    ax.plot(20.0, ref["Chowdhury IEDM 2020"]["p2DHG"], "*", color="k", ms=7)
-    ax.text(21.0, ref["Chowdhury IEDM 2020"]["p2DHG"] * 0.8, "IEDM 2020 stack", fontsize=6.0, va="top")
-    ax.plot(47.0, ref["Nakajima 2010"]["p2DHG"], "*", color="k", ms=7, clip_on=False)
-    ax.plot(47.0, 1.1e13 - 9e11, "o", color="k", mfc="white", ms=4, clip_on=False)
-    ax.annotate("Nakajima stack", xy=(47.0, ref["Nakajima 2010"]["p2DHG"]), xytext=(40.5, 3.0e12), fontsize=6.0,
-                ha="center", va="center", arrowprops=dict(arrowstyle="-", color="0.4", lw=0.5, shrinkA=2, shrinkB=4))
+    ax.plot(20.0, ref["Chowdhury IEDM 2020"]["p2DHG"], "*", color="k", ms=6, zorder=3)
+    ax.text(21.5, ref["Chowdhury IEDM 2020"]["p2DHG"] * 0.78, "Chowdhury\net al.", fontsize=TXT - 0.6, va="top")
     ax.set_yscale("log")
-    ax.set_xlim(12, 48)
-    ax.set_ylim(2e11, 3e13)
-    ax.set_xlabel(r"Al$_x$Ga$_{1-x}$N barrier thickness (nm)")
-    ax.set_ylabel(r"$p$, no Mg in the barrier (cm$^{-2}$)")
-    hs, ls_ = ax.get_legend_handles_labels()
-    hs += [Line2D([], [], marker="*", ls="", color="k", ms=6), Line2D([], [], marker="o", ls="", color="k", mfc="white", ms=4)]
-    ls_ += ["model, reference stacks", "measured, Nakajima"]
-    ax.legend(hs, ls_, loc="lower right", frameon=False, fontsize=5.8, ncol=2, columnspacing=0.8)
+    ax.set_xlim(8, 48)
+    ax.set_ylim(3e11, 2.5e13)
+    ax.set_xlabel("Barrier thickness (nm)")
+    ax.set_ylabel(r"$p$ (cm$^{-2}$)")
     F.save(fig, "figS7")
 
 
 def figS5():
     """Anneal series of Patelli et al.: Hall mobility against hole density, with the slopes
-    expected for neutral centres (0) and interface roughness (-2.2)."""
+    expected for neutral Mg, alloy disorder and interface roughness."""
     an = load("anneal_scaling.json")
-    fig, ax = plt.subplots(figsize=(3.4, 2.5))
+    fig, ax = plt.subplots(figsize=(2.27, 1.85))
     labs = ["P1", "P2", "P3", "P4"]
     for T, c, mk in (("24K", F.C["ecr"], "o"), ("80K", F.C["bulk"], "s")):
         p = np.array(an[T]["p_cm2"]) / 1e12
         mu = np.array(an[T]["mu"])
-        ax.plot(p, mu, mk, color=c, ms=4, label=T.replace("K", " K"))
+        ax.plot(p, mu, mk, color=c, ms=3.2)
         pp = np.linspace(6.0, 9.6, 50)
         k = an[T]["k"]
         a0 = np.exp(np.mean(np.log(mu)) - k * np.mean(np.log(p)))
@@ -527,48 +533,48 @@ def figS5():
         if T == "24K":
             for x_, y_, l_ in zip(p, mu, labs):
                 below = l_ in ("P2", "P4")
-                ax.text(x_, y_ + (-3.2 if below else 2.0), l_, fontsize=6.0, ha="center",
+                ax.text(x_, y_ + (-4.0 if below else 3.0), l_, fontsize=TXT - 0.6, ha="center",
                         va="top" if below else "bottom")
+    ax.text(9.55, 64.0, "24 K", color=F.C["ecr"], fontsize=TXT - 0.6, ha="right", va="bottom")
+    ax.text(9.55, 47.5, "80 K", color=F.C["bulk"], fontsize=TXT - 0.6, ha="right", va="top")
     sc = load("scaling_p.json")["k"]
     pp = np.linspace(6.0, 9.6, 50)
-    ax.plot(pp, 33.0 * (pp / 6.6) ** an["k_roughness"], ls=(0, (3, 1.5)), color="0.4", lw=0.8,
-            label="roughness, $p^{%.1f}$" % an["k_roughness"])   # reference slopes only; positions arbitrary
-    ax.plot(pp, 46.0 * (pp / 6.0) ** sc["alloy"], ls=(0, (5, 1.5, 1, 1.5)), color="#E69F00", lw=0.8,
-            label="alloy disorder, $p^{%.1f}$" % sc["alloy"])
     kn = 0.5 * (sc["neutral hydrogenic 0.29 nm"] + sc["neutral from E_A 0.41 nm"])
-    ax.plot(pp, 76.0 * (pp / 6.0) ** kn, ls=(0, (1, 1.2)), color="#009E73", lw=0.9,
-            label="neutral Mg, $p^{+%.1f}$" % kn)
-    ax.set_xlabel(r"Hole density $p$ ($10^{12}$ cm$^{-2}$)")
+    for amp, kk, ls, col, lab, yl in ((76.0, kn, (0, (1, 1.2)), "#009E73", "neutral Mg", 82),
+                                     (46.0, sc["alloy"], (0, (5, 1.5, 1, 1.5)), "#E69F00", "alloy", 24),
+                                     (40.0, an["k_roughness"], (0, (3, 1.5)), "0.4", "roughness", 11)):
+        ax.plot(pp, amp * (pp / 6.0) ** kk, ls=ls, color=col, lw=0.9)   # reference slopes only; heights arbitrary
+        ax.text(6.08, yl, lab, fontsize=TXT - 0.6, color=col if col != "0.4" else "0.3", ha="left", va="bottom")
+    ax.set_xlabel(r"$p$ ($10^{12}$ cm$^{-2}$)")
     ax.set_ylabel(r"Hall mobility (cm$^2$/Vs)")
     ax.set_xlim(6.0, 9.6)
-    ax.set_ylim(10, 112)
-    ax.legend(loc="upper left", frameon=False, fontsize=5.8, ncol=2, columnspacing=0.8, handlelength=1.8)
+    ax.set_ylim(8, 100)
     F.save(fig, "figS5")
 
 
 def figS6():
     """Single-field Hall density against the light/heavy mobility ratio, sample E."""
-    fig, ax = plt.subplots(figsize=(3.4, 2.4))
+    fig, ax = plt.subplots(figsize=(2.27, 1.85))
     r = np.logspace(-1, 2.3, 400)
     ov = load("overlap_sixband.json")
     for name, ls in (("Zheng E / Ng", "-"), ("Zheng D", (0, (3, 1.5)))):
         f = ov[name]["n_light"] / (ov[name]["n_light"] + ov[name]["n_heavy"])
         ax.plot(r, (1 - f + f * r) ** 2 / (1 - f + f * r ** 2), ls=ls, color="k", lw=0.9,
-                label="%s, %.0f%% light holes" % (name.split()[1] if name != "Zheng E / Ng" else "E", 100 * f))
+                label="%s" % ("D" if name == "Zheng D" else "E"))
     lo = (12.0 / 13.0) / 1.3                            # p_Hall / (1.3 n_Mg,Br) for E, SIMS error 30 %
     ax.axhspan(lo, 1.02, color="#CFE6C8", lw=0, zorder=0)
-    ax.text(0.12, 0.75, "allowed by\ncharge balance", fontsize=6.0, color="0.25", va="bottom", ha="left")
+    ax.text(0.13, 0.76, "allowed", fontsize=TXT - 0.6, color="0.25", va="bottom", ha="left")
     rs = ov["Zheng E / Ng"]["mu_light_over_heavy_short_range_with_interband"]
     ax.axvline(rs, color="#009E73", lw=0.8, ls=":")
-    ax.text(rs * 1.15, 0.58, "neutral Mg and alloy,\nbands mixed (Born)", fontsize=5.8, color="0.2", va="bottom")
+    ax.text(rs * 1.2, 0.80, "calculated", fontsize=TXT - 0.6, color="0.2", va="center")
     ax.set_xscale("log")
     ax.set_xlim(0.1, 200)
     ax.set_ylim(0.15, 1.05)
     ax.xaxis.set_major_locator(FixedLocator([0.1, 1, 10, 100]))
     ax.xaxis.set_major_formatter(FixedFormatter(["0.1", "1", "10", "100"]))
-    ax.set_xlabel("Light-hole / heavy-hole mobility")
-    ax.set_ylabel("Hall density / true density")
-    ax.legend(loc="lower left", bbox_to_anchor=(0.0, 0.08), frameon=False, fontsize=5.8)
+    ax.set_xlabel("Light / heavy mobility")
+    ax.set_ylabel("Hall / true density")
+    ax.legend(loc="lower left", frameon=False, handlelength=1.6)
     F.save(fig, "figS6")
 
 
@@ -584,7 +590,7 @@ def figS3():
     win = {k: (20, 70) for k in ("B", "C", "D", "E")}
     win.update({k: (0, 56) for k in ("P1", "P2", "P3", "P4")})
     tr = {lab: t for _, lab, t in SAMPLES}
-    fig, ax = plt.subplots(figsize=(3.3, 2.4))
+    fig, ax = plt.subplots(figsize=(2.6, 2.0))
     x = np.geomspace(0.05, 60, 200)
     ax.plot(x, np.exp(x ** (-1 / zv)), "-", color="0.4", lw=0.7, zorder=1)
     ax.plot(x, np.exp(-x ** (-1 / zv)), "-", color="0.4", lw=0.7, zorder=1)
@@ -595,19 +601,18 @@ def figS3():
             continue
         m = (a[:, 0] >= win[lab][0]) & (a[:, 0] <= win[lab][1])
         T0 = abs(A) ** zv
-        mark(ax, a[m, 0] / T0, a[m, 1] / rc, tr[lab], ms=3.2, zorder=2)
+        mark(ax, a[m, 0] / T0, a[m, 1] / rc, tr[lab], ms=2.8, zorder=2)
         if lab in ("B", "C", "D"):
-            ax.annotate(lab, xy=(a[m, 0][0] / T0, a[m, 1][0] / rc), xytext=(-7, 2), textcoords="offset points",
-                        fontsize=6.5, va="bottom", ha="right")
-    ax.text(30, 0.62, "P1, P3, P4, E", fontsize=6.5, ha="right", va="top")
+            off = {"B": (-6, -5), "C": (-6, 3), "D": (-4, 7)}[lab]
+            ax.annotate(lab, xy=(a[m, 0][0] / T0, a[m, 1][0] / rc), xytext=off, textcoords="offset points",
+                        fontsize=TXT, va="top" if lab == "B" else "bottom", ha="right")
+    ax.text(30, 0.6, "P1, P3, P4, E", fontsize=TXT, ha="right", va="top")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(0.05, 60)
     ax.set_ylim(0.3, 300)
     ax.set_xlabel(r"$T/T_0$")
     ax.set_ylabel(r"$R_{\rm sh}/R_c$")
-    ax.text(0.97, 0.95, "z\u03bd = %.2f,  R$_c$ = %.1f k\u03a9" % (zv, rc / 1e3), transform=ax.transAxes,
-            ha="right", va="top", fontsize=6.5)
     F.save(fig, "figS3")
 
 
@@ -626,52 +631,52 @@ def figS4():
     for lab, key in (("P1", "pristine"), ("P2", "780C"), ("P3", "860C"), ("P4", "900C")):
         cur[lab] = np.array([q for q in rt[key] if q[0] <= 56])
     tr = {lab: t for _, lab, t in SAMPLES}
-    fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.4), gridspec_kw={"wspace": 0.42})
+    fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.15), gridspec_kw={"wspace": 0.36})
     order = ["D", "P2", "P4", "E", "P1", "P3"]
     for i, lab in enumerate(order):
         off = 0.45 * i
         arr = cur[lab]
-        mark(a, arr[:, 0], H_E2 / arr[:, 1] + off, tr[lab], ms=2.6, zorder=2)
+        mark(a, arr[:, 0], H_E2 / arr[:, 1] + off, tr[lab], ms=3.0, zorder=2)
         T = np.linspace(4.0 if lab == "P2" else (10.0 if lab in ("D", "E") else 16.0), 70.0, 45)
         gm = H_E2 / rx.model_R(lab, T, b["g_D"][lab], Fv, al, 1.0, **kw)
         a.plot(T, gm + off, "-", color="0.25", lw=0.7, zorder=1)
-        a.text(72, gm[-1] + off, lab + (" +%.2f" % off if off else ""), fontsize=6.0, va="center", ha="left")
-    a.set_xlim(0, 100)
+        a.text(77, gm[-1] + off, lab + (" +%.2f" % off if off else ""), fontsize=TXT, va="center", ha="left")
+    a.set_xlim(0, 112)
     a.set_xlabel(r"$T$ (K)")
     a.set_ylabel(r"$g$ (curves offset)")
-    F.label(a, "(a)", x=-0.25)
+    F.label(a, "(a)", x=-0.22)
     for lab in ("B", "C"):
         arr = cur[lab]
         sel = arr[:, 0] >= 20
-        mark(bb, arr[sel, 0], arr[sel, 1] / 1e3, tr[lab], ms=2.6, zorder=2)
-        mark(bb, arr[~sel, 0], arr[~sel, 1] / 1e3, "X", ms=2.6, zorder=2)
+        mark(bb, arr[sel, 0], arr[sel, 1] / 1e3, tr[lab], ms=3.0, zorder=2)
+        mark(bb, arr[~sel, 0], arr[~sel, 1] / 1e3, "X", ms=3.0, zorder=2)
         T = np.linspace(15.0, 70.0, 45)
         kb = dict(kw, klc=bc["klc"])
         bb.plot(T, rx.model_R(lab, T, bc["g_D"][lab], bc["F"], bc["alpha_meV_nm"], 1.0, **kb) / 1e3, "-", color="0.25", lw=0.7)
-        bb.text(71, rx.model_R(lab, [70.0], bc["g_D"][lab], bc["F"], bc["alpha_meV_nm"], 1.0, **kb)[0] / 1e3, lab,
-                fontsize=6.0, va="center")
+        yend = rx.model_R(lab, [70.0], bc["g_D"][lab], bc["F"], bc["alpha_meV_nm"], 1.0, **kb)[0] / 1e3
+        bb.text(76, yend, lab, fontsize=TXT + 0.4, va="center")
     bb.set_yscale("log")
-    bb.set_xlim(0, 80)
+    bb.set_xlim(0, 85)
     bb.set_xlabel(r"$T$ (K)")
     bb.set_ylabel(r"$R_{\rm sh}$ (k$\Omega$)")
-    F.label(bb, "(b)", x=-0.25)
+    F.label(bb, "(b)", x=-0.22)
     ef, gd = rx.EF["E"], b["g_D"]["E"]
     so = rx.rm.tau_so_ratio("E", gd, al)
     T = np.linspace(8.0, 75.0, 45)
     res = np.array([rx.g_model(t, ef, gd, Fv, so=so, loops=True, shape="3.5")[:4] for t in T])
     c.axhline(gd, color="0.5", lw=0.6, ls="--")
-    c.text(9, gd + 0.04, "Drude, $g_D$", fontsize=6.0, va="bottom")
+    c.text(9, gd + 0.04, "no corrections, $g_D$", fontsize=TXT, va="bottom")
     c.plot(T, gd + res[:, 2], "-", color=COL["I"], lw=0.9, label="interference only")
     c.plot(T, res[:, 0], "-", color="k", lw=1.0, label="both")
     c.plot(T, gd + res[:, 3], "-", color=COL["M"], lw=0.9, label="interaction only")
     arr = cur["E"]
-    mark(c, arr[:, 0], H_E2 / arr[:, 1], "F", ms=2.6, zorder=3)
+    mark(c, arr[:, 0], H_E2 / arr[:, 1], "F", ms=3.0, zorder=3)
     c.set_xlim(0, 80)
     c.set_ylim(0.8, 3.0)
     c.set_xlabel(r"$T$ (K)")
     c.set_ylabel(r"$g$ of E")
-    c.legend(loc="lower left", frameon=False, fontsize=5.8)
-    F.label(c, "(c)", x=-0.25)
+    c.legend(loc="lower left", frameon=False)
+    F.label(c, "(c)", x=-0.22)
     F.save(fig, "figS4")
 
 
@@ -679,6 +684,7 @@ if __name__ == "__main__":
     fig1()
     fig2()
     fig3()
+    plt.rcParams.update(SM_FONT)
     figS1()
     figS2()
     figS3()
