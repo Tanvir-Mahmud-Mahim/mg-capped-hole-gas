@@ -14,6 +14,14 @@ holding 1.3e21 cm^-3 Mg, with 6.8e18 cm^-3 Mg left in the matrix out of 1.6e19 c
    tan(delta_m) = J_m(ka)/Y_m(ka), and (ii) the largest cross section any target of that size can have,
    (4/k) times the number of partial waves it can reach, 2M+1 with M = ceil(ka) + 1. Heavy holes,
    k = sqrt(2 pi p).
+3. Charged clusters. Point 1 says nearly all the Mg near the interface must give up its hole, and in
+   N-implanted GaN part of the Mg in clusters does act as acceptors (Ishikawa et al., Appl. Phys. Lett.
+   128, 252102 (2026)). A cluster holding Z charges scatters about Z^2 times as strongly as one charge
+   (Born rate, an upper estimate for so strong a centre), so grouping the same barrier charge into
+   clusters multiplies the barrier rate by at most (1 - s) + s Z, with s = 0.58 the clustered share and
+   Z = 92 Mg per cluster (9.2e18 / 1e17), all of them charged. This is compared with the factor the
+   barrier rate would need to supply the missing resistance 1/g_meas - 1/g_known
+   (results/charged_sc.json, results/extra_checks.json).
 usage: python3 scripts/run_mg_clusters.py -> results/mg_clusters.json (about 2 min)"""
 import json
 import math
@@ -91,6 +99,18 @@ def main():
                                      "short_by_max": [r3(x / (nc * sm)) for x in need]}
         out["scattering"][lab] = row
         print(lab, row, flush=True)
+    cs = json.load(open(os.path.join(R, "charged_sc.json")))
+    ex = json.load(open(os.path.join(R, "extra_checks.json")))
+    share = 1 - F_MATRIX
+    z = (1.6e19 - 6.8e18) / N_CLUSTER
+    fmax = (1 - share) + share * z
+    out["charged"] = {"Mg_per_cluster": r3(z), "max_factor": r3(fmax), "samples": {}}
+    for key in ("Zheng D", "Zheng D AlN below", "Zheng E / Ng", "Patelli 860C"):
+        p, gb = ex[key]["p_cm2"], cs[key]["g_barrier"]
+        need = [1 + 2 * ex[key]["extra_unitary_centres_cm2_" + lab] / (math.pi * p) * gb for lab in ("lo", "hi")]
+        out["charged"]["samples"][key] = {"g_barrier": r3(gb), "factor_needed": [r3(x) for x in need],
+                                          "short_by": [r3(x / fmax) for x in need]}
+    print(json.dumps(out["charged"]), flush=True)
     json.dump(out, open(os.path.join(R, "mg_clusters.json"), "w"), indent=1)
 
 
