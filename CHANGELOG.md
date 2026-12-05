@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.24.0 (2026-12)
+
+- `run_bracket_checks.py`: the printed integral for the crossover function t (Zala, Narozhny and Aleiner 2001,
+  Eqs. (3.41), (3.43)) and its printed small-x limit differ by (pi/3) ln(1+F)/(1+F) in the linear term; reading
+  one coefficient of h5 as (1/2 - F/2)(1+F)^2 instead of (1/2 - 2F)(1+F)^2 gives the printed limit (`t_alt`).
+  With it F = -0.482 (rms 0.051; -0.46 to -0.47 with spin flips). The printed integral stays the main reading
+  (its t falls steadily with x; the other rises above 1 and turns negative for F > 0). Replaces the ad hoc
+  "t forced" bracket in the text (its numbers stay in the json). `--mass`: the 2.6 m0 cyclotron mass of GaN/AlN
+  (Wang et al., Appl. Phys. Lett. 126, 213102 (2025)) gives F = -0.469 (rms 0.060).
+- New `run_hall_cause.py`: density patches (p_H/<p> = 1 + (k - 1) s^2, checked against an exact layered gas)
+  lower the Hall density of P1-P4 on cooling and raise it in B and C; an F that changes with temperature is
+  rejected by the resistance curves; the two runs of P3. Writes `results/hall_cause.json`.
+- `tests/test_basic.py`: results of both.
+
 ## 1.23.0 (2026-12)
 
 - `data/samples.json`: new entry 'Wang 2026' (H. Wang et al., Appl. Phys. Lett. 129, 063306 (2026)): stack, R(T)
