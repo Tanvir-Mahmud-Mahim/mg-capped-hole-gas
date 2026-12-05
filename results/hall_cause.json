@@ -255,5 +255,33 @@
     "-5000.0": 0.00147
    }
   }
+ },
+ "screened_charges": {
+  "Patelli 860C": {
+   "charged_share_of_drude_resistance": 0.00831,
+   "T_F_K": 124.0,
+   "max_change_of_Hall_density_between_24_and_48_K": 0.00023
+  },
+  "Zheng D": {
+   "charged_share_of_drude_resistance": 0.0104,
+   "T_F_K": 129.0,
+   "max_change_of_Hall_density_between_20_and_70_K": 0.00045
+  },
+  "Zheng D AlN below": {
+   "charged_share_of_drude_resistance": 0.0498,
+   "T_F_K": 129.0,
+   "max_change_of_Hall_density_between_20_and_70_K": 0.0025
+  },
+  "Zheng E / Ng": {
+   "charged_share_of_drude_resistance": 0.00835,
+   "T_F_K": 156.0,
+   "max_change_of_Hall_density_between_20_and_70_K": 0.00035
+  },
+  "measured_rise_P1_P4_24K_over_48K": [
+   1.18,
+   1.04,
+   1.08,
+   1.07
+  ]
  }
 }
