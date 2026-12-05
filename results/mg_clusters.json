@@ -1,0 +1,204 @@
+{
+ "source": "Lanjani et al., J. Appl. Phys. 139, 095305 (2026)",
+ "f_single": 0.425,
+ "density": {
+  "Zheng B": {
+   "f=1": {
+    "p": 2710000000000.0,
+    "over_measured": 0.935
+   },
+   "f=0.7": {
+    "p": 1710000000000.0,
+    "over_measured": 0.589
+   },
+   "f=0.425": {
+    "p": 800000000000.0,
+    "over_measured": 0.276
+   }
+  },
+  "Zheng C": {
+   "f=1": {
+    "p": 4420000000000.0,
+    "over_measured": 0.94
+   },
+   "f=0.7": {
+    "p": 2890000000000.0,
+    "over_measured": 0.615
+   },
+   "f=0.425": {
+    "p": 1500000000000.0,
+    "over_measured": 0.319
+   }
+  },
+  "Zheng D": {
+   "f=1": {
+    "p": 9610000000000.0,
+    "over_measured": 1.0
+   },
+   "f=0.7": {
+    "p": 6500000000000.0,
+    "over_measured": 0.677
+   },
+   "f=0.425": {
+    "p": 3850000000000.0,
+    "over_measured": 0.401
+   }
+  },
+  "Zheng D AlN below": {
+   "f=1": {
+    "p": 9130000000000.0,
+    "over_measured": 0.951
+   },
+   "f=0.7": {
+    "p": 6630000000000.0,
+    "over_measured": 0.69
+   },
+   "f=0.425": {
+    "p": 4530000000000.0,
+    "over_measured": 0.472
+   }
+  },
+  "Zheng E / Ng": {
+   "f=1": {
+    "p": 10300000000000.0,
+    "over_measured": 0.857
+   },
+   "f=0.7": {
+    "p": 7990000000000.0,
+    "over_measured": 0.666
+   },
+   "f=0.425": {
+    "p": 4600000000000.0,
+    "over_measured": 0.383
+   }
+  }
+ },
+ "scattering": {
+  "D": {
+   "k_per_nm": 0.777,
+   "d=2.8 nm": {
+    "clusters_met_cm2": 46000000000.0,
+    "sigma_disc_nm": 11.3,
+    "sigma_max_nm": 36.1,
+    "short_by_disc": [
+     125.0,
+     129.0
+    ],
+    "short_by_max": [
+     39.1,
+     40.4
+    ]
+   },
+   "d=4.0 nm": {
+    "clusters_met_cm2": 58000000000.0,
+    "sigma_disc_nm": 14.5,
+    "sigma_max_nm": 36.1,
+    "short_by_disc": [
+     77.4,
+     79.9
+    ],
+    "short_by_max": [
+     31.0,
+     32.0
+    ]
+   },
+   "d=9.0 nm": {
+    "clusters_met_cm2": 108000000000.0,
+    "sigma_disc_nm": 27.6,
+    "sigma_max_nm": 56.7,
+    "short_by_disc": [
+     21.8,
+     22.5
+    ],
+    "short_by_max": [
+     10.6,
+     10.9
+    ]
+   }
+  },
+  "E": {
+   "k_per_nm": 0.868,
+   "d=2.8 nm": {
+    "clusters_met_cm2": 46000000000.0,
+    "sigma_disc_nm": 10.9,
+    "sigma_max_nm": 32.2,
+    "short_by_disc": [
+     82.8,
+     90.2
+    ],
+    "short_by_max": [
+     28.0,
+     30.4
+    ]
+   },
+   "d=4.0 nm": {
+    "clusters_met_cm2": 58000000000.0,
+    "sigma_disc_nm": 14.0,
+    "sigma_max_nm": 32.2,
+    "short_by_disc": [
+     50.9,
+     55.4
+    ],
+    "short_by_max": [
+     22.2,
+     24.1
+    ]
+   },
+   "d=9.0 nm": {
+    "clusters_met_cm2": 108000000000.0,
+    "sigma_disc_nm": 27.1,
+    "sigma_max_nm": 50.7,
+    "short_by_disc": [
+     14.1,
+     15.4
+    ],
+    "short_by_max": [
+     7.58,
+     8.25
+    ]
+   }
+  },
+  "P3": {
+   "k_per_nm": 0.756,
+   "d=2.8 nm": {
+    "clusters_met_cm2": 46000000000.0,
+    "sigma_disc_nm": 11.4,
+    "sigma_max_nm": 37.0,
+    "short_by_disc": [
+     31.3,
+     40.4
+    ],
+    "short_by_max": [
+     9.63,
+     12.4
+    ]
+   },
+   "d=4.0 nm": {
+    "clusters_met_cm2": 58000000000.0,
+    "sigma_disc_nm": 14.6,
+    "sigma_max_nm": 37.0,
+    "short_by_disc": [
+     19.4,
+     25.1
+    ],
+    "short_by_max": [
+     7.64,
+     9.85
+    ]
+   },
+   "d=9.0 nm": {
+    "clusters_met_cm2": 108000000000.0,
+    "sigma_disc_nm": 27.7,
+    "sigma_max_nm": 58.2,
+    "short_by_disc": [
+     5.49,
+     7.08
+    ],
+    "short_by_max": [
+     2.61,
+     3.37
+    ]
+   }
+  }
+ }
+}
