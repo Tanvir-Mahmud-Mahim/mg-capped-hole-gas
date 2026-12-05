@@ -1,0 +1,685 @@
+{
+ "crossover_checks": {
+  "f": [
+   {
+    "x": 0.001,
+    "f": 0.99566,
+    "printed_asymptote": 0.99566
+   },
+   {
+    "x": 0.01,
+    "f": 0.96871,
+    "printed_asymptote": 0.96867
+   },
+   {
+    "x": 30.0,
+    "f": 0.036574,
+    "printed_asymptote": 0.03891
+   },
+   {
+    "x": 100.0,
+    "f": 0.013661,
+    "printed_asymptote": 0.014373
+   }
+  ],
+  "t_xlnx_coefficient": [
+   {
+    "F": -0.37,
+    "numerical": 0.7985,
+    "printed": 0.8006
+   },
+   {
+    "F": -0.2,
+    "numerical": 0.7394,
+    "printed": 0.7418
+   },
+   {
+    "F": 0.3,
+    "numerical": 0.6553,
+    "printed": 0.6579
+   },
+   {
+    "F": 1.0,
+    "numerical": 0.6082,
+    "printed": 0.6109
+   }
+  ],
+  "t_linear_vs_printed": [
+   {
+    "F": -0.37,
+    "numerical_minus_gamma2": 0.1789,
+    "printed_minus_gamma2": 0.9623,
+    "difference": -0.7834,
+    "pi_over_3_ln(1+F)/(1+F)": -0.768
+   },
+   {
+    "F": -0.2,
+    "numerical_minus_gamma2": -0.5292,
+    "printed_minus_gamma2": -0.2194,
+    "difference": -0.3099,
+    "pi_over_3_ln(1+F)/(1+F)": -0.2921
+   },
+   {
+    "F": 0.3,
+    "numerical_minus_gamma2": -0.8312,
+    "printed_minus_gamma2": -1.023,
+    "difference": 0.1914,
+    "pi_over_3_ln(1+F)/(1+F)": 0.2113
+   },
+   {
+    "F": 1.0,
+    "numerical_minus_gamma2": -0.7213,
+    "printed_minus_gamma2": -1.064,
+    "difference": 0.3424,
+    "pi_over_3_ln(1+F)/(1+F)": 0.3629
+   }
+  ],
+  "grid_vs_quad": [
+   {
+    "x": 0.01,
+    "grid": 0.968713,
+    "quad": 0.968713
+   },
+   {
+    "x": 0.3,
+    "grid": 0.626253,
+    "quad": 0.626253
+   },
+   {
+    "x": 3.0,
+    "grid": 0.198393,
+    "quad": 0.198393
+   }
+  ],
+  "Hall_G_small_F_check": [
+   {
+    "F": -0.05,
+    "G": 0.950342,
+    "1+F+3F^2/22": 0.950341
+   },
+   {
+    "F": 0.05,
+    "G": 1.05034,
+    "1+F+3F^2/22": 1.05034
+   }
+  ]
+ },
+ "check_old_form": {
+  "run_microscopic_ext": {
+   "F": -0.369,
+   "alpha_meV_nm": 0.907,
+   "rms_lnR": 0.0514
+  },
+  "here": {
+   "F": -0.359,
+   "alpha_meV_nm": 1.18,
+   "rms_lnR": 0.0515
+  }
+ },
+ "six_gases_10_70K": {
+  "ballistic (additive), standard collisions": {
+   "F": -0.382,
+   "F_err": 0.0033,
+   "alpha_meV_nm": 0.458,
+   "klc": null,
+   "rms_lnR": 0.0548,
+   "chi2_lnR": 0.15,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.19,
+    "E": 2.88,
+    "P1": 3.01,
+    "P2": 2.7,
+    "P3": 3.36,
+    "P4": 2.87
+   }
+  },
+  "ballistic (additive), spin flips r=0.10 alpha=0.15": {
+   "F": -0.37,
+   "F_err": 0.00379,
+   "alpha_meV_nm": 0.15,
+   "klc": null,
+   "rms_lnR": 0.0562,
+   "chi2_lnR": 0.158,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.05,
+    "E": 2.77,
+    "P1": 2.9,
+    "P2": 2.6,
+    "P3": 3.24,
+    "P4": 2.75
+   }
+  },
+  "ballistic (additive), spin flips r=0.15 alpha=0.40": {
+   "F": -0.361,
+   "F_err": 0.00431,
+   "alpha_meV_nm": 0.4,
+   "klc": null,
+   "rms_lnR": 0.0594,
+   "chi2_lnR": 0.177,
+   "n_points": 50,
+   "g_D": {
+    "D": 1.96,
+    "E": 2.67,
+    "P1": 2.78,
+    "P2": 2.49,
+    "P3": 3.13,
+    "P4": 2.64
+   }
+  },
+  "full, t integral, standard collisions": {
+   "F": -0.453,
+   "F_err": 0.00589,
+   "alpha_meV_nm": 0.535,
+   "klc": null,
+   "rms_lnR": 0.0531,
+   "chi2_lnR": 0.141,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.18,
+    "E": 2.87,
+    "P1": 3.02,
+    "P2": 2.69,
+    "P3": 3.35,
+    "P4": 2.87
+   }
+  },
+  "full, t integral, spin flips r=0.10 alpha=0.15": {
+   "F": -0.442,
+   "F_err": 0.00394,
+   "alpha_meV_nm": 0.15,
+   "klc": null,
+   "rms_lnR": 0.0542,
+   "chi2_lnR": 0.147,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.11,
+    "E": 2.83,
+    "P1": 2.97,
+    "P2": 2.66,
+    "P3": 3.31,
+    "P4": 2.82
+   }
+  },
+  "full, t integral, spin flips r=0.10 alpha=0.15, triplet cut by flips": {
+   "F": -0.492,
+   "F_err": 0.00409,
+   "alpha_meV_nm": 0.15,
+   "klc": null,
+   "rms_lnR": 0.0592,
+   "chi2_lnR": 0.175,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.09,
+    "E": 2.76,
+    "P1": 2.98,
+    "P2": 2.64,
+    "P3": 3.28,
+    "P4": 2.81
+   }
+  },
+  "full, t integral, spin flips r=0.15 alpha=0.40": {
+   "F": -0.432,
+   "F_err": 0.00448,
+   "alpha_meV_nm": 0.4,
+   "klc": null,
+   "rms_lnR": 0.0576,
+   "chi2_lnR": 0.166,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.03,
+    "E": 2.75,
+    "P1": 2.88,
+    "P2": 2.57,
+    "P3": 3.22,
+    "P4": 2.73
+   }
+  },
+  "full, t integral, spin flips r=0.15 alpha=0.40, triplet cut by flips": {
+   "F": -0.507,
+   "F_err": 0.00472,
+   "alpha_meV_nm": 0.4,
+   "klc": null,
+   "rms_lnR": 0.0627,
+   "chi2_lnR": 0.196,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.02,
+    "E": 2.68,
+    "P1": 2.89,
+    "P2": 2.56,
+    "P3": 3.18,
+    "P4": 2.72
+   }
+  },
+  "full, t = f, standard collisions": {
+   "F": -0.397,
+   "F_err": 0.00616,
+   "alpha_meV_nm": 0.867,
+   "klc": null,
+   "rms_lnR": 0.0548,
+   "chi2_lnR": 0.15,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.13,
+    "E": 2.81,
+    "P1": 2.92,
+    "P2": 2.6,
+    "P3": 3.27,
+    "P4": 2.79
+   }
+  },
+  "full, t = f, spin flips r=0.10 alpha=0.15": {
+   "F": -0.401,
+   "F_err": 0.00271,
+   "alpha_meV_nm": 0.15,
+   "klc": null,
+   "rms_lnR": 0.0517,
+   "chi2_lnR": 0.134,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.16,
+    "E": 2.89,
+    "P1": 3.04,
+    "P2": 2.72,
+    "P3": 3.38,
+    "P4": 2.89
+   }
+  },
+  "full, t = f, spin flips r=0.10 alpha=0.15, triplet cut by flips": {
+   "F": -0.437,
+   "F_err": 0.00435,
+   "alpha_meV_nm": 0.15,
+   "klc": null,
+   "rms_lnR": 0.0786,
+   "chi2_lnR": 0.309,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.14,
+    "E": 2.83,
+    "P1": 3.05,
+    "P2": 2.72,
+    "P3": 3.37,
+    "P4": 2.89
+   }
+  },
+  "full, t = f, spin flips r=0.15 alpha=0.40": {
+   "F": -0.393,
+   "F_err": 0.00311,
+   "alpha_meV_nm": 0.4,
+   "klc": null,
+   "rms_lnR": 0.0529,
+   "chi2_lnR": 0.14,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.07,
+    "E": 2.8,
+    "P1": 2.94,
+    "P2": 2.63,
+    "P3": 3.29,
+    "P4": 2.79
+   }
+  },
+  "full, t = f, spin flips r=0.15 alpha=0.40, triplet cut by flips": {
+   "F": -0.447,
+   "F_err": 0.00457,
+   "alpha_meV_nm": 0.4,
+   "klc": null,
+   "rms_lnR": 0.0798,
+   "chi2_lnR": 0.318,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.07,
+    "E": 2.75,
+    "P1": 2.97,
+    "P2": 2.64,
+    "P3": 3.27,
+    "P4": 2.8
+   }
+  },
+  "full, t integral, standard collisions, only T <= 0.30 T_F": {
+   "F": -0.298,
+   "F_err": 0.0299,
+   "alpha_meV_nm": 3.37,
+   "klc": null,
+   "rms_lnR": 0.027,
+   "chi2_lnR": 0.0131,
+   "n_points": 18,
+   "g_D": {
+    "D": 1.57,
+    "E": 2.15,
+    "P2": 1.92
+   }
+  },
+  "full, t integral, spin flips r=0.15 alpha=0.40, only T <= 0.30 T_F": {
+   "F": -0.414,
+   "F_err": 0.00467,
+   "alpha_meV_nm": 0.4,
+   "klc": null,
+   "rms_lnR": 0.0224,
+   "chi2_lnR": 0.009,
+   "n_points": 18,
+   "g_D": {
+    "D": 2.03,
+    "E": 2.73,
+    "P2": 2.56
+   }
+  },
+  "full, t integral, collisions x4 (alpha 1.5/2)": {
+   "F": -0.436,
+   "F_err": 0.00485,
+   "alpha_meV_nm": 1.5,
+   "klc": null,
+   "rms_lnR": 0.053,
+   "chi2_lnR": 0.141,
+   "n_points": 50,
+   "g_D": {
+    "D": 1.73,
+    "E": 2.44,
+    "P1": 2.55,
+    "P2": 2.24,
+    "P3": 2.89,
+    "P4": 2.41
+   }
+  },
+  "full, t integral, collisions x8 (alpha 1.5/2)": {
+   "F": -0.422,
+   "F_err": 0.00497,
+   "alpha_meV_nm": 2.0,
+   "klc": null,
+   "rms_lnR": 0.0501,
+   "chi2_lnR": 0.126,
+   "n_points": 50,
+   "g_D": {
+    "D": 1.58,
+    "E": 2.3,
+    "P1": 2.42,
+    "P2": 2.11,
+    "P3": 2.75,
+    "P4": 2.28
+   }
+  }
+ },
+ "all_eight_one_F_one_edge_20_70K": {
+  "full, t integral, standard collisions": {
+   "F": -0.409,
+   "F_err": 0.0044,
+   "alpha_meV_nm": 2.84,
+   "klc": 0.936,
+   "rms_lnR": 0.142,
+   "chi2_lnR": 1.37,
+   "n_points": 68,
+   "g_D": {
+    "B": 0.949,
+    "C": 0.901,
+    "D": 1.74,
+    "E": 2.35,
+    "P1": 2.38,
+    "P2": 2.08,
+    "P3": 2.71,
+    "P4": 2.29
+   }
+  },
+  "full, t = f, standard collisions": {
+   "F": -0.387,
+   "F_err": 0.011,
+   "alpha_meV_nm": 2.18,
+   "klc": 0.945,
+   "rms_lnR": 0.134,
+   "chi2_lnR": 1.22,
+   "n_points": 68,
+   "g_D": {
+    "B": 1.02,
+    "C": 0.968,
+    "D": 1.89,
+    "E": 2.52,
+    "P1": 2.57,
+    "P2": 2.24,
+    "P3": 2.91,
+    "P4": 2.48
+   }
+  },
+  "full, t integral, spin flips r=0.15 alpha=0.40": {
+   "F": -0.427,
+   "F_err": 0.0064,
+   "alpha_meV_nm": 0.4,
+   "klc": 0.945,
+   "rms_lnR": 0.164,
+   "chi2_lnR": 1.82,
+   "n_points": 68,
+   "g_D": {
+    "B": 1.1,
+    "C": 1.01,
+    "D": 2.06,
+    "E": 2.77,
+    "P1": 2.88,
+    "P2": 2.58,
+    "P3": 3.22,
+    "P4": 2.73
+   }
+  },
+  "full, t integral, spin flips r=0.10 alpha=0.15": {
+   "F": -0.433,
+   "F_err": 0.00376,
+   "alpha_meV_nm": 0.15,
+   "klc": 1.02,
+   "rms_lnR": 0.172,
+   "chi2_lnR": 2.02,
+   "n_points": 68,
+   "g_D": {
+    "B": 1.16,
+    "C": 1.08,
+    "D": 2.12,
+    "E": 2.83,
+    "P1": 2.94,
+    "P2": 2.65,
+    "P3": 3.28,
+    "P4": 2.79
+   }
+  },
+  "ballistic, standard collisions": {
+   "F": -0.318,
+   "F_err": 0.0029,
+   "alpha_meV_nm": 2.85,
+   "klc": 0.943,
+   "rms_lnR": 0.116,
+   "chi2_lnR": 0.912,
+   "n_points": 68,
+   "g_D": {
+    "B": 0.781,
+    "C": 0.743,
+    "D": 1.57,
+    "E": 2.16,
+    "P1": 2.15,
+    "P2": 1.89,
+    "P3": 2.48,
+    "P4": 2.06
+   }
+  },
+  "six only, with the edge, full, t integral": {
+   "F": -0.451,
+   "F_err": null,
+   "alpha_meV_nm": 0.502,
+   "klc": 0.802,
+   "rms_lnR": 0.0529,
+   "chi2_lnR": 0.14,
+   "n_points": 50,
+   "g_D": {
+    "D": 2.19,
+    "E": 2.88,
+    "P1": 3.02,
+    "P2": 2.7,
+    "P3": 3.36,
+    "P4": 2.88
+   }
+  }
+ },
+ "hall_density": {
+  "all eight, full": {
+   "B": {
+    "T_low_high": [
+     20.0,
+     70.0
+    ],
+    "pH_ratio_low_over_high": 0.779,
+    "edge_only_ratio": 0.812,
+    "interaction_only_ratio": 0.96,
+    "pH_over_p_low": 0.684,
+    "pH_over_p_high": 0.878
+   },
+   "C": {
+    "T_low_high": [
+     20.0,
+     70.0
+    ],
+    "pH_ratio_low_over_high": 0.708,
+    "edge_only_ratio": 0.745,
+    "interaction_only_ratio": 0.951,
+    "pH_over_p_low": 0.575,
+    "pH_over_p_high": 0.813
+   },
+   "D": {
+    "T_low_high": [
+     20.0,
+     70.0
+    ],
+    "pH_ratio_low_over_high": 1.01,
+    "edge_only_ratio": 1.04,
+    "interaction_only_ratio": 0.974,
+    "pH_over_p_low": 0.93,
+    "pH_over_p_high": 0.922
+   },
+   "E": {
+    "T_low_high": [
+     20.0,
+     70.0
+    ],
+    "pH_ratio_low_over_high": 1.01,
+    "edge_only_ratio": 1.02,
+    "interaction_only_ratio": 0.982,
+    "pH_over_p_low": 0.961,
+    "pH_over_p_high": 0.956
+   },
+   "P1": {
+    "T_low_high": [
+     24.0,
+     80.0
+    ],
+    "pH_ratio_low_over_high": 0.992,
+    "edge_only_ratio": 1.0,
+    "interaction_only_ratio": 0.987,
+    "pH_over_p_low": 0.959,
+    "pH_over_p_high": 0.967
+   },
+   "P2": {
+    "T_low_high": [
+     24.0,
+     80.0
+    ],
+    "pH_ratio_low_over_high": 0.989,
+    "edge_only_ratio": 1.01,
+    "interaction_only_ratio": 0.984,
+    "pH_over_p_low": 0.946,
+    "pH_over_p_high": 0.956
+   },
+   "P3": {
+    "T_low_high": [
+     24.0,
+     80.0
+    ],
+    "pH_ratio_low_over_high": 1.0,
+    "edge_only_ratio": 1.01,
+    "interaction_only_ratio": 0.988,
+    "pH_over_p_low": 0.97,
+    "pH_over_p_high": 0.97
+   },
+   "P4": {
+    "T_low_high": [
+     24.0,
+     80.0
+    ],
+    "pH_ratio_low_over_high": 0.994,
+    "edge_only_ratio": 1.01,
+    "interaction_only_ratio": 0.986,
+    "pH_over_p_low": 0.956,
+    "pH_over_p_high": 0.962
+   }
+  },
+  "six with edge, full": {
+   "D": {
+    "T_low_high": [
+     20.0,
+     70.0
+    ],
+    "pH_ratio_low_over_high": 1.02,
+    "edge_only_ratio": 1.02,
+    "interaction_only_ratio": 0.998,
+    "pH_over_p_low": 0.984,
+    "pH_over_p_high": 0.968
+   },
+   "E": {
+    "T_low_high": [
+     20.0,
+     70.0
+    ],
+    "pH_ratio_low_over_high": 1.01,
+    "edge_only_ratio": 1.01,
+    "interaction_only_ratio": 0.998,
+    "pH_over_p_low": 0.99,
+    "pH_over_p_high": 0.981
+   },
+   "P1": {
+    "T_low_high": [
+     24.0,
+     80.0
+    ],
+    "pH_ratio_low_over_high": 1.0,
+    "edge_only_ratio": 1.0,
+    "interaction_only_ratio": 0.997,
+    "pH_over_p_low": 0.986,
+    "pH_over_p_high": 0.985
+   },
+   "P2": {
+    "T_low_high": [
+     24.0,
+     80.0
+    ],
+    "pH_ratio_low_over_high": 1.0,
+    "edge_only_ratio": 1.01,
+    "interaction_only_ratio": 0.997,
+    "pH_over_p_low": 0.983,
+    "pH_over_p_high": 0.981
+   },
+   "P3": {
+    "T_low_high": [
+     24.0,
+     80.0
+    ],
+    "pH_ratio_low_over_high": 1.0,
+    "edge_only_ratio": 1.01,
+    "interaction_only_ratio": 0.998,
+    "pH_over_p_low": 0.99,
+    "pH_over_p_high": 0.986
+   },
+   "P4": {
+    "T_low_high": [
+     24.0,
+     80.0
+    ],
+    "pH_ratio_low_over_high": 1.0,
+    "edge_only_ratio": 1.01,
+    "interaction_only_ratio": 0.997,
+    "pH_over_p_low": 0.986,
+    "pH_over_p_high": 0.983
+   }
+  },
+  "measured_P_pH_24K_over_80K": {
+   "P1": 1.13,
+   "P2": 1.03,
+   "P3": 1.1,
+   "P4": 1.09
+  },
+  "measured_note": "Zhang et al.: Hall density of B to D rises below 70 K (read as defect-band conduction); E (Ng et al.) nearly constant below 200 K"
+ }
+}
