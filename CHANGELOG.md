@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.21.0 (2026-12)
+
+- New `zna_full.py`: the interaction correction of Zala, Narozhny and Aleiner, Phys. Rev. B 64, 214204 (2001),
+  Eqs. (2.16), at any k T tau/hbar (ballistic linear terms with the crossover functions f and t, and the
+  diffusive logarithm), and their Hall correction, Phys. Rev. B 64, 201201 (2001), Eqs. (18)-(20). f reproduces
+  both printed limits; t reproduces the printed x ln x term of its small-x limit but its linear term differs by
+  (pi/3) ln(1+F)/(1+F), so t = f is used as a bracket. Until now only the ballistic form K g k T/E_F was used,
+  although k T tau/hbar = 0.06 to 0.9 in these gases.
+- New `run_full_interaction.py`: six gases with the full form, F = -0.453 +- 0.006 (rms 0.053; -0.397 with
+  t = f; high-T form -0.36 to -0.38; T <= 0.30 T_F only, where the constant-F theory holds, -0.30 to -0.41;
+  spin flips -0.39 to -0.44; triplet cut by flips -0.44 to -0.51 with a worse rms). One edge for all eight:
+  F = -0.39 to -0.43, rms 0.13 to 0.17. Hall density: interaction under 3 %, holes below the edge carry no
+  Hall voltage; model p_H(24 K)/p_H(80 K) = 0.99 to 1.00 for P1-P4 against 1.03 to 1.13 measured.
+- New `run_bc_robust.py`: B and C (up to and beyond T_F) with the edge alone, rms 0.059 and 0.049; they need
+  no interaction theory.
+- New `run_hall_paths.py`: the parallel path the Hall rise requires (6.5, 1.8, 4.5, 4.4 % of the current at
+  24 K with no Hall voltage; 0.2 to 0.7 % for electrons of 1000 cm^2/Vs); 24 K mobility exponent -0.34 +- 0.42
+  with it removed.
+- New `run_full_followups.py`: cross-group (F from P1-P4 -0.46, D and E rms 0.073 against 0.066), leave-one-out,
+  predictions below 20 K, balance at 40 K (g = 1.45 to 2.3), scaling of model curves (g_c 1.46, z nu 1.48),
+  parallel path (F unchanged), gated plan (F +- 0.003).
+- New `run_full_orbital.py`; `run_inplane_check.py` adds the in-plane numbers with the full-form fits
+  (0.02 to 0.05 at 10 K, 0.24 to 0.35 at 4 K, 9 T).
+- `tests/test_basic.py`: limits of the crossover functions and of the full form; results of the new scripts.
+
 ## 1.20.0 (2026-12)
 
 - New `run_inplane_check.py`: a magnetic field also aligns the spins of the neutral Mg (g_par = 2.06 to 2.08,
