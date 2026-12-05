@@ -138,3 +138,24 @@ def test_hall_temperature_and_bracket_results():
     assert -0.56 < t["standard collisions"]["F"] < -0.48
     for r in ("r=2.0", "r=4.5"):
         assert -0.49 < b["thermal_light_holes_in_conductance"][r]["F"] < -0.44
+
+
+def test_wang_gas_check():
+    # the newest gas (Wang et al. 2026), not used to build the model
+    import json
+    import os
+    R = os.path.join(os.path.dirname(__file__), "..", "results")
+    w = json.load(open(os.path.join(R, "wang_check.json")))
+    d = w["data"]
+    assert 0.6 < d["g_at_minimum"] < 0.7 and 1.7 < d["rise_20K_over_90K"] < 2.0
+    assert all(0.95 < v < 1.05 for v in d["Hall_R_over_read_R_41_to_80K"])
+    ep = {k: v for k, v in w["edge_picture_30_90K"].items() if k.startswith("p=")}
+    assert all(0.8 < v["klc_best"] < 1.0 and v["rms_lnR"] < 0.05 for v in ep.values())
+    assert all(v["rise_20K_with_klc_of_C_1.24"] > 3 for v in ep.values())
+    for row in w["models_20_70K"].values():
+        assert row["edge alone, g_D free"]["rms_lnR_20_70K"] < 0.04
+        assert row["six metallic gases, F=-0.453, no edge"]["rms_lnR_20_70K"] > 0.09
+    assert min(w["hopping_bound"]["margin"].values()) > 25
+    dens = w["density_model"]
+    assert max(v["p2DHG"] for k, v in dens.items() if "barrier Mg 0 " in k) < 2e12
+    assert max(v["p2DHG"] for k, v in dens.items() if "field-ionized" in k) > 1.2e13
