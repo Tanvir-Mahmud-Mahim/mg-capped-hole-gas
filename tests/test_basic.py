@@ -77,3 +77,42 @@ def test_inplane_rates_reduce_to_zero_field_form():
         assert abs(I.delta_g(1e-9, 10.0, xx, s, 2.0, 12.0, 2.0) - ours) < 1e-6
     d0 = I.delta_g(1e-9, 4.0, 0.012, 0.1, 2.0, 12.0, 2.6)
     assert I.delta_g(9.0, 4.0, 0.012, 0.1, 2.0, 12.0, 2.6) < d0
+
+
+def test_full_interaction_correction_limits():
+    # crossover function f against the printed limits of Zala, Narozhny and Aleiner (2001), the high-T
+    # limit of the full correction, and the Hall function G(F) against its printed expansion
+    import os
+    import sys
+    import numpy as np
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+    import zna_full as z
+    g1 = 0.9375482543158437 / np.pi + np.pi / 6 * (0.5772156649015329 + np.log(2) / 3)
+    assert abs(z.f_cross(0.01) - (1 - g1 * 0.01 + np.pi / 6 * 0.01 * np.log(0.01))) < 1e-3
+    x = 100.0
+    large = -1 / (3 * np.pi * x) * (2 * (np.log(x) - 1) * np.log(2) - 3.5 * np.log(2 * x))
+    assert abs(z.f_cross(x) / large - 1) < 0.06
+    F, ef, gd = -0.4, 10.0, 2.0
+    kT = 2 * ef * 200.0 / gd                     # x = 200
+    lin = z.delta_g(kT, ef, gd, F, log=False)
+    assert abs(lin / (2 * 200.0 * (1 + 3 * F / (1 + F))) - 1) < 0.02
+    for F in (-0.05, 0.05):
+        assert abs(z.G_hall(F) - (1 + F + 3 * F * F / 22)) < 1e-4
+
+
+def test_full_interaction_results():
+    import json
+    import os
+    R = os.path.join(os.path.dirname(__file__), "..", "results")
+    d = json.load(open(os.path.join(R, "full_interaction.json")))
+    six = d["six_gases_10_70K"]
+    assert -0.47 < six["full, t integral, standard collisions"]["F"] < -0.43
+    assert -0.42 < six["full, t = f, standard collisions"]["F"] < -0.38
+    assert six["full, t integral, standard collisions"]["rms_lnR"] < 0.06
+    hall = d["hall_density"]
+    for n in ("P1", "P2", "P3", "P4"):
+        assert 0.97 < hall["all eight, full"][n]["pH_ratio_low_over_high"] < 1.03
+        assert hall["measured_P_pH_24K_over_80K"][n] > 1.02
+    bc = json.load(open(os.path.join(R, "bc_robust.json")))
+    for n in ("B", "C"):
+        assert bc[n]["edge_alone"]["rms_lnR"] < 0.07
