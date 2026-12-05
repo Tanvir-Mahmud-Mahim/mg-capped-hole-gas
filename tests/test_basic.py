@@ -200,3 +200,18 @@ def test_t_reading_mass_and_hall_cause():
     for n in pp:
         assert pp[n]["growing_path_g_at_24K_if_absent_at_48K"] < 0.2
         assert max(pp[n]["electron_path_g_at_24K"].values()) < 0.05
+
+
+def test_mg_clusters():
+    # atom-probe Mg clusters (Lanjani et al. 2026): too few to scatter, and the densities need single Mg
+    import json
+    import os
+    R = os.path.join(os.path.dirname(__file__), "..", "results")
+    c = json.load(open(os.path.join(R, "mg_clusters.json")))
+    for n, row in c["density"].items():
+        assert row["f=1"]["over_measured"] > 0.8
+        assert row["f=0.425"]["over_measured"] < 0.5
+    for lab in ("D", "E"):
+        for d, v in c["scattering"][lab].items():
+            if d.startswith("d="):
+                assert min(v["short_by_max"]) > 5
