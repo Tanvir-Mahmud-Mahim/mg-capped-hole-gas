@@ -831,5 +831,175 @@
     6.919e+17
    ]
   ]
+ },
+ "Wang 2026": {
+  "ref": "H. Wang et al., Appl. Phys. Lett. 129, 063306 (2026), non-etched p-GaN/AlGaN/AlN/GaN sample after the thin-Mg soft anneal (600 C, 300 s)",
+  "stack": "95 nm p-GaN (Mg 4e19 cm^-3) / 14.5 nm Al0.23Ga0.77N / 1 nm AlN / GaN (their Fig. 1(a), listed from the top)",
+  "x": 0.23,
+  "t_bar": 14.5,
+  "x_il": 1.0,
+  "t_il": 1.0,
+  "il_below": true,
+  "t_p": 95,
+  "Na_p": 4e+19,
+  "p2DHG": 15000000000000.0,
+  "p_range": [
+   12000000000000.0,
+   18000000000000.0
+  ],
+  "p_src": "Hall, their Fig. 4(h), mean of the points from 41 to 145 K (the cap is frozen out there; their etched control freezes out with E_A = 0.197 eV); the points scatter by +-20 % at a Hall angle below 0.001",
+  "R_low": 40000.0,
+  "R_low_T": "minimum near 85 to 100 K (39.4 to 40.8 kOhm)",
+  "R_src": "their Fig. 4(g), read here (log axes calibrated on the frame and decade ticks; about 3 % reading error); 1/(e p mu) from their Fig. 4(h) agrees within 2 %",
+  "trend": "insulating (R rises from 40 kOhm near 90 K to 74 kOhm at 20 K)",
+  "T_meas": 100,
+  "N_Mg_interface": null,
+  "N_int_src": "no profile published for this stack (nominal cap Mg 4e19)",
+  "RT_20_100K_every_5K": [
+   [
+    20.0,
+    74270.0
+   ],
+   [
+    25.0,
+    65090.0
+   ],
+   [
+    30.0,
+    57230.0
+   ],
+   [
+    35.0,
+    51970.0
+   ],
+   [
+    40.0,
+    47890.0
+   ],
+   [
+    45.0,
+    45900.0
+   ],
+   [
+    50.0,
+    44150.0
+   ],
+   [
+    55.0,
+    44540.0
+   ],
+   [
+    60.0,
+    41910.0
+   ],
+   [
+    65.0,
+    41530.0
+   ],
+   [
+    70.0,
+    40840.0
+   ],
+   [
+    75.0,
+    41170.0
+   ],
+   [
+    80.0,
+    40840.0
+   ],
+   [
+    85.0,
+    39610.0
+   ],
+   [
+    90.0,
+    40220.0
+   ],
+   [
+    95.0,
+    41840.0
+   ],
+   [
+    100.0,
+    39400.0
+   ]
+  ],
+  "Hall_T_p_mu": [
+   [
+    41,
+    12160000000000.0,
+    10.7
+   ],
+   [
+    54,
+    17180000000000.0,
+    8.37
+   ],
+   [
+    66,
+    18140000000000.0,
+    8.19
+   ],
+   [
+    80,
+    16100000000000.0,
+    9.5
+   ],
+   [
+    97,
+    14210000000000.0,
+    10.98
+   ],
+   [
+    119,
+    13550000000000.0,
+    11.42
+   ],
+   [
+    145,
+    14400000000000.0,
+    10.39
+   ],
+   [
+    177,
+    11110000000000.0,
+    12.76
+   ],
+   [
+    215,
+    11740000000000.0,
+    11.42
+   ]
+  ],
+  "etched_control_Rsh": {
+   "note": "their Fig. 4(b): 50 nm p-GaN (Mg 2e19 cm^-3) on i-GaN, same thin-Mg treatment; read here",
+   "T_K_Rsh_ohm": [
+    [
+     286.3,
+     418000.0
+    ],
+    [
+     250.0,
+     1010000.0
+    ],
+    [
+     222.6,
+     3200000.0
+    ],
+    [
+     199.7,
+     9050000.0
+    ],
+    [
+     181.3,
+     28100000.0
+    ],
+    [
+     166.8,
+     55900000.0
+    ]
+   ]
+  }
  }
 }
