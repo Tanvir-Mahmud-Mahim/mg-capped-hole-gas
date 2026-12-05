@@ -1,0 +1,572 @@
+{
+ "computed_rates": {
+  "Zheng E / Ng": {
+   "hydrogenic 0.29 nm": {
+    "k_a": 0.237,
+    "hbar_over_tau_neutral_meV": 2.82,
+    "hbar_over_tau_flip_meV": 0.506,
+    "sigma_flip_over_sigma_tr": 0.179
+   },
+   "from E_A 0.41 nm": {
+    "k_a": 0.333,
+    "hbar_over_tau_neutral_meV": 3.63,
+    "hbar_over_tau_flip_meV": 0.892,
+    "sigma_flip_over_sigma_tr": 0.245
+   }
+  },
+  "Zheng D": {
+   "hydrogenic 0.29 nm": {
+    "k_a": 0.213,
+    "hbar_over_tau_neutral_meV": 3.01,
+    "hbar_over_tau_flip_meV": 0.45,
+    "sigma_flip_over_sigma_tr": 0.15
+   },
+   "from E_A 0.41 nm": {
+    "k_a": 0.3,
+    "hbar_over_tau_neutral_meV": 3.69,
+    "hbar_over_tau_flip_meV": 0.787,
+    "sigma_flip_over_sigma_tr": 0.213
+   }
+  },
+  "Zheng D AlN below": {
+   "hydrogenic 0.29 nm": {
+    "k_a": 0.213,
+    "hbar_over_tau_neutral_meV": 3.05,
+    "hbar_over_tau_flip_meV": 0.485,
+    "sigma_flip_over_sigma_tr": 0.159
+   },
+   "from E_A 0.41 nm": {
+    "k_a": 0.3,
+    "hbar_over_tau_neutral_meV": 3.79,
+    "hbar_over_tau_flip_meV": 0.8,
+    "sigma_flip_over_sigma_tr": 0.211
+   }
+  },
+  "Patelli 860C": {
+   "hydrogenic 0.29 nm": {
+    "k_a": 0.209,
+    "hbar_over_tau_neutral_meV": 3.5,
+    "hbar_over_tau_flip_meV": 0.55,
+    "sigma_flip_over_sigma_tr": 0.157
+   },
+   "from E_A 0.41 nm": {
+    "k_a": 0.294,
+    "hbar_over_tau_neutral_meV": 4.37,
+    "hbar_over_tau_flip_meV": 0.916,
+    "sigma_flip_over_sigma_tr": 0.21
+   }
+  },
+  "Zheng B": {
+   "hydrogenic 0.29 nm": {
+    "k_a": 0.124,
+    "hbar_over_tau_neutral_meV": 1.53,
+    "hbar_over_tau_flip_meV": 0.269,
+    "sigma_flip_over_sigma_tr": 0.176
+   },
+   "from E_A 0.41 nm": {
+    "k_a": 0.174,
+    "hbar_over_tau_neutral_meV": 1.97,
+    "hbar_over_tau_flip_meV": 0.3,
+    "sigma_flip_over_sigma_tr": 0.152
+   }
+  },
+  "Zheng C": {
+   "hydrogenic 0.29 nm": {
+    "k_a": 0.157,
+    "hbar_over_tau_neutral_meV": 1.31,
+    "hbar_over_tau_flip_meV": 0.206,
+    "sigma_flip_over_sigma_tr": 0.157
+   },
+   "from E_A 0.41 nm": {
+    "k_a": 0.221,
+    "hbar_over_tau_neutral_meV": 1.68,
+    "hbar_over_tau_flip_meV": 0.259,
+    "sigma_flip_over_sigma_tr": 0.155
+   }
+  }
+ },
+ "six_gases_10_70K": {
+  "interaction term unchanged": {
+   "rows": [
+    {
+     "r": 0.0,
+     "F": -0.369,
+     "alpha": 0.907,
+     "rms_lnR": 0.0514,
+     "chi2": 0.132,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 0.0,
+      "E": 0.0,
+      "P1": 0.0,
+      "P2": 0.0,
+      "P3": 0.0,
+      "P4": 0.0
+     }
+    },
+    {
+     "r": 0.01,
+     "F": -0.372,
+     "alpha": 0.841,
+     "rms_lnR": 0.0522,
+     "chi2": 0.136,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 0.113,
+      "E": 0.101,
+      "P1": 0.057,
+      "P2": 0.0665,
+      "P3": 0.0687,
+      "P4": 0.0656
+     }
+    },
+    {
+     "r": 0.02,
+     "F": -0.361,
+     "alpha": 1.26,
+     "rms_lnR": 0.0499,
+     "chi2": 0.124,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 0.239,
+      "E": 0.212,
+      "P1": 0.121,
+      "P2": 0.141,
+      "P3": 0.145,
+      "P4": 0.139
+     }
+    },
+    {
+     "r": 0.04,
+     "F": -0.369,
+     "alpha": 0.966,
+     "rms_lnR": 0.0494,
+     "chi2": 0.122,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 0.462,
+      "E": 0.409,
+      "P1": 0.232,
+      "P2": 0.27,
+      "P3": 0.279,
+      "P4": 0.267
+     }
+    },
+    {
+     "r": 0.07,
+     "F": -0.362,
+     "alpha": 1.19,
+     "rms_lnR": 0.0481,
+     "chi2": 0.116,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 0.839,
+      "E": 0.737,
+      "P1": 0.42,
+      "P2": 0.489,
+      "P3": 0.502,
+      "P4": 0.482
+     }
+    },
+    {
+     "r": 0.1,
+     "F": -0.365,
+     "alpha": 0.868,
+     "rms_lnR": 0.0471,
+     "chi2": 0.111,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 1.19,
+      "E": 1.03,
+      "P1": 0.586,
+      "P2": 0.681,
+      "P3": 0.703,
+      "P4": 0.675
+     }
+    },
+    {
+     "r": 0.15,
+     "F": -0.364,
+     "alpha": 0.401,
+     "rms_lnR": 0.0465,
+     "chi2": 0.108,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 1.79,
+      "E": 1.55,
+      "P1": 0.872,
+      "P2": 1.01,
+      "P3": 1.05,
+      "P4": 1.01
+     }
+    },
+    {
+     "r": 0.25,
+     "F": -0.353,
+     "alpha": 0.66,
+     "rms_lnR": 0.0494,
+     "chi2": 0.122,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 3.18,
+      "E": 2.7,
+      "P1": 1.53,
+      "P2": 1.78,
+      "P3": 1.82,
+      "P4": 1.76
+     }
+    }
+   ],
+   "best": {
+    "r": 0.15,
+    "F": -0.364,
+    "alpha": 0.401,
+    "rms_lnR": 0.0465,
+    "chi2": 0.108,
+    "n": 50,
+    "hbar_over_tau_s_meV": {
+     "D": 1.79,
+     "E": 1.55,
+     "P1": 0.872,
+     "P2": 1.01,
+     "P3": 1.05,
+     "P4": 1.01
+    }
+   },
+   "within_two_sigma": [
+    [
+     0.07,
+     -0.362,
+     1.19
+    ],
+    [
+     0.1,
+     -0.365,
+     0.868
+    ],
+    [
+     0.15,
+     -0.364,
+     0.401
+    ]
+   ]
+  },
+  "triplet interaction cut": {
+   "rows": [
+    {
+     "r": 0.0,
+     "F": -0.369,
+     "alpha": 0.907,
+     "rms_lnR": 0.0514,
+     "chi2": 0.132,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 0.0,
+      "E": 0.0,
+      "P1": 0.0,
+      "P2": 0.0,
+      "P3": 0.0,
+      "P4": 0.0
+     }
+    },
+    {
+     "r": 0.01,
+     "F": -0.361,
+     "alpha": 1.3,
+     "rms_lnR": 0.0507,
+     "chi2": 0.128,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 0.122,
+      "E": 0.108,
+      "P1": 0.0616,
+      "P2": 0.0721,
+      "P3": 0.0734,
+      "P4": 0.0706
+     }
+    },
+    {
+     "r": 0.02,
+     "F": -0.369,
+     "alpha": 1.18,
+     "rms_lnR": 0.0507,
+     "chi2": 0.128,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 0.24,
+      "E": 0.212,
+      "P1": 0.121,
+      "P2": 0.142,
+      "P3": 0.145,
+      "P4": 0.139
+     }
+    },
+    {
+     "r": 0.04,
+     "F": -0.376,
+     "alpha": 1.11,
+     "rms_lnR": 0.051,
+     "chi2": 0.13,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 0.482,
+      "E": 0.426,
+      "P1": 0.241,
+      "P2": 0.282,
+      "P3": 0.289,
+      "P4": 0.278
+     }
+    },
+    {
+     "r": 0.07,
+     "F": -0.384,
+     "alpha": 0.968,
+     "rms_lnR": 0.0522,
+     "chi2": 0.136,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 0.863,
+      "E": 0.749,
+      "P1": 0.422,
+      "P2": 0.493,
+      "P3": 0.506,
+      "P4": 0.488
+     }
+    },
+    {
+     "r": 0.1,
+     "F": -0.387,
+     "alpha": 1.3,
+     "rms_lnR": 0.0497,
+     "chi2": 0.123,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 1.29,
+      "E": 1.12,
+      "P1": 0.632,
+      "P2": 0.742,
+      "P3": 0.754,
+      "P4": 0.731
+     }
+    },
+    {
+     "r": 0.15,
+     "F": -0.4,
+     "alpha": 1.25,
+     "rms_lnR": 0.0497,
+     "chi2": 0.123,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 2.0,
+      "E": 1.71,
+      "P1": 0.961,
+      "P2": 1.13,
+      "P3": 1.15,
+      "P4": 1.12
+     }
+    },
+    {
+     "r": 0.25,
+     "F": -0.402,
+     "alpha": 5.95,
+     "rms_lnR": 0.0462,
+     "chi2": 0.107,
+     "n": 50,
+     "hbar_over_tau_s_meV": {
+      "D": 4.54,
+      "E": 3.68,
+      "P1": 2.12,
+      "P2": 2.53,
+      "P3": 2.45,
+      "P4": 2.47
+     }
+    }
+   ],
+   "best": {
+    "r": 0.25,
+    "F": -0.402,
+    "alpha": 5.95,
+    "rms_lnR": 0.0462,
+    "chi2": 0.107,
+    "n": 50,
+    "hbar_over_tau_s_meV": {
+     "D": 4.54,
+     "E": 3.68,
+     "P1": 2.12,
+     "P2": 2.53,
+     "P3": 2.45,
+     "P4": 2.47
+    }
+   },
+   "within_two_sigma": [
+    [
+     0.25,
+     -0.402,
+     5.95
+    ]
+   ]
+  }
+ },
+ "B_C_and_all_eight_at_best_r": {
+  "r": 0.15,
+  "alpha": 0.401,
+  "B and C": {
+   "F": -0.32,
+   "klc": 1.16,
+   "rms_lnR": 0.0728
+  },
+  "all eight, one F": {
+   "F": -0.336,
+   "klc": 1.04,
+   "rms_lnR": 0.0842
+  }
+ },
+ "gated_plan_spin_flips_or_fast_collisions": {
+  "chi2_excess_fast_collisions_fitted_to_spin_flips": 7.91,
+  "chance_to_reject_fast_collisions": 0.13,
+  "chi2_excess_spin_flips_fitted_to_fast_collisions": 59.1,
+  "chance_to_reject_spin_flips": 0.998,
+  "best_fit_params_1": [
+   -0.365,
+   0.296,
+   0.889,
+   0.575
+  ],
+  "best_fit_params_2": [
+   -0.357,
+   -3.25,
+   1.04,
+   -1.02
+  ],
+  "R(4K)/R(40K) of E, spin flips": 0.974,
+  "R(4K)/R(40K) of E, fast collisions": 0.966
+ },
+ "alpha_scan_with_spin_flips": [
+  {
+   "r": 0.07,
+   "alpha": 0.1,
+   "F": -0.377,
+   "chi2": 0.122
+  },
+  {
+   "r": 0.07,
+   "alpha": 0.2,
+   "F": -0.377,
+   "chi2": 0.121
+  },
+  {
+   "r": 0.07,
+   "alpha": 0.3,
+   "F": -0.376,
+   "chi2": 0.12
+  },
+  {
+   "r": 0.07,
+   "alpha": 0.5,
+   "F": -0.374,
+   "chi2": 0.117
+  },
+  {
+   "r": 0.07,
+   "alpha": 0.8,
+   "F": -0.369,
+   "chi2": 0.115
+  },
+  {
+   "r": 0.07,
+   "alpha": 1.2,
+   "F": -0.362,
+   "chi2": 0.116
+  },
+  {
+   "r": 0.07,
+   "alpha": 2.0,
+   "F": -0.347,
+   "chi2": 0.128
+  },
+  {
+   "r": 0.1,
+   "alpha": 0.1,
+   "F": -0.372,
+   "chi2": 0.109
+  },
+  {
+   "r": 0.1,
+   "alpha": 0.2,
+   "F": -0.372,
+   "chi2": 0.109
+  },
+  {
+   "r": 0.1,
+   "alpha": 0.3,
+   "F": -0.371,
+   "chi2": 0.109
+  },
+  {
+   "r": 0.1,
+   "alpha": 0.5,
+   "F": -0.37,
+   "chi2": 0.109
+  },
+  {
+   "r": 0.1,
+   "alpha": 0.8,
+   "F": -0.366,
+   "chi2": 0.11
+  },
+  {
+   "r": 0.1,
+   "alpha": 1.2,
+   "F": -0.36,
+   "chi2": 0.115
+  },
+  {
+   "r": 0.1,
+   "alpha": 2.0,
+   "F": -0.346,
+   "chi2": 0.128
+  },
+  {
+   "r": 0.15,
+   "alpha": 0.1,
+   "F": -0.366,
+   "chi2": 0.107
+  },
+  {
+   "r": 0.15,
+   "alpha": 0.2,
+   "F": -0.365,
+   "chi2": 0.107
+  },
+  {
+   "r": 0.15,
+   "alpha": 0.3,
+   "F": -0.365,
+   "chi2": 0.107
+  },
+  {
+   "r": 0.15,
+   "alpha": 0.5,
+   "F": -0.364,
+   "chi2": 0.109
+  },
+  {
+   "r": 0.15,
+   "alpha": 0.8,
+   "F": -0.361,
+   "chi2": 0.111
+  },
+  {
+   "r": 0.15,
+   "alpha": 1.2,
+   "F": -0.356,
+   "chi2": 0.117
+  },
+  {
+   "r": 0.15,
+   "alpha": 2.0,
+   "F": -0.345,
+   "chi2": 0.13
+  }
+ ]
+}
