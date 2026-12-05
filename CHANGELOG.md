@@ -5,8 +5,8 @@
 - `run_mg_clusters.py`: charged clusters. In N-implanted GaN part of the Mg in clusters acts as acceptors
   (Ishikawa et al., Appl. Phys. Lett. 128, 252102 (2026)). A cluster of Z charges scatters up to Z^2 times as
   strongly as one, so grouping the barrier charge into fully charged clusters (92 Mg each, 58 % of the Mg)
-  raises the barrier scattering at most 53-fold. E needs 240 to 260 times, D (AlN on top) 480 and P3 2400 to
-  3100; only D with its AlN below (43 to 45) would be reached. Writes `charged` to `results/mg_clusters.json`.
+  raises the barrier scattering at most 53-fold. E needs 240 to 260 times, D (AlN on top) 480 to 490 and P3 2400
+  to 3100; only D with its AlN below (43 to 45) would be reached. Writes `charged` to `results/mg_clusters.json`.
 - `tests/test_basic.py`: the new results.
 
 ## 1.27.0 (2026-12)
