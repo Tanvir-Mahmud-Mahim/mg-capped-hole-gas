@@ -200,6 +200,17 @@ def test_t_reading_mass_and_hall_cause():
     for n in pp:
         assert pp[n]["growing_path_g_at_24K_if_absent_at_48K"] < 0.2
         assert max(pp[n]["electron_path_g_at_24K"].values()) < 0.05
+    # screened charged centres (Das Sarma and Hwang 2005): too small a share to move the Hall factor
+    sc = h["screened_charges"]
+    for k, v in sc.items():
+        if k.startswith("measured"):
+            continue
+        assert v["charged_share_of_drude_resistance"] < 0.06
+        assert [x for kk, x in v.items() if kk.startswith("max_change")][0] < 0.005
+    assert min(sc["measured_rise_P1_P4_24K_over_48K"]) > 1.03
+    from run_hall_cause import hall_factor
+    assert abs(hall_factor(0.0, 1, 0.3) - 1) < 1e-9
+    assert hall_factor(1e6, 1, 48 / 124) / hall_factor(1e6, 1, 24 / 124) > 1.05   # charges alone would matter
 
 
 def test_mg_clusters():
