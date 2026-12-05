@@ -276,6 +276,11 @@ def fig2():
     a.text(S["Pardon 2026"]["p2DHG"] * 1.12, H_E2 / S["Pardon 2026"]["R_low"], "Pa (77 K)", fontsize=6.5, va="center")
     mark(a, S["Wu 2024"]["p2DHG"], H_E2 / S["Wu 2024"]["R_low"], "X")
     a.text(S["Wu 2024"]["p2DHG"] * 1.12, H_E2 / S["Wu 2024"]["R_low"], "W (100 K)", fontsize=6.5, va="center")
+    wa = S["Wang 2026"]                                   # newest gas, not used to build the model
+    a.errorbar(wa["p2DHG"], H_E2 / wa["R_low"], xerr=[[wa["p2DHG"] - wa["p_range"][0]], [wa["p_range"][1] - wa["p2DHG"]]],
+               fmt="none", ecolor="0.4", elinewidth=0.6, capsize=0, zorder=1)
+    mark(a, wa["p2DHG"], H_E2 / wa["R_low"], "I")
+    a.text(wa["p2DHG"] * 1.0, H_E2 / wa["R_low"] * 0.72, "Wa", fontsize=6.5, va="center", ha="center")
     for name, lab, dy in (("Chaudhuri A", "GaN/AlN", 1.0), ("Chaudhuri B", "GaN/AlN, Mg 3 nm away", 1.0)):
         a.plot(S[name]["p2DHG"], g_of(name), "o", color="k", ms=4.5)
         a.text(S[name]["p2DHG"] * 0.85, g_of(name) * dy, lab, fontsize=6.0, va="center", ha="right")
@@ -317,13 +322,17 @@ def fig2():
         if key in ("D", "E"):                         # running median of 5 to damp the reading noise
             g = np.array([np.median(g[max(i - 2, 0):i + 3]) for i in range(len(g))])
         b.plot(arr[:, 0], g, ls=(0, (3, 1.5)), color=COL[tr], lw=0.9)
-        b.text(102, g[-1], key, fontsize=6.5, va="center")
+        b.text(102, g[-1] - (0.07 if key == "B" else 0.0), key, fontsize=6.5, va="center")
+    wt = json.load(open(os.path.join(F.ROOT, "results", "wang_check.json")))["trace_20_100K"]
+    b.plot(wt[0], H_E2 / np.array(wt[1]), ls=(0, (1, 1.2)), color=COL["I"], lw=1.0)
+    b.text(102, H_E2 / wt[1][-1] + 0.07, "Wa", fontsize=6.5, va="center")
     b.set_xlim(0, 110)
     b.set_ylim(0, 2.65)
     b.set_xlabel("Temperature (K)")
     b.set_ylabel(r"$g=(h/e^2)/R_{\rm sh}$")
     h = [Line2D([], [], color="0.3", lw=0.8, marker="o", ms=2.5, label="printed values (P1 to P4)"),
-         Line2D([], [], color="0.3", lw=0.9, ls=(0, (3, 1.5)), label="read from figure (B to E)")]
+         Line2D([], [], color="0.3", lw=0.9, ls=(0, (3, 1.5)), label="read from figure (B to E)"),
+         Line2D([], [], color="0.3", lw=1.0, ls=(0, (1, 1.2)), label="read from figure (Wa, newest)")]
     b.legend(handles=h, loc="upper right", frameon=False, fontsize=6.0, borderaxespad=0.3)
     F.label(b, "(b)", x=-0.2)
     F.save(fig, "fig2")

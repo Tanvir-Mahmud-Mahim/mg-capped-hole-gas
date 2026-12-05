@@ -14,7 +14,7 @@ OUT = os.path.join(HERE, "..", "results", "density_all.json")
 out = json.load(open(OUT)) if os.path.exists(OUT) else {}
 only = sys.argv[1:]          # optional sample names; results are merged into the json file
 for name, s in S.items():
-    if name.startswith("_") or (only and name not in only):
+    if name.startswith("_") or "T_meas" not in s or (only and name not in only):     # data tables have no T_meas
         continue
     out.setdefault(name, {})
     for consts in ("BFV", "HSE"):
@@ -30,7 +30,7 @@ for name, s in S.items():
                           t_uid=s.get("t_uid", 0.0), t_pp=s.get("t_pp", 0.0), Na_pp=s.get("Na_pp", 0.0),
                           T=float(s["T_meas"]), phi_B=2.2, t_buf=250.0, consts=consts)
                 if s.get("x_il"):
-                    kw.update(x_interlayer=s["x_il"], t_interlayer=s["t_il"])
+                    kw.update(x_interlayer=s["x_il"], t_interlayer=s["t_il"], interlayer_below=bool(s.get("il_below")))
                 if with_mg:
                     kw["Na_bar"] = s["nMg_bar"] / (s["t_bar"] * 1e-7)
                 st = B.stack(**kw)
