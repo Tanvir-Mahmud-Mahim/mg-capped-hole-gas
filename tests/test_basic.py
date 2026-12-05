@@ -62,3 +62,18 @@ def test_antilocalization_dip_condition_and_yamada_formula():
         assert W.dg_curve(np.array([1e-6]), xx, 0.7 * yc, s)[0] > 0      # no dip
     a = np.sqrt(W.HB ** 3 * W.QE * 0.040) / (1.2 * W.M0) / W.QE * 1e12    # meV nm
     assert abs(a - 0.53) < 0.05
+
+
+def test_inplane_rates_reduce_to_zero_field_form():
+    # the Kashuba-Glazman-Fal'ko rates with spin-1/2 Mg give our zero-field interference correction at B = 0,
+    # and an in-plane field that aligns the Mg spins makes the gas more resistive (stronger interference)
+    import os
+    import sys
+    import numpy as np
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+    import run_inplane_check as I
+    for xx, s in ((0.03, 0.1), (0.06, 0.15)):
+        ours = -(1 / np.pi) * (1.5 * np.log1p(1 / (xx + 2 * s / 3)) - 0.5 * np.log1p(1 / (xx + 2 * s)))
+        assert abs(I.delta_g(1e-9, 10.0, xx, s, 2.0, 12.0, 2.0) - ours) < 1e-6
+    d0 = I.delta_g(1e-9, 4.0, 0.012, 0.1, 2.0, 12.0, 2.6)
+    assert I.delta_g(9.0, 4.0, 0.012, 0.1, 2.0, 12.0, 2.6) < d0
