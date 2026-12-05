@@ -455,7 +455,7 @@
   "trend": "metallic (mobility rises monotonically on cooling, density nearly constant)"
  },
  "Patelli_SI_hall_vs_T": {
-  "src": "Patelli et al. 2026 supplementary tables (verbatim rows T <= 128 K): T (K), sheet resistance (Ohm/sq), Hall mobility (cm^2/Vs), hole concentration (cm^-3; x 100 nm cap gives cm^-2); missing entries null. Hall in van der Pauw geometry with fields up to +-0.8 T (main text, Experimental). For the 860 C table, 1/(e mu p) differs from the printed sheet resistance by 1.4 to 7.7 % (largest at 24 K); for the other three tables they agree within 0.1 %.",
+  "src": "Patelli et al. 2026 supplementary tables (verbatim rows T <= 128 K): T (K), sheet resistance (Ohm/sq), Hall mobility (cm^2/Vs), hole concentration (cm^-3; x 100 nm cap gives cm^-2); missing entries null. Hall in van der Pauw geometry with fields up to +-0.8 T (main text, Experimental). For the 860 C table, 1/(e mu p) differs from the printed sheet resistance by 0.4 to 7.7 % (largest at 24 K); for the other three tables they agree within 0.1 %.",
   "field_T": 0.8,
   "pristine": [
    [
