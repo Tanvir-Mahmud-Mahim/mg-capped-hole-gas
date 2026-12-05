@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.22.0 (2026-12)
+
+- `data/samples.json`: the Hall tables of Patelli et al. (supplementary, 4 to 128 K) for all four pieces, verbatim
+  (`Patelli_SI_hall_vs_T`); the 860 C table disagrees with itself by up to 7.7 % at 24 K (noted).
+- New `run_hall_temperature.py`: Hall density at every printed temperature (scatter 0.7 to 2.4 % at 48 to 80 K; rise
+  of 4 to 14 % at 24 K); the interaction correction would need F = -0.62 to -0.85; thermal light holes give 1 to
+  7 % but in the wrong order between pieces; the energy dependence of the neutral-Mg collision time keeps the Hall
+  factor at 1.00 and changes g by under 1.1 %; P3 refitted with the resistance of its Hall run, F = -0.454.
+- New `run_bracket_checks.py`: the crossover function t forced to its printed small-x limit gives F = -0.524
+  (rms 0.048; -0.49 to -0.50 with spin flips), so F = -0.40 to -0.52 across t; thermal light holes in the
+  conductance move F to -0.458 (r = 2) and -0.471 (r = 4.5).
+- `tests/test_basic.py`: results of the two new scripts.
+
 ## 1.21.0 (2026-12)
 
 - New `zna_full.py`: the interaction correction of Zala, Narozhny and Aleiner, Phys. Rev. B 64, 214204 (2001),
