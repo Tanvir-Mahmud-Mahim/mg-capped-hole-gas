@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.18.0 (2026-12)
+
+- New `run_spin_flip.py`: a neutral Mg carries the spin of its bound hole, and the singlet and triplet phase
+  shifts of the neutral-Mg model give a spin-flip cross section (1/2k) sum_m sin^2(delta_t - delta_s): 0.15 to
+  0.25 of the transport cross section, hbar/tau_s = 0.45 to 0.92 meV from the computed Mg in D, E and P3.
+  With these temperature-independent flips (Hikami-Larkin-Nagaoka: 2/tau_s singlet, 2/(3 tau_s) triplet)
+  and the standard collision rate, the six gases fit at tau/tau_s = 0.07 to 0.15 (chi^2 0.108 to 0.116,
+  against 0.132 without and 0.109 for the best faster-collision fit), F = -0.362 to -0.365, and any alpha up
+  to 1.2 meV nm fits. Also: the triplet interaction term cut (rough), B and C, all eight, and the gated plan
+  for telling spin flips from faster collisions.
+- `run_microscopic_ext.py`: `g_model` takes `smag` (tau/tau_s) and `trip_sup`; defaults leave every earlier
+  result unchanged.
+
 ## 1.17.0 (2026-12)
 
 - New `run_hole_spin_orbit.py`: the six-band Hamiltonian written afresh in the Cartesian basis, with the
