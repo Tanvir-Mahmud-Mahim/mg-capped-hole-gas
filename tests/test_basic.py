@@ -159,3 +159,33 @@ def test_wang_gas_check():
     dens = w["density_model"]
     assert max(v["p2DHG"] for k, v in dens.items() if "barrier Mg 0 " in k) < 2e12
     assert max(v["p2DHG"] for k, v in dens.items() if "field-ionized" in k) > 1.2e13
+
+
+def test_t_reading_mass_and_hall_cause():
+    # the other reading of one printed coefficient of t, the heavier cyclotron mass, and the Hall-rise candidates
+    import json
+    import os
+    R = os.path.join(os.path.dirname(__file__), "..", "results")
+    b = json.load(open(os.path.join(R, "bracket_checks.json")))
+    a = b["t_alt_h5_single_coefficient"]
+    for F, v in a["limit_check"].items():
+        assert abs(v["fitted_linear_and_xlnx"][0] - v["printed"][0]) < 0.05 * abs(v["printed"][0]) + 0.02
+    t_int = [v[0] for v in a["values_t_int_t_alt_f"]["-0.45"].values()]
+    assert all(x > y for x, y in zip(t_int, t_int[1:])) and max(t_int) < 1
+    assert max(v[1] for v in a["values_t_int_t_alt_f"]["-0.45"].values()) > 1
+    assert -0.50 < a["standard collisions"]["F"] < -0.46
+    m = b["heavy_mass_2.6"]
+    assert -0.49 < m["F"] < -0.45
+    h = json.load(open(os.path.join(R, "hall_cause.json")))
+    lay = h["patches"]["layered_exact_vs_formula"]
+    assert all(abs(x - y) < 0.005 for x, y in lay.values())
+    for n, d in h["patches"]["metallic_P1_P4"].items():
+        assert d["k_24K"] < d["k_80K"] and d["change_of_pH_24K_over_80K_for_s"]["0.2"] < 0
+    for n, d in h["patches"]["insulating_B_C_edge_picture"].items():
+        assert d["k_20K"] > d["k_70K"] and d["change_of_pH_20K_over_70K_for_s"]["0.2"] > 0.04
+    f = h["F_changing_with_T"]
+    assert f["F_free_to_change"]["F_24K"] > f["F_free_to_change"]["F_70K"]
+    assert f["F_free_to_change"]["rms_lnR"] < 0.055
+    for k in ("F_24K_held_at_-0.62", "F_24K_held_at_-0.73", "F_24K_held_at_-0.85"):
+        assert f[k]["rms_lnR"] > 0.25
+    assert h["P3_two_runs"]["R_Hall_run_over_printed_R"][0] == [24, 1.08]
