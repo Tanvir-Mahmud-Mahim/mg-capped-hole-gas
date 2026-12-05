@@ -32,8 +32,9 @@ The in-plane orbital effect, hbar/tau_B ~ D (e B d)^2 / hbar with d ~ 0.6 nm the
 and its effect on g for the fits without spin flips (the only in-plane effect left there).
 For a perpendicular field (along c) at 10 K: the orbital effect and the Mg-spin alignment (g_i = 2.07)
 together, for a hole g-factor along c of 0, 2.07 or 4 (not measured), and an upper bound of the hole Zeeman
-effect on the interaction term (two of the three triplet channels removed).
-usage: python3 scripts/run_inplane_check.py -> results/inplane_check.json (about 1 min)"""
+effect on the interaction term (two of the three triplet channels removed). Finally the in-plane numbers
+with the spin-flip fits redone with the full interaction correction (run_full_interaction.py).
+usage: python3 scripts/run_inplane_check.py -> results/inplane_check.json (about 6 min)"""
 import json
 import os
 import sys
@@ -105,6 +106,28 @@ def check_zero_field():
         kgf = delta_g(1e-9, 10.0, xx, max(s, 1e-12), 2.0, 12.0, 2.0)
         rows.append({"x": xx, "s": s, "ours": r3(ours), "Kashuba_form": r3(kgf)})
     return rows
+
+
+def full_form_check():
+    """The in-plane numbers with the spin-flip fits redone with the full interaction correction
+    (run_full_interaction.py; triplet crossover function from the integral or set to the singlet one)."""
+    import run_full_interaction as fi
+    ext = st.curves((10.0, 70.0), 56.0)
+    res = {}
+    for tv in ("t_int", "t_f"):
+        for r, a in ((0.10, 0.15), (0.15, 0.40)):
+            o, p = fi.fit(ext, rm.MET, alpha=a, smag=r, mode="full", tvar=tv)
+            F, gds = p[0], p[3]
+            row = {"F": o["F"], "rms_lnR": o["rms_lnR"]}
+            for n in ("D", "E", "P3"):
+                so = rm.tau_so_ratio(n, gds[n], a)
+                for T in (10.0, 4.0, 2.0):
+                    xx = 1 / fi.g_full(T, rm.EF[n], gds[n], F, so=so, smag=r, mode="full", tvar=tv)[1]
+                    d0 = delta_g(1e-9, T, xx, r, 2.0, rm.EF[n], gds[n])
+                    row["%s_T%.0f_dg_9T" % (n, T)] = r3(delta_g(9.0, T, xx, r, 2.0, rm.EF[n], gds[n]) - d0)
+            res["%s, r=%.2f, alpha=%.2f" % (tv, r, a)] = row
+            print(row, flush=True)
+    return res
 
 
 def main():
@@ -182,6 +205,7 @@ def main():
         nof[lab] = rr
     out["no_flips_inplane_orbital_dg"] = nof
     print(nof, flush=True)
+    out["with_full_interaction_term"] = full_form_check()
     json.dump(out, open(os.path.join(R, "inplane_check.json"), "w"), indent=1)
 
 
