@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.23.0 (2026-12)
+
+- `data/samples.json`: new entry 'Wang 2026' (H. Wang et al., Appl. Phys. Lett. 129, 063306 (2026)): stack, R(T)
+  20-100 K and Hall density and mobility 41-215 K read from their Fig. 4(g), (h), and their etched control
+  (Fig. 4(b)).
+- New `run_wang_check.py`: the newest gas as a test of the model (not used to build it): g = 0.65, rise 1.85 to
+  20 K; density model needs 1 to 2e19 barrier Mg (results/wang_density.json); edge picture (k l)_c = 0.85 to 0.98
+  (B and C values over-predict the rise 2 to 8 times, so they are upper values); edge alone fits, the metallic-gas
+  model does not; hopping in a 2e19 cap is 30 to 130 times too weak for the Hall-rise path of P1-P4; Pardon
+  predictions with this edge (2.4 to 3.4 times by 20 K).
+- `run_density_all.py`: skips data tables and supports an AlN interlayer below the barrier.
+- `make_figures.py`: Fig. 2 shows the new gas (Wa).
+- `tests/test_basic.py`: results of the new script.
+
 ## 1.22.1 (2026-12)
 
 - `data/samples.json`: corrected the note on the 860 C table; 1/(e mu p) differs from the printed sheet resistance
