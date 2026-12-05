@@ -20,7 +20,15 @@ run_wang_check.py) hopping in a Mg-doped cap. Here:
    (-0.62, -0.73, -0.85; run_hall_temperature.py).
 3. The run-to-run difference of P3 (its Hall table and its resistance table differ by 7.7 % at 24 K and up
    to 2.2 % at 40 to 80 K) next to its Hall rise.
-usage: python3 scripts/run_hall_cause.py -> results/hall_cause.json (about 30 min)"""
+4. Any parallel path ('--paths'). With a path of sheet conductance s and no Hall voltage, p_H = p (1 + x)^2,
+   x = s / (sigma - s), sigma the measured total. If s does not grow on cooling and p is fixed, the Hall
+   density at 24 K over that at 48 K is at most [sigma24/(sigma24 - s)]^2 / [sigma48/(sigma48 - s)]^2, which is
+   below 1 for any s when the gas grows more conductive on cooling (P1, P3); for P2 and P4 it reaches the
+   measured rise only for a path carrying a large share of the current. A path small enough to be minor has
+   g = (h/e^2) s of a few hundredths to 0.15 (holes hopping, or electrons with a Hall voltage of their own,
+   from run_hall_paths.py); spread over the sample, such a path is far below g = 1 and conducts less on
+   cooling, not more.
+usage: python3 scripts/run_hall_cause.py [--paths] -> results/hall_cause.json (about 30 min; --paths seconds)"""
 import json
 import os
 import sys
@@ -132,11 +140,50 @@ def part_p3_runs():
             "pH_over_mean_64_80K": dict(zip(map(str, h["data"]["P3"]["T_K"]), h["data"]["P3"]["pH_over_mean_64_80K"]))}
 
 
+def part_parallel_path():
+    from scipy.optimize import brentq
+    rt = SAMP["Patelli_SI_tables"]
+    h = json.load(open(os.path.join(R, "hall_temperature.json")))["data"]
+    hp = json.load(open(os.path.join(R, "hall_paths.json")))
+    out = {}
+    for lab, key in (("P1", "pristine"), ("P2", "780C"), ("P3", "860C"), ("P4", "900C")):
+        tab = {int(round(t)): r for t, r in rt[key]}
+        ph = dict(zip(h[lab]["T_K"], h[lab]["pH_over_mean_64_80K"]))
+        gl, gh = H_E2 / tab[24], H_E2 / tab[48]
+        rise = ph[24] / ph[48]
+
+        def ratio(sg):
+            return ((gl / (gl - sg)) / (gh / (gh - sg))) ** 2
+        top = 0.999 * min(gl, gh)
+        if ratio(top) > rise:
+            sg = brentq(lambda v: ratio(v) - rise, 1e-9, top)
+            need = {"g_path": r3(sg), "share_of_current_at_48K": r3(sg / gh)}
+        else:
+            need = "no constant path gives the rise"
+        x = rise ** 0.5 - 1.0
+        shares = hp[lab]["share_at_24K_percent"]
+        out[lab] = {"g_24K": r3(gl), "g_48K": r3(gh), "pH_24K_over_48K": r3(rise),
+                    "ratio_for_constant_path_g_0.05_0.15": [r3(ratio(0.05)), r3(ratio(0.15))],
+                    "constant_path_needed": need,
+                    "growing_path_g_at_24K_if_absent_at_48K": r3(x / (1 + x) * gl),
+                    "electron_path_g_at_24K": {k: r3(float(v) / 100 * gl) for k, v in shares.items()
+                                               if k in ("-300.0", "-1000.0", "-5000.0")}}
+    return out
+
+
 def main():
+    if "--paths" in sys.argv:
+        f = os.path.join(R, "hall_cause.json")
+        out = json.load(open(f))
+        out["parallel_path"] = part_parallel_path()
+        print(json.dumps(out["parallel_path"], indent=1))
+        json.dump(out, open(f, "w"), indent=1)
+        return
     out = {"patches": part_patches()}
     print(json.dumps(out, indent=0)[:3000], flush=True)
     out["P3_two_runs"] = part_p3_runs()
     out["F_changing_with_T"] = part_flowing_F()
+    out["parallel_path"] = part_parallel_path()
     json.dump(out, open(os.path.join(R, "hall_cause.json"), "w"), indent=1)
 
 
