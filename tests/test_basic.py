@@ -176,6 +176,8 @@ def test_t_reading_mass_and_hall_cause():
     assert -0.50 < a["standard collisions"]["F"] < -0.46
     m = b["heavy_mass_2.6"]
     assert -0.49 < m["F"] < -0.45
+    m = b["heavy_mass_1.61"]
+    assert -0.46 < m["F"] < -0.43 and m["rms_lnR"] < 0.055
     h = json.load(open(os.path.join(R, "hall_cause.json")))
     lay = h["patches"]["layered_exact_vs_formula"]
     assert all(abs(x - y) < 0.005 for x, y in lay.values())
