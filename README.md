@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.25.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.26.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -128,7 +128,7 @@ python3 scripts/run_bc_robust.py          # B and C with the localization edge a
 python3 scripts/run_hall_paths.py         # parallel path that the rise of the Hall density on cooling requires (seconds)
 python3 scripts/run_hall_temperature.py   # Hall density at every printed temperature; interaction, light holes, energy-dependent tau (about 10 min)
 python3 scripts/run_bracket_checks.py     # crossover function t: the other reading of one printed coefficient; thermal light holes; 2.6 and 1.61 m0 heavy masses (about 1 hour)
-python3 scripts/run_hall_cause.py         # Hall rise: density patches, an F that changes with temperature, the two runs of P3 (about 30 min)
+python3 scripts/run_hall_cause.py         # Hall rise: density patches, an F that changes with temperature, the two runs of P3, any parallel path (about 30 min; --paths alone, seconds)
 python3 scripts/run_wang_check.py         # the newest gas (Wang et al. 2026), not used to build the model; hopping bound (a few minutes; --density adds the solver runs)
 python3 scripts/run_full_followups.py     # tests of the model repeated with the full form; balance; scaling; gated plan (about 15 min)
 python3 scripts/run_full_orbital.py       # orbital magnetoconductance at 9 T with the full-form fits (a few minutes)
@@ -187,7 +187,7 @@ profiles used by the transport scripts.
 | Newest gas, Wang et al. 2026 (p-GaN-gate stack, not used to build the model) | g = 0.65 at its minimum, rises 1.85 times to 20 K; Hall density 1.5e13 (1.2 to 1.8e13) needs barrier Mg (model 0.3 to 1.5e12 without, 1.1 to 1.5e13 with 1 to 2e19 field-ionized); edge picture (30-90 K) (k l)_c = 0.85 to 0.98, rms 0.03 to 0.04, while the B and C values give a rise of 3.5 to 14.5; edge alone 20-70 K rms 0.027 to 0.037; metallic-gas model rms 0.10 to 0.19; Pardon prediction with this edge 2.4 to 3.4 times by 20 K | `run_wang_check.py` |
 | Hopping in a 2e19 cap (Wang et al. etched control, 5.6e7 Ohm at 167 K) | 30 to 130 times too weak for the Hall-rise path of P1-P4 | `run_wang_check.py` |
 | Hall density against temperature (P1-P4) | over the 64-80 K mean, scatter 0.7 to 2.4 % at 48-80 K, 1.14, 1.04, 1.09, 1.08 at 24 K (P2 1.13 at 8-16 K); Hall angle 0.003 to 0.006 at 0.8 T; interaction alone needs F = -0.62 to -0.85; thermal light holes 1 to 2 % (r = 2), 3 to 7 % (r = 3.6, 4.5) in the wrong order between pieces; energy-dependent tau of neutral Mg under 1.1 %; P3 table self-inconsistent by up to 7.7 % (F -0.454 with its Hall-run resistance); light holes in the conductance F -0.458 (r = 2), -0.471 (4.5) | `run_hall_temperature.py`, `run_bracket_checks.py` |
-| Hall rise, further candidates (P1-P4, B, C) | density patches p_H/<p> = 1 + (k - 1) s^2 (checked against an exact layered gas): for s = 0.2, -0.3 to -1.6 % in P1-P4 (k = g_D/g falls on cooling), +6 and +9 % in B and C (edge picture); F(T) = F70 + b ln(70 K/T) fitted: -0.43 at 70 K, -0.37 at 24 K (rms 0.050 against 0.053), held at -0.62/-0.73/-0.85 at 24 K rms 0.29/0.59/0.74; P3 Hall-run resistance 1.08 times the printed one at 24 K | `run_hall_cause.py` |
+| Hall rise, further candidates (P1-P4, B, C) | density patches p_H/<p> = 1 + (k - 1) s^2 (checked against an exact layered gas): for s = 0.2, -0.3 to -1.6 % in P1-P4 (k = g_D/g falls on cooling), +6 and +9 % in B and C (edge picture); F(T) = F70 + b ln(70 K/T) fitted: -0.43 at 70 K, -0.37 at 24 K (rms 0.050 against 0.053), held at -0.62/-0.73/-0.85 at 24 K rms 0.29/0.59/0.74; P3 Hall-run resistance 1.08 times the printed one at 24 K; any parallel path: one that does not grow on cooling cannot raise p_H of P1, P3 and needs 39 and 80 % of the current for P2, P4; one absent at 48 K needs g = 0.03 to 0.15 at 24 K (electrons with their own Hall voltage g < 0.04), far below g = 1 where conduction falls on cooling | `run_hall_cause.py` |
 | Hall density 24 K / 80 K (P1-P4) | measured 1.13, 1.03, 1.10, 1.09; model 0.99 to 1.00; a parallel path with no Hall voltage needs 6.5, 1.8, 4.5, 4.4 % of the current at 24 K, electrons of 1000 cm^2/Vs 0.2 to 0.7 %; F unchanged without it | `run_hall_paths.py` |
 | Quantum corrections (Drude g minus measured g), six gases; balance point T*, g* at 40 K | 0.84 to 1.04; T* = 14 to 29 K, g* = 0.98 to 1.64; the model curves give the same separatrix as the data (g_c = 1.53) | `run_microscopic.py` |
 | Model density / measured, samples B to E, SIMS cap, field-lowered barrier Mg level (self-consistent) | 0.86 to 1.04 | `run_density_pf_sc.py` |

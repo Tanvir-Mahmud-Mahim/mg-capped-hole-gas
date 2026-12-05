@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.26.0 (2026-12)
+
+- `run_hall_cause.py --paths` (also run by default): any parallel path as the cause of the Hall rise of P1-P4. A
+  path with no Hall voltage gives p_H = p (1 + x)^2, x = s / (sigma - s). A path that does not grow on cooling
+  cannot raise the Hall density of P1 and P3 (their conductance grows on cooling) and, for P2 and P4, needs 39 and
+  80 % of the current at 48 K. A path absent at 48 K needs g = 0.03 to 0.15 at 24 K; electrons with their own Hall
+  voltage, g < 0.04. Spread over the sample, such a path is far below g = 1 and conducts less on cooling, so it
+  cannot cause the rise; a metallic path confined to a small area is not excluded. Writes `parallel_path` to
+  `results/hall_cause.json`.
+- `tests/test_basic.py`: the new results.
+
 ## 1.25.0 (2026-12)
 
 - `run_bracket_checks.py --mass`: also the heavy-hole mass from photoemission, 1.61 +- 0.20 m0 (Della Valle et al.,
