@@ -231,3 +231,34 @@ def test_mg_clusters():
     assert abs(ch["Mg_per_cluster"] - 92) < 1
     for key in ("Zheng D", "Zheng E / Ng", "Patelli 860C"):
         assert min(ch["samples"][key]["short_by"]) > 4
+
+
+def test_main_fit_reruns_from_data():
+    # the six-gas fit (F = -0.453) is redone from the curves in data/ (Zhang Fig. 3b as read, Patelli SI
+    # tables): first the stored parameters give the stored misfit, then a fresh fit returns the same F
+    import json
+    sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+    import numpy as np
+    import run_full_interaction as fi
+    import run_scaling_theory as st
+    R = os.path.join(HERE, "..", "results")
+    s = json.load(open(os.path.join(R, "full_interaction.json")))["six_gases_10_70K"]["full, t integral, standard collisions"]
+    ext = st.curves((10.0, 70.0), 56.0)
+    r = np.concatenate([np.log(fi.model_R(n, ext[n][:, 0], s["g_D"][n], s["F"], s["alpha_meV_nm"], mode="full")
+                               / ext[n][:, 1]) for n in fi.MET])
+    assert r.size == s["n_points"]
+    assert abs(np.sqrt(np.mean(r ** 2)) - s["rms_lnR"]) < 0.002
+    o, _ = fi.fit(ext, fi.MET, mode="full")                 # about 40 s
+    assert abs(o["F"] - s["F"]) < 0.002 and abs(o["rms_lnR"] - s["rms_lnR"]) < 0.001
+
+
+def test_second_hole_uses_exact_radii():
+    # bulk binding of a second hole on a neutral Mg, converted with the exact radii 0.2896 and 0.407 nm
+    import json
+    sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+    import run_aplus as A
+    b = json.load(open(os.path.join(HERE, "..", "results", "aplus.json")))["bulk"]
+    e3 = A.bound3d()
+    for k, a in A.RADII.items():
+        assert abs(b["meV"][k] / (e3 * 0.0762 / 1.9 / a ** 2 * 1e3) - 1) < 0.005
+    assert abs(b["meV"]["0.41"] - 6.12) < 0.01
