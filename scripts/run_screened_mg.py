@@ -1,6 +1,6 @@
 """Mg inside a metallic hole gas as a screened charge, not a hydrogen-like atom.
 
-Inside the gas the holes screen charge over 1/q_TF = a_B/2 = 0.15 nm, shorter than the acceptor
+Inside the gas the holes screen charge over 1/q_TF = a_B/2 = 0.14 nm (0.145), shorter than the acceptor
 radius (0.29 to 0.41 nm). The Mg there is then better described as a charge -e screened by the gas
 itself (as hydrogen in a metal is a screened proton) than as an isolated neutral acceptor. Its
 screening cloud must hold one hole: in two dimensions the Friedel sum rule reads

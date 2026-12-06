@@ -2,7 +2,8 @@
 
 The singlet well of results/neutral_model.json was fitted only to electron-hydrogen phase shifts.
 1. Its 3D bound state is compared with the H- binding, 0.0277 Ha (Pekeris), as a check of the model,
-   and converted to meV for the two acceptor radii.
+   and converted to meV for the two acceptor radii (exact values A_STAR of run_neutral_2d.py,
+   0.2896 and 0.407 nm; the keys "0.29" and "0.41" are labels only).
 2. In the gas, the well projected onto the hole profile (V2 of run_neutral_2d.py) binds a 2D state;
    its energy is found for a Mg at the interface, at the hole centroid, and 1.5 and 3 nm into the cap.
    Radial equation -(hbar^2/2m)(1/rho)(rho R')' + V2 R = E R (m = 0), discretized in symmetric form.
@@ -23,6 +24,7 @@ import run_neutral_2d as N  # noqa: E402
 
 HB, M0, Q = 1.054571817e-34, 9.1093837015e-31, 1.602176634e-19
 U, RA = N.MOD["singlet"]["U_Ha"], N.MOD["singlet"]["R_a"]
+RADII = {"%.2f" % a: a for a in N.A_STAR.values()}   # {"0.29": 0.2896, "0.41": 0.407}
 
 
 def r3(x):
@@ -67,14 +69,14 @@ def main():
     out["solver_check_2D_hydrogen_Ha"] = r3(lowest(r, -1.0 / r, 0.5 / dr ** 2))   # expect -2
     e3 = bound3d()
     out["bulk"] = {"binding_Ha_star": r3(e3), "H_minus_exact_Ha": 0.0277,
-                   "meV": {"%.2f" % a: r3(e3 * 0.0762 / 1.9 / a ** 2 * 1e3) for a in (0.29, 0.41)}}
+                   "meV": {k: r3(e3 * 0.0762 / 1.9 / a ** 2 * 1e3) for k, a in RADII.items()}}
     for name in ("Zheng B", "Zheng C", "Zheng D", "Zheng E / Ng", "Patelli 860C"):
         pr = N.profile(name)
         z, w = pr["z"], pr["w"]
         zc = float(np.sum(z * w) * (z[1] - z[0]))
         out[name] = {"hole_centroid_nm": r3(zc)}
-        for a in (0.29, 0.41):
-            out[name]["a=%.2f" % a] = {lab: r3(eb2d(z, w, z0, a)) for lab, z0 in
+        for k, a in RADII.items():
+            out[name]["a=" + k] = {lab: r3(eb2d(z, w, z0, a)) for lab, z0 in
                                         (("interface", 0.0), ("centroid", zc), ("1.5nm", 1.5), ("3nm", 3.0))}
         print(name, out[name], flush=True)
     print(json.dumps({k: out[k] for k in ("solver_check_2D_hydrogen_Ha", "bulk")}))
