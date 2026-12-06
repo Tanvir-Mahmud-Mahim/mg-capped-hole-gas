@@ -5,67 +5,67 @@
   "H_minus_exact_Ha": 0.0277,
   "meV": {
    "0.29": 12.1,
-   "0.41": 6.03
+   "0.41": 6.12
   }
  },
  "Zheng B": {
   "hole_centroid_nm": 0.938,
   "a=0.29": {
-   "interface": 5.57,
+   "interface": 5.58,
    "centroid": 16.7,
-   "1.5nm": 5.05,
-   "3nm": -0.00672
+   "1.5nm": 5.06,
+   "3nm": -0.00673
   },
   "a=0.41": {
-   "interface": 6.8,
-   "centroid": 13.5,
-   "1.5nm": 7.44,
-   "3nm": -0.00469
+   "interface": 6.76,
+   "centroid": 13.6,
+   "1.5nm": 7.37,
+   "3nm": -0.0048
   }
  },
  "Zheng C": {
   "hole_centroid_nm": 0.812,
   "a=0.29": {
-   "interface": 8.28,
+   "interface": 8.29,
    "centroid": 19.5,
    "1.5nm": 3.49,
    "3nm": -0.00728
   },
   "a=0.41": {
-   "interface": 8.63,
-   "centroid": 14.5,
-   "1.5nm": 6.36,
-   "3nm": -0.0063
+   "interface": 8.61,
+   "centroid": 14.7,
+   "1.5nm": 6.26,
+   "3nm": -0.00635
   }
  },
  "Zheng D": {
   "hole_centroid_nm": 0.797,
   "a=0.29": {
-   "interface": 7.57,
-   "centroid": 27.2,
-   "1.5nm": 4.2,
+   "interface": 7.6,
+   "centroid": 27.3,
+   "1.5nm": 4.21,
    "3nm": -0.00778
   },
   "a=0.41": {
-   "interface": 9.26,
-   "centroid": 17.2,
-   "1.5nm": 8.23,
-   "3nm": -0.00737
+   "interface": 9.22,
+   "centroid": 17.4,
+   "1.5nm": 8.11,
+   "3nm": -0.00739
   }
  },
  "Zheng E / Ng": {
   "hole_centroid_nm": 0.545,
   "a=0.29": {
-   "interface": 16.0,
-   "centroid": 24.9,
-   "1.5nm": 0.756,
+   "interface": 16.1,
+   "centroid": 24.8,
+   "1.5nm": 0.757,
    "3nm": -0.00787
   },
   "a=0.41": {
-   "interface": 12.8,
-   "centroid": 16.4,
-   "1.5nm": 3.43,
-   "3nm": -0.00763
+   "interface": 12.9,
+   "centroid": 16.6,
+   "1.5nm": 3.32,
+   "3nm": -0.00764
   }
  },
  "Patelli 860C": {
@@ -73,14 +73,14 @@
   "a=0.29": {
    "interface": 16.7,
    "centroid": 23.3,
-   "1.5nm": 0.471,
+   "1.5nm": 0.472,
    "3nm": -0.00792
   },
   "a=0.41": {
    "interface": 13.1,
-   "centroid": 15.7,
-   "1.5nm": 2.6,
-   "3nm": -0.00773
+   "centroid": 15.8,
+   "1.5nm": 2.5,
+   "3nm": -0.00774
   }
  }
 }
