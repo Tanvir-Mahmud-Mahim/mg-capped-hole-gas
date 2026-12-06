@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.29.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.30.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -66,10 +66,10 @@ The code here
 | `src/holegas/transport.py` | exact partial-wave cross sections, conductance, Erginsoy rate |
 | `src/holegas/prb/` | screening and constants from the companion PRB code |
 | `data/samples.json` | every measured value with its source and reading notes |
-| `data/zhang2026_fig3b_RT_digitized.json` | low-temperature sheet resistance read from a published figure |
+| `data/zhang2026_fig3b_RT_digitized.json` | low-temperature sheet resistance of B to E read from a published figure (Patelli's curves are in `samples.json`); every fit is rerun from these files |
 | `scripts/` | one script per result (see below) |
 | `results/` | the derived data written by the scripts |
-| `tests/` | quick checks |
+| `tests/` | checks of the building blocks and stored results; one test redoes the main six-gas fit from `data/` (about 40 s) |
 
 ## 3. Reproducing the results
 
@@ -211,12 +211,12 @@ profiles used by the transport scripts.
 | Quantum-limit g with that cap Mg: D, E (data with corrections of 0.5 to 1) | 2.5 to 3.2, 3.1 (1.55 to 2.0, 2.2 to 2.6): 1.2 to 2.0 times too conductive | `run_closure.py` |
 | Adding the 30 per cent SIMS calibration and phonons for D (9 per cent at most) | E and D (AlN below) reach their data; D (AlN on top) 1.2 to 1.5 times too conductive | `run_closure.py` |
 | Mg in the gas as a screened charge: strength at the hole centroid; g against the atom picture | 0.84 to 0.97 (0.90 to 1.0 with the Friedel sum rule); within 40 per cent for D, E, P3, about half for B, C | `run_screened_mg.py` |
-| Second hole bound to a neutral Mg (model) / H- | 0.0253 / 0.0277 Ha*; 6 to 12 meV in bulk, 13 to 27 meV at the hole centroid | `run_aplus.py` |
+| Second hole bound to a neutral Mg (model) / H- | 0.0253 / 0.0277 Ha*; 6.1 to 12.1 meV in bulk, 14 to 27 meV at the hole centroid (acceptor radii 0.407 and 0.2896 nm) | `run_aplus.py` |
 | Fermi temperature / temperature of the lowest R_sh | B 51 K / 75 to 90 K, C 74 K / 110 K, D 128 K / 60 to 80 K, E 156 K / 20 K | `run_hot_gas.py` |
 | Warm gases B, C: ionized barrier Mg g cold to warm; quantum-limit g with every allowance | 17 to 33, 32 to 58; 1.16 and 2.14 (cold 1.14 and 2.10) | `run_hot_gas.py` |
 | Phonon share of the lowest R_sh, bounded by the resistance of E | B 1, C 3 per cent; D below the reading error | `run_hot_gas.py` |
 | Mobility edge: (kl)_c fitted to B, C; rise to 20 K measured / picture | 1.63, 1.24; B 3.8 / 3.2 to 6.0, C 14 / 19 to 47, D 1.09 / 1.2 to 1.9, E flat / flat | `run_mobility_edge.py` |
-| Spacer gas of Pardon et al. (2026), read down to 77 K: g at 77 K; rise predicted by the mobility-edge picture by 40 K / 20 K | 0.50; 1.7 to 2.0 / 6 to 12 times | `run_mobility_edge.py` |
+| Spacer gas of Pardon et al. (2026), read down to 77 K: g at 77 K; rise predicted by the mobility-edge picture by 40 K / 20 K | 0.50; 1.7 to 2.0 / 5.7 to 12 times | `run_mobility_edge.py` |
 | Thermopower of the Pardon et al. gas, 65 to 300 K: with the mobility edge / without / measured | 0.23 to 0.31 (nearly flat) / 0.15 to 0.30 (rises 1.8 times) / 0.3 to 0.4 mV/K (nearly constant) | `run_mobility_edge.py` |
 | Lowest g from the Mg over the Drude g of the mobility-edge picture (instead of quantum corrections of 0.51 to 0.95): E; D, AlN below / on top; P3 | 1.27 to 1.41; 1.26 to 1.41 / 1.5 to 1.7; reached | `run_closure_vs_edge.py` |
 | D, AlN on top: lowest g with every allowance, AlN without / with its share of the barrier Mg | 2.48 / 2.31 (1.2 to 1.5 / 1.1 to 1.4 times too conductive); AlN below 1.99 / 2.03 | `run_mg_in_aln.py` |

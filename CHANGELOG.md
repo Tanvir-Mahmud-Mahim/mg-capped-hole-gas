@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.30.0 (2026-12)
+
+- `run_aplus.py`: the second-hole binding now uses the exact acceptor radii of `run_neutral_2d.py`
+  (0.2896 and 0.407 nm) instead of 0.29 and 0.41 nm. Bulk: 6.12 to 12.1 meV (was 6.03 to 12.1); in the gas, at
+  the hole centroid, 13.6 to 27.3 meV (was 13.5 to 27.2). The keys "0.29" and "0.41" in `results/aplus.json`
+  are labels only.
+- `tests/test_basic.py`: `test_main_fit_reruns_from_data` redoes the six-gas fit (full interaction form,
+  F = -0.453) from the curves in `data/` and checks F and the misfit; `test_second_hole_uses_exact_radii`.
+  15 tests.
+- Printed values brought in line with the stored ones: screening length a_B/2 = 0.145 nm (README and
+  `run_screened_mg.py` said 0.15); predicted rise for the Pardon et al. gas by 20 K 5.7 to 12 times (was "6 to 12").
+
 ## 1.29.0 (2026-12)
 
 - `run_hall_cause.py --charged` (also run by default): screened charged centres as the cause of the Hall rise.
