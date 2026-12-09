@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.30.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.31.0, https://doi.org/10.5281/zenodo.24993218)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -133,6 +133,7 @@ python3 scripts/run_hall_cause.py         # Hall rise: density patches, an F tha
 python3 scripts/run_wang_check.py         # the newest gas (Wang et al. 2026), not used to build the model; hopping bound (a few minutes; --density adds the solver runs)
 python3 scripts/run_full_followups.py     # tests of the model repeated with the full form; balance; scaling; gated plan (about 15 min)
 python3 scripts/run_full_orbital.py       # orbital magnetoconductance at 9 T with the full-form fits (a few minutes)
+python3 scripts/run_fine_grid.py          # six-band numbers of E on grids two and four times finer, sparse top-state solver (about 8 min; needs kpenvelope 0.42 or later and scipy)
 python3 scripts/make_figures.py           # figures (1000 dpi) into figures/
 ```
 
@@ -144,7 +145,8 @@ https://doi.org/10.5281/zenodo.22015269),
 https://doi.org/10.5281/zenodo.22311381) and
 [labplan](https://github.com/TaN-MM-Org/labplan) 0.8.0 (measurement planning,
 https://doi.org/10.5281/zenodo.22826765). `run_tool_checks.py` and `run_so_dephasing.py` also need
-them; no other script does. `run_hole_spin_orbit.py` needs only numpy; for its bulk check against
+them. `run_fine_grid.py` needs kpenvelope 0.42 or later (its sparse solver for the top states; run
+with 0.43.0, with which all tests also pass); no other script needs these packages. `run_hole_spin_orbit.py` needs only numpy; for its bulk check against
 the companion PRB code set `GAN2DHG_SRC` to that code's `src` directory.
 
 `scripts/run_sixband_shares.py` and `scripts/run_overlap_sixband.py` (light/heavy
@@ -170,6 +172,7 @@ profiles used by the transport scripts.
 | Localization flow of the 2D Anderson model (hamop, L = 16 to 64) against the interpolation used for B and C | 21 slopes, g = 0.001 to 2.8, chi^2 per point 1.16 | `run_flow_check.py` |
 | Six-band spin splitting of E at k_F with the k-linear term A7 (Rinke 2008: 0.046 eV A) of either sign and an Al0.25Ga0.75N barrier (linear or bowed parameters) | 0.08 to 0.45 meV, alpha = 0.05 to 0.26 meV nm (0.56 meV with A7 = 0.19); light bands alpha = 4.5, 4.7 meV nm; heavy hole no linear term | `run_hole_spin_orbit.py` |
 | Own Cartesian six-band code against the PRB code (bulk) and kpenvelope (E) | 2.5e-9 eV; 0.1773 meV in all three | `run_hole_spin_orbit.py` |
+| Grid and window check of the six-band numbers of E (potential held fixed; 0.1, 0.05, 0.025 nm grids; 20 and 32 nm windows; sparse solver, same as dense to the digits stored) | splitting at k_F 0.1773 to 0.1782 meV (alpha 0.102 to 0.103 meV nm); light-hole share 10.3 to 10.4 % | `run_fine_grid.py` |
 | Spin-orbit strength and dephasing rate together, 10 to 70 K (best fits within two deviations) | rate 4 to 8 times the standard estimate, alpha = 1 to 3 meV nm, F = -0.336 to -0.359; alpha <= 0.6 worse at any rate | `run_so_dephasing.py` |
 | B and C, and all eight with one F, at the faster dephasing | B, C: F = -0.33 to -0.35; all eight: F = -0.336 to -0.343 (rms 0.054 to 0.062) | `run_so_dephasing.py` |
 | Gated-sample plan with F, alpha and the dephasing rate free | F +-0.004, alpha +-4 to 10 per cent, rate +-7 to 15 per cent | `run_so_dephasing.py` |

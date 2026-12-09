@@ -4,3 +4,4 @@ matplotlib>=3.8.4
 pytest>=7.0
 # optional, only for run_followups.py, run_flow_check.py, run_so_dephasing.py and run_tool_checks.py (TaN-MM-Org):
 # kpenvelope==0.38.1, labplan==0.8.0, hamop==0.17.1
+# run_fine_grid.py: kpenvelope>=0.42 (checked with 0.43.0)

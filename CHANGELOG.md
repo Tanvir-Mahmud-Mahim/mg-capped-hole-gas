@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.31.0 (2026-12)
+
+- `scripts/run_fine_grid.py` (results in `results/fine_grid.json`): the six-band numbers of sample E on finer
+  grids, with the sparse solver for the top states added in kpenvelope 0.42 (shift-invert Lanczos; the dense
+  solve on the 0.1 nm grid gives the same numbers). The self-consistent potential of E is held fixed and solved
+  on 0.1, 0.05 and 0.025 nm grids in a 20 nm and a 32 nm window (GaN set of Rinke et al. 2008). The spin
+  splitting of the top subband at k_F = 0.868 nm^-1 moves from 0.1773 to 0.1782 meV (alpha 0.102 to
+  0.103 meV nm), the light-hole share at 1.2e13 cm^-2 from 10.3 to 10.4 %; the window changes nothing. The
+  paper's numbers (0.10 meV nm; light share 9 to 12 %) are therefore not limited by the grid.
+- Checked with kpenvelope 0.43.0 installed: all earlier tests pass unchanged.
+- Neutral Mg-vacancy complexes (three Mg and a nitrogen vacancy, proposed for N-polar GaN with more than about
+  1.3e19 cm^-3 Mg by Kamiyama et al., arXiv:2510.04381) considered as the missing scatterers: each is far smaller
+  than 1/k_F and so scatters at most like one centre at the quantum limit while using three Mg, below the bound
+  for single Mg that already falls short (paper only; no new code).
+- `tests/test_basic.py`: `test_fine_grid_six_band` (stored grid study converged; a fresh 0.1 nm solve repeats
+  it; skipped without kpenvelope 0.42 or scipy). 16 tests.
+
 ## 1.30.0 (2026-12)
 
 - `run_aplus.py`: the second-hole binding now uses the exact acceptor radii of `run_neutral_2d.py`
