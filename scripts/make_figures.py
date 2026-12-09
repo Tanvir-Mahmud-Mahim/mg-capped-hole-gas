@@ -47,7 +47,7 @@ SH = load("sixband_shares.json")
 COL = {"M": "#0072B2", "F": "#56B4E9", "U": "#E69F00", "I": "#D55E00", "X": "0.45"}
 MK = {"M": "o", "F": "o", "U": "D", "I": "s", "X": "v"}
 FILLED = {"M": True, "F": True, "U": False, "I": False, "X": False}
-TRENDS = {"M": "falls on cooling", "F": "flat", "U": "rises slightly", "I": "rises strongly"}
+TRENDS = {"M": "falls", "F": "stays flat", "U": "rises slightly", "I": "rises strongly"}
 
 # name, label, trend
 SAMPLES = [("Zheng B", "B", "I"), ("Zheng C", "C", "I"), ("Zheng D", "D", "U"), ("Zheng E / Ng", "E", "F"),
@@ -231,7 +231,7 @@ def fig1():
     b.set_xlim(-tb - 5, 15)
     b.set_ylim(-2.4, 0.9)
     b.set_xlabel("Distance from the interface (nm)")
-    b.set_ylabel(r"$E_v - E_F$ (eV)")
+    b.set_ylabel(r"Band edge, $E_v - E_F$ (eV)")
     b.text(-tb / 2, 0.68, "barrier", ha="center", fontsize=6.5)
     b.text(7.5, 0.68, "cap", ha="center", fontsize=6.5)
     b.text(-tb - 2.5, 0.68, "GaN", ha="center", fontsize=6.5)
@@ -243,7 +243,7 @@ def fig1():
     b2.set_ylim(0, 11.5)
     b2.set_ylabel(r"Density ($10^{19}$ cm$^{-3}$)")
     b.tick_params(right=False)
-    h = [Line2D([], [], color="k", lw=1.0, label=r"$E_v-E_F$"),
+    h = [Line2D([], [], color="k", lw=1.0, label="band edge"),
          Patch(color=C_HOLE, alpha=0.35, label="holes"),
          Line2D([], [], color=C_MG0, lw=0.9, label="all Mg"),
          Line2D([], [], color=C_MGM, lw=0.9, ls=(0, (2, 1.2)), label="ionized Mg")]
@@ -297,7 +297,7 @@ def fig2():
     a.text(1.15e14, G_HI * 1.06, "crossover", fontsize=6.0, va="bottom", ha="right", color="0.35")
     h = [Line2D([], [], marker=MK[t], ls="", color=COL[t], mfc=COL[t] if FILLED[t] else "white", ms=4.5, label=TRENDS[t])
          for t in ("M", "F", "U", "I")]
-    a.legend(handles=h, loc="upper left", frameon=False, fontsize=6.0, title=r"$R_{\rm sh}$ at low $T$",
+    a.legend(handles=h, loc="upper left", frameon=False, fontsize=6.0, title="On cooling, resistance",
              title_fontsize=6.0, borderaxespad=0.3)
     F.label(a, "(a)", x=-0.2)
 
