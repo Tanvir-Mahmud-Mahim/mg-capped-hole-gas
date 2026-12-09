@@ -312,3 +312,37 @@ def test_hall_spin_and_dipole_checks():
     for k in ("D", "E", "P3"):
         assert dp[k]["largest_share_of_Drude_rate"] <= 0.034
         assert dp[k]["largest_share_of_Drude_rate"] == d["dipole_scattering"][k]["largest_share_of_Drude_rate"]
+
+
+def test_graded_interface_alloy():
+    # Al tailing into the cap (atom probe, Mazumder et al. 2012): stored results are consistent (abrupt
+    # alloy rate equals the budget's, k of the abrupt case equals run_scaling_p.py), and a fresh solve of
+    # sample B reproduces the stored rise of alloy scattering for a 1 nm tail
+    import json
+    sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+    R = os.path.join(HERE, "..", "results")
+    d = json.load(open(os.path.join(R, "graded_interface.json")))
+    for k in ("Zheng B", "Zheng C", "Zheng D AlN below", "Zheng E / Ng", "Patelli 860C"):
+        assert abs(d["quantum_limit_bound"][k]["abrupt_alloy_rate_check"] - 1) < 1e-6
+        r = d["cases"][k]["graded"]["w=1.0 nm"]["alloy_rate_ratio"]
+        assert 2.3 < r < 5.0
+    ks = d["density_slope_P3"]
+    sp = json.load(open(os.path.join(R, "scaling_p.json")))["k"]["alloy"]
+    assert abs(ks["w=0.0 nm"]["k"] - sp) < 0.01
+    assert -0.8 < ks["w=1.0 nm"]["k"] < -0.7 and -0.6 < ks["w=2.0 nm"]["k"] < -0.5
+    import holegas.build as hb
+    import run_graded_interface as G
+    orig = hb.layer
+
+    def layer_with_x(name, t, x, *a, **k):
+        L = orig(name, t, x, *a, **k)
+        L._x = x
+        return L
+    G.B.layer = layer_with_x
+    try:
+        kw = G.make("Zheng B", False, 0.0)
+        a, g = G.solve(kw, 0.0), G.solve(kw, 1.0)
+    finally:
+        G.B.layer = orig
+    assert abs(a["p"] - d["cases"]["Zheng B"]["p_abrupt"]) / a["p"] < 1e-3
+    assert abs(g["I"] / a["I"] - d["cases"]["Zheng B"]["graded"]["w=1.0 nm"]["alloy_rate_ratio"]) < 0.02
