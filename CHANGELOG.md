@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.34.0 (2026-12)
+
+- `scripts/run_graded_interface.py --plateau` (adds `plateau` to `results/graded_interface.json`): Al spread
+  evenly in the cap. Electron microscopy of MOCVD AlGaN/GaN transistors (Papamichail et al., Appl. Phys. Lett.
+  125, 123505 (2024)) finds 12-20 % Al in the nominally pure GaN cap, a quarter to a third of the barrier Al
+  (cap thickness and depth resolution not given). The first 1, 2 or 3 nm of the cap hold that share of the
+  Al below, uniformly, in 0.1 nm layers solved self-consistently as for the exponential tails.
+  - Alloy scattering rises 3.4-3.9 times in E, 3.7-4.4 in D with the AlN below, 2.5-2.7 in P3 and 4.2-6.4 in
+    B and C, about as much as the 1-2 nm tails and hardly more for a thicker layer: the Al pushes the holes
+    away (in E the hole centre moves from 0.54 to 0.96 and 1.60 nm above the interface for 1 and 3 nm).
+    Densities fall 1-9 %.
+  - With every neutral Mg at the quantum limit, g lies between its values for the 1 and 2 nm tails (E
+    1.94-2.56, D AlN below 1.65-2.15, P3 1.45-1.81); for D with the AlN on top, whose cap would hold 25-33 %
+    Al, 2.7-3.2 and up to 23 % more holes. The conclusion of 1.33.0 is unchanged: Al in the cap closes the
+    gap only with Mg scattering at its strongest.
+  - Alloy rates are now also stored as heavy-band-only g (`g_alloy_heavy_band_only_U=...`); the budget's alloy
+    g counts both bands.
+- `scripts/run_graded_interface.py --interlayer` (adds `interlayer_047`): atom probe of MOCVD AlGaN/AlN/GaN (Mazumder et
+  al., Appl. Phys. Lett. 102, 111603 (2013)) finds nominal 0.7 and 2 nm AlN interlayers to be Al0.47Ga0.53N. With
+  the 2 nm layer of sample D as Al0.47Ga0.53N, below or on top of the AlGaN, abrupt or with a 1 nm Al tail, the
+  density changes by at most 4 % and g with every neutral Mg at the quantum limit by at most 5 %.
+- `tests/test_basic.py`: `test_plateau_cap_al`, `test_interlayer_alloy_d`. 20 tests.
+
 ## 1.33.0 (2026-12)
 
 - `scripts/run_graded_interface.py` (results in `results/graded_interface.json`): Al tailing into the cap.
