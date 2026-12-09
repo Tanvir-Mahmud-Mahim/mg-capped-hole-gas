@@ -81,6 +81,7 @@ python3 scripts/run_density_sims.py       # densities with the SIMS cap profile,
 python3 scripts/run_density_fieldion.py   # field-ionized barrier Mg, uniform cap
 python3 scripts/run_density_pf.py         # barrier Mg level lowered by the local field (one-step estimate, superseded)
 python3 scripts/run_density_pf_sc.py      # the same, self-consistent
+python3 scripts/run_density_deeper_mg.py  # the same with the barrier Mg 0.04 eV deeper or shallower (about 2 min)
 python3 scripts/check_sampleD_aln.py      # both placements of the AlN layer of sample D
 python3 scripts/run_band_profile.py       # band edge and densities of sample E
 python3 scripts/run_g_breakdown.py        # exact partial waves for charged centres (slow)
@@ -205,6 +206,7 @@ profiles used by the transport scripts.
 | Hall density 24 K / 80 K (P1-P4) | measured 1.13, 1.03, 1.10, 1.09; model 0.99 to 1.00; a parallel path with no Hall voltage needs 6.5, 1.8, 4.5, 4.4 % of the current at 24 K, electrons of 1000 cm^2/Vs 0.2 to 0.7 %; F unchanged without it | `run_hall_paths.py` |
 | Quantum corrections (Drude g minus measured g), six gases; balance point T*, g* at 40 K | 0.84 to 1.04; T* = 14 to 29 K, g* = 0.98 to 1.64; the model curves give the same separatrix as the data (g_c = 1.53) | `run_microscopic.py` |
 | Model density / measured, samples B to E, SIMS cap, field-lowered barrier Mg level (self-consistent) | 0.86 to 1.04 | `run_density_pf_sc.py` |
+| The same with the barrier Mg 0.04 eV deeper (Hall on MOCVD p-Al0.25Ga0.75N gives about 0.295 eV, Lanjani thesis 2025) or shallower | densities change by at most 6 % (E 0.82 to 0.90 of the measured value) | `run_density_deeper_mg.py` |
 | Same, barrier Mg fully ionized (upper bound) | 0.94 to 1.06 | `run_density_sims.py` |
 | Holes within 1.4 nm of the interface (sample E) | 90 per cent; 12 per cent in the barrier | `run_band_profile.py` |
 | Strongest neutral Mg / 2D quantum limit (heavy holes) | 0.55 to 0.76 | `run_neutral_2d.py` |

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.35.0 (2026-12)
+
+- `scripts/run_density_deeper_mg.py` (results in `results/density_deeper_mg.json`): how the hole density depends on
+  the depth of Mg in the barrier. The model puts it at 0.17 + 0.34 x eV (0.255 eV at x = 0.25), lowered by the
+  local field; temperature-dependent Hall on MOCVD p-Al0.25Ga0.75N gives an activation energy of about 0.295 eV
+  (A. Lanjani, PhD thesis, University at Albany (2025), Sec. 7.4), and Ng et al. used 0.27 eV. With the zero-field
+  depth 0.04 eV deeper the densities of B to E fall by 0 to 5.9 % (E from 0.86 to 0.82 of the measured value, D with
+  the AlN below from 0.95 to 0.90); 0.04 eV shallower raises them by 0 to 5.0 %. The unshifted run reproduces
+  `run_density_pf_sc.py`.
+- `tests/test_basic.py`: `test_density_deeper_mg`. 21 tests.
+
 ## 1.34.0 (2026-12)
 
 - `scripts/run_graded_interface.py --plateau` (adds `plateau` to `results/graded_interface.json`): Al spread
