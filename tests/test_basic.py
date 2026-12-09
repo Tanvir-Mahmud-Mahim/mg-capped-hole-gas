@@ -392,3 +392,16 @@ def test_interlayer_alloy_d():
         assert abs(il[k]["w=0 nm"]["g_ql_U=0.6"] / qb[k]["w=0 nm, U=0.6"] - 1) < 0.05
         assert abs(il[k]["w=1 nm"]["g_ql_U=0.8"] / qb[k]["w=1.0 nm, U=0.8"] - 1) < 0.05
         assert abs(il[k]["w=0 nm"]["p"] / d["cases"][k]["p_abrupt"] - 1) < 0.01
+
+
+def test_density_deeper_mg():
+    # barrier Mg 0.04 eV deeper or shallower than 0.17 + 0.34 x eV (Hall on MOCVD p-Al0.25Ga0.75N gives
+    # about 0.295 eV, Lanjani thesis 2025): the unshifted run reproduces run_density_pf_sc.py and the
+    # densities move by at most 7 %
+    import json
+    d = json.load(open(os.path.join(HERE, "..", "results", "density_deeper_mg.json")))
+    for k, v in d.items():
+        r0 = v["shift=+0.00 eV"]["ratio"]
+        assert abs(r0 / v["ratio_reference"] - 1) < 1e-3
+        for s in ("shift=+0.04 eV", "shift=-0.04 eV"):
+            assert v[s]["converged"] and abs(v[s]["ratio"] / r0 - 1) < 0.07
