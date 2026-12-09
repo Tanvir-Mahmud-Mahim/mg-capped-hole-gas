@@ -1,0 +1,97 @@
+{
+ "Zheng B": {
+  "p_meas": 2900000000000.0,
+  "ratio_reference": 0.9352222825537254,
+  "shift=+0.00 eV": {
+   "p": 2712144619405.8037,
+   "ratio": 0.9352222825537254,
+   "converged": true
+  },
+  "shift=+0.04 eV": {
+   "p": 2711410023421.15,
+   "ratio": 0.9349689735935,
+   "converged": true
+  },
+  "shift=-0.04 eV": {
+   "p": 2712144619426.963,
+   "ratio": 0.9352222825610217,
+   "converged": true
+  }
+ },
+ "Zheng C": {
+  "p_meas": 4700000000000.0,
+  "ratio_reference": 0.9395531049824387,
+  "shift=+0.00 eV": {
+   "p": 4415899593417.462,
+   "ratio": 0.9395531049824387,
+   "converged": true
+  },
+  "shift=+0.04 eV": {
+   "p": 4402232399141.211,
+   "ratio": 0.9366451913066406,
+   "converged": true
+  },
+  "shift=-0.04 eV": {
+   "p": 4415899593441.189,
+   "ratio": 0.9395531049874871,
+   "converged": true
+  }
+ },
+ "Zheng D": {
+  "p_meas": 9600000000000.0,
+  "ratio_reference": 1.0014175704319739,
+  "shift=+0.00 eV": {
+   "p": 9613608676146.95,
+   "ratio": 1.0014175704319739,
+   "converged": true
+  },
+  "shift=+0.04 eV": {
+   "p": 9613608676162.48,
+   "ratio": 1.0014175704335917,
+   "converged": true
+  },
+  "shift=-0.04 eV": {
+   "p": 9613608676167.81,
+   "ratio": 1.001417570434147,
+   "converged": true
+  }
+ },
+ "Zheng D AlN below": {
+  "p_meas": 9600000000000.0,
+  "ratio_reference": 0.9514297850222445,
+  "shift=+0.00 eV": {
+   "p": 9133725936213.547,
+   "ratio": 0.9514297850222445,
+   "converged": true
+  },
+  "shift=+0.04 eV": {
+   "p": 8597679342268.949,
+   "ratio": 0.8955915981530156,
+   "converged": true
+  },
+  "shift=-0.04 eV": {
+   "p": 9545022713556.941,
+   "ratio": 0.9942731993288481,
+   "converged": true
+  }
+ },
+ "Zheng E / Ng": {
+  "p_meas": 12000000000000.0,
+  "ratio_reference": 0.8571463964461411,
+  "shift=+0.00 eV": {
+   "p": 10285756757353.693,
+   "ratio": 0.8571463964461411,
+   "converged": true
+  },
+  "shift=+0.04 eV": {
+   "p": 9871670564522.55,
+   "ratio": 0.8226392137102125,
+   "converged": true
+  },
+  "shift=-0.04 eV": {
+   "p": 10795766322474.34,
+   "ratio": 0.8996471935395283,
+   "converged": true
+  }
+ }
+}
