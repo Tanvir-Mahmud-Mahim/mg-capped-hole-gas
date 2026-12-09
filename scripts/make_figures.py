@@ -545,7 +545,7 @@ def figS5():
                                      (40.0, an["k_roughness"], (0, (3, 1.5)), "0.4", "roughness", 11)):
         ax.plot(pp, amp * (pp / 6.0) ** kk, ls=ls, color=col, lw=0.9)   # reference slopes only; heights arbitrary
         ax.text(6.08, yl, lab, fontsize=TXT - 0.6, color=col if col != "0.4" else "0.3", ha="left", va="bottom")
-    ax.set_xlabel(r"$p$ ($10^{12}$ cm$^{-2}$)")
+    ax.set_xlabel(r"Hole density $p$ ($10^{12}$ cm$^{-2}$)")
     ax.set_ylabel(r"Hall mobility (cm$^2$/Vs)")
     ax.set_xlim(6.0, 9.6)
     ax.set_ylim(8, 100)
@@ -563,7 +563,7 @@ def figS6():
                 label="%s" % ("D" if name == "Zheng D" else "E"))
     lo = (12.0 / 13.0) / 1.3                            # p_Hall / (1.3 n_Mg,Br) for E, SIMS error 30 %
     ax.axhspan(lo, 1.02, color="#CFE6C8", lw=0, zorder=0)
-    ax.text(0.13, 0.76, "allowed", fontsize=TXT - 0.6, color="0.25", va="bottom", ha="left")
+    ax.text(0.13, 0.76, "allowed by data", fontsize=TXT - 0.6, color="0.25", va="bottom", ha="left")
     rs = ov["Zheng E / Ng"]["mu_light_over_heavy_short_range_with_interband"]
     ax.axvline(rs, color="#009E73", lw=0.8, ls=":")
     ax.text(rs * 1.2, 0.80, "calculated", fontsize=TXT - 0.6, color="0.2", va="center")
@@ -642,7 +642,7 @@ def figS4():
         a.plot(T, gm + off, "-", color="0.25", lw=0.7, zorder=1)
         a.text(77, gm[-1] + off, lab + (" +%.2f" % off if off else ""), fontsize=TXT, va="center", ha="left")
     a.set_xlim(0, 112)
-    a.set_xlabel(r"$T$ (K)")
+    a.set_xlabel("Temperature (K)")
     a.set_ylabel(r"$g$ (curves offset)")
     F.label(a, "(a)", x=-0.22)
     for lab in ("B", "C"):
@@ -657,7 +657,7 @@ def figS4():
         bb.text(76, yend, lab, fontsize=TXT + 0.4, va="center")
     bb.set_yscale("log")
     bb.set_xlim(0, 85)
-    bb.set_xlabel(r"$T$ (K)")
+    bb.set_xlabel("Temperature (K)")
     bb.set_ylabel(r"$R_{\rm sh}$ (k$\Omega$)")
     F.label(bb, "(b)", x=-0.22)
     ef, gd = rx.EF["E"], b["g_D"]["E"]
@@ -673,7 +673,7 @@ def figS4():
     mark(c, arr[:, 0], H_E2 / arr[:, 1], "F", ms=3.0, zorder=3)
     c.set_xlim(0, 80)
     c.set_ylim(0.8, 3.0)
-    c.set_xlabel(r"$T$ (K)")
+    c.set_xlabel("Temperature (K)")
     c.set_ylabel(r"$g$ of E")
     c.legend(loc="lower left", frameon=False)
     F.label(c, "(c)", x=-0.22)
