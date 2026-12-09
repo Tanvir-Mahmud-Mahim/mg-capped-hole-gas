@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.32.0 (2026-12)
+
+- `scripts/run_hall_spin.py` (results in `results/hall_spin.json`), two checks:
+  - The Hall rise as aligned Mg spins (a candidate, not a result). The Hall field aligns the spins of the
+    neutral Mg (Curie law, g = 2.07 along c), and skew scattering by aligned paramagnetic centres adds a Hall
+    part linear in B that grows as 1/T (seen in ZnO 2D electron gases, Maryenko et al., Nat. Commun. 8, 14777
+    (2017); Mn-doped II-VI wells, Cumings et al., Phys. Rev. Lett. 96, 196404 (2006)). A 1/T term fitted to
+    the Hall densities of P1-P4 up to 80 K leaves rms 0.008 (P3) and 0.017 (P4), within their scatter, as
+    other smooth shapes also do; 0.046 for the noisy P1 and 0.023 for P2, which levels off below 16 K. The
+    spins are 2.3 % aligned at 24 K and 0.8 T, so the 24 K rise needs a sideways bias of 0.8 to 7 % per fully
+    aligned spin (all, or 40 %, of the scattering by such spins). Size and sign of that bias are not
+    computed. Test: at 4 K and 9 T the spin part falls to 0.59 of its low-field slope.
+  - Dipole scattering from the random alloy of the barrier (Jena, Gossard and Mishra, J. Appl. Phys. 88,
+    4734 (2000)): at most 3.3 % of the Drude scattering of D, E and P3, even with the hole sheet 0.3 nm from
+    the interface and the Hubbard local-field factor. Not the missing scattering.
+- `tests/test_basic.py`: `test_hall_spin_and_dipole_checks`. 17 tests.
+
 ## 1.31.0 (2026-12)
 
 - `scripts/run_fine_grid.py` (results in `results/fine_grid.json`): the six-band numbers of sample E on finer
