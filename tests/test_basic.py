@@ -262,3 +262,29 @@ def test_second_hole_uses_exact_radii():
     for k, a in A.RADII.items():
         assert abs(b["meV"][k] / (e3 * 0.0762 / 1.9 / a ** 2 * 1e3) - 1) < 0.005
     assert abs(b["meV"]["0.41"] - 6.12) < 0.01
+
+
+def test_fine_grid_six_band():
+    # kpenvelope's sparse top-state solver (0.42+) on the fixed potential of E: the stored grid study is
+    # converged (splitting within 1 %, light share within 0.2 points) and a fresh 0.1 nm solve repeats it
+    import json
+    import pytest
+    pytest.importorskip("scipy")
+    kpe = pytest.importorskip("kpenvelope")
+    if tuple(int(v) for v in kpe.__version__.split(".")[:2]) < (0, 42):
+        pytest.skip("needs kpenvelope 0.42 or later")
+    sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+    import run_fine_grid as fg
+    from kpenvelope.solver import set_eigensolver
+    d = json.load(open(os.path.join(HERE, "..", "results", "fine_grid.json")))
+    s = [r["split_kF_meV"] for r in d["rows"]]
+    ls = [r["light_share"] for r in d["rows"]]
+    assert max(s) / min(s) - 1 < 0.01 and max(ls) - min(ls) < 0.002
+    assert 0.09 < min(ls) and max(ls) < 0.12
+    old = set_eigensolver("sparse")
+    try:
+        r = fg.run(0.1, (-8.0, 12.0))
+    finally:
+        set_eigensolver(old)
+    assert abs(r["split_kF_meV"] - d["rows"][0]["split_kF_meV"]) < 2e-4
+    assert abs(r["light_share"] - d["rows"][0]["light_share"]) < 2e-4
