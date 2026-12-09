@@ -288,3 +288,27 @@ def test_fine_grid_six_band():
         set_eigensolver(old)
     assert abs(r["split_kF_meV"] - d["rows"][0]["split_kF_meV"]) < 2e-4
     assert abs(r["light_share"] - d["rows"][0]["light_share"]) < 2e-4
+
+
+def test_hall_spin_and_dipole_checks():
+    # version 1.32.0: (1) a 1/T (Curie) Hall term fits P3 and P4 within their scatter but not P2; Mg spins
+    # 2.3 % aligned at 24 K and 0.8 T; (2) random-alloy dipoles in the barrier give at most 3.3 % of the
+    # Drude scattering of D, E and P3; both recomputed from the script and compared with the stored file
+    import json
+    sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+    import run_hall_spin as hs
+    d = json.load(open(os.path.join(HERE, "..", "results", "hall_spin.json")))
+    c = hs.part_curie()
+    for k in ("P1", "P2", "P3", "P4"):
+        assert abs(c[k]["1/T (Curie)"]["rms"] - d["curie_hall"][k]["1/T (Curie)"]["rms"]) < 1e-4
+    assert c["P3"]["1/T (Curie)"]["rms"] < c["P3"]["scatter_48_80K_rms"]
+    assert c["P4"]["1/T (Curie)"]["rms"] < c["P4"]["scatter_48_80K_rms"]
+    assert c["P2"]["1/T (Curie)"]["rms"] > 3 * c["P2"]["scatter_48_80K_rms"]
+    assert abs(float(hs.alignment(0.8, 24.0)) - 0.0232) < 2e-4
+    assert abs(c["field_sweep"]["4 K"]["anomalous_over_linear"][-1] - 0.586) < 2e-3
+    b = [c[k]["bias_needed_per_aligned_spin"] for k in ("P1", "P2", "P3", "P4")]
+    assert 0.007 < min(x["s=1"] for x in b) and max(x["s=0.4"] for x in b) < 0.075
+    dp = hs.part_dipole()
+    for k in ("D", "E", "P3"):
+        assert dp[k]["largest_share_of_Drude_rate"] <= 0.034
+        assert dp[k]["largest_share_of_Drude_rate"] == d["dipole_scattering"][k]["largest_share_of_Drude_rate"]
