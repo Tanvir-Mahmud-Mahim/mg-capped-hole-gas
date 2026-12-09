@@ -346,3 +346,49 @@ def test_graded_interface_alloy():
         G.B.layer = orig
     assert abs(a["p"] - d["cases"]["Zheng B"]["p_abrupt"]) / a["p"] < 1e-3
     assert abs(g["I"] / a["I"] - d["cases"]["Zheng B"]["graded"]["w=1.0 nm"]["alloy_rate_ratio"]) < 0.02
+
+
+def test_plateau_cap_al():
+    # Al spread evenly over the first 1 to 3 nm of the cap at a quarter to a third of the barrier Al
+    # (electron microscopy of MOCVD caps, Papamichail et al. 2024): the alloy rise and the quantum-limit
+    # bound match the 1 to 2 nm tails, and a fresh solve of sample B reproduces the stored rate
+    import json
+    sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+    R = os.path.join(HERE, "..", "results")
+    d = json.load(open(os.path.join(R, "graded_interface.json")))
+    for k in ("Zheng E / Ng", "Zheng D AlN below", "Patelli 860C"):
+        v = d["plateau"]["cases"][k]
+        b = d["quantum_limit_bound"][k]
+        assert all(e["converged"] for e in v.values())
+        assert all(2.4 < e["alloy_rate_ratio"] < 4.5 for e in v.values())
+        lo = min(e["g_ql_U=0.8"] for e in v.values())
+        hi = max(e["g_ql_U=0.6"] for e in v.values())
+        assert lo > 0.97 * b["w=2.0 nm, U=0.8"] and hi < 1.03 * b["w=1.0 nm, U=0.6"]
+    import holegas.build as hb
+    import run_graded_interface as G
+    orig = hb.layer
+
+    def layer_with_x(name, t, x, *a, **k):
+        L = orig(name, t, x, *a, **k)
+        L._x = x
+        return L
+    G.B.layer = layer_with_x
+    try:
+        o = G.solve(G.make("Zheng B", False, 0.0), 0.0, plateau=(1.0 / 3.0, 1.0))
+    finally:
+        G.B.layer = orig
+    st = d["plateau"]["cases"]["Zheng B"]["share=0.33, t=1 nm"]
+    assert abs(o["I"] / st["I_per_nm"] - 1) < 0.01
+
+
+def test_interlayer_alloy_d():
+    # MOCVD 'AlN' interlayers come out as Al0.47Ga0.53N (atom probe, Mazumder et al. 2013): for sample D the
+    # quantum-limit bound and density barely change against a pure AlN layer
+    import json
+    d = json.load(open(os.path.join(HERE, "..", "results", "graded_interface.json")))
+    il, qb = d["interlayer_047"]["cases"], d["quantum_limit_bound"]
+    for k in ("Zheng D", "Zheng D AlN below"):
+        assert all(e["converged"] for e in il[k].values())
+        assert abs(il[k]["w=0 nm"]["g_ql_U=0.6"] / qb[k]["w=0 nm, U=0.6"] - 1) < 0.05
+        assert abs(il[k]["w=1 nm"]["g_ql_U=0.8"] / qb[k]["w=1.0 nm, U=0.8"] - 1) < 0.05
+        assert abs(il[k]["w=0 nm"]["p"] / d["cases"][k]["p_abrupt"] - 1) < 0.01
