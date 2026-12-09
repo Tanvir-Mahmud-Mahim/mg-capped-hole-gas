@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.33.0 (2026-12)
+
+- `scripts/run_graded_interface.py` (results in `results/graded_interface.json`): Al tailing into the cap.
+  Atom probe of Ga-polar GaN/AlN/GaN (Mazumder et al., Appl. Phys. Lett. 101, 091601 (2012)) finds the
+  interface with negative polarization charge (GaN grown on AlN, the kind the hole gases sit at) diffuse,
+  the Al tailing toward the surface over 1 nm (10-90 %), against 0.35 nm at the positive interface, with rms
+  roughness 0.16 nm. The first 3 nm of the cap are replaced by 0.1 nm layers with Al fraction
+  x0 exp(-z/lambda), lambda = w/ln 9, each with its own polarization, band edges and cap Mg, and the stack
+  is solved self-consistently again (B, C, D both AlN placements, E, P3).
+  - For w = 1 nm (2 nm) alloy scattering rises 3.5 (4.1) times in E, 3.9 (4.6) in D with the AlN below,
+    2.4 (2.7) in P3, 4.5-6.6 in B and C; densities change by -2.3 to +4.2 % (-5.4 to +9.1 %). The abrupt reference
+    reproduces the alloy rates of `run_budget.py` exactly.
+  - In the P3 stack the alloy-limited mobility varies as p^-0.76 (p^-0.56) instead of p^-1.58 (abrupt,
+    reproduced), so the anneal series allows this disorder as part of the scattering.
+  - With every neutral Mg at the quantum limit and the largest cap Mg SIMS allows, but without the SIMS
+    calibration: E 0.68-0.88 of its Drude value, D 0.75-0.97 (AlN below), 0.79-1.06 (on top); with faster
+    phase breaking 0.81-1.06, 0.94-1.25, 0.99-1.36. With the computed Mg strength E and D (AlN below) stay
+    1.9-3.2 times too conductive. Whether these MOCVD caps have such a tail is not measured.
+- `tests/test_basic.py`: `test_graded_interface_alloy`. 18 tests.
+
 ## 1.32.0 (2026-12)
 
 - `scripts/run_hall_spin.py` (results in `results/hall_spin.json`), two checks:
