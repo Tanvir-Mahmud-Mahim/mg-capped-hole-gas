@@ -394,5 +394,465 @@
    ],
    "k": -0.5558671803012218
   }
+ },
+ "plateau": {
+  "source": "Papamichail et al., APL 125, 123505 (2024): cap Al 12-20 %, 1/4 to 1/3 of barrier Al",
+  "cases": {
+   "Zheng B": {
+    "share=0.25, t=1 nm": {
+     "p": 2665439419125.8794,
+     "p_over_abrupt": 0.9827792367887056,
+     "I_per_nm": 0.005847029578812087,
+     "alloy_rate_ratio": 5.642597980116709,
+     "converged": true,
+     "g_ql_U=0.6": 1.667,
+     "g_ql_U=0.8": 1.457,
+     "g_alloy_heavy_band_only_U=0.6": 8.98,
+     "g_alloy_heavy_band_only_U=0.8": 5.05
+    },
+    "share=0.25, t=2 nm": {
+     "p": 2587633682091.905,
+     "p_over_abrupt": 0.9540913355325934,
+     "I_per_nm": 0.00666345258200173,
+     "alloy_rate_ratio": 6.430476120055011,
+     "converged": true,
+     "g_ql_U=0.6": 1.625,
+     "g_ql_U=0.8": 1.4,
+     "g_alloy_heavy_band_only_U=0.6": 7.88,
+     "g_alloy_heavy_band_only_U=0.8": 4.43
+    },
+    "share=0.25, t=3 nm": {
+     "p": 2496205190879.5586,
+     "p_over_abrupt": 0.9203805626785326,
+     "I_per_nm": 0.005740978095596438,
+     "alloy_rate_ratio": 5.5402544094343495,
+     "converged": true,
+     "g_ql_U=0.6": 1.673,
+     "g_ql_U=0.8": 1.464,
+     "g_alloy_heavy_band_only_U=0.6": 9.14,
+     "g_alloy_heavy_band_only_U=0.8": 5.14
+    },
+    "share=0.33, t=1 nm": {
+     "p": 2656212918382.451,
+     "p_over_abrupt": 0.9793773161546098,
+     "I_per_nm": 0.005332237964604836,
+     "alloy_rate_ratio": 5.1458051927101165,
+     "converged": true,
+     "g_ql_U=0.6": 1.695,
+     "g_ql_U=0.8": 1.495,
+     "g_alloy_heavy_band_only_U=0.6": 9.84,
+     "g_alloy_heavy_band_only_U=0.8": 5.54
+    },
+    "share=0.33, t=2 nm": {
+     "p": 2570821567561.344,
+     "p_over_abrupt": 0.9478925088143456,
+     "I_per_nm": 0.005821642543979143,
+     "alloy_rate_ratio": 5.618098560447513,
+     "converged": true,
+     "g_ql_U=0.6": 1.669,
+     "g_ql_U=0.8": 1.459,
+     "g_alloy_heavy_band_only_U=0.6": 9.02,
+     "g_alloy_heavy_band_only_U=0.8": 5.07
+    },
+    "share=0.33, t=3 nm": {
+     "p": 2472556123519.2656,
+     "p_over_abrupt": 0.911660870081379,
+     "I_per_nm": 0.005023505379865925,
+     "alloy_rate_ratio": 4.847866925840957,
+     "converged": true,
+     "g_ql_U=0.6": 1.712,
+     "g_ql_U=0.8": 1.519,
+     "g_alloy_heavy_band_only_U=0.6": 10.45,
+     "g_alloy_heavy_band_only_U=0.8": 5.88
+    }
+   },
+   "Zheng C": {
+    "share=0.25, t=1 nm": {
+     "p": 4366870243485.665,
+     "p_over_abrupt": 0.9888970867834701,
+     "I_per_nm": 0.00897207572291264,
+     "alloy_rate_ratio": 5.2946415309253245,
+     "converged": true,
+     "g_ql_U=0.6": 2.455,
+     "g_ql_U=0.8": 1.961,
+     "g_alloy_heavy_band_only_U=0.6": 7.58,
+     "g_alloy_heavy_band_only_U=0.8": 4.27
+    },
+    "share=0.25, t=2 nm": {
+     "p": 4284043040278.566,
+     "p_over_abrupt": 0.9701405001685806,
+     "I_per_nm": 0.00952580817177779,
+     "alloy_rate_ratio": 5.621412605014147,
+     "converged": true,
+     "g_ql_U=0.6": 2.407,
+     "g_ql_U=0.8": 1.907,
+     "g_alloy_heavy_band_only_U=0.6": 7.14,
+     "g_alloy_heavy_band_only_U=0.8": 4.02
+    },
+    "share=0.25, t=3 nm": {
+     "p": 4186796269206.8213,
+     "p_over_abrupt": 0.9481185386149013,
+     "I_per_nm": 0.00840862409540659,
+     "alloy_rate_ratio": 4.9621349315837255,
+     "converged": true,
+     "g_ql_U=0.6": 2.506,
+     "g_ql_U=0.8": 2.02,
+     "g_alloy_heavy_band_only_U=0.6": 8.09,
+     "g_alloy_heavy_band_only_U=0.8": 4.55
+    },
+    "share=0.33, t=1 nm": {
+     "p": 4357976138120.86,
+     "p_over_abrupt": 0.9868829772738227,
+     "I_per_nm": 0.00850191616994241,
+     "alloy_rate_ratio": 5.017188868665655,
+     "converged": true,
+     "g_ql_U=0.6": 2.497,
+     "g_ql_U=0.8": 2.01,
+     "g_alloy_heavy_band_only_U=0.6": 8.0,
+     "g_alloy_heavy_band_only_U=0.8": 4.5
+    },
+    "share=0.33, t=2 nm": {
+     "p": 4267972717181.9995,
+     "p_over_abrupt": 0.9665013044041608,
+     "I_per_nm": 0.00859139814383864,
+     "alloy_rate_ratio": 5.069994372084473,
+     "converged": true,
+     "g_ql_U=0.6": 2.489,
+     "g_ql_U=0.8": 2.0,
+     "g_alloy_heavy_band_only_U=0.6": 7.92,
+     "g_alloy_heavy_band_only_U=0.8": 4.46
+    },
+    "share=0.33, t=3 nm": {
+     "p": 4164184070445.0205,
+     "p_over_abrupt": 0.9429979061631651,
+     "I_per_nm": 0.007067071375908293,
+     "alloy_rate_ratio": 4.170451829039021,
+     "converged": true,
+     "g_ql_U=0.6": 2.636,
+     "g_ql_U=0.8": 2.173,
+     "g_alloy_heavy_band_only_U=0.6": 9.63,
+     "g_alloy_heavy_band_only_U=0.8": 5.42
+    }
+   },
+   "Zheng D AlN below": {
+    "share=0.25, t=1 nm": {
+     "p": 8909701107715.275,
+     "p_over_abrupt": 0.9754727793984428,
+     "I_per_nm": 0.018789037445401308,
+     "alloy_rate_ratio": 4.368375866222552,
+     "converged": true,
+     "g_ql_U=0.6": 2.047,
+     "g_ql_U=0.8": 1.645,
+     "g_alloy_heavy_band_only_U=0.6": 6.51,
+     "g_alloy_heavy_band_only_U=0.8": 3.66
+    },
+    "share=0.25, t=2 nm": {
+     "p": 8762229763159.57,
+     "p_over_abrupt": 0.9593269760077084,
+     "I_per_nm": 0.018628265659326182,
+     "alloy_rate_ratio": 4.330997070618951,
+     "converged": true,
+     "g_ql_U=0.6": 2.052,
+     "g_ql_U=0.8": 1.651,
+     "g_alloy_heavy_band_only_U=0.6": 6.57,
+     "g_alloy_heavy_band_only_U=0.8": 3.7
+    },
+    "share=0.25, t=3 nm": {
+     "p": 8620141756563.709,
+     "p_over_abrupt": 0.9437705638410615,
+     "I_per_nm": 0.017834775816524925,
+     "alloy_rate_ratio": 4.146513863884263,
+     "converged": true,
+     "g_ql_U=0.6": 2.08,
+     "g_ql_U=0.8": 1.683,
+     "g_alloy_heavy_band_only_U=0.6": 6.86,
+     "g_alloy_heavy_band_only_U=0.8": 3.86
+    },
+    "share=0.33, t=1 nm": {
+     "p": 8868609547632.748,
+     "p_over_abrupt": 0.970973896906323,
+     "I_per_nm": 0.018774942130731463,
+     "alloy_rate_ratio": 4.365098762080869,
+     "converged": true,
+     "g_ql_U=0.6": 2.047,
+     "g_ql_U=0.8": 1.645,
+     "g_alloy_heavy_band_only_U=0.6": 6.52,
+     "g_alloy_heavy_band_only_U=0.8": 3.67
+    },
+    "share=0.33, t=2 nm": {
+     "p": 8700999382585.311,
+     "p_over_abrupt": 0.9526232079687699,
+     "I_per_nm": 0.017428599716889575,
+     "alloy_rate_ratio": 4.052079549394261,
+     "converged": true,
+     "g_ql_U=0.6": 2.094,
+     "g_ql_U=0.8": 1.7,
+     "g_alloy_heavy_band_only_U=0.6": 7.02,
+     "g_alloy_heavy_band_only_U=0.8": 3.95
+    },
+    "share=0.33, t=3 nm": {
+     "p": 8551769976331.357,
+     "p_over_abrupt": 0.93628492434661,
+     "I_per_nm": 0.015954475583848042,
+     "alloy_rate_ratio": 3.7093515993698185,
+     "converged": true,
+     "g_ql_U=0.6": 2.149,
+     "g_ql_U=0.8": 1.764,
+     "g_alloy_heavy_band_only_U=0.6": 7.67,
+     "g_alloy_heavy_band_only_U=0.8": 4.32
+    }
+   },
+   "Zheng D": {
+    "share=0.25, t=1 nm": {
+     "p": 9499426497965.45,
+     "p_over_abrupt": 0.9881228597885898,
+     "I_per_nm": 0.006125070400592151,
+     "alloy_rate_ratio": null,
+     "converged": true,
+     "g_ql_U=0.6": 3.019,
+     "g_ql_U=0.8": 2.701,
+     "g_alloy_heavy_band_only_U=0.6": 19.98,
+     "g_alloy_heavy_band_only_U=0.8": 11.24
+    },
+    "share=0.25, t=2 nm": {
+     "p": 9376045712776.578,
+     "p_over_abrupt": 0.9752888877240762,
+     "I_per_nm": 0.0061802789141156955,
+     "alloy_rate_ratio": null,
+     "converged": true,
+     "g_ql_U=0.6": 3.015,
+     "g_ql_U=0.8": 2.696,
+     "g_alloy_heavy_band_only_U=0.6": 19.81,
+     "g_alloy_heavy_band_only_U=0.8": 11.14
+    },
+    "share=0.25, t=3 nm": {
+     "p": 9499110408057.56,
+     "p_over_abrupt": 0.9880899803654162,
+     "I_per_nm": 0.006460740933827489,
+     "alloy_rate_ratio": null,
+     "converged": true,
+     "g_ql_U=0.6": 2.994,
+     "g_ql_U=0.8": 2.666,
+     "g_alloy_heavy_band_only_U=0.6": 18.95,
+     "g_alloy_heavy_band_only_U=0.8": 10.66
+    },
+    "share=0.33, t=1 nm": {
+     "p": 9875635594492.34,
+     "p_over_abrupt": 1.027255833596877,
+     "I_per_nm": 0.0035477418026803385,
+     "alloy_rate_ratio": null,
+     "converged": true,
+     "g_ql_U=0.6": 3.224,
+     "g_ql_U=0.8": 3.005,
+     "g_alloy_heavy_band_only_U=0.6": 34.5,
+     "g_alloy_heavy_band_only_U=0.8": 19.41
+    },
+    "share=0.33, t=2 nm": {
+     "p": 10868105534288.03,
+     "p_over_abrupt": 1.1304917747745014,
+     "I_per_nm": 0.00428210151291818,
+     "alloy_rate_ratio": null,
+     "converged": true,
+     "g_ql_U=0.6": 3.162,
+     "g_ql_U=0.8": 2.912,
+     "g_alloy_heavy_band_only_U=0.6": 28.59,
+     "g_alloy_heavy_band_only_U=0.8": 16.08
+    },
+    "share=0.33, t=3 nm": {
+     "p": 11783606569037.398,
+     "p_over_abrupt": 1.2257214710924538,
+     "I_per_nm": 0.005051352610962312,
+     "alloy_rate_ratio": null,
+     "converged": true,
+     "g_ql_U=0.6": 3.101,
+     "g_ql_U=0.8": 2.82,
+     "g_alloy_heavy_band_only_U=0.6": 24.23,
+     "g_alloy_heavy_band_only_U=0.8": 13.63
+    }
+   },
+   "Zheng E / Ng": {
+    "share=0.25, t=1 nm": {
+     "p": 10100302185329.098,
+     "p_over_abrupt": 0.9819697688370299,
+     "I_per_nm": 0.020164020439843614,
+     "alloy_rate_ratio": 3.8936925768274544,
+     "converged": true,
+     "g_ql_U=0.6": 2.459,
+     "g_ql_U=0.8": 1.953,
+     "g_alloy_heavy_band_only_U=0.6": 7.39,
+     "g_alloy_heavy_band_only_U=0.8": 4.15
+    },
+    "share=0.25, t=2 nm": {
+     "p": 9980317671748.357,
+     "p_over_abrupt": 0.9703046559618884,
+     "I_per_nm": 0.019883693614297256,
+     "alloy_rate_ratio": 3.839561185571836,
+     "converged": true,
+     "g_ql_U=0.6": 2.471,
+     "g_ql_U=0.8": 1.966,
+     "g_alloy_heavy_band_only_U=0.6": 7.49,
+     "g_alloy_heavy_band_only_U=0.8": 4.21
+    },
+    "share=0.25, t=3 nm": {
+     "p": 9864272338027.926,
+     "p_over_abrupt": 0.9590225173251269,
+     "I_per_nm": 0.019162526915342332,
+     "alloy_rate_ratio": 3.700303172480984,
+     "converged": true,
+     "g_ql_U=0.6": 2.501,
+     "g_ql_U=0.8": 2.0,
+     "g_alloy_heavy_band_only_U=0.6": 7.77,
+     "g_alloy_heavy_band_only_U=0.8": 4.37
+    },
+    "share=0.33, t=1 nm": {
+     "p": 10062713577287.986,
+     "p_over_abrupt": 0.9783153359228692,
+     "I_per_nm": 0.020419697194908056,
+     "alloy_rate_ratio": 3.9430640147424154,
+     "converged": true,
+     "g_ql_U=0.6": 2.449,
+     "g_ql_U=0.8": 1.942,
+     "g_alloy_heavy_band_only_U=0.6": 7.29,
+     "g_alloy_heavy_band_only_U=0.8": 4.1
+    },
+    "share=0.33, t=2 nm": {
+     "p": 9928574892690.223,
+     "p_over_abrupt": 0.9652741287698896,
+     "I_per_nm": 0.018984626656149625,
+     "alloy_rate_ratio": 3.6659504539494363,
+     "converged": true,
+     "g_ql_U=0.6": 2.508,
+     "g_ql_U=0.8": 2.009,
+     "g_alloy_heavy_band_only_U=0.6": 7.85,
+     "g_alloy_heavy_band_only_U=0.8": 4.41
+    },
+    "share=0.33, t=3 nm": {
+     "p": 9807665712571.012,
+     "p_over_abrupt": 0.9535191181302681,
+     "I_per_nm": 0.017704291127646724,
+     "alloy_rate_ratio": 3.418716378877309,
+     "converged": true,
+     "g_ql_U=0.6": 2.563,
+     "g_ql_U=0.8": 2.072,
+     "g_alloy_heavy_band_only_U=0.6": 8.41,
+     "g_alloy_heavy_band_only_U=0.8": 4.73
+    }
+   },
+   "Patelli 860C": {
+    "share=0.25, t=1 nm": {
+     "p": 8807594621642.943,
+     "p_over_abrupt": 0.9875882356045086,
+     "I_per_nm": 0.0181397204029474,
+     "alloy_rate_ratio": 2.6233058287003623,
+     "converged": true,
+     "g_ql_U=0.6": 1.783,
+     "g_ql_U=0.8": 1.469,
+     "g_alloy_heavy_band_only_U=0.6": 6.49,
+     "g_alloy_heavy_band_only_U=0.8": 3.65
+    },
+    "share=0.25, t=2 nm": {
+     "p": 8685103592011.194,
+     "p_over_abrupt": 0.9738534186620784,
+     "I_per_nm": 0.018224054992013156,
+     "alloy_rate_ratio": 2.6355020155292013,
+     "converged": true,
+     "g_ql_U=0.6": 1.781,
+     "g_ql_U=0.8": 1.466,
+     "g_alloy_heavy_band_only_U=0.6": 6.46,
+     "g_alloy_heavy_band_only_U=0.8": 3.63
+    },
+    "share=0.25, t=3 nm": {
+     "p": 8558212111278.202,
+     "p_over_abrupt": 0.9596251828095338,
+     "I_per_nm": 0.0178661536097047,
+     "alloy_rate_ratio": 2.583743512010198,
+     "converged": true,
+     "g_ql_U=0.6": 1.79,
+     "g_ql_U=0.8": 1.478,
+     "g_alloy_heavy_band_only_U=0.6": 6.59,
+     "g_alloy_heavy_band_only_U=0.8": 3.71
+    },
+    "share=0.33, t=1 nm": {
+     "p": 8785923724314.443,
+     "p_over_abrupt": 0.9851582959699087,
+     "I_per_nm": 0.018712012905101768,
+     "alloy_rate_ratio": 2.706068860504267,
+     "converged": true,
+     "g_ql_U=0.6": 1.768,
+     "g_ql_U=0.8": 1.451,
+     "g_alloy_heavy_band_only_U=0.6": 6.29,
+     "g_alloy_heavy_band_only_U=0.8": 3.54
+    },
+    "share=0.33, t=2 nm": {
+     "p": 8652283180080.533,
+     "p_over_abrupt": 0.9701732932586264,
+     "I_per_nm": 0.01792025833364688,
+     "alloy_rate_ratio": 2.591567956628136,
+     "converged": true,
+     "g_ql_U=0.6": 1.789,
+     "g_ql_U=0.8": 1.476,
+     "g_alloy_heavy_band_only_U=0.6": 6.57,
+     "g_alloy_heavy_band_only_U=0.8": 3.7
+    },
+    "share=0.33, t=3 nm": {
+     "p": 8518388552992.124,
+     "p_over_abrupt": 0.9551598004488837,
+     "I_per_nm": 0.01706606566135189,
+     "alloy_rate_ratio": 2.468037462977281,
+     "converged": true,
+     "g_ql_U=0.6": 1.813,
+     "g_ql_U=0.8": 1.505,
+     "g_alloy_heavy_band_only_U=0.6": 6.9,
+     "g_alloy_heavy_band_only_U=0.8": 3.88
+    }
+   }
+  },
+  "note": "alloy_rate_ratio is against the abrupt stack (None for D with AlN on top, whose abrupt alloy term is ~0); g_alloy_heavy_band_only puts all holes in the heavy band (the budget's alloy g counts both bands); g_ql as in quantum_limit_bound"
+ },
+ "interlayer_047": {
+  "source": "Mazumder et al., APL 102, 111603 (2013): MOCVD 'AlN' interlayers are Al0.47Ga0.53N",
+  "x_interlayer": 0.47,
+  "cases": {
+   "Zheng D AlN below": {
+    "w=0 nm": {
+     "p": 9133725524509.4,
+     "p_over_measured": 0.9514297421363959,
+     "I_per_nm": 0.00430114901394836,
+     "converged": true,
+     "alloy_rate_over_abrupt_AlN": 0.9999998990984837,
+     "g_ql_U=0.6": 2.701,
+     "g_ql_U=0.8": 2.515
+    },
+    "w=1 nm": {
+     "p": 9021758339837.406,
+     "p_over_measured": 0.9397664937330632,
+     "I_per_nm": 0.016652476854811794,
+     "converged": true,
+     "alloy_rate_over_abrupt_AlN": 3.871634096040078,
+     "g_ql_U=0.6": 2.123,
+     "g_ql_U=0.8": 1.733
+    }
+   },
+   "Zheng D": {
+    "w=0 nm": {
+     "p": 9623868594541.51,
+     "p_over_measured": 1.0024863119314074,
+     "I_per_nm": 0.0010290752817310564,
+     "converged": true,
+     "alloy_rate_over_abrupt_AlN": null,
+     "g_ql_U=0.6": 3.453,
+     "g_ql_U=0.8": 3.376
+    },
+    "w=1 nm": {
+     "p": 9617901884459.559,
+     "p_over_measured": 1.0018647796312041,
+     "I_per_nm": 0.017454436634195974,
+     "converged": true,
+     "alloy_rate_over_abrupt_AlN": null,
+     "g_ql_U=0.6": 2.36,
+     "g_ql_U=0.8": 1.87
+    }
+   }
+  }
  }
 }
