@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.36.0 (2026-12)
+
+- `scripts/make_figures.py`: plainer labels. Fig. 1(b): the curve and axis read "band edge" ("Band edge,
+  E_v - E_F (eV)") instead of the bare symbol. Fig. 2(a): the legend title reads "On cooling, resistance" with
+  entries "falls", "stays flat", "rises slightly", "rises strongly". No numbers change. 21 tests.
+
 ## 1.35.0 (2026-12)
 
 - `scripts/run_density_deeper_mg.py` (results in `results/density_deeper_mg.json`): how the hole density depends on
