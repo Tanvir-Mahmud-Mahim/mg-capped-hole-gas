@@ -16,7 +16,9 @@ and the cap Mg, so the spread of the bound charge and the small valence-band ste
 self-consistently. The alloy rate uses int x(1-x)|psi|^4 dz over all layers (binary AlN gives 0),
 compared with the abrupt stack solved the same way; the ratio scales the alloy g of the budget
 (run_budget.py), which uses the same profiles. w = 0 (abrupt), 0.5, 1 (atom probe value) and 2 nm.
-usage: python3 scripts/run_graded_interface.py -> results/graded_interface.json  (about 10 min)"""
+usage: python3 scripts/run_graded_interface.py -> results/graded_interface.json  (about 10 min);
+       --plateau adds the uniform-cap-Al cases of plateau_cases() (about 5 min);
+       --interlayer adds sample D with its 2 nm layer as Al0.47Ga0.53N (interlayer_cases(), about 1 min)."""
 import json
 import os
 import sys
@@ -36,7 +38,7 @@ GRADE_NM = 3.0
 
 
 def build(x_bar, t_bar, t_p, Na_p, Na_bar, t_pint, Na_pint, w_nm, x_il=None, t_il=0.0, il_below=False,
-          consts="BFV"):
+          consts="BFV", plateau=None):
     """As build.stack (buffer / [AlN] / AlGaN / [AlN] / p-GaN low / p-GaN), with the first GRADE_NM of
     the cap replaced by graded 0.1 nm layers when w_nm > 0."""
     ea_bar = 0.17 + x_bar * (0.51 - 0.17)
@@ -50,7 +52,13 @@ def build(x_bar, t_bar, t_p, Na_p, Na_bar, t_pint, Na_pint, w_nm, x_il=None, t_i
         x_top = x_il
     nd = 0.07
     t_low = t_pint
-    if w_nm > 0:
+    if plateau is not None:                         # (share of x_top, thickness in nm), uniform
+        frac, t_pl = plateau
+        n = int(round(t_pl / 0.1))
+        for i in range(n):
+            L.append(B.layer("plateau%d" % i, 0.1, frac * x_top, consts, Na=Na_pint, Nd=nd * Na_pint))
+        t_low = t_pint - t_pl
+    elif w_nm > 0:
         lam = w_nm / np.log(9.0)
         n = int(round(GRADE_NM / 0.1))
         for i in range(n):
@@ -80,8 +88,8 @@ def make(name, below, w_nm, nb=None):
     return kw
 
 
-def solve(kw, w_nm):
-    s = build(w_nm=w_nm, **kw)
+def solve(kw, w_nm, plateau=None):
+    s = build(w_nm=w_nm, plateau=plateau, **kw)
     r = s.solve(tol=1e-5, max_outer=400, hook=B.field_lowered_levels(s))
     pz = r["p_quantum"]
     wz = pz / (pz.sum() * s.dz)                       # normalized hole profile, 1/nm
@@ -210,7 +218,125 @@ def density_slope():
     json.dump(d, open(os.path.join(R, "graded_interface.json"), "w"), indent=1)
 
 
+def plateau_cases():
+    """Electron microscopy of MOCVD AlGaN/GaN transistors finds 12 to 20 % Al in the nominally pure GaN cap
+    on barriers of 46 to 78 % Al, a quarter to a third of the barrier Al (Papamichail et al., Appl. Phys.
+    Lett. 125, 123505 (2024); cap thickness and depth resolution not given). Here the first t = 1, 2 or
+    3 nm of the cap hold that share of the Al under the cap, uniformly, in 0.1 nm layers solved
+    self-consistently as in main(). Gives the alloy rate against the abrupt stack, the alloy g, and the
+    quantum-limit bound of closure() with this alloy term."""
+    import holegas.build as hb
+    orig = hb.layer
+
+    def layer_with_x(name, t, x, *a, **k):
+        L = orig(name, t, x, *a, **k)
+        L._x = x
+        return L
+    hb.layer = layer_with_x
+    B.layer = layer_with_x
+    Q, HBAR, M0 = 1.602176634e-19, 1.054571817e-34, 9.1093837015e-31
+    H_E2 = 2 * np.pi * HBAR / Q ** 2
+    d = json.load(open(os.path.join(R, "graded_interface.json")))
+    neu = json.load(open(os.path.join(R, "neutral_2d.json")))
+    sh = json.load(open(os.path.join(R, "sixband_shares.json")))
+    nb3 = d["P3_barrier_Mg_cm3"]
+    a, c = 0.3189e-9, 0.5185e-9
+    om = np.sqrt(3) * a * a * c / 4
+    out = {"source": "Papamichail et al., APL 125, 123505 (2024): cap Al 12-20 %, 1/4 to 1/3 of barrier Al",
+           "cases": {}}
+    for key, row in d["cases"].items():
+        name = key.replace(" AlN below", "")
+        below = key.endswith("AlN below")
+        kw = make(name, below, 0.0, nb3)
+        b = BUD[key]
+        p = SAMP[name]["p2DHG"]
+        mh = sh[name]["m_heavy"]
+        nk = neu[key]
+        unit = mh * M0 * om * Q ** 2 / HBAR ** 3
+        r_check = unit * nk["x_al"] * (1 - nk["x_al"]) * nk["int_psi4_AlGaN_per_m"]
+        r_lim = p * 1e4 * Q ** 2 / (mh * M0 * b["g_quantum_limit"]) * H_E2
+        r_rest = r_lim - 0.36 * r_check
+        res = {}
+        for frac in (0.25, 1.0 / 3.0):
+            for t_pl in (1.0, 2.0, 3.0):
+                o = solve(kw, 0.0, plateau=(frac, t_pl))
+                # abrupt alloy rate is ~0 when the cap sits on binary AlN (D, AlN on top): no ratio then
+                ratio = o["I"] / row["I_abrupt_per_nm"] if row["I_abrupt_per_nm"] > 1e-9 else None
+                ent = {"p": o["p"], "p_over_abrupt": o["p"] / row["p_abrupt"], "I_per_nm": o["I"],
+                       "alloy_rate_ratio": ratio, "converged": o["converged"]}
+                for U in (0.6, 0.8):
+                    r_al = U ** 2 * unit * o["I"] * 1e9
+                    ent["g_alloy_heavy_band_only_U=%.1f" % U] = round(p * 1e4 * Q ** 2 / (mh * M0 * r_al) * H_E2, 2)
+                    ent["g_ql_U=%.1f" % U] = round(p * 1e4 * Q ** 2 / (mh * M0 * (r_rest + r_al)) * H_E2, 3)
+                res["share=%.2f, t=%.0f nm" % (frac, t_pl)] = ent
+                print(key, "%.2f %.0f" % (frac, t_pl), "p/abrupt %.3f" % ent["p_over_abrupt"],
+                      "ratio", None if ratio is None else round(ratio, 2),
+                      "g_alloy %.1f-%.1f" % (ent["g_alloy_heavy_band_only_U=0.6"], ent["g_alloy_heavy_band_only_U=0.8"]),
+                      "g_ql %.2f %.2f" % (ent["g_ql_U=0.6"], ent["g_ql_U=0.8"]), flush=True)
+        out["cases"][key] = res
+    d["plateau"] = out
+    json.dump(d, open(os.path.join(R, "graded_interface.json"), "w"), indent=1)
+
+
+def interlayer_cases():
+    """Atom probe of MOCVD AlGaN/AlN/GaN finds nominal 0.7 and 2 nm AlN interlayers to be Al0.47Ga0.53N
+    (Mazumder et al., Appl. Phys. Lett. 102, 111603 (2013); MBE layers are nearly pure AlN). Sample D is
+    listed as Al0.25Ga0.75N (7 nm)/AlN (2 nm), MOCVD. Here its 2 nm layer is Al0.47Ga0.53N, below or on top
+    of the AlGaN, abrupt and with a 1 nm Al tail into the cap; density, alloy rate and the quantum-limit
+    bound of closure() with this alloy term."""
+    import holegas.build as hb
+    orig = hb.layer
+
+    def layer_with_x(name, t, x, *a, **k):
+        L = orig(name, t, x, *a, **k)
+        L._x = x
+        return L
+    hb.layer = layer_with_x
+    B.layer = layer_with_x
+    Q, HBAR, M0 = 1.602176634e-19, 1.054571817e-34, 9.1093837015e-31
+    H_E2 = 2 * np.pi * HBAR / Q ** 2
+    d = json.load(open(os.path.join(R, "graded_interface.json")))
+    neu = json.load(open(os.path.join(R, "neutral_2d.json")))
+    sh = json.load(open(os.path.join(R, "sixband_shares.json")))
+    a, c = 0.3189e-9, 0.5185e-9
+    om = np.sqrt(3) * a * a * c / 4
+    out = {"source": "Mazumder et al., APL 102, 111603 (2013): MOCVD 'AlN' interlayers are Al0.47Ga0.53N",
+           "x_interlayer": 0.47, "cases": {}}
+    name = "Zheng D"
+    p = SAMP[name]["p2DHG"]
+    mh = sh[name]["m_heavy"]
+    unit = mh * M0 * om * Q ** 2 / HBAR ** 3
+    for key, below in (("Zheng D AlN below", True), ("Zheng D", False)):
+        b = BUD[key]
+        nk = neu[key]
+        r_check = unit * nk["x_al"] * (1 - nk["x_al"]) * nk["int_psi4_AlGaN_per_m"]
+        r_lim = p * 1e4 * Q ** 2 / (mh * M0 * b["g_quantum_limit"]) * H_E2
+        r_rest = r_lim - 0.36 * r_check
+        kw = make(name, below, 0.0)
+        kw["x_il"] = 0.47
+        res = {}
+        for w in (0.0, 1.0):
+            o = solve(kw, w)
+            ent = {"p": o["p"], "p_over_measured": o["p"] / p, "I_per_nm": o["I"], "converged": o["converged"],
+                   "alloy_rate_over_abrupt_AlN": o["I"] / d["cases"][key]["I_abrupt_per_nm"]
+                   if d["cases"][key]["I_abrupt_per_nm"] > 1e-9 else None}
+            for U in (0.6, 0.8):
+                r_al = U ** 2 * unit * o["I"] * 1e9
+                ent["g_ql_U=%.1f" % U] = round(p * 1e4 * Q ** 2 / (mh * M0 * (r_rest + r_al)) * H_E2, 3)
+            res["w=%.0f nm" % w] = ent
+            print(key, "w", w, json.dumps(ent), flush=True)
+        out["cases"][key] = res
+    d["interlayer_047"] = out
+    json.dump(d, open(os.path.join(R, "graded_interface.json"), "w"), indent=1)
+
+
 if __name__ == "__main__":
+    if "--interlayer" in sys.argv:
+        interlayer_cases()
+        sys.exit(0)
+    if "--plateau" in sys.argv:
+        plateau_cases()
+        sys.exit(0)
     if "--closure" not in sys.argv and "--slope" not in sys.argv:
         main()
     if "--slope" in sys.argv or "--closure" not in sys.argv:
