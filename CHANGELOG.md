@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.37.0 (2026-12)
+
+- `scripts/make_figures.py`: plainer axis labels in the Supplement figures. Fig. S4: "Temperature (K)" instead of
+  "T (K)" on all three panels; Fig. S5: "Hole density p (10^12 cm^-2)" instead of "p (10^12 cm^-2)"; Fig. S6: the
+  shaded band reads "allowed by data". No numbers change. 21 tests.
+
 ## 1.36.0 (2026-12)
 
 - `scripts/make_figures.py`: plainer labels. Fig. 1(b): the curve and axis read "band edge" ("Band edge,
