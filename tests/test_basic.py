@@ -446,3 +446,21 @@ def test_uneven_density_fit():
         assert g["Hall_over_100K_at_20_40K_if_stuck_holes_give_none"][0] < 0.3
     assert d["patches"]["D"]["rms_ln"] > 0.05
     assert abs(d["network_check_k3_s0.1"]["network"] - d["network_check_k3_s0.1"]["formula"]) < 0.005
+
+
+def test_hall_followups():
+    """Checks behind the uneven-density picture: stuck holes, the role of the barrier Mg, what stays unexplained."""
+    import json
+    R = os.path.join(HERE, "..", "results")
+    f = json.load(open(os.path.join(R, "hall_followups.json")))
+    q = json.load(open(os.path.join(R, "hall_quantum.json")))
+    for n in "BC":
+        assert f["strict"][n]["Hall_over_100K"][0] < 0.9 < 1.1 < f["strict"][n]["Hall_measured"][0]   # wrong direction
+        d = f["barrier"][n]["density_over_as_measured"]
+        assert d["barrier Mg x 0.5"] < 0.4 and d["barrier Mg x 1.5"] > 1.5
+        assert abs(d["Al fraction +0.02"] - 1) < 0.01 and abs(d["Al fraction -0.02"] - 1) < 0.01
+    assert all(f["above_g1"][n]["s free"]["Hall"][0] < 1.05 for n in ("P1", "P2", "P3", "P4"))
+    assert all(abs(v - 1) < 0.01 for v in q["clean"]["damping 0.3 kT"]["Hall_over_true_density"])
+    for k in ("W = 3.5", "W = 4.5", "W = 5.5"):
+        assert q[k]["sheets"] == 100
+        assert all(0.87 < v < 0.99 for v in q[k]["damping 0.3 kT"]["Hall_over_true_density"])
