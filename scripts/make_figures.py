@@ -351,75 +351,56 @@ def fig2():
 
 # ---------------------------------------------------------------- Fig. 3
 def fig3():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.6), gridspec_kw={"width_ratios": [1.35, 1.0], "wspace": 0.3})
-    names = [(["Zheng B"], "B"), (["Zheng C"], "C"), (["Zheng D", "Zheng D AlN below"], "D"),
-             (["Zheng E / Ng"], "E"), (["Patelli 860C"], "P3")]
-    xs = np.arange(len(names))
-    w = 0.16
-    cols = [("ionized Mg in barrier", "#56B4E9", ("g_barrier", "g_barrier")),
-            ("charged centres in gas", "#CC79A7", ("g_compensation", "g_compensation")),
-            ("neutral Mg", "#009E73", ("g_neutral_lo", "g_neutral_hi")),
-            ("alloy disorder", "#E69F00", ("g_alloy_lo", "g_alloy_hi")),
-            ("all of these", "0.35", ("g_known_lo", "g_known_hi"))]
-    top = 2e4                                             # bars above this are cut and marked with an arrow
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.5), gridspec_kw={"width_ratios": [1.35, 1.0], "wspace": 0.24})
+    # (a) share of the measured resistance explained by the known centres, all acting together (g_measured/g_known, middle
+    # of the calculated range), divided in proportion to what each kind gives alone. The thin line spans the range of the
+    # total (both acceptor radii, both alloy strengths and, for D, both placements of its AlN layer).
+    names = [(["Patelli 860C"], "P3"), (["Zheng E / Ng"], "E"), (["Zheng D", "Zheng D AlN below"], "D"), (["Zheng C"], "C"), (["Zheng B"], "B")]
     for i, (keys, lab) in enumerate(names):
         rows = [BUD[k] for k in keys]
-        for jx, (_, c, (klo, khi)) in enumerate(cols):
-            lo = min(min(r[klo], r[khi]) for r in rows)
-            hi = max(max(r[klo], r[khi]) for r in rows)
-            cut = hi > top
-            lo, hi = min(lo, top), min(hi, top)
-            if hi / lo < 1.08:                              # a single value: draw a short bar of visible height
-                lo, hi = lo / 1.04, hi * 1.04
-            a.bar(i + (jx - 2) * w, hi - lo, w, bottom=lo, color=c, lw=0)
-            if cut:
-                a.annotate("", xy=(i + (jx - 2) * w, top * 2.2), xytext=(i + (jx - 2) * w, top * 1.05),
-                           arrowprops=dict(arrowstyle="-|>", color=c, lw=0.8, mutation_scale=5))
-        a.plot(i + 2 * w, rows[0]["g_meas"], "_", color="k", ms=8, mew=1.6)
-    a.axhline(1.0, color="0.45", lw=0.6, ls="--")
-    a.set_yscale("log")
-    a.set_ylim(0.2, 3e6)
-    a.set_xlim(-0.6, len(names) - 0.4)
-    a.set_xticks(xs)
-    a.set_xticklabels([lab for _, lab in names])
-    a.tick_params(axis="x", top=False)
-    a.set_ylabel(r"Conductance $g$")
-    h = [Patch(color=c, label=l) for l, c, _ in cols] + \
-        [Line2D([], [], marker="_", ls="", color="k", ms=8, mew=1.6, label="measured")]
-    a.legend(handles=h, loc="upper left", frameon=False, fontsize=6.0, ncol=3, columnspacing=0.9, handlelength=1.2,
-             borderaxespad=0.3)
-    a.yaxis.set_major_locator(FixedLocator([1, 10, 100, 1e3, 1e4]))
-    a.yaxis.set_major_formatter(FixedFormatter(["1", "10", r"$10^2$", r"$10^3$", r"$10^4$"]))
-    a.yaxis.set_minor_formatter(NullFormatter())
-    F.label(a, "(a)", x=-0.13)
+        sh = lambda lo, hi: np.mean([0.5 * (r["g_meas"] / r[lo] + r["g_meas"] / r[hi]) for r in rows]) * 100  # noqa: B023, E731
+        nm, al = sh("g_neutral_lo", "g_neutral_hi"), sh("g_alloy_lo", "g_alloy_hi")
+        ch = sh("g_barrier", "g_barrier") + sh("g_compensation", "g_compensation")
+        k = sh("g_known_lo", "g_known_hi") / (nm + al + ch)
+        lo = min(r["g_meas"] / r["g_known_hi"] for r in rows) * 100
+        hi = max(r["g_meas"] / r["g_known_lo"] for r in rows) * 100
+        x = 0
+        for w_, c in ((k * nm, "#009E73"), (k * al, "#E69F00"), (k * ch, "#CC79A7")):
+            a.barh(i, w_, 0.62, left=x, color=c, lw=0)
+            x += w_
+        a.barh(i, 100 - x, 0.62, left=x, color="0.93", ec="0.7", lw=0.5)
+        a.plot([lo, hi], [i, i], color="k", lw=1.0)
+        a.plot([lo, hi], [i, i], "|", color="k", ms=5, mew=1.0)
+    a.text(75, 2, "not explained", fontsize=7.0, ha="center", va="center", color="0.25")
+    a.set_yticks(range(len(names)))
+    a.set_yticklabels([lab for _, lab in names])
+    a.tick_params(axis="y", length=0)
+    a.set_xlim(0, 100)
+    a.set_ylim(-0.5, 5.25)
+    a.set_xlabel("Share of the measured resistance (%)")
+    h = [Patch(color="#009E73", label="neutral Mg"), Patch(color="#E69F00", label="alloy disorder"), Patch(color="#CC79A7", label="charged centres")]
+    a.legend(handles=h, loc="upper left", frameon=False, fontsize=6.5, ncol=3, columnspacing=1.2, handlelength=1.0, borderaxespad=0.3)
+    F.label(a, "(a)", x=-0.08)
 
     # (b) how strongly one neutral Mg scatters a heavy hole, against its height, sample E
     d = load("neutral_sigma_E.json")
     z0 = np.array(d["z0_nm"])
     zp = np.array(d["profile_z_nm"])
     ps = np.array(d["psi2_per_nm"])
-    nm = np.array(d["neutral_Mg_per_nm3"])
-    b.fill_between(zp, 0, ps / ps.max(), color=C_HOLE, alpha=0.18, lw=0, label="holes (shape)")
-    b2 = b.twinx()
-    b2.plot(zp, nm * 1e21 / 1e19, color=C_MG0, lw=0.8, ls=(0, (1.5, 1)))
-    b2.set_ylim(0, 2.6)
-    b2.set_ylabel(r"Neutral Mg ($10^{19}$ cm$^{-3}$)", color=C_MG0)
-    b2.tick_params(axis="y", colors=C_MG0)
-    b.tick_params(right=False)
+    b.fill_between(zp, 0, ps / ps.max(), color=C_HOLE, alpha=0.18, lw=0, label="where the holes sit")
     lo = np.minimum(d["hydrogenic 0.29 nm"]["average"], d["from E_A 0.41 nm"]["average"])
     hi = np.maximum(d["hydrogenic 0.29 nm"]["average"], d["from E_A 0.41 nm"]["average"])
     b.fill_between(z0, lo, hi, color="k", alpha=0.35, lw=0)
-    b.plot(z0, 0.5 * (lo + hi), color="k", lw=0.9, label="one neutral Mg, exact")
-    b.plot([], [], color=C_MG0, lw=0.8, ls=(0, (1.5, 1)), label="neutral Mg (right axis)")
+    b.plot(z0, 0.5 * (lo + hi), color="k", lw=0.9, label="one neutral Mg")
     b.axhline(1.0, color="#D55E00", lw=0.8)
-    b.text(-3.85, 1.03, "quantum limit", fontsize=6.0, color="#D55E00", ha="left", va="bottom")
+    b.text(5.85, 1.03, "most possible (quantum limit)", fontsize=6.0, color="#D55E00", ha="right", va="bottom")
     b.axvline(0, color="0.5", lw=0.5)
     b.text(-0.15, 1.52, "barrier", fontsize=6.0, color="0.3", ha="right", va="center")
     b.text(0.15, 1.52, "cap", fontsize=6.0, color="0.3", ha="left", va="center")
     b.set_xlim(-4, 6)
     b.set_ylim(0, 1.6)
     b.set_xlabel("Height of the Mg atom, $z_0$ (nm)")
-    b.set_ylabel("Scattering strength / quantum limit")
+    b.set_ylabel("Scattering strength (limit = 1)")
     b.legend(loc="upper right", frameon=False, fontsize=5.8, handlelength=1.6, borderaxespad=0.3)
     F.label(b, "(b)", x=-0.2)
     F.save(fig, "fig3")
