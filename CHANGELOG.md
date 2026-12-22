@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.42.0 (2026-12)
+
+What could make the hole density uneven.
+
+- run_grouped_maps.py (new): the ionized barrier Mg of B and C placed at random, one by one or in groups. Groups of about ten
+  (B) and thirty (C) ions give the resistance and the Hall density together; single ions do not.
+- run_grouped_mg.py (new): group sizes from the spread of the density in all gases, Mg at dislocations, and the exact
+  scattering by grouped ions (0.8 to 1.9 times that of single ions; the earlier bound of m times was far too high).
+- One new test (27 in all).
+
 ## 1.41.0 (2026-12)
 
 Uneven density above g = 1.
