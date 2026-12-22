@@ -14,8 +14,8 @@ to build or fit the model. Here:
    (a) the edge picture of run_mobility_edge.py (g_D matched at the minimum, (k l)_c fitted to the rise
        between 30 and 90 K) and the rise to 20 K it predicts with the values of B and C;
    (b) the edge alone with g_D free on 20 to 70 K (as run_bc_robust.py);
-   (c) the full model with the values of the six metallic gases (F = -0.453, alpha = 0.535 meV nm, no
-       edge) and with the fit to all eight (F = -0.409, alpha = 2.84, (k l)_c = 0.936), g_D free.
+   (c) the full model with the values of the six metallic gases (F and alpha of
+       run_full_interaction.py, no edge), g_D free.
 4. Hopping in a Mg-doped cap: the etched control bounds a parallel path that does not freeze out; this is
    compared with the path that the Hall rise of P1 to P4 would need at 24 K (run_hall_paths.py).
 5. Short-range centres the gas needs at the quantum limit, n = pi p / (2 g_D), against the neutral Mg
@@ -44,8 +44,10 @@ import run_mobility_edge as me  # noqa: E402
 R = os.path.join(HERE, "..", "results")
 SAMP = json.load(open(os.path.join(HERE, "..", "data", "samples.json")))
 W = SAMP["Wang 2026"]
+KBC = json.load(open(os.path.join(R, "mobility_edge.json")))["klc_range"]          # C, B
 H_E2, QE, KB = 25812.807, 1.602176634e-19, rm.KB
 r3 = fi.r3
+SIX = json.load(open(os.path.join(R, "full_interaction.json")))["six_gases_10_70K"]["full, t integral, standard collisions"]
 CUR = np.array(W["RT_20_100K_every_5K"])
 R90 = float(np.interp(90.0, CUR[:, 0], CUR[:, 1]))
 EF3 = json.load(open(os.path.join(R, "extra_checks.json")))["Patelli 860C"]["subbands"]["EF_heavy_at_measured_p_meV"]
@@ -89,8 +91,8 @@ def part_edge_picture():
                 "E_F_meV": r3(ef), "klc_best": r3(r.x), "rms_lnR": r3(np.sqrt(r.fun / len(Ts))),
                 "g_drude": pr["g_drude"], "edge_above_EF_meV": pr["edge_above_EF_meV"],
                 "rise_20K_predicted": pr["rise_low_over_min"],
-                "rise_20K_with_klc_of_C_1.24": me.predict(ef, g, tmin, 20.0, 1.24)["rise_low_over_min"],
-                "rise_20K_with_klc_of_B_1.63": me.predict(ef, g, tmin, 20.0, 1.63)["rise_low_over_min"]}
+                "rise_20K_with_klc_of_C": me.predict(ef, g, tmin, 20.0, KBC[0])["rise_low_over_min"],
+                "rise_20K_with_klc_of_B": me.predict(ef, g, tmin, 20.0, KBC[1])["rise_low_over_min"]}
     out["measured_rise_20K"] = r3(CUR[0, 1] / R90)
     return out
 
@@ -107,8 +109,7 @@ def part_models():
     for p in (1.2e13, 1.5e13, 1.8e13):
         register(p)
         row = {}
-        for lab, (F, a, kc) in (("six metallic gases, F=-0.453, no edge", (-0.453, 0.535, None)),
-                                ("all eight, F=-0.409, edge 0.936", (-0.409, 2.84, 0.936))):
+        for lab, (F, a, kc) in (("six metallic gases, no edge", (SIX["F"], SIX["alpha_meV_nm"], None)),):
             def f(lg):
                 m = fi.model_R("W", c70[:, 0], np.exp(lg), F, a, klc=kc, mode="full")
                 return np.sqrt(np.mean(np.log(m / c70[:, 1]) ** 2))

@@ -9,7 +9,7 @@ with the Drude rate. The edge is then at E_c = (k l)_c E_F / g_D, and
 with the chemical potential set by the fixed density, n = D kT ln(1 + exp(mu / kT)). Hopping below
 the edge is left out, so the rise at the lowest temperatures is overestimated.
 g_D is chosen so that g(T) matches the measured g at the resistance minimum; (k l)_c is the only
-parameter. It is fitted to the rise of B and of C between 30 and 90 K (Zhang et al. Fig. 3(b)),
+parameter. It is fitted to the plotted points of B and of C from 30 to 100 K (Zhang et al. Fig. 3(b)),
 and the range found is then used for D, E and the Patelli anneal series (printed tables), and to predict
 the rise of the spacer gas of Pardon et al. (2026), measured only down to 77 K, and its thermopower
 (measured 0.3 to 0.4 mV/K from 65 to 300 K), with and without the edge.
@@ -58,10 +58,10 @@ def model_R(Ts, EF, g_meas, T_min, klc):
     return np.array([1.0 / (gd * frac(T, EF, klc * EF / gd)) for T in Ts]), gd
 
 
-def fit(name, key, T_min, Tfit=(30.0, 90.0)):
+def fit(name, key, T_min, Tfit=(30.0, 100.0)):
     d = np.array(RT[key])
     EF = EXTRA[name]["subbands"]["EF_heavy_at_measured_p_meV"]
-    g_meas = 25812.807 / SAMP[name]["R_low"]
+    g_meas = 25812.807 / float(np.interp(T_min, d[:, 0], d[:, 1]))
     sel = (d[:, 0] >= Tfit[0]) & (d[:, 0] <= Tfit[1])
     Ts, Rm = d[sel, 0], d[sel, 1]
     Rref = float(np.interp(T_min, d[:, 0], d[:, 1]))
@@ -81,16 +81,19 @@ def predict(EF, g_meas, T_min, T_low, klc):
 
 
 def main():
-    out = {"fits": {"Zheng B": fit("Zheng B", "B", 90.0), "Zheng C": fit("Zheng C", "C", 90.0)}}
+    out = {"fits": {"Zheng B": fit("Zheng B", "B", 100.0), "Zheng C": fit("Zheng C", "C", 100.0)}}
+    out["fits_20_100K"] = {"Zheng B": fit("Zheng B", "B", 100.0, (20.0, 100.0)), "Zheng C": fit("Zheng C", "C", 100.0, (20.0, 100.0))}
+    out["fits_15_100K"] = {"Zheng C": fit("Zheng C", "C", 100.0, (15.0, 100.0))}
     ks = sorted(v["klc_best"] for v in out["fits"].values())
     out["klc_range"] = ks
     pred = {}
     d = {k: np.array(v) for k, v in RT.items()}
-    for name, key, T_min, T_low in (("Zheng B", "B", 90.0, 20.0), ("Zheng C", "C", 90.0, 20.0),
-                                    ("Zheng D", "D", 70.0, 20.0), ("Zheng E / Ng", "E", 20.0, 10.0)):
+    for name, key, T_min, T_low in (("Zheng B", "B", 100.0, 20.0), ("Zheng C", "C", 100.0, 20.0),
+                                    ("Zheng D", "D", 60.0, 20.0), ("Zheng E / Ng", "E", 60.0, 20.0)):
         EF = EXTRA[name]["subbands"]["EF_heavy_at_measured_p_meV"]
-        g = 25812.807 / SAMP[name]["R_low"]
-        meas = float(np.interp(T_low, d[key][:, 0], d[key][:, 1]) / SAMP[name]["R_low"])
+        Rm_ = lambda T: float(np.interp(T, d[key][:, 0], d[key][:, 1]))
+        g = 25812.807 / Rm_(T_min)
+        meas = Rm_(T_low) / Rm_(T_min)
         pred[name] = {"EF_meV": r3(EF), "g_meas": r3(g), "T_low_K": T_low, "measured_rise": r3(meas),
                       "model": {"klc=%.2f" % k: predict(EF, g, T_min, T_low, k) for k in ks}}
     pt = SAMP["Patelli_SI_tables"]

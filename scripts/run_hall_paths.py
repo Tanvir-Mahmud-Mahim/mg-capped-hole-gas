@@ -22,7 +22,7 @@ SAMP = json.load(open(os.path.join(HERE, "..", "data", "samples.json")))
 
 
 def main():
-    model = json.load(open(os.path.join(R, "full_interaction.json")))["hall_density"]["all eight, full"]
+    model = json.load(open(os.path.join(R, "full_interaction.json")))["hall_density"]["six with edge, full"]
     hs = SAMP["Patelli_SI_hall"]
     out = {}
     for lab, k in (("P1", "pristine"), ("P2", "780C"), ("P3", "860C"), ("P4", "900C")):

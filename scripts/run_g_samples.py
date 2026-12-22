@@ -31,9 +31,9 @@ SAMPLES = {
     # name: p (cm^-2), Mg in barrier n_Br (cm^-2), t_Mg (nm), Mg at the gas N_cap (cm^-3; 0 if a
     # spacer keeps the gas in undoped GaN), compensation fraction, measured g, source note
     "Zheng B": dict(p=2.9e12, nBr=3.7e12, tMg=12.5, Ncap=3.0e19, g_meas=0.59),
-    "Zheng C": dict(p=4.7e12, nBr=5.4e12, tMg=15.0, Ncap=3.5e19, g_meas=0.36),
-    "Zheng D": dict(p=9.6e12, nBr=1.1e13, tMg=9.0, Ncap=5.0e19, g_meas=1.04),
-    "Zheng E / Ng": dict(p=1.2e13, nBr=1.3e13, tMg=9.0, Ncap=3.0e19, g_meas=1.64),
+    "Zheng C": dict(p=4.7e12, nBr=5.4e12, tMg=15.0, Ncap=3.5e19, g_meas=0.37),
+    "Zheng D": dict(p=9.6e12, nBr=1.1e13, tMg=9.0, Ncap=5.0e19, g_meas=1.06),
+    "Zheng E / Ng": dict(p=1.2e13, nBr=1.3e13, tMg=9.0, Ncap=3.0e19, g_meas=1.69),
     "Patelli 860C": dict(p=0.8e13, nBr=0.8e13, tMg=9.0, Ncap=2.0e19, g_meas=1.75),
     "Chaudhuri A (undoped GaN/AlN)": dict(p=5.0e13, nBr=0.0, tMg=0.0, Ncap=0.0, g_meas=26.0),
 }

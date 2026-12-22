@@ -188,6 +188,8 @@ def main():
     for name, fn in (("spin_splitting_from_field_E", part_sia), ("B_and_C_variants", lambda: part_bc(std, al)),
                      ("alpha_profile_10_70K", lambda: part_alpha(ext)), ("phonon_profile", lambda: part_phonons(std)),
                      ("gated_sample_plan", part_plan)):
+        if name != "spin_splitting_from_field_E" and "--old" not in sys.argv:
+            continue              # superseded by run_full_followups.py and run_flat_line_test.py (full interaction form)
         out[name] = fn()
         print(name, json.dumps(out[name])[:700], flush=True)
         json.dump(out, open(os.path.join(R, "followups.json"), "w"), indent=1)

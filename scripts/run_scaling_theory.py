@@ -25,7 +25,7 @@ R = os.path.join(HERE, "..", "results")
 RT = json.load(open(os.path.join(HERE, "..", "data", "zhang2026_fig3b_RT_digitized.json")))
 SAMP = json.load(open(os.path.join(HERE, "..", "data", "samples.json")))
 H_E2 = 25812.807
-G = {"B": 0.587, "C": 0.359, "D": 1.04, "E": 1.64, "P1": 1.89, "P2": 1.56, "P3": 2.26, "P4": 1.65}
+G = {"B": 0.587, "C": 0.369, "D": 1.06, "E": 1.69, "P1": 1.89, "P2": 1.56, "P3": 2.26, "P4": 1.65}
 
 
 def r3(x):

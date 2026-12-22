@@ -14,7 +14,7 @@ Inputs (produced by the scripts in this folder, or copied from the papers with t
   results/scaling_p.json, overlap_sixband.json  run_scaling_p.py, run_overlap_sixband.py
   results/scaling_fit.json                   run_scaling_theory.py
   results/microscopic.json                   run_microscopic.py
-  results/microscopic_ext.json, friedel_shape.json  run_microscopic_ext.py, run_friedel_shape.py (model called for Fig. S4)
+  results/flat_line_test.json, mobility_edge.json, wang_check.json  run_flat_line_test.py, run_mobility_edge.py, run_wang_check.py (Figs. 2, S4)
 usage: python3 scripts/make_figures.py  -> figures/*.pdf, *.png (1000 dpi)
 """
 import json
@@ -57,6 +57,16 @@ SAMPLES = [("Zheng B", "B", "I"), ("Zheng C", "C", "I"), ("Zheng D", "D", "U"), 
 
 def g_of(name):
     return H_E2 / S[name]["R_low"]
+
+
+def low_t_curves(t_z, t_p):
+    """Points of B to E up to t_z (plotted markers of Zhang et al. Fig. 3(b)) and of P1 to P4 up to t_p (printed)."""
+    dz = json.load(open(os.path.join(F.ROOT, "data", "zhang2026_fig3b_RT_digitized.json")))
+    tr = {lab: t for _, lab, t in SAMPLES}
+    out = {k: (np.array([q for q in dz[k] if q[0] <= t_z]), tr[k]) for k in "BCDE"}
+    for key, lab in (("pristine", "P1"), ("780C", "P2"), ("860C", "P3"), ("900C", "P4")):
+        out[lab] = (np.array([q for q in S["Patelli_SI_tables"][key] if q[0] <= t_p]), tr[lab])
+    return out
 
 
 def mark(ax, x, y, tr, ms=5, **kw):
@@ -255,7 +265,7 @@ def fig1():
 
 # ---------------------------------------------------------------- Fig. 2
 def fig2():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.6), gridspec_kw={"wspace": 0.3})
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.55), gridspec_kw={"wspace": 0.36, "width_ratios": [1.3, 1.0, 0.85]})
     for ax in (a, b):
         ax.axhspan(G_LO, G_HI, color="0.86", lw=0, zorder=0)
         ax.axhline(1.0, color="0.45", lw=0.6, ls="--", zorder=0)
@@ -271,70 +281,71 @@ def fig2():
         else:
             a.text(x_ * fx, y_ * fy, lab, fontsize=6.5, va="center", ha="left")
     a.plot(1.3e13, H_E2 / S["Shao A"]["R_low"], "o", color="0.45", ms=5)
-    a.text(1.3e13 * 1.12, H_E2 / S["Shao A"]["R_low"], "S (77 K)", fontsize=6.5, va="center")
+    a.text(1.3e13 * 1.12, H_E2 / S["Shao A"]["R_low"], "S", fontsize=6.5, va="center")
     a.plot(S["Pardon 2026"]["p2DHG"], H_E2 / S["Pardon 2026"]["R_low"], "o", color="0.45", ms=5)
-    a.text(S["Pardon 2026"]["p2DHG"] * 1.12, H_E2 / S["Pardon 2026"]["R_low"], "Pa (77 K)", fontsize=6.5, va="center")
+    a.text(S["Pardon 2026"]["p2DHG"] * 1.16, H_E2 / S["Pardon 2026"]["R_low"], "Pa", fontsize=6.5, va="center")
     mark(a, S["Wu 2024"]["p2DHG"], H_E2 / S["Wu 2024"]["R_low"], "X")
-    a.text(S["Wu 2024"]["p2DHG"] * 1.12, H_E2 / S["Wu 2024"]["R_low"], "W (100 K)", fontsize=6.5, va="center")
+    a.text(S["Wu 2024"]["p2DHG"] * 1.12, H_E2 / S["Wu 2024"]["R_low"], "W", fontsize=6.5, va="center")
     wa = S["Wang 2026"]                                   # newest gas, not used to build the model
     a.errorbar(wa["p2DHG"], H_E2 / wa["R_low"], xerr=[[wa["p2DHG"] - wa["p_range"][0]], [wa["p_range"][1] - wa["p2DHG"]]],
                fmt="none", ecolor="0.4", elinewidth=0.6, capsize=0, zorder=1)
     mark(a, wa["p2DHG"], H_E2 / wa["R_low"], "I")
-    a.text(wa["p2DHG"] * 1.0, H_E2 / wa["R_low"] * 0.72, "Wa", fontsize=6.5, va="center", ha="center")
-    for name, lab, dy in (("Chaudhuri A", "GaN/AlN", 1.0), ("Chaudhuri B", "GaN/AlN, Mg 3 nm away", 1.0)):
+    a.text(wa["p2DHG"] * 1.35, H_E2 / wa["R_low"], "Wa", fontsize=6.5, va="center", ha="left")
+    for name, lab, dy in (("Chaudhuri A", "GaN/AlN", 1.0), ("Chaudhuri B", "GaN/AlN, Mg 3 nm off", 1.0)):
         a.plot(S[name]["p2DHG"], g_of(name), "o", color="k", ms=4.5)
         a.text(S[name]["p2DHG"] * 0.85, g_of(name) * dy, lab, fontsize=6.0, va="center", ha="right")
     yu = S["Yu 2024 N-polar"]
     a.plot(yu["p2DHG"], H_E2 / yu["R_low"], "s", color="k", ms=4.0)
-    a.text(yu["p2DHG"] * 1.15, H_E2 / yu["R_low"], "N-polar, Mg 5 nm away (10 K)", fontsize=6.0, va="center", ha="left")
+    a.text(yu["p2DHG"] * 0.86, H_E2 / yu["R_low"], "N-polar, Mg 5 nm off", fontsize=6.0, va="center", ha="right")
     a.set_xscale("log")
     a.set_yscale("log")
     a.set_xlim(5e11, 1.2e14)
-    a.set_ylim(0.1, 60)
+    a.set_ylim(0.03, 60)
     a.set_xlabel(r"Hole density $p$ (cm$^{-2}$)")
     a.set_ylabel(r"$g=(h/e^2)/R_{\rm sh}$ at low temperature")
     a.text(5.6e11, 1.08, r"$R_{\rm sh}=h/e^2$", fontsize=6.0, va="bottom", color="0.35")
     a.text(1.15e14, G_HI * 1.06, "crossover", fontsize=6.0, va="bottom", ha="right", color="0.35")
     h = [Line2D([], [], marker=MK[t], ls="", color=COL[t], mfc=COL[t] if FILLED[t] else "white", ms=4.5, label=TRENDS[t])
          for t in ("M", "F", "U", "I")]
-    a.legend(handles=h, loc="upper left", frameon=False, fontsize=6.0, title="On cooling, resistance",
+    a.legend(handles=h, loc="lower right", frameon=False, fontsize=6.0, title="On cooling, resistance",
              title_fontsize=6.0, borderaxespad=0.3)
     F.label(a, "(a)", x=-0.2)
 
-    # (b) g(T)
-    pt = S["Patelli_SI_tables"]
-    lab_pos = {"P1": (16, 1.89, 0.0, 0.12), "P2": (4.4, 1.48, 0.0, -0.13), "P3": (24, 2.26, 0.0, 0.12)}
-    for key, lab, tr in (("pristine", "P1", "M"), ("780C", "P2", "U"), ("860C", "P3", "M"), ("900C", "P4", "U")):
-        arr = np.array(pt[key])
-        b.plot(arr[:, 0], H_E2 / arr[:, 1], "-", color=COL[tr], lw=0.8)
-        for t_, r_ in arr:
-            mark(b, t_, H_E2 / r_, tr, ms=3)
-        if lab in lab_pos:
-            x_, y_, dx, dy = lab_pos[lab]
-            b.text(x_ + dx, y_ + dy, lab, fontsize=6.5, va="center", ha="center")
-        else:
-            b.annotate(lab, xy=(24, H_E2 / arr[0, 1]), xytext=(13, 1.22), fontsize=6.5, ha="center", va="center",
-                       arrowprops=dict(arrowstyle="-", color="0.4", lw=0.5, shrinkA=2, shrinkB=2.5))
-    dz = json.load(open(os.path.join(F.ROOT, "data", "zhang2026_fig3b_RT_digitized.json")))
-    for key, tr in (("B", "I"), ("C", "I"), ("D", "U"), ("E", "F")):
-        arr = np.array([q for q in dz[key] if 20 <= q[0] <= 100])
+    # (b) g(T), the plotted or printed points only
+    cur = low_t_curves(110.0, 80.0)
+    for lab, (arr, tr) in cur.items():
         g = H_E2 / arr[:, 1]
-        if key in ("D", "E"):                         # running median of 5 to damp the reading noise
-            g = np.array([np.median(g[max(i - 2, 0):i + 3]) for i in range(len(g))])
-        b.plot(arr[:, 0], g, ls=(0, (3, 1.5)), color=COL[tr], lw=0.9)
-        b.text(102, g[-1] - (0.07 if key == "B" else 0.0), key, fontsize=6.5, va="center")
-    wt = json.load(open(os.path.join(F.ROOT, "results", "wang_check.json")))["trace_20_100K"]
+        b.plot(arr[:, 0], g, ls="-" if lab[0] == "P" else (0, (3, 1.5)), color=COL[tr], lw=0.8)
+        for t_, g_ in zip(arr[:, 0], g):
+            mark(b, t_, g_, tr, ms=3)
+    wt = load("wang_check.json")["trace_20_100K"]
     b.plot(wt[0], H_E2 / np.array(wt[1]), ls=(0, (1, 1.2)), color=COL["I"], lw=1.0)
-    b.text(102, H_E2 / wt[1][-1] + 0.07, "Wa", fontsize=6.5, va="center")
-    b.set_xlim(0, 110)
+    for lab, x_, y_ in (("P3", 24, 2.42), ("P1", 13, 2.05), ("P2", 5, 1.32), ("P4", 85, 1.36), ("E", 107, 1.60),
+                        ("D", 107, 1.02), ("Wa", 107, 0.76), ("B", 107, 0.55), ("C", 107, 0.30)):
+        b.text(x_, y_, lab, fontsize=6.5, va="center", ha="center")
+    b.set_xlim(0, 115)
     b.set_ylim(0, 2.65)
     b.set_xlabel("Temperature (K)")
     b.set_ylabel(r"$g=(h/e^2)/R_{\rm sh}$")
-    h = [Line2D([], [], color="0.3", lw=0.8, marker="o", ms=2.5, label="printed values (P1 to P4)"),
-         Line2D([], [], color="0.3", lw=0.9, ls=(0, (3, 1.5)), label="read from figure (B to E)"),
-         Line2D([], [], color="0.3", lw=1.0, ls=(0, (1, 1.2)), label="read from figure (Wa, newest)")]
-    b.legend(handles=h, loc="upper right", frameon=False, fontsize=6.0, borderaxespad=0.3)
-    F.label(b, "(b)", x=-0.2)
+    F.label(b, "(b)", x=-0.22)
+
+    # (c) change of g from 56 K (60 K for D and E) to the lowest temperature (results/flat_line_test.json)
+    ft = load("flat_line_test.json")
+    order = ["D", "P2", "E", "P4", "P1", "P3"]
+    rows = (("measured", ft["g_lowest_over_56K_measured"], "o", "k", "k"),
+            ("both effects", ft["theory"]["theory, t integral"]["g_lowest_over_56K"], "s", "#0072B2", "white"),
+            ("interference only", ft["theory"]["no interaction, alpha = 0.26 (largest computed)"]["g_lowest_over_56K"], "v", "#D55E00", "white"))
+    c.axhline(0, color="0.5", lw=0.6, ls="--")
+    for lab, d, mk, col, fc in rows:
+        c.plot(range(6), [100 * (d[n] - 1) for n in order], mk, color=col, mfc=fc, ms=4, mew=0.9, label=lab)
+    c.set_xticks(range(6))
+    c.set_xticklabels(order)
+    c.tick_params(axis="x", top=False)
+    c.set_xlim(-0.5, 5.5)
+    c.set_ylim(-68, 62)
+    c.set_ylabel("Change of $g$ on cooling (%)", labelpad=1)
+    c.legend(loc="upper left", frameon=False, fontsize=6.0, handletextpad=0.3, borderaxespad=0.2)
+    F.label(c, "(c)", x=-0.24)
     F.save(fig, "fig2")
 
 
@@ -597,7 +608,7 @@ def figS3():
     ax.axhline(1.0, color="0.6", lw=0.5, ls="--", zorder=0)
     for lab, a in cur.items():
         A = sf["A"][lab]
-        if abs(A) < 0.5:
+        if lab == "P2":
             continue
         m = (a[:, 0] >= win[lab][0]) & (a[:, 0] <= win[lab][1])
         T0 = abs(A) ** zv
@@ -617,66 +628,62 @@ def figS3():
 
 
 def figS4():
-    """Microscopic model (results/microscopic_ext.json, run_microscopic_ext.py): (a) the six gases above
-    g = 1, one F and alpha; (b) B and C with localized low-energy holes; (c) the two corrections for E."""
-    import run_microscopic_ext as rx
-    mx = load("microscopic_ext.json")
-    b = mx["six_all_refinements_10_70K"]
-    bc = mx["B_C_own_F"]
-    kw = dict(loops=True, shape="3.5")
-    Fv, al = b["F"], b["alpha_meV_nm"]
-    rt = S["Patelli_SI_tables"]
-    dz = json.load(open(os.path.join(F.ROOT, "data", "zhang2026_fig3b_RT_digitized.json")))
-    cur = {k: np.array([q for q in dz[k] if 10 <= q[0] <= 70]) for k in ("B", "C", "D", "E")}
-    for lab, key in (("P1", "pristine"), ("P2", "780C"), ("P3", "860C"), ("P4", "900C")):
-        cur[lab] = np.array([q for q in rt[key] if q[0] <= 56])
-    tr = {lab: t for _, lab, t in SAMPLES}
-    fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.15), gridspec_kw={"wspace": 0.36})
-    order = ["D", "P2", "P4", "E", "P1", "P3"]
-    for i, lab in enumerate(order):
-        off = 0.45 * i
-        arr = cur[lab]
-        mark(a, arr[:, 0], H_E2 / arr[:, 1] + off, tr[lab], ms=3.0, zorder=2)
-        T = np.linspace(4.0 if lab == "P2" else (10.0 if lab in ("D", "E") else 16.0), 70.0, 45)
-        gm = H_E2 / rx.model_R(lab, T, b["g_D"][lab], Fv, al, 1.0, **kw)
-        a.plot(T, gm + off, "-", color="0.25", lw=0.7, zorder=1)
-        a.text(77, gm[-1] + off, lab + (" +%.2f" % off if off else ""), fontsize=TXT, va="center", ha="left")
-    a.set_xlim(0, 112)
+    """(a) The six gases above g = 1 with the theory (results/flat_line_test.json); (b) B and C with
+    their low-energy holes unable to move (results/mobility_edge.json); (c) the two effects for E."""
+    import run_full_interaction as rf
+    import run_mobility_edge as me
+    ft = load("flat_line_test.json")
+    fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.25), gridspec_kw={"wspace": 0.38})
+    cur = low_t_curves(120.0, 80.0)
+    # (a) the six gases above g = 1 with the theory (results/flat_line_test.json, run_flat_line_test.py)
+    th = load("flat_line_test.json")["theory"]["theory, t integral"]
+    for i, lab in enumerate(["D", "P2", "P4", "E", "P1", "P3"]):
+        arr, tr = cur[lab]
+        arr = arr[arr[:, 0] <= (56 if lab[0] == "P" else 70)]
+        up = 0.38 * i
+        T = np.linspace(arr[0, 0], arr[-1, 0], 40)
+        a.plot(T, H_E2 / rf.model_R(lab, T, th["g_D"][lab], th["F"], th["alpha_meV_nm"], mode="full") + up, "-", color="0.2", lw=0.8, zorder=1)
+        mark(a, arr[:, 0], H_E2 / arr[:, 1] + up, tr, ms=3, zorder=2)
+        a.text(74, H_E2 / arr[-1, 1] + up, lab, fontsize=6.5, va="center", ha="left")
+    a.set_xlim(0, 86)
+    a.set_ylim(0.6, 4.35)
     a.set_xlabel("Temperature (K)")
-    a.set_ylabel(r"$g$ (curves offset)")
-    F.label(a, "(a)", x=-0.22)
-    for lab in ("B", "C"):
-        arr = cur[lab]
-        sel = arr[:, 0] >= 20
-        mark(bb, arr[sel, 0], arr[sel, 1] / 1e3, tr[lab], ms=3.0, zorder=2)
-        mark(bb, arr[~sel, 0], arr[~sel, 1] / 1e3, "X", ms=3.0, zorder=2)
-        T = np.linspace(15.0, 70.0, 45)
-        kb = dict(kw, klc=bc["klc"])
-        bb.plot(T, rx.model_R(lab, T, bc["g_D"][lab], bc["F"], bc["alpha_meV_nm"], 1.0, **kb) / 1e3, "-", color="0.25", lw=0.7)
-        yend = rx.model_R(lab, [70.0], bc["g_D"][lab], bc["F"], bc["alpha_meV_nm"], 1.0, **kb)[0] / 1e3
-        bb.text(76, yend, lab, fontsize=TXT + 0.4, va="center")
+    a.set_ylabel(r"$g$, curves shifted")
+    F.label(a, "(a)", x=-0.24)
+    fits = load("mobility_edge.json")["fits"]
+    for lab, name in (("B", "Zheng B"), ("C", "Zheng C")):
+        arr, tr = cur[lab]
+        mark(bb, arr[:, 0], arr[:, 1] / 1e3, tr, ms=3.4, zorder=2)
+        f = fits[name]
+        T = np.linspace(17.0, 100.0, 60)
+        y = me.model_R(T, f["EF_meV"], f["g_meas"], f["T_min_K"], f["klc_best"])[0] * H_E2 / 1e3
+        bb.plot(T[T >= 30], y[T >= 30], "-", color="0.25", lw=0.8)
+        bb.plot(T[T <= 30], y[T <= 30], ls=(0, (2, 1.5)), color="0.25", lw=0.8)
+        bb.text(127, arr[-1, 1] / 1e3, lab, fontsize=TXT + 0.4, va="center", ha="center")
     bb.set_yscale("log")
-    bb.set_xlim(0, 85)
+    bb.set_xlim(0, 135)
+    bb.set_ylim(30, 3500)
     bb.set_xlabel("Temperature (K)")
     bb.set_ylabel(r"$R_{\rm sh}$ (k$\Omega$)")
-    F.label(bb, "(b)", x=-0.22)
-    ef, gd = rx.EF["E"], b["g_D"]["E"]
-    so = rx.rm.tau_so_ratio("E", gd, al)
-    T = np.linspace(8.0, 75.0, 45)
-    res = np.array([rx.g_model(t, ef, gd, Fv, so=so, loops=True, shape="3.5")[:4] for t in T])
+    F.label(bb, "(b)", x=-0.24)
+    th = ft["theory"]["theory, t integral"]
+    gd, Fv, al = th["g_D"]["E"], th["F"], th["alpha_meV_nm"]
+    T = np.linspace(18.0, 72.0, 40)
+    g = lambda **k: H_E2 / rf.model_R("E", T, gd, Fv, al, **k)  # noqa: E731
     c.axhline(gd, color="0.5", lw=0.6, ls="--")
-    c.text(9, gd + 0.04, "no corrections, $g_D$", fontsize=TXT, va="bottom")
-    c.plot(T, gd + res[:, 2], "-", color=COL["I"], lw=0.9, label="interference only")
-    c.plot(T, res[:, 0], "-", color="k", lw=1.0, label="both")
-    c.plot(T, gd + res[:, 3], "-", color=COL["M"], lw=0.9, label="interaction only")
-    arr = cur["E"]
-    mark(c, arr[:, 0], H_E2 / arr[:, 1], "F", ms=3.0, zorder=3)
-    c.set_xlim(0, 80)
-    c.set_ylim(0.8, 3.0)
+    c.text(20, gd + 0.04, "neither, $g_D$", fontsize=TXT, va="bottom")
+    c.plot(T, g(mode="full", wl=False), "-", color=COL["M"], lw=0.9, label="interaction only")
+    c.plot(T, g(mode="full"), "-", color="k", lw=1.0, label="both")
+    c.plot(T, g(mode="none"), "-", color=COL["I"], lw=0.9, label="interference only")
+    arr, tr = cur["E"]
+    arr = arr[arr[:, 0] <= 70]
+    mark(c, arr[:, 0], H_E2 / arr[:, 1], tr, ms=3.4, zorder=3)
+    c.set_xlim(10, 80)
+    c.set_ylim(0.8, 3.4)
     c.set_xlabel("Temperature (K)")
-    c.set_ylabel(r"$g$ of E")
-    c.legend(loc="lower left", frameon=False)
-    F.label(c, "(c)", x=-0.22)
+    c.set_ylabel(r"$g$ of sample E")
+    c.legend(loc="lower left", frameon=False, borderaxespad=0.2)
+    F.label(c, "(c)", x=-0.24)
     F.save(fig, "figS4")
 
 

@@ -1,4 +1,4 @@
-"""The interaction correction at every T tau/hbar, one localization edge for all eight gases, and the Hall density.
+"""The interaction correction at every T tau/hbar, the Hall density.
 
 Why. The fits so far used the interaction term only in its ballistic form, K g k T/E_F, but in these gases
 k T tau/hbar is 0.06 to 0.85, where the theory of Zala, Narozhny and Aleiner (zna_full.py) adds a
@@ -12,7 +12,7 @@ although it should act in every gas. Both are fixed here.
    Variants: ballistic only (the old form, check that it is reproduced), full with t from the integral,
    full with t = f; standard collisions with fitted alpha, and spin flips (r = 0.10, alpha 0.15; r = 0.15,
    alpha 0.40) with and without the cut of the triplet channels by the flips.
-2. Six gases above g = 1 (10 to 70 K, P1-P4 to 56 K), then all eight with one F and one (k l)_c.
+2. Six gases above g = 1 (20 to 70 K, P1-P4 to 56 K), also with a localization edge.
 3. Hall density. Interference does not change R_H; the interaction does (zna_full.hall_rel); and holes
    below the edge carry neither current nor Hall voltage, so with an energy-independent tau the Hall
    density is p_eff = nu int_{E_c} E (-dn_F/dE) dE, which falls as T rises (more holes sit below E_c).
@@ -174,27 +174,14 @@ def main():
     out["six_gases_10_70K"] = six
     for k, v in six.items():
         print(k, v["F"], v["rms_lnR"], v["alpha_meV_nm"], flush=True)
-    # 2. all eight, one F, one edge
-    std = st.curves()
-    eight = {}
-    best = None
-    for lab, kw in {"full, t integral, standard collisions": dict(mode="full"),
-                    "full, t = f, standard collisions": dict(mode="full", tvar="t_f"),
-                    "full, t integral, spin flips r=0.15 alpha=0.40": dict(mode="full", alpha=0.40, smag=0.15),
-                    "full, t integral, spin flips r=0.10 alpha=0.15": dict(mode="full", alpha=0.15, smag=0.10),
-                    "ballistic, standard collisions": dict(mode="ballistic")}.items():
-        o, p = fit(std, ALL, fit_klc=True, **kw)
-        eight[lab] = o
-        if best is None:
-            best = (lab, kw, p)
-        print(lab, o["F"], o["klc"], o["rms_lnR"], flush=True)
+    # 2. (all eight gases with one F and one edge do not fit the plotted points of B and C, rms above 0.5,
+    #    and are no longer tried; B and C are treated with the edge alone, run_mobility_edge.py)
     # the six alone with the edge (does the edge change F?)
     o6e, p6e = fit(ext, MET, fit_klc=True, mode="full")
-    eight["six only, with the edge, full, t integral"] = o6e
-    out["all_eight_one_F_one_edge_20_70K"] = eight
+    out["six_with_edge"] = o6e
     # 3. Hall density predictions with the all-eight fit (and the six-only fit with edge)
     hall = {}
-    for lab, (FF, aa, kc, gds) in (("all eight, full", best[2]), ("six with edge, full", p6e)):
+    for lab, (FF, aa, kc, gds) in (("six with edge, full", p6e),):
         rows = {}
         for n in ALL:
             if n not in gds:
