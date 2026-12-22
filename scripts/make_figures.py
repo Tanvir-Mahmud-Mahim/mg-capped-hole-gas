@@ -25,6 +25,7 @@ import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, Rectangle
 from matplotlib.ticker import FixedFormatter, FixedLocator, NullFormatter
+from scipy.interpolate import PchipInterpolator
 
 import figstyle as F
 from figstyle import plt
@@ -415,42 +416,41 @@ TXT = 6.8                                           # in-plot text, pt
 
 
 def fig4():
-    """Hall density on cooling: measured, and from an uneven density with one energy edge (B, C)."""
-    d = load("hall_patches.json")
-    ht = load("hall_temperature.json")["data"]
-    tr = {"B": "I", "C": "I", "D": "U", "E": "F", "P1": "M", "P2": "U", "P3": "M", "P4": "U"}
-    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.05), gridspec_kw={"wspace": 0.34})
-    for n in "BCDE":
+    """(a) Hall density of B and C on cooling, measured and for an uneven density with one energy edge. (b) Rise of the
+    Hall density of the six gases above g = 1, measured and for an uneven gas with one F (resistor network)."""
+    d, u = load("hall_patches.json"), load("uneven_all.json")["tests"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.05), gridspec_kw={"wspace": 0.42})
+    for n in "BC":
         ph = {float(t): v for t, v in d["Hall_density_cm2"][n].items() if float(t) <= 100}
         for t, v in ph.items():
-            mark(a, t, v / ph[100.0], tr[n], ms=3.2)
-    for n in "BC":
+            mark(a, t, v / ph[100.0], "I", ms=3.2)
         c = d["patches"][n]["gases"][n]
         t = np.arange(20.0, 100.1, 1.0)                       # smooth line through the computed points
-        y = 1 + np.exp(np.interp(t, c["curve_T"], np.log(np.maximum(np.array(c["curve_Hall"]) - 1, 1e-3))))
+        y = PchipInterpolator(c["curve_T"], c["curve_Hall"])(t)
         a.plot(t[t >= 30], y[t >= 30], color="k", lw=0.9)
         a.plot(t[t <= 30], y[t <= 30], color="k", lw=0.9, ls=(0, (2, 1.4)))
-    for lab, x_, y_ in (("C", 14, 1.80), ("D", 42, 1.40), ("B", 14, 1.38), ("E", 14, 0.97)):
+    for lab, x_, y_ in (("C", 14, 1.80), ("B", 14, 1.38)):
         a.text(x_, y_, lab, fontsize=6.5, ha="center", va="center")
-    for n in ("P1", "P2", "P3", "P4"):
-        t, y = np.array(ht[n]["T_K"], float), np.array(ht[n]["pH_over_mean_64_80K"])
-        k = t <= 80
-        b.plot(t[k], y[k], color=COL[tr[n]], lw=0.6)
-        for u, v in zip(t[k], y[k]):
-            mark(b, u, v, tr[n], ms=2.8)
-    for lab, x_, y_ in (("P1", 15, 1.62), ("P2", 5, 1.06)):
-        b.text(x_, y_, lab, fontsize=6.5, ha="center", va="center")
-    b.text(36, 1.24, "others: P3, P4", fontsize=6.0, ha="left", va="center")
-    for x in (a, b):
-        x.set_ylim(0.9, 1.9)
-        x.set_xlabel("Temperature (K)")
+    a.set_ylim(0.95, 1.9)
     a.set_xlim(5, 108)
-    b.set_xlim(0, 86)
     a.set_xticks([20, 40, 60, 80, 100])
-    b.set_xticks([0, 20, 40, 60, 80])
-    a.set_ylabel("Hall density / its warm value")
+    a.set_xlabel("Temperature (K)")
+    a.set_ylabel("Hall density / value at 100 K")
+    order = ["D", "P1", "P3", "P4", "P2", "E"]
+    m = [100 * (u["uneven"]["change"][n]["Hall_measured"] - 1) for n in order]
+    c = [100 * (u["network"][n]["Hall_rise"] - 1) for n in order]
+    b.axhline(0, color="0.5", lw=0.6, ls="--")
+    b.plot(range(6), m, "o", color="k", ms=4, label="measured")
+    b.plot(range(6), c, "s", color="#0072B2", mfc="white", ms=4, mew=0.9, label="uneven gas")
+    b.set_xticks(range(6))
+    b.set_xticklabels(order)
+    b.tick_params(axis="x", top=False)
+    b.set_xlim(-0.6, 5.6)
+    b.set_ylim(-4, 42)
+    b.set_ylabel("Rise on cooling (%)", labelpad=1)
+    b.legend(loc="upper right", frameon=False, fontsize=6.0, handletextpad=0.2, borderaxespad=0.2)
     F.label(a, "(a)", x=-0.3)
-    F.label(b, "(b)", x=-0.2)
+    F.label(b, "(b)", x=-0.28)
     F.save(fig, "fig4")
 
 

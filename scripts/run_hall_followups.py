@@ -8,7 +8,7 @@
 3. 'barrier': what could make the density uneven? Density of B and C with the barrier Mg, the Al fraction, the barrier
    thickness or the cap Mg next to the barrier changed (the self-consistent density model of run_density_pf_sc.py).
 4. 'above_g1': D and P1 to P4 with the interaction theory at the local density (F, alpha from flat_line_test.json), g_D
-   and s fitted to R and the Hall density together (effective medium).
+   and s fitted to R and the Hall density together (effective medium). Superseded by run_uneven_all.py, which fits F too.
 usage: python3 scripts/run_hall_followups.py [hopping strict barrier above_g1] -> results/hall_followups.json"""
 import json
 import os
