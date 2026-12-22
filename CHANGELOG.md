@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.40.0 (2026-12)
+
+Checks of the uneven-density picture of B and C, and a simpler Fig. 3.
+
+- run_hall_quantum.py (new): exact Hall density of strongly disordered sheets of particles without interaction. Stuck
+  particles still count (0.88 to 0.98 of the true density), and the Hall density does not rise on cooling by itself.
+- run_hall_followups.py (new): the fits if stuck holes did not count (wrong direction); how the local density follows the
+  barrier Mg, the Al fraction and the barrier thickness; a hopping current below the edge (removes only part of the excess
+  of the resistance at 20 K); D and P1 to P4 with an uneven density (not explained).
+- make_figures.py: Fig. 3(a) now shows the share of the measured resistance that the known centres explain; Fig. 3(b)
+  without the second axis.
+- One new test (25 in all).
+
 ## 1.39.0 (2026-12)
 
 Why the Hall density rises on cooling.

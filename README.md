@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.39.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.40.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -146,6 +146,8 @@ python3 scripts/run_graded_interface.py --interlayer   # sample D with its 2 nm 
 python3 scripts/run_flat_line_test.py     # the theory against a flat line per gas, interference alone and interaction alone; Hall density against mobility (about 5 min)
 python3 scripts/run_closure_drude.py      # lowest g of the known centres over the Drude g (seconds; after run_flat_line_test.py)
 python3 scripts/run_hall_patches.py       # Hall density against temperature: uneven density with one energy edge (B, C, D), the parallel path against sample A, spread needed above g = 1 (about 40 min; --metals, one minute)
+python3 scripts/run_hall_followups.py     # hopping below the edge, stuck holes not counted, what sets the local density, gases above g = 1 (about 30 min)
+python3 scripts/run_hall_quantum.py 4.5 100   # exact Hall density of a strongly disordered sheet (one case about 12 min; also 3.5, 5.5 and --clean)
 python3 scripts/run_hall_spin.py          # Hall rise from aligned Mg spins (1/T fits, bias needed, 9 T bend); dipole scattering of the alloy barrier (seconds)
 python3 scripts/run_fine_grid.py          # six-band numbers of E on grids two and four times finer, sparse top-state solver (about 8 min; needs kpenvelope 0.42 or later and scipy)
 python3 scripts/make_figures.py           # figures (1000 dpi) into figures/
@@ -182,6 +184,9 @@ profiles used by the transport scripts.
 | Hall density of B, C, D on cooling from 100 to 20 K (plotted points of Fig. 3(c)) | grows 1.40, 1.77 and 1.58 times while the Hall mobility falls; E level; at 20 K 1.5 times the barrier Mg in C and D | `run_hall_patches.py` |
 | Uneven density with one energy edge, resistance and Hall density fitted together, 30 to 100 K | B: spread 0.88 +- 0.09 of the mean, (kl)_c 1.95, rms 0.9 %; C: 1.15 +- 0.16, 1.39, 0.7 %; Hall density at 20 K, not fitted, 1.49 (measured 1.40) and 1.77 (1.77). Random charges alone give a spread of 0.50 and 0.33. D is not described (8 %). Assumes that localized holes count in the Hall voltage | `run_hall_patches.py` |
 | Second current path in the cap, against sample A (same cap as B, almost no gas) | needs g = 0.07 to 0.21 in D; sample A has 0.029 (100 K) and 0.013 (80 K) | `run_hall_patches.py` |
+| Do stuck holes count in the Hall voltage? Exact states of 32 x 32 sheets without interaction | Hall density 0.88 to 0.98 of the true one for g = 0.14 to 0.7, 0.25 to 2 T_F; no rise on cooling; 1.00 without disorder. If they did not count, the fits to B and C miss by 15 and 36 % with the wrong direction | `run_hall_quantum.py`, `run_hall_followups.py` |
+| What sets the local hole density (B, C) | barrier Mg x 0.5 / x 1.5 gives 0.33 / 1.67 and 0.39 / 1.56 of the density; Al fraction +-0.02 under 1 %, barrier thickness +-1.5 nm 12 to 16 % | `run_hall_followups.py` |
+| Not explained by an uneven density | R at 20 K (a hopping current lowers the excess only to 1.2 and 1.4 times); D; P1 to P4 (rise of 1 to 4 % against 4 to 14 %) | `run_hall_followups.py` |
 | Spin flips on neutral Mg | sigma_flip/sigma_tr = 0.15 to 0.25; adding them does not improve the fits, and does not exclude them | `run_spin_flip.py`, `run_full_interaction.py` |
 | B and C with holes below k l = (k l)_c localized, g_D matched at 100 K, 30 to 100 K | (k l)_c = 1.50 and 1.02, rms 0.014 and 0.012; overshoots at 20 K by 1.3 and 1.5 times (hopping left out) | `run_mobility_edge.py` |
 | Newest gas, Wang et al. 2026, not used to build the model | rises 1.85 times to 20 K; the (k l)_c of C gives 1.8 to 2.4, that of B 7.6 to 10; own fit 0.85 to 0.98; needs barrier Mg for its density | `run_wang_check.py` |
