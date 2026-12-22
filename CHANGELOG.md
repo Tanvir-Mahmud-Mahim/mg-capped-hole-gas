@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.41.0 (2026-12)
+
+Uneven density above g = 1.
+
+- run_uneven_all.py (new): the theory of the six gases above g = 1 at the local density of an uneven gas, fitted to the
+  resistance and the Hall density together with one F for all. It gives most of the Hall rise of D and P1 to P4.
+- Correction: version 1.40.0 said that an uneven density gives only 1 to 4 % of rise in P1 to P4 and fails for D. That test
+  (run_hall_followups.py, above_g1) held F at the value fitted for an even gas. Fitted together, the rise is 4 to 11 % in
+  P1 to P4 and about right in D; E should show a rise and does not.
+- Even gases with their own F (-0.44 to -0.48) describe every resistance curve within about 2 %.
+- make_figures.py: Fig. 4(b) shows the rise of the Hall density, measured and calculated.
+- One new test (26 in all).
+
 ## 1.40.0 (2026-12)
 
 Checks of the uneven-density picture of B and C, and a simpler Fig. 3.
