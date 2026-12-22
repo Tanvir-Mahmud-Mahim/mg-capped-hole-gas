@@ -433,6 +433,46 @@ SM_FONT = {"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.lab
 TXT = 6.8                                           # in-plot text, pt
 
 
+def fig4():
+    """Hall density on cooling: measured, and from an uneven density with one energy edge (B, C)."""
+    d = load("hall_patches.json")
+    ht = load("hall_temperature.json")["data"]
+    tr = {"B": "I", "C": "I", "D": "U", "E": "F", "P1": "M", "P2": "U", "P3": "M", "P4": "U"}
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.05), gridspec_kw={"wspace": 0.34})
+    for n in "BCDE":
+        ph = {float(t): v for t, v in d["Hall_density_cm2"][n].items() if float(t) <= 100}
+        for t, v in ph.items():
+            mark(a, t, v / ph[100.0], tr[n], ms=3.2)
+    for n in "BC":
+        c = d["patches"][n]["gases"][n]
+        t = np.arange(20.0, 100.1, 1.0)                       # smooth line through the computed points
+        y = 1 + np.exp(np.interp(t, c["curve_T"], np.log(np.maximum(np.array(c["curve_Hall"]) - 1, 1e-3))))
+        a.plot(t[t >= 30], y[t >= 30], color="k", lw=0.9)
+        a.plot(t[t <= 30], y[t <= 30], color="k", lw=0.9, ls=(0, (2, 1.4)))
+    for lab, x_, y_ in (("C", 14, 1.80), ("D", 42, 1.40), ("B", 14, 1.38), ("E", 14, 0.97)):
+        a.text(x_, y_, lab, fontsize=6.5, ha="center", va="center")
+    for n in ("P1", "P2", "P3", "P4"):
+        t, y = np.array(ht[n]["T_K"], float), np.array(ht[n]["pH_over_mean_64_80K"])
+        k = t <= 80
+        b.plot(t[k], y[k], color=COL[tr[n]], lw=0.6)
+        for u, v in zip(t[k], y[k]):
+            mark(b, u, v, tr[n], ms=2.8)
+    for lab, x_, y_ in (("P1", 15, 1.62), ("P2", 5, 1.06)):
+        b.text(x_, y_, lab, fontsize=6.5, ha="center", va="center")
+    b.text(36, 1.24, "others: P3, P4", fontsize=6.0, ha="left", va="center")
+    for x in (a, b):
+        x.set_ylim(0.9, 1.9)
+        x.set_xlabel("Temperature (K)")
+    a.set_xlim(5, 108)
+    b.set_xlim(0, 86)
+    a.set_xticks([20, 40, 60, 80, 100])
+    b.set_xticks([0, 20, 40, 60, 80])
+    a.set_ylabel("Hall density / its warm value")
+    F.label(a, "(a)", x=-0.3)
+    F.label(b, "(b)", x=-0.2)
+    F.save(fig, "fig4")
+
+
 def figS1():
     """Density: model against measured for samples B to E, four model versions (3 and 4 shown as one range)."""
     fig, ax = plt.subplots(figsize=(3.25, 2.75))
@@ -691,6 +731,7 @@ if __name__ == "__main__":
     fig1()
     fig2()
     fig3()
+    fig4()
     plt.rcParams.update(SM_FONT)
     figS1()
     figS2()
