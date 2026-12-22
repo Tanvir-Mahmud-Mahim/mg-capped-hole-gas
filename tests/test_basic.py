@@ -431,3 +431,18 @@ def test_theory_against_flat_line():
     assert d["theory"]["no interaction, alpha = 0.26 (largest computed)"]["rms"] > 4 * d["flat"]["rms"]
     for v in d["hall_split_24_56K"].values():
         assert v["density"]["slope"] < 0 and v["mobility"]["24K_over_mean_48_56K"] < 1.02
+
+
+def test_uneven_density_fit():
+    """Resistance and Hall density of B and C together: the numbers quoted in the Letter."""
+    import json
+    d = json.load(open(os.path.join(HERE, "..", "results", "hall_patches.json")))
+    for n, s, k in (("B", 0.875, 1.95), ("C", 1.15, 1.39)):
+        r = d["patches"][n]
+        assert abs(r["s"] - s) < 0.02 and abs(r["klc"] - k) < 0.02
+        assert r["rms_ln"] < 0.01 and r["rms_ln_other_larger_networks"] < 0.013
+        g = r["gases"][n]
+        assert abs(g["Hall_over_100K"][0] / g["Hall_over_100K_measured"][0] - 1) < 0.07
+        assert g["Hall_over_100K_at_20_40K_if_stuck_holes_give_none"][0] < 0.3
+    assert d["patches"]["D"]["rms_ln"] > 0.05
+    assert abs(d["network_check_k3_s0.1"]["network"] - d["network_check_k3_s0.1"]["formula"]) < 0.005
