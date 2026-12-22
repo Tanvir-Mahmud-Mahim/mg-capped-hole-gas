@@ -476,3 +476,17 @@ def test_uneven_density_above_g1():
     assert t["network"]["E"]["Hall_rise"] > 1.05 and t["uneven"]["change"]["E"]["Hall_measured"] == 1.0   # wrong for E
     assert abs(t["network"]["D"]["Hall_rise"] - t["uneven"]["change"]["D"]["Hall_measured"]) < 0.04
     assert all(v["rms_R"] < 0.022 and -0.485 < v["F"] < -0.435 for v in t["even_own_F"]["c = 1"].values())
+
+
+def test_grouped_mg():
+    """Mg ions in groups make the density of B and C uneven enough; single ions do not."""
+    import json
+    R = os.path.join(HERE, "..", "results")
+    m = json.load(open(os.path.join(R, "grouped_maps.json")))
+    g = json.load(open(os.path.join(R, "grouped_mg.json")))
+    assert m["B"]["1"]["rms_ln"] > 0.03 and m["C"]["1"]["rms_ln"] > 0.1
+    assert all(m["B"][k]["rms_ln"] < 0.013 for k in ("8", "16")) and all(m["C"][k]["rms_ln"] < 0.013 for k in ("32", "64"))
+    for n, k in (("B", "16"), ("C", "32")):
+        assert abs(m[n][k]["Hall_20K_over_100K"] / m[n][k]["Hall_20K_measured"] - 1) < 0.06
+    for n in ("B", "C", "D, AlN below"):
+        assert all(0.7 < v < 2 for v in g[n]["scattering_grouped_over_single"].values())
