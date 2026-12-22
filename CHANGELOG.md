@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.38.0 (2026-12)
+
+Correction of the data read for samples B to E, and a stricter test of the fits.
+
+- data/zhang2026_fig3b_RT_digitized.json: earlier versions held readings every 5 K from 10 K. Fig. 3(b) of Zhang et
+  al. has markers only at 20, 40, 60 K ... (B, D), 15, 20, 30, 40, 60 K ... (C), and the measurement starts at 20 K
+  (15 K for C). The readings between markers followed connecting lines and marker edges and were not data. New
+  script scripts/read_zhang_fig3b.py lists each marker. Lowest resistances: C 70, D 24.4, E 15.3 kOhm.
+- All fits redone on the plotted points: six gases F = -0.455, alpha = 0.21 meV nm, rms 0.026 (was -0.453, 0.54,
+  0.053); scaling law g_c = 1.56, z nu = 1.54, rms 0.025 (was 1.50, 1.52, 0.060).
+- run_flat_line_test.py: the theory against a flat line per gas (rms 0.039), interference alone and interaction
+  alone; the direction and size of each gas's change; how the change of P1 to P4 divides between Hall density
+  and Hall mobility. The theory gives the direction of the larger changes but less than half of their size in
+  P1 and P3. Spin flips or faster phase breaking no longer improve the fits.
+- run_closure_drude.py: one table for how far the known centres are from the data.
+- Figs. 2, S3 and S4 redrawn with the plotted points only (no smoothing).
+- run_followups.py keeps only the six-band spin splitting of E by default; its other parts used the older form of
+  the interaction term and are superseded by run_full_followups.py and run_flat_line_test.py (--old runs them).
+- Two new tests (23 in all).
+
 ## 1.37.0 (2026-12)
 
 - `scripts/make_figures.py`: plainer axis labels in the Supplement figures. Fig. S4: "Temperature (K)" instead of
