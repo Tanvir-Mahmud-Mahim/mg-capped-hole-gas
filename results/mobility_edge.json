@@ -2,93 +2,118 @@
  "fits": {
   "Zheng B": {
    "EF_meV": 4.43,
-   "g_meas": 0.587,
-   "T_min_K": 90.0,
-   "klc_best": 1.63,
-   "rms_lnR": 0.0399
+   "g_meas": 0.586,
+   "T_min_K": 100.0,
+   "klc_best": 1.5,
+   "rms_lnR": 0.0142
   },
   "Zheng C": {
    "EF_meV": 6.41,
-   "g_meas": 0.359,
-   "T_min_K": 90.0,
-   "klc_best": 1.24,
-   "rms_lnR": 0.0479
+   "g_meas": 0.337,
+   "T_min_K": 100.0,
+   "klc_best": 1.02,
+   "rms_lnR": 0.0118
+  }
+ },
+ "fits_20_100K": {
+  "Zheng B": {
+   "EF_meV": 4.43,
+   "g_meas": 0.586,
+   "T_min_K": 100.0,
+   "klc_best": 1.36,
+   "rms_lnR": 0.0414
+  },
+  "Zheng C": {
+   "EF_meV": 6.41,
+   "g_meas": 0.337,
+   "T_min_K": 100.0,
+   "klc_best": 0.936,
+   "rms_lnR": 0.0901
+  }
+ },
+ "fits_15_100K": {
+  "Zheng C": {
+   "EF_meV": 6.41,
+   "g_meas": 0.337,
+   "T_min_K": 100.0,
+   "klc_best": 0.89,
+   "rms_lnR": 0.129
   }
  },
  "klc_range": [
-  1.24,
-  1.63
+  1.02,
+  1.5
  ],
  "predictions": {
   "Zheng B": {
    "EF_meV": 4.43,
-   "g_meas": 0.587,
+   "g_meas": 0.586,
    "T_low_K": 20.0,
-   "measured_rise": 3.82,
+   "measured_rise": 4.17,
    "model": {
-    "klc=1.24": {
-     "g_drude": 0.711,
-     "edge_above_EF_meV": 3.29,
-     "rise_low_over_min": 3.18
+    "klc=1.02": {
+     "g_drude": 0.667,
+     "edge_above_EF_meV": 2.34,
+     "rise_low_over_min": 2.33
     },
-    "klc=1.63": {
-     "g_drude": 0.773,
-     "edge_above_EF_meV": 4.92,
-     "rise_low_over_min": 5.98
+    "klc=1.50": {
+     "g_drude": 0.733,
+     "edge_above_EF_meV": 4.63,
+     "rise_low_over_min": 5.53
     }
    }
   },
   "Zheng C": {
    "EF_meV": 6.41,
-   "g_meas": 0.359,
+   "g_meas": 0.337,
    "T_low_K": 20.0,
-   "measured_rise": 13.8,
+   "measured_rise": 10.6,
    "model": {
-    "klc=1.24": {
-     "g_drude": 0.577,
-     "edge_above_EF_meV": 7.38,
-     "rise_low_over_min": 19.3
+    "klc=1.02": {
+     "g_drude": 0.494,
+     "edge_above_EF_meV": 6.82,
+     "rise_low_over_min": 16.0
     },
-    "klc=1.63": {
-     "g_drude": 0.662,
-     "edge_above_EF_meV": 9.38,
-     "rise_low_over_min": 47.0
+    "klc=1.50": {
+     "g_drude": 0.591,
+     "edge_above_EF_meV": 9.86,
+     "rise_low_over_min": 63.9
     }
    }
   },
   "Zheng D": {
    "EF_meV": 11.1,
-   "g_meas": 1.04,
+   "g_meas": 1.06,
    "T_low_K": 20.0,
-   "measured_rise": 1.09,
+   "measured_rise": 1.22,
    "model": {
-    "klc=1.24": {
-     "g_drude": 1.29,
-     "edge_above_EF_meV": -0.438,
-     "rise_low_over_min": 1.2
+    "klc=1.02": {
+     "g_drude": 1.24,
+     "edge_above_EF_meV": -1.98,
+     "rise_low_over_min": 1.01
     },
-    "klc=1.63": {
-     "g_drude": 1.44,
-     "edge_above_EF_meV": 1.49,
-     "rise_low_over_min": 1.86
+    "klc=1.50": {
+     "g_drude": 1.43,
+     "edge_above_EF_meV": 0.529,
+     "rise_low_over_min": 1.39
     }
    }
   },
   "Zheng E / Ng": {
    "EF_meV": 13.4,
-   "g_meas": 1.64,
-   "T_low_K": 10.0,
-   "measured_rise": 0.986,
+   "g_meas": 1.69,
+   "T_low_K": 20.0,
+   "measured_rise": 1.01,
    "model": {
-    "klc=1.24": {
-     "g_drude": 1.74,
-     "edge_above_EF_meV": -3.86,
-     "rise_low_over_min": 0.951
+    "klc=1.02": {
+     "g_drude": 1.8,
+     "edge_above_EF_meV": -5.82,
+     "rise_low_over_min": 0.953
     },
-    "klc=1.63": {
-     "g_drude": 1.94,
-     "edge_above_EF_meV": -2.16,
-     "rise_low_over_min": 0.898
+    "klc=1.50": {
+     "g_drude": 1.96,
+     "edge_above_EF_meV": -3.14,
+     "rise_low_over_min": 0.948
     }
    }
   },
@@ -99,14 +124,14 @@
    "T_min_K": 16.0,
    "measured_rise": 1.0,
    "model": {
-    "klc=1.24": {
-     "g_drude": 1.98,
-     "edge_above_EF_meV": -2.98,
+    "klc=1.02": {
+     "g_drude": 1.93,
+     "edge_above_EF_meV": -3.77,
      "rise_low_over_min": 1.0
     },
-    "klc=1.63": {
-     "g_drude": 2.13,
-     "edge_above_EF_meV": -1.89,
+    "klc=1.50": {
+     "g_drude": 2.07,
+     "edge_above_EF_meV": -2.21,
      "rise_low_over_min": 1.0
     }
    }
@@ -118,15 +143,15 @@
    "T_min_K": 40.0,
    "measured_rise": 1.06,
    "model": {
-    "klc=1.24": {
-     "g_drude": 1.75,
-     "edge_above_EF_meV": -2.4,
-     "rise_low_over_min": 0.893
+    "klc=1.02": {
+     "g_drude": 1.68,
+     "edge_above_EF_meV": -3.24,
+     "rise_low_over_min": 0.927
     },
-    "klc=1.63": {
-     "g_drude": 1.89,
-     "edge_above_EF_meV": -1.15,
-     "rise_low_over_min": 0.857
+    "klc=1.50": {
+     "g_drude": 1.84,
+     "edge_above_EF_meV": -1.53,
+     "rise_low_over_min": 0.858
     }
    }
   },
@@ -137,14 +162,14 @@
    "T_min_K": 24.0,
    "measured_rise": 1.0,
    "model": {
-    "klc=1.24": {
-     "g_drude": 2.32,
-     "edge_above_EF_meV": -4.99,
+    "klc=1.02": {
+     "g_drude": 2.29,
+     "edge_above_EF_meV": -5.93,
      "rise_low_over_min": 1.0
     },
-    "klc=1.63": {
-     "g_drude": 2.43,
-     "edge_above_EF_meV": -3.53,
+    "klc=1.50": {
+     "g_drude": 2.39,
+     "edge_above_EF_meV": -3.98,
      "rise_low_over_min": 1.0
     }
    }
@@ -156,15 +181,15 @@
    "T_min_K": 40.0,
    "measured_rise": 1.01,
    "model": {
-    "klc=1.24": {
-     "g_drude": 1.83,
-     "edge_above_EF_meV": -2.8,
-     "rise_low_over_min": 0.99
+    "klc=1.02": {
+     "g_drude": 1.76,
+     "edge_above_EF_meV": -3.67,
+     "rise_low_over_min": 0.985
     },
-    "klc=1.63": {
-     "g_drude": 1.97,
-     "edge_above_EF_meV": -1.51,
-     "rise_low_over_min": 1.02
+    "klc=1.50": {
+     "g_drude": 1.92,
+     "edge_above_EF_meV": -1.91,
+     "rise_low_over_min": 1.01
     }
    }
   },
@@ -176,41 +201,41 @@
    "T_min_K": 77.0,
    "measured_rise": null,
    "model": {
-    "klc=1.24": {
-     "g_drude": 0.736,
-     "edge_above_EF_meV": 4.67,
-     "rise_low_over_min": 5.67
+    "klc=1.02": {
+     "g_drude": 0.678,
+     "edge_above_EF_meV": 3.43,
+     "rise_low_over_min": 3.5
     },
-    "klc=1.63": {
-     "g_drude": 0.838,
-     "edge_above_EF_meV": 6.45,
-     "rise_low_over_min": 11.8
+    "klc=1.50": {
+     "g_drude": 0.804,
+     "edge_above_EF_meV": 5.9,
+     "rise_low_over_min": 9.4
     }
    },
    "model_40K": {
-    "klc=1.24": {
-     "g_drude": 0.736,
-     "edge_above_EF_meV": 4.67,
-     "rise_low_over_min": 1.66
+    "klc=1.02": {
+     "g_drude": 0.678,
+     "edge_above_EF_meV": 3.43,
+     "rise_low_over_min": 1.46
     },
-    "klc=1.63": {
-     "g_drude": 0.838,
-     "edge_above_EF_meV": 6.45,
-     "rise_low_over_min": 2.04
+    "klc=1.50": {
+     "g_drude": 0.804,
+     "edge_above_EF_meV": 5.9,
+     "rise_low_over_min": 1.91
     }
    },
    "thermopower_uV_per_K": {
-    "EF=6.07, klc=1.24": {
-     "65.0": 235.0,
-     "77.0": 236.0,
-     "150.0": 261.0,
-     "300.0": 306.0
+    "EF=6.07, klc=1.02": {
+     "65.0": 222.0,
+     "77.0": 226.0,
+     "150.0": 257.0,
+     "300.0": 304.0
     },
-    "EF=6.07, klc=1.63": {
-     "65.0": 255.0,
-     "77.0": 253.0,
-     "150.0": 268.0,
-     "300.0": 308.0
+    "EF=6.07, klc=1.50": {
+     "65.0": 249.0,
+     "77.0": 248.0,
+     "150.0": 266.0,
+     "300.0": 307.0
     },
     "EF=6.07, no edge": {
      "65.0": 167.0,
@@ -218,16 +243,16 @@
      "150.0": 238.0,
      "300.0": 297.0
     },
-    "EF=6.82, klc=1.24": {
-     "65.0": 231.0,
-     "77.0": 232.0,
-     "150.0": 254.0,
-     "300.0": 297.0
+    "EF=6.82, klc=1.02": {
+     "65.0": 217.0,
+     "77.0": 221.0,
+     "150.0": 249.0,
+     "300.0": 295.0
     },
-    "EF=6.82, klc=1.63": {
-     "65.0": 252.0,
-     "77.0": 249.0,
-     "150.0": 261.0,
+    "EF=6.82, klc=1.50": {
+     "65.0": 245.0,
+     "77.0": 243.0,
+     "150.0": 258.0,
      "300.0": 299.0
     },
     "EF=6.82, no edge": {
@@ -236,17 +261,17 @@
      "150.0": 228.0,
      "300.0": 287.0
     },
-    "EF=7.57, klc=1.24": {
-     "65.0": 228.0,
-     "77.0": 227.0,
-     "150.0": 247.0,
-     "300.0": 289.0
+    "EF=7.57, klc=1.02": {
+     "65.0": 213.0,
+     "77.0": 216.0,
+     "150.0": 242.0,
+     "300.0": 287.0
     },
-    "EF=7.57, klc=1.63": {
-     "65.0": 249.0,
-     "77.0": 245.0,
-     "150.0": 255.0,
-     "300.0": 292.0
+    "EF=7.57, klc=1.50": {
+     "65.0": 243.0,
+     "77.0": 240.0,
+     "150.0": 252.0,
+     "300.0": 291.0
     },
     "EF=7.57, no edge": {
      "65.0": 149.0,

@@ -1,0 +1,238 @@
+{
+ "Zheng D AlN below": {
+  "g_measured": 1.06,
+  "g_Drude_range": [
+   1.59,
+   2.2
+  ],
+  "g_Drude_standard": 2.19,
+  "bounds": {
+   "A as read": [
+    2.7
+   ],
+   "B largest cap Mg": [
+    2.47
+   ],
+   "C B and 1.3 x Mg": [
+    2.0
+   ],
+   "D B and 1 nm Al tail": [
+    1.63,
+    1.97
+   ]
+  },
+  "bound_over_Drude": {
+   "A as read": [
+    1.23,
+    1.7
+   ],
+   "B largest cap Mg": [
+    1.12,
+    1.55
+   ],
+   "C B and 1.3 x Mg": [
+    0.909,
+    1.26
+   ],
+   "D B and 1 nm Al tail": [
+    0.741,
+    1.24
+   ]
+  },
+  "bound_over_Drude_standard": {
+   "A as read": [
+    1.23,
+    1.23
+   ],
+   "B largest cap Mg": [
+    1.13,
+    1.13
+   ],
+   "C B and 1.3 x Mg": [
+    0.913,
+    0.913
+   ],
+   "D B and 1 nm Al tail": [
+    0.745,
+    0.9
+   ]
+  }
+ },
+ "Zheng D": {
+  "g_measured": 1.06,
+  "g_Drude_range": [
+   1.59,
+   2.2
+  ],
+  "g_Drude_standard": 2.19,
+  "bounds": {
+   "A as read": [
+    3.56
+   ],
+   "B largest cap Mg": [
+    3.16
+   ],
+   "C B and 1.3 x Mg": [
+    2.46
+   ],
+   "D B and 1 nm Al tail": [
+    1.72,
+    2.15
+   ]
+  },
+  "bound_over_Drude": {
+   "A as read": [
+    1.62,
+    2.24
+   ],
+   "B largest cap Mg": [
+    1.44,
+    1.99
+   ],
+   "C B and 1.3 x Mg": [
+    1.12,
+    1.55
+   ],
+   "D B and 1 nm Al tail": [
+    0.782,
+    1.35
+   ]
+  },
+  "bound_over_Drude_standard": {
+   "A as read": [
+    1.63,
+    1.63
+   ],
+   "B largest cap Mg": [
+    1.44,
+    1.44
+   ],
+   "C B and 1.3 x Mg": [
+    1.12,
+    1.12
+   ],
+   "D B and 1 nm Al tail": [
+    0.785,
+    0.98
+   ]
+  }
+ },
+ "Zheng E / Ng": {
+  "g_measured": 1.69,
+  "g_Drude_range": [
+   2.37,
+   2.96
+  ],
+  "g_Drude_standard": 2.95,
+  "bounds": {
+   "A as read": [
+    3.27
+   ],
+   "B largest cap Mg": [
+    3.08
+   ],
+   "C B and 1.3 x Mg": [
+    2.46
+   ],
+   "D B and 1 nm Al tail": [
+    1.98,
+    2.43
+   ]
+  },
+  "bound_over_Drude": {
+   "A as read": [
+    1.1,
+    1.38
+   ],
+   "B largest cap Mg": [
+    1.04,
+    1.3
+   ],
+   "C B and 1.3 x Mg": [
+    0.831,
+    1.04
+   ],
+   "D B and 1 nm Al tail": [
+    0.667,
+    1.02
+   ]
+  },
+  "bound_over_Drude_standard": {
+   "A as read": [
+    1.11,
+    1.11
+   ],
+   "B largest cap Mg": [
+    1.04,
+    1.04
+   ],
+   "C B and 1.3 x Mg": [
+    0.834,
+    0.834
+   ],
+   "D B and 1 nm Al tail": [
+    0.67,
+    0.823
+   ]
+  }
+ },
+ "Patelli 860C": {
+  "g_measured": 2.26,
+  "g_Drude_range": [
+   2.82,
+   3.42
+  ],
+  "g_Drude_standard": 3.41,
+  "bounds": {
+   "A as read": [
+    2.15
+   ],
+   "B largest cap Mg": [
+    1.13
+   ],
+   "C B and 1.3 x Mg": [
+    0.989
+   ],
+   "D B and 1 nm Al tail": [
+    0.929,
+    1.03
+   ]
+  },
+  "bound_over_Drude": {
+   "A as read": [
+    0.629,
+    0.762
+   ],
+   "B largest cap Mg": [
+    0.33,
+    0.401
+   ],
+   "C B and 1.3 x Mg": [
+    0.289,
+    0.351
+   ],
+   "D B and 1 nm Al tail": [
+    0.272,
+    0.367
+   ]
+  },
+  "bound_over_Drude_standard": {
+   "A as read": [
+    0.63,
+    0.63
+   ],
+   "B largest cap Mg": [
+    0.331,
+    0.331
+   ],
+   "C B and 1.3 x Mg": [
+    0.29,
+    0.29
+   ],
+   "D B and 1 nm Al tail": [
+    0.272,
+    0.303
+   ]
+  }
+ }
+}

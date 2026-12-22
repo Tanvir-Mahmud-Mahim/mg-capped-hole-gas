@@ -13,12 +13,12 @@
   "g_quantum_limit": 3.56,
   "g_all_allowances": 2.48,
   "drude_target_with_phonons": [
-   1.66,
-   2.1
+   1.67,
+   2.12
   ],
   "too_conductive_by": [
-   1.18,
-   1.5
+   1.17,
+   1.48
   ],
   "reached": false,
   "g_neutral_hydrogenic 0.29 nm": 10.2,
@@ -38,12 +38,12 @@
   "g_quantum_limit": 3.22,
   "g_all_allowances": 2.31,
   "drude_target_with_phonons": [
-   1.66,
-   2.1
+   1.67,
+   2.12
   ],
   "too_conductive_by": [
-   1.1,
-   1.4
+   1.09,
+   1.38
   ],
   "reached": false,
   "g_neutral_hydrogenic 0.29 nm": 10.2,
@@ -63,12 +63,12 @@
   "g_quantum_limit": 2.7,
   "g_all_allowances": 1.99,
   "drude_target_with_phonons": [
-   1.66,
-   2.1
+   1.67,
+   2.12
   ],
   "too_conductive_by": [
-   0.95,
-   1.2
+   0.942,
+   1.19
   ],
   "reached": true,
   "g_neutral_hydrogenic 0.29 nm": 10.2,
@@ -88,12 +88,12 @@
   "g_quantum_limit": 2.77,
   "g_all_allowances": 2.03,
   "drude_target_with_phonons": [
-   1.66,
-   2.1
+   1.67,
+   2.12
   ],
   "too_conductive_by": [
-   0.969,
-   1.23
+   0.961,
+   1.21
   ],
   "reached": true,
   "g_neutral_hydrogenic 0.29 nm": 10.5,

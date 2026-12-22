@@ -4,19 +4,19 @@
   "T_F_K": 51.4,
   "T_range_K": [
    20.0,
-   70.0
+   60.0
   ],
-  "share_of_points_above_T_F": 0.364,
+  "share_of_points_above_T_F": 0.333,
   "edge_alone": {
-   "rms_lnR": 0.0593,
-   "klc": 0.5,
-   "g_D": 0.336,
-   "pH_20K_over_70K": 0.488
+   "rms_lnR": 0.0241,
+   "klc": 0.6,
+   "g_D": 0.377,
+   "pH_20K_over_70K": 0.426
   },
   "edge_and_interference": {
-   "rms_lnR": 0.205,
+   "rms_lnR": 0.165,
    "klc": 0.6,
-   "g_D": 0.665
+   "g_D": 0.695
   }
  },
  "C": {
@@ -24,24 +24,24 @@
   "T_F_K": 74.4,
   "T_range_K": [
    20.0,
-   70.0
+   60.0
   ],
   "share_of_points_above_T_F": 0.0,
   "edge_alone": {
-   "rms_lnR": 0.0486,
-   "klc": 0.55,
-   "g_D": 0.295,
-   "pH_20K_over_70K": 0.133
+   "rms_lnR": 0.0505,
+   "klc": 0.5,
+   "g_D": 0.283,
+   "pH_20K_over_70K": 0.172
   },
   "edge_and_interference": {
-   "rms_lnR": 0.107,
+   "rms_lnR": 0.0962,
    "klc": 0.65,
-   "g_D": 0.591
+   "g_D": 0.617
   }
  },
  "old_fit_interference_and_high_T_interaction_form": {
-  "F": -0.33,
-  "klc": 1.06,
-  "rms_lnR": 0.0673
+  "F": -0.338,
+  "klc": 1.3,
+  "rms_lnR": 0.0417
  }
 }

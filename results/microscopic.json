@@ -50,343 +50,343 @@
   }
  },
  "best_20_70K": {
-  "F": -0.369,
-  "K": -0.752,
-  "alpha_meV_nm": 0.523,
-  "rms_lnR": 0.0456,
-  "n_points": 46,
+  "F": -0.366,
+  "K": -0.729,
+  "alpha_meV_nm": 0.572,
+  "rms_lnR": 0.0234,
+  "n_points": 34,
   "g_D": {
-   "D": 1.86,
+   "D": 1.83,
    "E": 2.66,
-   "P1": 2.81,
-   "P2": 2.51,
-   "P3": 3.11,
-   "P4": 2.64
+   "P1": 2.78,
+   "P2": 2.48,
+   "P3": 3.08,
+   "P4": 2.61
   },
-  "F_err": 0.00331,
-  "ln_alpha_err": 0.0883
+  "F_err": 0.00301,
+  "ln_alpha_err": 0.177
  },
  "window_10_70K": {
-  "F": -0.367,
-  "K": -0.742,
-  "alpha_meV_nm": 0.635,
-  "rms_lnR": 0.0443,
-  "n_points": 50,
+  "F": -0.366,
+  "K": -0.729,
+  "alpha_meV_nm": 0.572,
+  "rms_lnR": 0.0234,
+  "n_points": 34,
   "g_D": {
-   "D": 1.85,
-   "E": 2.64,
+   "D": 1.83,
+   "E": 2.66,
    "P1": 2.78,
-   "P2": 2.47,
+   "P2": 2.48,
    "P3": 3.08,
-   "P4": 2.62
+   "P4": 2.61
   },
-  "F_err": 0.00424,
-  "ln_alpha_err": 0.194
+  "F_err": 0.00301,
+  "ln_alpha_err": 0.177
  },
  "dephasing_x0.5": {
-  "F": -0.372,
-  "K": -0.78,
-  "alpha_meV_nm": 0.373,
-  "rms_lnR": 0.0454,
-  "n_points": 46,
+  "F": -0.369,
+  "K": -0.754,
+  "alpha_meV_nm": 0.422,
+  "rms_lnR": 0.0229,
+  "n_points": 34,
   "g_D": {
-   "D": 2.02,
+   "D": 1.99,
    "E": 2.84,
-   "P1": 3.0,
-   "P2": 2.69,
-   "P3": 3.3,
-   "P4": 2.82
+   "P1": 2.96,
+   "P2": 2.65,
+   "P3": 3.26,
+   "P4": 2.78
   },
-  "F_err": 0.00393,
-  "ln_alpha_err": 0.295
+  "F_err": 0.00201,
+  "ln_alpha_err": 0.0958
  },
  "dephasing_x2": {
-  "F": -0.365,
-  "K": -0.722,
-  "alpha_meV_nm": 0.658,
-  "rms_lnR": 0.0458,
-  "n_points": 46,
+  "F": -0.361,
+  "K": -0.693,
+  "alpha_meV_nm": 0.804,
+  "rms_lnR": 0.024,
+  "n_points": 34,
   "g_D": {
-   "D": 1.71,
-   "E": 2.49,
-   "P1": 2.65,
-   "P2": 2.35,
-   "P3": 2.94,
-   "P4": 2.48
+   "D": 1.67,
+   "E": 2.48,
+   "P1": 2.6,
+   "P2": 2.31,
+   "P3": 2.9,
+   "P4": 2.44
   },
-  "F_err": 0.00363,
-  "ln_alpha_err": 0.149
+  "F_err": 0.00239,
+  "ln_alpha_err": 0.07
  },
  "no_spin_orbit": {
-  "F": -0.374,
-  "K": -0.793,
+  "F": -0.373,
+  "K": -0.788,
   "alpha_meV_nm": 0.0,
-  "rms_lnR": 0.0477,
-  "n_points": 46,
+  "rms_lnR": 0.0299,
+  "n_points": 34,
   "g_D": {
-   "D": 1.9,
-   "E": 2.72,
-   "P1": 2.91,
-   "P2": 2.63,
-   "P3": 3.19,
-   "P4": 2.72
+   "D": 1.88,
+   "E": 2.74,
+   "P1": 2.9,
+   "P2": 2.62,
+   "P3": 3.18,
+   "P4": 2.71
   },
-  "F_err": 0.00308
+  "F_err": 0.00224
  },
  "no_interaction_K0": {
-  "alpha_meV_nm": 8.21,
-  "rms_lnR": 0.0695
+  "alpha_meV_nm": 7.8,
+  "rms_lnR": 0.0614
  },
  "F_fixed": {
   "-0.3": {
-   "alpha_meV_nm": 3.69,
-   "rms_lnR": 0.0637
+   "alpha_meV_nm": 3.08,
+   "rms_lnR": 0.0515
   },
   "-0.45": {
    "alpha_meV_nm": 0.01,
-   "rms_lnR": 0.33
+   "rms_lnR": 0.349
   }
  },
  "only_T_below_0.35_TF": {
-  "F": -0.364,
-  "K": -0.72,
-  "alpha_meV_nm": 0.753,
-  "rms_lnR": 0.0275,
-  "n_points": 30,
+  "F": -0.371,
+  "K": -0.771,
+  "alpha_meV_nm": 0.594,
+  "rms_lnR": 0.0182,
+  "n_points": 20,
   "g_D": {
-   "D": 1.83,
-   "E": 2.6,
-   "P1": 2.77,
-   "P2": 2.4,
-   "P3": 3.09,
-   "P4": 2.55
+   "D": 1.82,
+   "E": 2.68,
+   "P1": 2.84,
+   "P2": 2.47,
+   "P3": 3.16,
+   "P4": 2.61
   },
-  "F_err": 0.00761,
-  "ln_alpha_err": 0.146
+  "F_err": 0.00415,
+  "ln_alpha_err": 0.0373
  },
  "leave_one_out_F": {
-  "D": -0.366,
-  "E": -0.369,
-  "P1": -0.367,
-  "P2": -0.372,
-  "P3": -0.367,
-  "P4": -0.37
+  "D": -0.367,
+  "E": -0.365,
+  "P1": -0.361,
+  "P2": -0.368,
+  "P3": -0.363,
+  "P4": -0.367
  },
  "derived": {
   "D": {
-   "hbar_over_tau_meV": 11.9,
-   "tau_so_over_tau": 216.0,
-   "Delta_E_meV": 0.812,
-   "T_where_tau_phi_equals_tau_so_K": 1.56,
+   "hbar_over_tau_meV": 12.2,
+   "tau_so_over_tau": 187.0,
+   "Delta_E_meV": 0.888,
+   "T_where_tau_phi_equals_tau_so_K": 1.82,
    "kT_tau_over_hbar_range": [
-    0.145,
-    0.506
+    0.142,
+    0.425
    ],
    "T_over_TF_range": [
     0.155,
-    0.543
+    0.466
    ],
-   "T_star_K": 29.3,
-   "g_star_40K": 1.36,
+   "T_star_K": 30.8,
+   "g_star_40K": 1.41,
    "corrections_lowest_T": {
     "T": 20.0,
-    "g_model": 0.912,
-    "g_D_minus_g": 0.949,
-    "interference": -0.872,
-    "interaction": -0.121,
-    "tau_phi_over_tau": 16.8
+    "g_model": 0.89,
+    "g_D_minus_g": 0.937,
+    "interference": -0.869,
+    "interaction": -0.114,
+    "tau_phi_over_tau": 17.0
    },
    "corrections_at_R_min": {
     "T": 60.0,
     "g_model": 1.02,
-    "g_D_minus_g": 0.837,
-    "interference": -0.592,
-    "interaction": -0.552,
-    "tau_phi_over_tau": 5.71
+    "g_D_minus_g": 0.812,
+    "interference": -0.594,
+    "interaction": -0.522,
+    "tau_phi_over_tau": 5.81
    },
    "magnetoconductance_20K": {
-    "delta_g_high_field": 0.872,
-    "B_phi_T": 3.41
+    "delta_g_high_field": 0.869,
+    "B_phi_T": 3.49
    }
   },
   "E": {
    "hbar_over_tau_meV": 10.1,
-   "tau_so_over_tau": 123.0,
-   "Delta_E_meV": 0.908,
-   "T_where_tau_phi_equals_tau_so_K": 2.6,
+   "tau_so_over_tau": 103.0,
+   "Delta_E_meV": 0.993,
+   "T_where_tau_phi_equals_tau_so_K": 3.12,
    "kT_tau_over_hbar_range": [
     0.171,
-    0.598
+    0.599
    ],
    "T_over_TF_range": [
     0.129,
     0.45
    ],
-   "T_star_K": 24.8,
-   "g_star_40K": 1.64,
+   "T_star_K": 25.5,
+   "g_star_40K": 1.7,
    "corrections_lowest_T": {
     "T": 20.0,
-    "g_model": 1.65,
-    "g_D_minus_g": 1.0,
-    "interference": -0.832,
-    "interaction": -0.177,
+    "g_model": 1.67,
+    "g_D_minus_g": 0.986,
+    "interference": -0.819,
+    "interaction": -0.173,
     "tau_phi_over_tau": 16.1
    },
    "corrections_at_R_min": {
-    "T": 65.0,
-    "g_model": 1.65,
-    "g_D_minus_g": 1.01,
-    "interference": -0.547,
-    "interaction": -0.757,
-    "tau_phi_over_tau": 4.94
+    "T": 40.0,
+    "g_model": 1.69,
+    "g_D_minus_g": 0.971,
+    "interference": -0.66,
+    "interaction": -0.39,
+    "tau_phi_over_tau": 8.06
    },
    "magnetoconductance_20K": {
-    "delta_g_high_field": 0.832,
-    "B_phi_T": 2.19
+    "delta_g_high_field": 0.819,
+    "B_phi_T": 2.18
    }
   },
   "P1": {
-   "hbar_over_tau_meV": 5.69,
-   "tau_so_over_tau": 69.2,
-   "Delta_E_meV": 0.684,
-   "T_where_tau_phi_equals_tau_so_K": 2.69,
+   "hbar_over_tau_meV": 5.76,
+   "tau_so_over_tau": 59.4,
+   "Delta_E_meV": 0.747,
+   "T_where_tau_phi_equals_tau_so_K": 3.16,
    "kT_tau_over_hbar_range": [
-    0.242,
-    0.849
+    0.239,
+    0.838
    ],
    "T_over_TF_range": [
     0.172,
     0.603
    ],
-   "T_star_K": 14.0,
-   "g_star_40K": 0.982,
+   "T_star_K": 14.6,
+   "g_star_40K": 1.01,
    "corrections_lowest_T": {
     "T": 16.0,
-    "g_model": 1.84,
-    "g_D_minus_g": 0.976,
-    "interference": -0.719,
-    "interaction": -0.274,
-    "tau_phi_over_tau": 11.6
+    "g_model": 1.82,
+    "g_D_minus_g": 0.953,
+    "interference": -0.708,
+    "interaction": -0.262,
+    "tau_phi_over_tau": 11.8
    },
    "corrections_at_R_min": {
     "T": 16.0,
-    "g_model": 1.84,
-    "g_D_minus_g": 0.976,
-    "interference": -0.719,
-    "interaction": -0.274,
-    "tau_phi_over_tau": 11.6
+    "g_model": 1.82,
+    "g_D_minus_g": 0.953,
+    "interference": -0.708,
+    "interaction": -0.262,
+    "tau_phi_over_tau": 11.8
    },
    "magnetoconductance_20K": {
-    "delta_g_high_field": 0.672,
-    "B_phi_T": 1.91
+    "delta_g_high_field": 0.664,
+    "B_phi_T": 1.94
    }
   },
   "P2": {
-   "hbar_over_tau_meV": 6.56,
-   "tau_so_over_tau": 89.4,
-   "Delta_E_meV": 0.694,
-   "T_where_tau_phi_equals_tau_so_K": 2.3,
+   "hbar_over_tau_meV": 6.63,
+   "tau_so_over_tau": 76.5,
+   "Delta_E_meV": 0.758,
+   "T_where_tau_phi_equals_tau_so_K": 2.71,
    "kT_tau_over_hbar_range": [
-    0.0583,
-    0.736
+    0.0576,
+    0.727
    ],
    "T_over_TF_range": [
     0.0465,
     0.586
    ],
-   "T_star_K": 16.1,
-   "g_star_40K": 1.01,
+   "T_star_K": 16.8,
+   "g_star_40K": 1.04,
    "corrections_lowest_T": {
     "T": 4.437,
-    "g_model": 1.47,
-    "g_D_minus_g": 1.04,
-    "interference": -0.983,
-    "interaction": -0.0534,
-    "tau_phi_over_tau": 45.8
+    "g_model": 1.48,
+    "g_D_minus_g": 1.01,
+    "interference": -0.953,
+    "interaction": -0.0517,
+    "tau_phi_over_tau": 46.3
    },
    "corrections_at_R_min": {
     "T": 40.0,
     "g_model": 1.54,
-    "g_D_minus_g": 0.969,
-    "interference": -0.548,
-    "interaction": -0.709,
-    "tau_phi_over_tau": 5.13
+    "g_D_minus_g": 0.938,
+    "interference": -0.546,
+    "interaction": -0.678,
+    "tau_phi_over_tau": 5.19
    },
    "magnetoconductance_20K": {
-    "delta_g_high_field": 0.71,
-    "B_phi_T": 2.24
+    "delta_g_high_field": 0.702,
+    "B_phi_T": 2.26
    }
   },
   "P3": {
-   "hbar_over_tau_meV": 6.88,
-   "tau_so_over_tau": 75.8,
-   "Delta_E_meV": 0.791,
-   "T_where_tau_phi_equals_tau_so_K": 3.09,
+   "hbar_over_tau_meV": 6.95,
+   "tau_so_over_tau": 64.7,
+   "Delta_E_meV": 0.865,
+   "T_where_tau_phi_equals_tau_so_K": 3.65,
    "kT_tau_over_hbar_range": [
-    0.3,
-    0.701
+    0.297,
+    0.694
    ],
    "T_over_TF_range": [
     0.193,
     0.451
    ],
-   "T_star_K": 16.9,
-   "g_star_40K": 1.31,
+   "T_star_K": 17.6,
+   "g_star_40K": 1.36,
    "corrections_lowest_T": {
     "T": 24.0,
-    "g_model": 2.09,
-    "g_D_minus_g": 1.02,
-    "interference": -0.687,
-    "interaction": -0.356,
-    "tau_phi_over_tau": 9.73
+    "g_model": 2.08,
+    "g_D_minus_g": 0.994,
+    "interference": -0.679,
+    "interaction": -0.342,
+    "tau_phi_over_tau": 9.81
    },
    "corrections_at_R_min": {
     "T": 24.0,
-    "g_model": 2.09,
-    "g_D_minus_g": 1.02,
-    "interference": -0.687,
-    "interaction": -0.356,
-    "tau_phi_over_tau": 9.73
+    "g_model": 2.08,
+    "g_D_minus_g": 0.994,
+    "interference": -0.679,
+    "interaction": -0.342,
+    "tau_phi_over_tau": 9.81
    },
    "magnetoconductance_20K": {
-    "delta_g_high_field": 0.727,
-    "B_phi_T": 1.67
+    "delta_g_high_field": 0.716,
+    "B_phi_T": 1.68
    }
   },
   "P4": {
-   "hbar_over_tau_meV": 6.59,
-   "tau_so_over_tau": 85.3,
-   "Delta_E_meV": 0.713,
-   "T_where_tau_phi_equals_tau_so_K": 2.46,
+   "hbar_over_tau_meV": 6.67,
+   "tau_so_over_tau": 73.2,
+   "Delta_E_meV": 0.78,
+   "T_where_tau_phi_equals_tau_so_K": 2.9,
    "kT_tau_over_hbar_range": [
-    0.314,
-    0.733
+    0.31,
+    0.724
    ],
    "T_over_TF_range": [
     0.238,
     0.555
    ],
-   "T_star_K": 16.2,
-   "g_star_40K": 1.07,
+   "T_star_K": 16.9,
+   "g_star_40K": 1.1,
    "corrections_lowest_T": {
     "T": 24.0,
-    "g_model": 1.67,
-    "g_D_minus_g": 0.974,
-    "interference": -0.671,
-    "interaction": -0.363,
-    "tau_phi_over_tau": 8.76
+    "g_model": 1.66,
+    "g_D_minus_g": 0.952,
+    "interference": -0.665,
+    "interaction": -0.347,
+    "tau_phi_over_tau": 8.85
    },
    "corrections_at_R_min": {
     "T": 40.0,
     "g_model": 1.65,
-    "g_D_minus_g": 0.992,
-    "interference": -0.552,
-    "interaction": -0.701,
-    "tau_phi_over_tau": 5.24
+    "g_D_minus_g": 0.96,
+    "interference": -0.549,
+    "interaction": -0.669,
+    "tau_phi_over_tau": 5.31
    },
    "magnetoconductance_20K": {
-    "delta_g_high_field": 0.712,
-    "B_phi_T": 2.09
+    "delta_g_high_field": 0.704,
+    "B_phi_T": 2.12
    }
   }
  },
@@ -394,116 +394,116 @@
   "E": {
    "g_lowest_from_Mg": 2.46,
    "g_D_fitted": [
-    2.49,
+    2.48,
     2.84
    ],
    "ratio": [
     0.866,
-    0.988
+    0.992
    ]
   },
   "D, AlN below": {
    "g_lowest_from_Mg": 2.0,
    "g_D_fitted": [
-    1.71,
-    2.02
+    1.67,
+    1.99
    ],
    "ratio": [
-    0.99,
-    1.17
+    1.01,
+    1.2
    ]
   },
   "D, AlN on top": {
    "g_lowest_from_Mg": 2.46,
    "g_D_fitted": [
-    1.71,
-    2.02
+    1.67,
+    1.99
    ],
    "ratio": [
-    1.22,
-    1.44
+    1.24,
+    1.47
    ]
   },
   "D, AlN on top, Mg in AlN": {
    "g_lowest_from_Mg": 2.31,
    "g_D_fitted": [
-    1.71,
-    2.02
+    1.67,
+    1.99
    ],
    "ratio": [
-    1.14,
-    1.35
+    1.16,
+    1.38
    ]
   },
   "P3": {
    "g_lowest_from_Mg": 0.989,
    "g_D_fitted": [
-    2.94,
-    3.3
+    2.9,
+    3.26
    ],
    "ratio": [
-    0.3,
-    0.336
+    0.303,
+    0.341
    ]
   }
  },
  "scaling_six_data": {
-  "z_nu": 3.83,
-  "R_c_ohm": 16900.0,
-  "g_c": 1.53,
-  "rms_lnR": 0.0475,
-  "n_points": 46,
+  "z_nu": 2.27,
+  "R_c_ohm": 16600.0,
+  "g_c": 1.56,
+  "rms_lnR": 0.0171,
+  "n_points": 34,
   "A": {
-   "D": 1.14,
-   "E": -0.219,
-   "P1": -0.377,
-   "P2": 0.0137,
-   "P3": -0.758,
-   "P4": -0.183
+   "D": 2.26,
+   "E": -0.364,
+   "P1": -0.607,
+   "P2": 0.0899,
+   "P3": -1.35,
+   "P4": -0.248
   }
  },
  "scaling_six_model": {
-  "z_nu": 4.59,
-  "R_c_ohm": 16900.0,
-  "g_c": 1.53,
-  "rms_lnR": 0.0138,
-  "n_points": 46,
+  "z_nu": 4.1,
+  "R_c_ohm": 16400.0,
+  "g_c": 1.58,
+  "rms_lnR": 0.0116,
+  "n_points": 34,
   "A": {
-   "D": 0.973,
-   "E": -0.185,
-   "P1": -0.321,
-   "P2": 0.0131,
-   "P3": -0.644,
-   "P4": -0.154
+   "D": 1.18,
+   "E": -0.156,
+   "P1": -0.28,
+   "P2": 0.0745,
+   "P3": -0.633,
+   "P4": -0.0955
   }
  },
  "scaling_B_C_data_plus_six_model": {
-  "z_nu": 1.53,
-  "R_c_ohm": 17100.0,
-  "g_c": 1.51,
-  "rms_lnR": 0.049,
-  "n_points": 68,
+  "z_nu": 1.56,
+  "R_c_ohm": 16400.0,
+  "g_c": 1.57,
+  "rms_lnR": 0.0331,
+  "n_points": 41,
   "A": {
-   "B": 17.3,
-   "C": 28.4,
+   "B": 16.5,
+   "C": 26.6,
    "D": 4.47,
-   "E": -1.0,
-   "P1": -1.49,
-   "P2": -0.0091,
-   "P3": -3.16,
-   "P4": -0.878
+   "E": -0.638,
+   "P1": -1.08,
+   "P2": 0.17,
+   "P3": -2.62,
+   "P4": -0.435
   }
  },
  "B_and_C_outside": {
   "B": {
-   "g_meas_min": 0.509,
+   "g_meas_min": 0.474,
    "T_over_TF_range": [
     0.389,
     1.36
    ]
   },
   "C": {
-   "g_meas_min": 0.261,
+   "g_meas_min": 0.233,
    "T_over_TF_range": [
     0.269,
     0.941

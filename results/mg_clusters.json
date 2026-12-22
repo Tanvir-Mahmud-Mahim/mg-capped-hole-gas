@@ -208,34 +208,34 @@
    "Zheng D": {
     "g_barrier": 573.0,
     "factor_needed": [
-     480.0,
-     495.0
+     468.0,
+     483.0
     ],
     "short_by": [
-     9.0,
-     9.28
+     8.78,
+     9.07
     ]
    },
    "Zheng D AlN below": {
     "g_barrier": 53.9,
     "factor_needed": [
-     42.8,
-     45.3
+     42.1,
+     44.6
     ],
     "short_by": [
-     0.803,
-     0.85
+     0.79,
+     0.837
     ]
    },
    "Zheng E / Ng": {
     "g_barrier": 505.0,
     "factor_needed": [
-     243.0,
-     263.0
+     235.0,
+     255.0
     ],
     "short_by": [
-     4.55,
-     4.93
+     4.4,
+     4.79
     ]
    },
    "Patelli 860C": {

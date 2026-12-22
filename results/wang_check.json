@@ -70,8 +70,8 @@
    "g_drude": 0.863,
    "edge_above_EF_meV": 0.761,
    "rise_20K_predicted": 1.6,
-   "rise_20K_with_klc_of_C_1.24": 4.02,
-   "rise_20K_with_klc_of_B_1.63": 10.9
+   "rise_20K_with_klc_of_C": 2.14,
+   "rise_20K_with_klc_of_B": 8.02
   },
   "p=1.2e+13, T_min=90": {
    "E_F_meV": 14.1,
@@ -80,8 +80,8 @@
    "g_drude": 0.825,
    "edge_above_EF_meV": 0.382,
    "rise_20K_predicted": 1.47,
-   "rise_20K_with_klc_of_C_1.24": 4.79,
-   "rise_20K_with_klc_of_B_1.63": 13.9
+   "rise_20K_with_klc_of_C": 2.41,
+   "rise_20K_with_klc_of_B": 10.0
   },
   "p=1.5e+13, T_min=85": {
    "E_F_meV": 17.6,
@@ -90,8 +90,8 @@
    "g_drude": 0.908,
    "edge_above_EF_meV": 0.786,
    "rise_20K_predicted": 1.58,
-   "rise_20K_with_klc_of_C_1.24": 3.81,
-   "rise_20K_with_klc_of_B_1.63": 11.1
+   "rise_20K_with_klc_of_C": 1.94,
+   "rise_20K_with_klc_of_B": 8.01
   },
   "p=1.5e+13, T_min=90": {
    "E_F_meV": 17.6,
@@ -100,8 +100,8 @@
    "g_drude": 0.864,
    "edge_above_EF_meV": 0.359,
    "rise_20K_predicted": 1.44,
-   "rise_20K_with_klc_of_C_1.24": 4.61,
-   "rise_20K_with_klc_of_B_1.63": 14.5
+   "rise_20K_with_klc_of_C": 2.21,
+   "rise_20K_with_klc_of_B": 10.2
   },
   "p=1.8e+13, T_min=85": {
    "E_F_meV": 21.2,
@@ -110,8 +110,8 @@
    "g_drude": 0.947,
    "edge_above_EF_meV": 0.799,
    "rise_20K_predicted": 1.56,
-   "rise_20K_with_klc_of_C_1.24": 3.5,
-   "rise_20K_with_klc_of_B_1.63": 10.8
+   "rise_20K_with_klc_of_C": 1.75,
+   "rise_20K_with_klc_of_B": 7.61
   },
   "p=1.8e+13, T_min=90": {
    "E_F_meV": 21.2,
@@ -120,22 +120,17 @@
    "g_drude": 0.902,
    "edge_above_EF_meV": 0.417,
    "rise_20K_predicted": 1.43,
-   "rise_20K_with_klc_of_C_1.24": 4.26,
-   "rise_20K_with_klc_of_B_1.63": 14.2
+   "rise_20K_with_klc_of_C": 1.97,
+   "rise_20K_with_klc_of_B": 9.83
   },
   "measured_rise_20K": 1.85
  },
  "models_20_70K": {
   "p=1.2e+13": {
-   "six metallic gases, F=-0.453, no edge": {
-    "g_D": 1.85,
-    "rms_lnR_20_70K": 0.0986,
-    "rise_20K_over_90K": 1.7
-   },
-   "all eight, F=-0.409, edge 0.936": {
-    "g_D": 1.48,
-    "rms_lnR_20_70K": 0.185,
-    "rise_20K_over_90K": 1.23
+   "six metallic gases, no edge": {
+    "g_D": 1.88,
+    "rms_lnR_20_70K": 0.0897,
+    "rise_20K_over_90K": 1.75
    },
    "edge alone, g_D free": {
     "rms_lnR_20_70K": 0.0369,
@@ -145,15 +140,10 @@
    }
   },
   "p=1.5e+13": {
-   "six metallic gases, F=-0.453, no edge": {
-    "g_D": 1.9,
-    "rms_lnR_20_70K": 0.107,
-    "rise_20K_over_90K": 1.55
-   },
-   "all eight, F=-0.409, edge 0.936": {
-    "g_D": 1.53,
-    "rms_lnR_20_70K": 0.193,
-    "rise_20K_over_90K": 1.1
+   "six metallic gases, no edge": {
+    "g_D": 1.93,
+    "rms_lnR_20_70K": 0.0987,
+    "rise_20K_over_90K": 1.61
    },
    "edge alone, g_D free": {
     "rms_lnR_20_70K": 0.0317,
@@ -163,15 +153,10 @@
    }
   },
   "p=1.8e+13": {
-   "six metallic gases, F=-0.453, no edge": {
-    "g_D": 1.93,
-    "rms_lnR_20_70K": 0.114,
-    "rise_20K_over_90K": 1.47
-   },
-   "all eight, F=-0.409, edge 0.936": {
-    "g_D": 1.58,
-    "rms_lnR_20_70K": 0.191,
-    "rise_20K_over_90K": 1.07
+   "six metallic gases, no edge": {
+    "g_D": 1.97,
+    "rms_lnR_20_70K": 0.107,
+    "rise_20K_over_90K": 1.55
    },
    "edge alone, g_D free": {
     "rms_lnR_20_70K": 0.0266,
@@ -262,8 +247,8 @@
    }
   },
   "with B and C values": {
-   "klc=1.24": 5.67,
-   "klc=1.63": 11.8
+   "klc=1.02": 3.5,
+   "klc=1.50": 9.4
   }
  },
  "density_model": {
