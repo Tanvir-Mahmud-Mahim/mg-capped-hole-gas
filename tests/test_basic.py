@@ -464,3 +464,15 @@ def test_hall_followups():
     for k in ("W = 3.5", "W = 4.5", "W = 5.5"):
         assert q[k]["sheets"] == 100
         assert all(0.87 < v < 0.99 for v in q[k]["damping 0.3 kT"]["Hall_over_true_density"])
+
+
+def test_uneven_density_above_g1():
+    """One uneven density for the resistance and the Hall density of D, E and P1 to P4: the numbers of the Letter."""
+    import json
+    d = json.load(open(os.path.join(HERE, "..", "results", "uneven_all.json")))
+    t = d["tests"]
+    assert t["uneven"]["rms_Hall"] < 0.5 * t["even"]["rms_Hall"]
+    assert abs(t["uneven"]["rms_R"] - t["even"]["rms_R"]) < 0.004            # the resistance is not described better
+    assert t["network"]["E"]["Hall_rise"] > 1.05 and t["uneven"]["change"]["E"]["Hall_measured"] == 1.0   # wrong for E
+    assert abs(t["network"]["D"]["Hall_rise"] - t["uneven"]["change"]["D"]["Hall_measured"]) < 0.04
+    assert all(v["rms_R"] < 0.022 and -0.485 < v["F"] < -0.435 for v in t["even_own_F"]["c = 1"].values())
