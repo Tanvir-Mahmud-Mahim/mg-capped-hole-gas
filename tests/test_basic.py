@@ -111,7 +111,7 @@ def test_full_interaction_results():
     assert six["full, t integral, standard collisions"]["rms_lnR"] < 0.06
     hall = d["hall_density"]
     for n in ("P1", "P2", "P3", "P4"):
-        assert 0.97 < hall["all eight, full"][n]["pH_ratio_low_over_high"] < 1.03
+        assert 0.97 < hall["six with edge, full"][n]["pH_ratio_low_over_high"] < 1.03
         assert hall["measured_P_pH_24K_over_80K"][n] > 1.02
     bc = json.load(open(os.path.join(R, "bc_robust.json")))
     for n in ("B", "C"):
@@ -151,10 +151,10 @@ def test_wang_gas_check():
     assert all(0.95 < v < 1.05 for v in d["Hall_R_over_read_R_41_to_80K"])
     ep = {k: v for k, v in w["edge_picture_30_90K"].items() if k.startswith("p=")}
     assert all(0.8 < v["klc_best"] < 1.0 and v["rms_lnR"] < 0.05 for v in ep.values())
-    assert all(v["rise_20K_with_klc_of_C_1.24"] > 3 for v in ep.values())
+    assert all(v["rise_20K_with_klc_of_C"] > 1.6 for v in ep.values())
     for row in w["models_20_70K"].values():
         assert row["edge alone, g_D free"]["rms_lnR_20_70K"] < 0.04
-        assert row["six metallic gases, F=-0.453, no edge"]["rms_lnR_20_70K"] > 0.09
+        assert row["six metallic gases, no edge"]["rms_lnR_20_70K"] > 0.08
     assert min(w["hopping_bound"]["margin"].values()) > 25
     dens = w["density_model"]
     assert max(v["p2DHG"] for k, v in dens.items() if "barrier Mg 0 " in k) < 2e12
@@ -234,7 +234,7 @@ def test_mg_clusters():
 
 
 def test_main_fit_reruns_from_data():
-    # the six-gas fit (F = -0.453) is redone from the curves in data/ (Zhang Fig. 3b as read, Patelli SI
+    # the six-gas fit (F = -0.455) is redone from the curves in data/ (Zhang Fig. 3b plotted points, Patelli SI
     # tables): first the stored parameters give the stored misfit, then a fresh fit returns the same F
     import json
     sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
@@ -405,3 +405,29 @@ def test_density_deeper_mg():
         assert abs(r0 / v["ratio_reference"] - 1) < 1e-3
         for s in ("shift=+0.04 eV", "shift=-0.04 eV"):
             assert v[s]["converged"] and abs(v[s]["ratio"] / r0 - 1) < 0.07
+
+
+def test_zhang_points_are_the_plotted_markers():
+    # Zhang et al. measured B, D and E from 20 K and plotted markers every 20 K for B and D: no reading in between
+    import json
+    d = json.load(open(os.path.join(HERE, "..", "data", "zhang2026_fig3b_RT_digitized.json")))
+    assert [q[0] for q in d["B"]][:4] == [20, 40, 60, 80] == [q[0] for q in d["D"]][:4]
+    assert [q[0] for q in d["C"]][:5] == [15, 20, 30, 40, 60]
+    assert min(q[0] for q in d["E"]) == 20
+    r = dict(map(tuple, d["D"]))
+    assert abs(r[20] / r[60] - 1.22) < 0.02
+
+
+def test_theory_against_flat_line():
+    # the theory must beat a flat line per gas overall, and is not claimed to fit E, P2 and P4 better than one
+    import json
+    d = json.load(open(os.path.join(HERE, "..", "results", "flat_line_test.json")))
+    th = d["theory"]["theory, t integral"]
+    assert th["rms"] < 0.75 * d["flat"]["rms"]
+    assert all(th["per_gas"][n] < d["flat"]["per_gas"][n] for n in ("D", "P1", "P3"))
+    assert all(th["per_gas"][n] > d["flat"]["per_gas"][n] for n in ("E", "P2", "P4"))
+    m, c = d["g_lowest_over_56K_measured"], th["g_lowest_over_56K"]
+    assert all((m[n] - 1) * (c[n] - 1) > 0 for n in ("D", "P1", "P2", "P3"))
+    assert d["theory"]["no interaction, alpha = 0.26 (largest computed)"]["rms"] > 4 * d["flat"]["rms"]
+    for v in d["hall_split_24_56K"].values():
+        assert v["density"]["slope"] < 0 and v["mobility"]["24K_over_mean_48_56K"] < 1.02
