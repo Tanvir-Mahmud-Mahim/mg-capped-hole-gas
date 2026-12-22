@@ -6,11 +6,11 @@ h/e^2 = 25.813 kOhm. g approximates k_F*l for a single spin-degenerate band.
 
 | Sample | Source | R_sh at low T | How obtained | g | Low-T trend of R_sh |
 |---|---|---|---|---|---|
-| Zhang-Zheng E (= Ng 2023), p = 1.2e13 | Zhang-Zheng 2026 Fig. 3b | 15.7 kOhm at 20 K | Fig. | 1.64 | falls monotonically (metallic) |
+| Zhang-Zheng E (= Ng 2023), p = 1.2e13 | Zhang-Zheng 2026 Fig. 3b | 15.3 kOhm at 20 to 60 K (15.2 to 15.4) | Fig. | 1.69 | flat below about 70 K |
 | Ng 2023, same wafer | Ng 2023 text | 15.3 kOhm | from p = 1.2e13 and mu = 34 (text), R = 1/(p e mu) | 1.69 | flat below 100 K |
-| Zhang-Zheng D, p about 9.6e12 | Fig. 3b | 24.8 kOhm (minimum near 60-80 K); 30.7 kOhm at 20 K | Fig. | 1.04 (min) | slight upturn |
+| Zhang-Zheng D, p about 9.6e12 | Fig. 3b | 24.4 kOhm (minimum near 60-80 K); 29.8 kOhm at 20 K | Fig. | 1.06 (min) | slight upturn |
 | Zhang-Zheng B, p about 2.9e12 | Fig. 3b | 44 kOhm (minimum near 100 K); about 1.8e5 at 20 K | Fig. | 0.59 (min) | strong upturn (insulating) |
-| Zhang-Zheng C, p about 4.7e12 | Fig. 3b | about 72 kOhm plateau, rising below about 80 K | Fig. | 0.36 | strong upturn (insulating) |
+| Zhang-Zheng C, p about 4.7e12 | Fig. 3b | 70 kOhm (minimum near 140 K), rising below about 80 K | Fig. | 0.37 | strong upturn (insulating) |
 | Zhang-Zheng A | Fig. 3b | above 1e5 Ohm | Fig. | below 0.25 | insulating |
 | Patelli 2026 (860 C anneal), p = 0.8e13 | Table 1 | 14.7 kOhm at 80 K | from p_2DHG = 0.8e13, mu = 53 (Table 1) | 1.75 | not yet read below 80 K |
 | Shao 2025 sample A, p about 1.3e13 | text | 10.2 kOhm at 77 K | Text | 2.5 | falls (metallic) to 77 K |
