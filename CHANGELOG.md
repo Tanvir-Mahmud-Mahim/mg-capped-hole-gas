@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.39.0 (2026-12)
+
+Why the Hall density rises on cooling.
+
+- run_hall_patches.py (new): Hall densities of B, C and D at the plotted points of Fig. 3(c) of Zhang et al.; the split
+  into Hall density and mobility; supply of holes by the barrier Mg; the parallel path of Zhang et al. against their
+  sample A; an uneven density with one energy edge, solved on random resistor networks and fitted to the resistance
+  and the Hall density together. It describes B and C from 100 to 30 K within 1 %, not D.
+- Correction: density patches do not lower the Hall density of P1 to P4 on cooling. The earlier -0.3 to -1.6 % used
+  k = g_D/g; with the full density dependence of the theory they raise it by 1 to 2.4 %, still too little.
+- make_figures.py: new Fig. 4 (Hall density against temperature).
+- One new test (24 in all).
+
 ## 1.38.0 (2026-12)
 
 Correction of the data read for samples B to E, and a stricter test of the fits.
