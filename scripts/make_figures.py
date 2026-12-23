@@ -559,6 +559,39 @@ def figS7():
     F.save(fig, "figS7")
 
 
+def figS8():
+    """Holes that repel each other above random Mg (run_spin_sheets.py): (a) share of unpaired spins, (b) g on cooling, spins free to settle (filled) and all paired (open)."""
+    d = load("spin_sheets.json")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(4.2, 1.9), gridspec_kw={"wspace": 0.38})
+    for key, lab, col in (("P3 W=73", "P3", "#0072B2"), ("B W=60", "B", "#E69F00"), ("C W=70", "C", "#D55E00")):
+        v = d[key]
+        T = np.array(v["T_K"])
+        a.plot(T, 100 * np.array(v["unpaired share"]), "o-", color=col, ms=3.2, lw=0.9, label=lab)
+        for k, kw in (("spins free", dict(ls="-", marker="o")), ("spins equal", dict(ls=":", marker="o", mfc="white"))):
+            g = np.mean([v[k][c]["g"] for c in ("damping 0.3 kT", "damping 1 kT")], 0)
+            b.plot(T, g, color=col, ms=3.2, lw=0.9, mew=0.7, **kw)
+    a.set_ylim(-3, 85)
+    a.set_ylabel("Unpaired spins (%)")
+    a.legend(frameon=False, fontsize=TXT, handlelength=1.2)
+    b.set_yscale("log")
+    b.set_ylim(0.18, 9)
+    b.set_yticks([0.2, 0.5, 1, 2, 5])
+    b.set_yticklabels(["0.2", "0.5", "1", "2", "5"])
+    b.yaxis.set_minor_formatter(plt.NullFormatter())
+    b.set_ylabel("Calculated $g$")
+    b.plot([], [], "o-", color="0.3", ms=3.2, lw=0.9, label="spins free")
+    b.plot([], [], "o:", color="0.3", mfc="white", ms=3.2, lw=0.9, label="spins paired")
+    b.legend(frameon=False, fontsize=TXT, handlelength=1.6, loc="center right", bbox_to_anchor=(1.03, 0.56), labelspacing=0.2)
+    for x in (a, b):
+        x.set_xlabel("Temperature (K)")
+        x.set_xlim(0, 108)
+    for t, y, c in (("P3", 2.9, "#0072B2"), ("C", 0.53, "#D55E00"), ("B", 0.225, "#E69F00")):
+        b.text(62, y, t, color=c, fontsize=TXT, va="center")
+    F.label(a, "(a)", x=-0.24)
+    F.label(b, "(b)", x=-0.24)
+    F.save(fig, "figS8")
+
+
 def figS5():
     """Anneal series of Patelli et al.: Hall mobility against hole density, with the slopes
     expected for neutral Mg, alloy disorder and interface roughness."""
@@ -732,4 +765,5 @@ if __name__ == "__main__":
     figS5()
     figS6()
     figS7()
+    figS8()
     print("figures written to", F.FIG)

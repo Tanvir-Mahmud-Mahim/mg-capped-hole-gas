@@ -6,6 +6,9 @@ gas, the wall pushes the holes up by h W |psi(0)|^2, and the charge, now closer,
     M_ij(q)/h = W psi_i(0) psi_j(0) - (e^2 s / 2 eps) int psi_i psi_j sgn(z) exp(-q|z|) dz .
 Reviews of electron gases ask for this (Hong, Neal, Mou, Semicond. Sci. Technol. 41, 063001 (2026)). The holes then move along the plane (static response at the wave number q, with
 exchange and correlation as in run_ion_spread.py) and across it (mixing with 19 higher subbands). W(q), the hidden matrix element, enters the golden rule.
+Strain: the barrier is stretched to fit the GaN, so a ripple also strains the crystal around it. This shifts the valence-band edge and makes extra piezoelectric charge (Quang et al., Phys.
+Rev. B 72, 245303 (2005), for electrons). Here the strain is solved exactly to first order in h for a hexagonal crystal with the elastic constants of GaN (strain()), with
+the edge shift -(D1 + D3) e_zz - (D2 + D4)(e_xx + e_yy); D1 + D3 = 5.8 or 4.5 eV, D2 + D4 = -0.8 or 0.4 eV (Vurgaftman et al. 2001; Vurgaftman and Meyer 2003).
 Checks: 'corrugated', the splitting of the two waves +-q/2 on an (x, z) grid with a rippled wall and a rippled sheet of charge of finite height, a separate
 calculation; 'electrons', the AlN/GaN gas of Hong et al. (2.2e13 cm^-2, rms height 0.21 nm, size 3 nm, exponential correlation, mobility 9900 cm^2/Vs in
 their full calculation and 9100 measured).
@@ -45,7 +48,34 @@ def waves(p):
     return 2 * np.sqrt(2 * PI * p) * np.sin(TH / 2)
 
 
-def element(z, U, off, s, p, m, q, mz=MZ, eps2=E2, xc=0.0, across=True, sheet=True, n=20):
+CIJ = dict(C11=390.0, C12=145.0, C13=106.0, C33=398.0, C44=105.0)          # GaN, GPa
+EPZ = dict(e31=-0.49, e33=0.73, e15=-0.30)                                 # GaN, C/m^2
+DEF = ((5.8, -0.8), (4.5, 0.4))                                            # D1 + D3, D2 + D4 (eV)
+
+
+def strain(q, zout, x, D):
+    """hole energy per step height (meV/nm) from the strain around a ripple of wave number q in an Al(x)Ga(1-x)N wall: (edge shift, extra piezoelectric charge).
+    Elastic equilibrium in Fourier space; the wall material brings its stress-free strain (ex, ex, ez). The part of a flat step (moved wall and moved sheet of charge) is taken out."""
+    c, e = CIJ, EPZ
+    ex, ez = x * (3.112 / 3.189 - 1), x * (4.982 / 5.185 - 1)
+    n, dz = 2 ** 13, 0.03
+    k = 2 * PI * np.fft.fftfreq(n, dz)
+    k[0] = 1e-9
+    sx, sz = (c["C11"] + c["C12"]) * ex + c["C13"] * ez, 2 * c["C13"] * ex + c["C33"] * ez
+    a, b, d = c["C11"] * q * q + c["C44"] * k ** 2, (c["C13"] + c["C44"]) * q * k, c["C44"] * q * q + c["C33"] * k ** 2
+    fx, fz, det = -1j * q * sx, -1j * k * sz, a * d - b * b
+    ux, uz = (d * fx - b * fz) / det, (a * fz - b * fx) / det
+    exx, ezz = 1j * q * ux, 1j * k * uz - sz / c["C33"]                      # without the delta function of a flat step
+    P_x, P_z = e["e15"] * 1j * (k * ux + q * uz), e["e31"] * exx + e["e33"] * ezz
+    phi = -(1j * q * P_x + 1j * k * P_z) / (q * q + k * k) * 1e-9 / (8.854e-12 * 10.4)
+    z = np.arange(n) * dz
+    o = np.argsort(np.where(z > n * dz / 2, z - n * dz, z))
+    zs = np.where(z > n * dz / 2, z - n * dz, z)[o]
+    back = lambda f: np.interp(zout, zs, (np.fft.ifft(f).real / dz)[o])  # noqa: E731
+    return -1e3 * (D[0] * back(ezz) + D[1] * back(exx)), 1e3 * back(phi)
+
+
+def element(z, U, off, s, p, m, q, mz=MZ, eps2=E2, xc=0.0, across=True, sheet=True, n=20, strained=None):
     """hidden and bare matrix element per step height (meV/nm). z: middle of the grid cells, interface between two cells at 0."""
     dz = z[1] - z[0]
     w, psi = subbands(z, U, mz, n)
@@ -58,6 +88,8 @@ def element(z, U, off, s, p, m, q, mz=MZ, eps2=E2, xc=0.0, across=True, sheet=Tr
     hid, bare = [], []
     for k in q:
         M = wall + (dz * (P.T @ (-2 * PI * eps2 * s * np.sign(z) * np.exp(-k * np.abs(z)))) if sheet else 0)
+        if strained:
+            M = M + dz * (P.T @ sum(strain(k, z, *strained)))
         chi = np.array([-sp.stern(k, kF) * m / (PI * H2)] + [-2 * p * np.mean(1 / (w[j] - w[0] + H2 / 2 / m * (k * k + 2 * k * r[:, None] * c[None, :]))) for j in range(1, n)])
         K = 2 * PI * eps2 / k * dz * dz * (P[:, :n].T @ np.exp(-k * dist) @ P[:, :n])
         K[0, 0] -= 2 * PI * eps2 / k * min(k, kF) * xc
@@ -162,11 +194,18 @@ def main():
         inv = [max(1 / max(bud[lab]["g_Drude"]) - 1 / bud[lab]["g_all"][0], 0), max(1 / min(bud[lab]["g_Drude"]) - 1 / bud[lab]["g_all"][1], 0)]
         V = {"as calculated": (W, "gauss"), "exponential correlation": (W, "exp"), "wall only": (element(z, U, off, s, p, m, q, xc=x, sheet=False)[0], "gauss"),
              "usual formula": (simple, "gauss")}
+        xw = 1.0 if lab == "D, AlN on top" else sp.SAMP[name]["x"]
+        qs, dz = np.linspace(0.05, 2, 12) * np.sqrt(2 * PI * p), z[1] - z[0]
+        psi2 = subbands(z, U, MZ, 1)[1][:, 0] ** 2
+        for j, D in enumerate(DEF):
+            ws = np.interp(q, qs, element(z, U, off, s, p, m, qs, xc=x, strained=(xw, D))[0])
+            V["with strain %d" % (j + 1)], V["with strain %d, exponential" % (j + 1)] = (ws, "gauss"), (ws, "exp")
+        row_strain = {"%g k_F" % v: [r3(dz * psi2 @ t) for t in strain(v * np.sqrt(2 * PI * p), z, xw, DEF[0])] for v in (0.5, 1, 1.5, 2)}
         for t, a, b, mz in (("fixed charge +20 %", 1, 1.2, MZ), ("fixed charge -20 %", 1, 0.8, MZ), ("wall +20 %", 1.2, 1, MZ), ("wall -20 %", 0.8, 1, MZ), ("z mass 1.6", 1, 1, 1.6), ("z mass 2.1", 1, 1, 2.1)):
             U2 = U + (a - 1) * off * (z < 0)                         # the wall also in the profile; the charge only on the step
             V[t] = (element(z, U2, a * off, b * s, p, m, q, mz=mz, xc=x)[0], "gauss")
         row = {"wall_meV": r3(off), "fixed_charge_cm2": r3(s * 1e14), "p_cm2": r3(p * 1e14), "bare meV/nm at q = 0.5, 1, 1.5, 2 k_F": [r3(np.interp(v * np.sqrt(2 * PI * p), q, bare)) for v in (0.5, 1, 1.5, 1.99)],
-               "g for 0.26 nm": {}, "height_nm closing the gap": {}}
+               "strain, edge shift and charge, meV/nm": row_strain, "g for 0.26 nm": {}, "height_nm closing the gap": {}}
         for t, (w, kind) in V.items():
             g1 = {L: g_steps(w, q, p, m, L, kind) for L in LS}
             row["g for 0.26 nm"][t] = {"%g nm" % L: r3(g1[L] / 0.26 ** 2) for L in LS}
