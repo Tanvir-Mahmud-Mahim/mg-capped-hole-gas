@@ -607,3 +607,49 @@ def test_extra_donors_and_stls():
         assert d["theory"][n]["Born rate over that used"]["average repulsion only"] < 0.25
     m = d["GaN/AlN, donors 1.6e19 in 3 nm"]
     assert m["average repulsion only"] > 2 * m["as used"] > 4 * max(m["measured, 1/(1/mu_without - 1/mu_with)"])
+
+
+def test_strain_around_a_step():
+    """run_steps.strain: wide ripples give no extra strain, and the two parts have opposite signs above the wall."""
+    import numpy as np
+    sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+    import run_steps as st
+    z = np.array([0.3, 0.6, 1.0, 2.0])
+    a, b = st.strain(0.01, z, 0.25, st.DEF[0])
+    assert np.abs(a).max() < 1 and np.abs(b).max() < 1
+    a, b = st.strain(0.9, z, 0.25, st.DEF[0])
+    assert (a < 0).all() and (b > 0).all() and np.abs(a + b).max() < 0.6 * np.abs(a).max() + 12
+    # linear in the Al fraction (small strain)
+    c, d = st.strain(0.9, z, 0.5, st.DEF[0])
+    assert np.allclose(c, 2 * a) and np.allclose(d, 2 * b)
+
+
+def test_spin_limit_and_spin_sheets():
+    """run_spin_limit.py: the best gases stop improving on cooling in every variant; run_spin_sheets.py: exchange-correlation potential without polarization."""
+    import json
+    import numpy as np
+    sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+    d = json.load(open(os.path.join(HERE, "..", "results", "spin_limit.json")))
+    fits = [r for v in d.values() if isinstance(v, list) for r in v]
+    assert len(fits) == 48
+    assert all(10 <= r["T of largest g"]["P1"] <= 16 and 12 <= r["T of largest g"]["P3"] <= 16 for r in fits)
+    assert d["measured g(4.4 K)/g(24 K) of P2"] > max(r["g(4.4 K)/g(24 K) of P2"] for r in fits)
+    for k, v in d["each gas alone"].items():
+        rms = [r["rms"] for r in v]
+        assert (np.argmin(rms) == 0) == (not k.endswith(" E"))
+    import run_spin_sheets as ss
+    n = np.array([0.02])
+    assert abs(ss.v_xc(n, n)[0][0] / np.interp(0.04, ss.Q._n, ss.Q._vxc) - 1) < 1e-3
+    s = json.load(open(os.path.join(HERE, "..", "results", "spin_sheets.json")))
+    assert s["C W=70"]["unpaired share"][2] > 0.5 > s["B W=60"]["unpaired share"][2] and max(s["P3 W=73"]["unpaired share"]) < 0.08
+    for n in ("C W=70", "B W=60"):
+        for c in ("damping 0.3 kT", "damping 1 kT"):
+            free, eq = s[n]["spins free"][c]["g"], s[n]["spins equal"][c]["g"]
+            assert free[3] < free[2] and eq[3] > eq[2] and eq[3] > 1.7 * free[3]
+    # free energy of a uniform gas without ions: levels and double counting give back the kinetic and exchange-correlation energy
+    K = {**ss.Q.kernel("B"), "slabs": []}
+    S = ss.Q.Sheet(K, 12, 1.5, 0.0, 0)
+    n0 = S.num / (12 * 1.5) ** 2
+    v = float(ss.v_xc(np.array([n0 / 2]), np.array([n0 / 2]))[0][0])
+    F0, F1 = ss.free_energy(S, np.zeros((2, 12, 12)), 40.0), ss.free_energy(S, np.full((2, 12, 12), v), 40.0)
+    assert abs(F0 - F1) < 1e-6 * abs(F0)
