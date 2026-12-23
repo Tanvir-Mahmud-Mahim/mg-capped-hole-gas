@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.45.0 (2026-12)
+
+Steps at the interface, with the fixed charge that moves with them. One correction.
+
+- CORRECTION: 1.44.0 said that steps of 0 to 0.6 nm at the interface would explain the missing resistance of all gases. It used the usual formula (height times the mean field
+  of the holes). A step also moves the fixed polarization charge, which cancels most of its effect at an AlGaN interface. run_steps.py (new) puts this in. The steps
+  would have to be 0.35 to 1.4 nm high in E and D (AlN below) and above 1 nm in C, against 0.16 to 0.25 nm measured at similar interfaces.
+- run_steps.py is checked on a rippled grid ('corrugated'), for finite heights, against a published electron gas, and for changed inputs.
+- run_extra_donors.py (new): 0.7 to 9e18 cm^-3 extra donors near the interface would close the gaps, but lower the calculated densities by 4 to 49 %. Also two checks of how well the holes
+  hide charges (STLS theory; published GaN/AlN gases with and without donors at the interface).
+- make_figures.py: the hatched part of Fig. 3(a) is now called "not explained".
+- Two new tests (32 in all).
+
 ## 1.44.0 (2026-12)
 
 What slows the holes, counted again. Two corrections.

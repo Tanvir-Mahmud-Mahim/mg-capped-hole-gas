@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.44.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.45.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -152,6 +152,8 @@ python3 scripts/run_quantum_uneven.py density 6     # self-consistent quantum de
 python3 scripts/run_quantum_uneven.py scatter 12    # g of the charged centres alone from exact states (about 1 h); then 'scatter 12 100 B,C' for 100 K (15 min)
 python3 scripts/run_quantum_uneven.py hall B 60 100 # Hall density of independent holes above random ions (about 30 min); also C 70 100
 python3 scripts/run_budget_xc.py          # what slows the holes, counted with holes that keep apart and one rate for all holes; steps at the interface (about 10 min)
+python3 scripts/run_steps.py corrugated   # steps at the interface with the fixed polarization charge that moves with them; checks on a rippled grid and against a published electron gas (about 15 min)
+python3 scripts/run_extra_donors.py sheets # extra donors near the interface; the 'holes keep apart' term from STLS theory; test on published GaN/AlN gases (about 40 min)
 python3 scripts/run_ion_spread.py         # how uneven single random Mg ions make the gas, with the hole profile and the repulsion between the holes (about 5 min)
 python3 scripts/run_ion_maps.py           # maps of B and C above random Mg ions, nothing fitted to the unevenness; groups for comparison (about 25 min)
 python3 scripts/run_uneven_predicted.py   # the six gases above g = 1 with the calculated unevenness (about 25 min)
@@ -200,7 +202,9 @@ profiles used by the transport scripts.
 | Even gases, each with its own F | F between -0.44 and -0.48 describes every resistance curve within 0.7 to 2.1 % | `run_uneven_all.py` |
 | Charged centres (barrier Mg, cap Mg, donors) with holes that keep apart, exact states of sheets | g = 1.9-2.2 (B), 5.6-6.1 (C), 6.4-8.7 / 25-33 (D, AlN below / on top), 31-41 (E), 11-35 (P1-P4); with the average repulsion alone about 3 to 4 times larger. Supersedes the 'charged centres' rows of the older budget | `run_quantum_uneven.py scatter`, `run_budget_xc.py` |
 | All known centres, all holes at the heavy-hole rate, against the Drude g | within range for B, P1-P4; 1.2 to 4.2 times short in C, D, E | `run_budget_xc.py` |
-| Rms height of interface steps that closes the gap, 2 to 3 nm wide | 0 to 0.6 nm (one GaN layer is 0.26 nm); undoped GaN/AlN at 190 cm^2/Vs allows 0.20 to 0.44 nm. Supersedes the 1.6 to 3.1 nm of older versions, which let the light holes carry a current of their own | `run_budget_xc.py` |
+| Steps at the interface, 2 to 3 nm wide, with the fixed charge that moves with them | scatter 4 to 9 times less than the usual formula e p / 2 eps in the gases on AlGaN, about 80 times less in C, more if AlN touches the holes. Rms height that closes the gap: 0.35 to 1.4 nm (E, D with AlN below), above 1 nm (C), 0.18 to 0.34 nm (D with AlN on top), 0 to 0.8 nm (B, P1-P4). Supersedes the 0 to 0.6 nm of 1.44.0 (`run_budget_xc.py`, usual formula) and all roughness values of older scripts | `run_steps.py` |
+| Extra donors in the last 10 nm of the cap that would close the gap | 1.7 to 3.8 (C), 2.8 to 8.7 (E), 0.7 to 6.1 (D, AlN below), 3.7 to 7.9 (D, AlN on top) e18 cm^-3; the calculated density then falls by 24 to 49, 15 to 42, 4 to 33 and 20 to 41 % | `run_extra_donors.py` |
+| Checks of how well the holes hide a charge | STLS theory with the thickness of the gas: charged centres 0.8 to 1.2 times as strong (1.7 in B); donors at a GaN/AlN interface (Chaudhuri et al. 2021): mobility 135 calculated, 350 with the average repulsion alone, about 30 measured | `run_extra_donors.py` |
 | Self-consistent quantum density against the linear response | rms spread within 15 % (all gases; waves up to 2 k_F) | `run_quantum_uneven.py density` |
 | Independent holes above the same random Mg: Hall density at 20 K over 100 K | B 1.01 +- 0.03 and 0.995 +- 0.009, C 1.10 +- 0.04 and 1.05 +- 0.01 for two broadenings (measured 1.40 and 1.77), and no strong rise of the resistance | `run_quantum_uneven.py hall` |
 | Spread of the density (rms over mean) from single Mg ions at random places, holes that repel each other (exchange and correlation of a uniform gas), waves up to k_F to 2 k_F | B 0.53-1.03, C 0.39-0.73, D 0.24-0.65 (both AlN placements), E 0.21-0.33, P3 0.20-0.41, P1, P2, P4 0.29-0.60; from the Al fraction as atom probe maps it (Ahmadi et al. 2014) 0.21 (B), 0.13 (C), 0.04-0.09 (others) | `run_ion_spread.py` |
