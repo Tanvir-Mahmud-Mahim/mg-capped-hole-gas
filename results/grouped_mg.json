@@ -5,12 +5,12 @@
   "s_random": 0.498,
   "s_random_from_barrier_Mg_only": 0.347,
   "s_found": [
-   0.701,
-   0.875
+   0.73,
+   0.876
   ],
   "group_size_needed": [
-   3.03,
-   5.31
+   3.38,
+   5.33
   ],
   "share_long_waves": {
    "q<kF": 0.836,
@@ -55,12 +55,12 @@
   "s_random": 0.33,
   "s_random_from_barrier_Mg_only": 0.252,
   "s_found": [
-   0.886,
-   1.15
+   0.831,
+   1.02
   ],
   "group_size_needed": [
-   11.7,
-   20.2
+   10.2,
+   15.7
   ],
   "share_long_waves": {
    "q<kF": 0.926,
