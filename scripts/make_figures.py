@@ -416,236 +416,58 @@ TXT = 6.8                                           # in-plot text, pt
 
 
 def fig4():
-    """(a) Hall density of B and C on cooling, measured and for an uneven density with one energy edge. (b) Rise of the
-    Hall density of the six gases above g = 1, measured and for an uneven gas with one F (resistor network)."""
-    d, u = load("hall_patches.json"), load("uneven_all.json")["tests"]
+    """(a) Hall density of B and C on cooling: measured, calculated above single Mg ions placed at random (band, both gases, waves up to
+    k_F to 2 k_F), and with the spread of the density fitted (lines). (b) Rise of the Hall density of eight gases, measured and calculated
+    above random Mg ions with no number fitted to the unevenness (bars, same range)."""
+    d, im, up = load("hall_patches.json"), load("ion_maps.json"), load("uneven_predicted.json")["network"]
     fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.05), gridspec_kw={"wspace": 0.42})
+    blue = "#0072B2"
+    cuts = {n: [im["%s full cut=%s m=1" % (n, c)]["Hall_over_100K"] for c in ("1", "1.5", "2")] for n in "BC"}
+    t = np.arange(20.0, 100.1, 1.0)
+    cur = np.array([PchipInterpolator(sorted(float(k) for k in c), [c[k] for k in sorted(c, key=float)])(t) for n in "BC" for c in cuts[n]])
+    a.fill_between(t, cur.min(0), cur.max(0), color=blue, alpha=0.35, lw=0)
     for n in "BC":
-        ph = {float(t): v for t, v in d["Hall_density_cm2"][n].items() if float(t) <= 100}
-        for t, v in ph.items():
-            mark(a, t, v / ph[100.0], "I", ms=3.2)
+        ph = {float(t_): v for t_, v in d["Hall_density_cm2"][n].items() if float(t_) <= 100}
+        for t_, v in ph.items():
+            mark(a, t_, v / ph[100.0], "I", ms=3.2)
         c = d["patches"][n]["gases"][n]
-        t = np.arange(20.0, 100.1, 1.0)                       # smooth line through the computed points
         y = PchipInterpolator(c["curve_T"], c["curve_Hall"])(t)
-        a.plot(t[t >= 30], y[t >= 30], color="k", lw=0.9)
-        a.plot(t[t <= 30], y[t <= 30], color="k", lw=0.9, ls=(0, (2, 1.4)))
-    for lab, x_, y_ in (("C", 14, 1.80), ("B", 14, 1.38)):
+        a.plot(t[t >= 30], y[t >= 30], color="k", lw=0.8)
+        a.plot(t[t <= 30], y[t <= 30], color="k", lw=0.8, ls=(0, (2, 1.4)))
+    for lab, x_, y_ in (("C", 13, 1.80), ("B", 13, 1.41)):
         a.text(x_, y_, lab, fontsize=6.5, ha="center", va="center")
-    a.set_ylim(0.95, 1.9)
+    a.text(52, 1.62, "lines, spread\nof density fitted", fontsize=5.6, ha="left", va="center")
+    a.text(52, 1.40, "band, random\nMg, not fitted", fontsize=5.6, ha="left", va="center", color=blue)
+    a.set_ylim(0.95, 1.95)
     a.set_xlim(5, 108)
     a.set_xticks([20, 40, 60, 80, 100])
     a.set_xlabel("Temperature (K)")
     a.set_ylabel("Hall density / value at 100 K")
-    order = ["D", "P1", "P3", "P4", "P2", "E"]
-    m = [100 * (u["uneven"]["change"][n]["Hall_measured"] - 1) for n in order]
-    c = [100 * (u["network"][n]["Hall_rise"] - 1) for n in order]
+    meas, calc = {}, {}
+    for n in "BC":
+        ph = d["Hall_density_cm2"][n]
+        meas[n] = ph["20"] / ph["60"]
+        calc[n] = [c["20"] / c["60"] for c in cuts[n]]
+    for n in ("D", "P1", "P3", "P4", "P2", "E"):
+        v = [up[k][n] for k in up]
+        meas[n], calc[n] = v[0]["measured"], [q["Hall_rise"] for q in v]
+    order = ["C", "B", "D", "P1", "P3", "P4", "P2", "E"]
     b.axhline(0, color="0.5", lw=0.6, ls="--")
-    b.plot(range(6), m, "o", color="k", ms=4, label="measured")
-    b.plot(range(6), c, "s", color="#0072B2", mfc="white", ms=4, mew=0.9, label="uneven gas")
-    b.set_xticks(range(6))
-    b.set_xticklabels(order)
+    for i, n in enumerate(order):
+        lo, hi = 100 * (min(calc[n]) - 1), 100 * (max(calc[n]) - 1)
+        b.bar(i, max(hi - lo, 1.0), 0.5, bottom=min(lo, (lo + hi) / 2 - 0.5), color=blue, alpha=0.45, lw=0, label="random Mg" if i == 0 else None)
+    b.plot(range(8), [100 * (meas[n] - 1) for n in order], "o", color="k", ms=3.4, label="measured")
+    b.set_xticks(range(8))
+    b.set_xticklabels(order, fontsize=6.0)
     b.tick_params(axis="x", top=False)
-    b.set_xlim(-0.6, 5.6)
-    b.set_ylim(-4, 42)
+    b.set_xlim(-0.7, 7.6)
+    b.set_ylim(-5, 66)
     b.set_ylabel("Rise on cooling (%)", labelpad=1)
-    b.legend(loc="upper right", frameon=False, fontsize=6.0, handletextpad=0.2, borderaxespad=0.2)
+    b.legend(loc="upper right", frameon=False, fontsize=6.0, handletextpad=0.4, borderaxespad=0.2, handlelength=0.9)
     F.label(a, "(a)", x=-0.3)
     F.label(b, "(b)", x=-0.28)
     F.save(fig, "fig4")
-
-
-def figS1():
-    """Density: model against measured for samples B to E, four model versions (3 and 4 shown as one range)."""
-    fig, ax = plt.subplots(figsize=(3.25, 2.75))
-    den = load("density_all.json")
-    sims = load("density_sims.json")
-    pf = load("density_pf_sc.json")
-    dal = load("check_sampleD_aln.json")
-    names = [("Zheng B", "B"), ("Zheng C", "C"), ("Zheng D", "D"), ("Zheng E / Ng", "E")]
-    for n, lab in names:
-        meas = S[n]["p2DHG"]
-        v0 = [den[n]["%s_barrierMg" % c]["p2DHG"] for c in ("BFV", "HSE")]
-        if n == "Zheng D":
-            v0 += [dal[k]["p2DHG"] for k in dal]
-        v1 = [sims["%s_%s_zerofield" % (k, c)]["p2DHG"] for c in ("BFV", "HSE")
-              for k in ([n] + (["Zheng D AlN below"] if n == "Zheng D" else []))]
-        v2 = [sims["%s_%s_fieldion" % (k, c)]["p2DHG"] for c in ("BFV", "HSE")
-              for k in ([n] + (["Zheng D AlN below"] if n == "Zheng D" else []))]
-        v2 += [pf["%s_%s" % (k, c)]["p_sc"] for c in ("BFV", "HSE")
-               for k in ([n] + (["Zheng D AlN below"] if n == "Zheng D" else []))]
-        for v, c, mk, dx in ((v0, "0.6", "s", 0.93), (v1, F.C["orange"], "D", 1.0), (v2, F.C["ecr"], "o", 1.07)):
-            y = np.sqrt(min(v) * max(v))
-            ax.errorbar(meas * dx, y, yerr=[[y - min(v)], [max(v) - y]], fmt=mk, color=c, ms=3.6, capsize=1.5,
-                        elinewidth=0.7)
-        ax.text(meas * 1.17, meas * 0.62, lab, fontsize=TXT + 0.4, va="center")
-    for n, lab in (("Nakajima 2010", "Nakajima"), ("Chaudhuri A", "GaN/AlN")):
-        meas = S[n].get("p2DHG", 1.01e13)
-        if n == "Nakajima 2010":
-            meas = 1.1e13 - 9e11
-        v = [den[n]["%s_noMg" % c]["p2DHG"] for c in ("BFV", "HSE")]
-        y = np.sqrt(min(v) * max(v))
-        ax.errorbar(meas, y, yerr=[[y - min(v)], [max(v) - y]], fmt="^", color="k", ms=3.6, capsize=1.5, elinewidth=0.7)
-        if lab == "Nakajima":
-            ax.annotate(lab, xy=(meas, y * 1.04), xytext=(2.7e13, 3.4e12), fontsize=TXT, ha="center", va="top",
-                        arrowprops=dict(arrowstyle="-", color="0.4", lw=0.5, shrinkA=1, shrinkB=3))
-        else:
-            ax.text(meas * 0.88, y * 1.25, lab, fontsize=TXT, ha="right", va="center")
-    t = np.array([1e12, 1e14])
-    ax.plot(t, t, "k", lw=0.6)
-    ax.fill_between(t, t / 1.1, t * 1.1, color="0.88", lw=0)
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xlim(2e12, 8e13)
-    ax.set_ylim(1e12, 8e13)
-    for axis in (ax.xaxis, ax.yaxis):
-        axis.set_major_locator(FixedLocator([3e12, 1e13, 3e13]))
-        axis.set_major_formatter(FixedFormatter([r"$3\times10^{12}$", r"$10^{13}$", r"$3\times10^{13}$"]))
-        axis.set_minor_formatter(NullFormatter())
-    ax.set_xlabel(r"Measured $p$ (cm$^{-2}$)")
-    ax.set_ylabel(r"Model $p$ (cm$^{-2}$)")
-    h = [Line2D([], [], marker="s", ls="", color="0.6", ms=3.6, label="(1) even cap Mg"),
-         Line2D([], [], marker="D", ls="", color=F.C["orange"], ms=3.6, label="(2) measured cap Mg"),
-         Line2D([], [], marker="o", ls="", color=F.C["ecr"], ms=3.6, label="(3)-(4) Mg level lowered by the field"),
-         Line2D([], [], marker="^", ls="", color="k", ms=3.6, label="no Mg (references)")]
-    ax.legend(handles=h, loc="upper left", frameon=False, borderaxespad=0.3, handletextpad=0.3)
-    F.save(fig, "figS1")
-
-
-def figS2():
-    """Light-hole share from the six-band calculation."""
-    fig, ax = plt.subplots(figsize=(3.25, 2.05))
-    for n, lab, tr in (("Zheng B", "B", "I"), ("Zheng C", "C", "I"), ("Zheng D", "D", "U"), ("Zheng E / Ng", "E", "F"),
-                       ("Patelli 860C", "P3", "M"), ("Shao A", "S", "M")):
-        d = SH[n]
-        mark(ax, d["p"] / 1e13, 100 * d["light_share"], tr, ms=4.5)
-        ax.text(d["p"] / 1e13 + 0.03, 100 * d["light_share"] + 0.8, lab, fontsize=TXT + 0.4)
-    ax.set_xlabel(r"Hole density $p$ ($10^{13}$ cm$^{-2}$)")
-    ax.set_ylabel("Light-hole share (%)")
-    ax.set_xlim(0, 1.5)
-    ax.set_ylim(-1, 15)
-    F.save(fig, "figS2")
-
-
-def figS7():
-    """Thick spacer, no Mg in the barrier: calculated hole density."""
-    fig, ax = plt.subplots(figsize=(2.27, 1.85))
-    sd = load("spacer_design.json")
-    cols = {0.20: "#56B4E9", 0.25: "#0072B2", 0.30: "#009E73", 0.35: "#E69F00"}
-    for x in (0.20, 0.25, 0.30, 0.35):
-        rows = [r for r in sd["grid"] if abs(r["x"] - x) < 1e-6]
-        tt, pp = [r["t_bar"] for r in rows], [r["p2DHG"] for r in rows]
-        ax.plot(tt, pp, "-o", color=cols[x], ms=2.4, lw=0.9)
-        ax.text(tt[0] - 0.8, pp[0], "%.2f" % x, fontsize=TXT - 0.6, color=cols[x], ha="right", va="center")
-    ax.text(12.6, 1.6e13, "Al fraction", fontsize=TXT - 0.6, ha="left", va="center")
-    ref = sd["refs"]
-    ax.plot(20.0, ref["Chowdhury IEDM 2020"]["p2DHG"], "*", color="k", ms=6, zorder=3)
-    ax.text(21.5, ref["Chowdhury IEDM 2020"]["p2DHG"] * 0.78, "Chowdhury\net al.", fontsize=TXT - 0.6, va="top")
-    ax.set_yscale("log")
-    ax.set_xlim(8, 48)
-    ax.set_ylim(3e11, 2.5e13)
-    ax.set_xlabel("Barrier thickness (nm)")
-    ax.set_ylabel(r"$p$ (cm$^{-2}$)")
-    F.save(fig, "figS7")
-
-
-def figS5():
-    """Anneal series of Patelli et al.: Hall mobility against hole density, with the slopes
-    expected for neutral Mg, alloy disorder and interface roughness."""
-    an = load("anneal_scaling.json")
-    fig, ax = plt.subplots(figsize=(2.27, 1.85))
-    labs = ["P1", "P2", "P3", "P4"]
-    for T, c, mk in (("24K", F.C["ecr"], "o"), ("80K", F.C["bulk"], "s")):
-        p = np.array(an[T]["p_cm2"]) / 1e12
-        mu = np.array(an[T]["mu"])
-        ax.plot(p, mu, mk, color=c, ms=3.2)
-        pp = np.linspace(6.0, 9.6, 50)
-        k = an[T]["k"]
-        a0 = np.exp(np.mean(np.log(mu)) - k * np.mean(np.log(p)))
-        ax.plot(pp, a0 * pp ** k, "-", color=c, lw=0.8)
-        if T == "24K":
-            for x_, y_, l_ in zip(p, mu, labs):
-                below = l_ in ("P2", "P4")
-                ax.text(x_, y_ + (-4.0 if below else 3.0), l_, fontsize=TXT - 0.6, ha="center",
-                        va="top" if below else "bottom")
-    ax.text(9.55, 64.0, "24 K", color=F.C["ecr"], fontsize=TXT - 0.6, ha="right", va="bottom")
-    ax.text(9.55, 47.5, "80 K", color=F.C["bulk"], fontsize=TXT - 0.6, ha="right", va="top")
-    sc = load("scaling_p.json")["k"]
-    pp = np.linspace(6.0, 9.6, 50)
-    kn = 0.5 * (sc["neutral hydrogenic 0.29 nm"] + sc["neutral from E_A 0.41 nm"])
-    for amp, kk, ls, col, lab, yl in ((76.0, kn, (0, (1, 1.2)), "#009E73", "neutral Mg", 82),
-                                     (46.0, sc["alloy"], (0, (5, 1.5, 1, 1.5)), "#E69F00", "alloy", 24),
-                                     (40.0, an["k_roughness"], (0, (3, 1.5)), "0.4", "roughness", 11)):
-        ax.plot(pp, amp * (pp / 6.0) ** kk, ls=ls, color=col, lw=0.9)   # reference slopes only; heights arbitrary
-        ax.text(6.08, yl, lab, fontsize=TXT - 0.6, color=col if col != "0.4" else "0.3", ha="left", va="bottom")
-    ax.set_xlabel(r"Hole density $p$ ($10^{12}$ cm$^{-2}$)")
-    ax.set_ylabel(r"Hall mobility (cm$^2$/Vs)")
-    ax.set_xlim(6.0, 9.6)
-    ax.set_ylim(8, 100)
-    F.save(fig, "figS5")
-
-
-def figS6():
-    """Single-field Hall density against the light/heavy mobility ratio, sample E."""
-    fig, ax = plt.subplots(figsize=(2.27, 1.85))
-    r = np.logspace(-1, 2.3, 400)
-    ov = load("overlap_sixband.json")
-    for name, ls in (("Zheng E / Ng", "-"), ("Zheng D", (0, (3, 1.5)))):
-        f = ov[name]["n_light"] / (ov[name]["n_light"] + ov[name]["n_heavy"])
-        ax.plot(r, (1 - f + f * r) ** 2 / (1 - f + f * r ** 2), ls=ls, color="k", lw=0.9,
-                label="%s" % ("D" if name == "Zheng D" else "E"))
-    lo = (12.0 / 13.0) / 1.3                            # p_Hall / (1.3 n_Mg,Br) for E, SIMS error 30 %
-    ax.axhspan(lo, 1.02, color="#CFE6C8", lw=0, zorder=0)
-    ax.text(0.13, 0.76, "allowed by data", fontsize=TXT - 0.6, color="0.25", va="bottom", ha="left")
-    rs = ov["Zheng E / Ng"]["mu_light_over_heavy_short_range_with_interband"]
-    ax.axvline(rs, color="#009E73", lw=0.8, ls=":")
-    ax.text(rs * 1.2, 0.80, "calculated", fontsize=TXT - 0.6, color="0.2", va="center")
-    ax.set_xscale("log")
-    ax.set_xlim(0.1, 200)
-    ax.set_ylim(0.15, 1.05)
-    ax.xaxis.set_major_locator(FixedLocator([0.1, 1, 10, 100]))
-    ax.xaxis.set_major_formatter(FixedFormatter(["0.1", "1", "10", "100"]))
-    ax.set_xlabel("Light / heavy mobility")
-    ax.set_ylabel("Hall / true density")
-    ax.legend(loc="lower left", frameon=False, handlelength=1.6)
-    F.save(fig, "figS6")
-
-
-def figS3():
-    """Scaling collapse of the low-temperature R(T) curves (results/scaling_fit.json, run_scaling_theory.py)."""
-    sf = load("scaling_fit.json")["best"]
-    zv, rc = sf["z_nu"], sf["R_c_ohm"]
-    rt = S["Patelli_SI_tables"]
-    dz = json.load(open(os.path.join(F.ROOT, "data", "zhang2026_fig3b_RT_digitized.json")))
-    cur = {k: np.array(dz[k]) for k in ("B", "C", "D", "E")}
-    for lab, key in (("P1", "pristine"), ("P2", "780C"), ("P3", "860C"), ("P4", "900C")):
-        cur[lab] = np.array(rt[key])
-    win = {k: (20, 70) for k in ("B", "C", "D", "E")}
-    win.update({k: (0, 56) for k in ("P1", "P2", "P3", "P4")})
-    tr = {lab: t for _, lab, t in SAMPLES}
-    fig, ax = plt.subplots(figsize=(2.6, 2.0))
-    x = np.geomspace(0.05, 60, 200)
-    ax.plot(x, np.exp(x ** (-1 / zv)), "-", color="0.4", lw=0.7, zorder=1)
-    ax.plot(x, np.exp(-x ** (-1 / zv)), "-", color="0.4", lw=0.7, zorder=1)
-    ax.axhline(1.0, color="0.6", lw=0.5, ls="--", zorder=0)
-    for lab, a in cur.items():
-        A = sf["A"][lab]
-        if lab == "P2":
-            continue
-        m = (a[:, 0] >= win[lab][0]) & (a[:, 0] <= win[lab][1])
-        T0 = abs(A) ** zv
-        mark(ax, a[m, 0] / T0, a[m, 1] / rc, tr[lab], ms=2.8, zorder=2)
-        if lab in ("B", "C", "D"):
-            off = {"B": (-6, -5), "C": (-6, 3), "D": (-4, 7)}[lab]
-            ax.annotate(lab, xy=(a[m, 0][0] / T0, a[m, 1][0] / rc), xytext=off, textcoords="offset points",
-                        fontsize=TXT, va="top" if lab == "B" else "bottom", ha="right")
-    ax.text(30, 0.6, "P1, P3, P4, E", fontsize=TXT, ha="right", va="top")
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xlim(0.05, 60)
-    ax.set_ylim(0.3, 300)
-    ax.set_xlabel(r"$T/T_0$")
-    ax.set_ylabel(r"$R_{\rm sh}/R_c$")
-    F.save(fig, "figS3")
+    print({n: (round(100 * (meas[n] - 1), 1), [round(100 * (v - 1), 1) for v in calc[n]]) for n in order})
 
 
 def figS4():

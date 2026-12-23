@@ -26,7 +26,7 @@ from multiprocessing import Pool
 import numpy as np
 from scipy.optimize import brentq, least_squares
 from scipy.sparse import coo_matrix
-from scipy.sparse.linalg import spsolve
+from scipy.sparse.linalg import splu
 from scipy.stats import gamma, norm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -51,7 +51,11 @@ def r3(x):
 
 
 def network(f_sigma, f_sxy, field, L):
-    """Effective sigma_xx and sigma_xy (first order in B) of a periodic L x L network of cells."""
+    """Effective sigma_xx and sigma_xy (first order in B) of a periodic L x L network of cells.
+
+    The Hall part is averaged with the local currents, <rho_xy (j1 x j2)>, rho_xy = sigma_xy/sigma^2. Up to v1.42.0 it was averaged with the
+    local fields, <sigma_xy (E1 x E2)>. Both agree for fine cells, but the field jumps between cells of very different conductance while the
+    current does not, so the old form gave a Hall density too low by up to 20 % when patches were only a few cells wide (test_network_hall)."""
     sg, sh = f_sigma(field), f_sxy(field)
     N = L * L
     idx = np.arange(N).reshape(L, L)
@@ -61,19 +65,17 @@ def network(f_sigma, f_sxy, field, L):
     r = np.concatenate([idx.ravel(), ip.ravel(), idx.ravel(), ip.ravel(), idx.ravel(), jp.ravel(), idx.ravel(), jp.ravel()])
     c = np.concatenate([idx.ravel(), ip.ravel(), ip.ravel(), idx.ravel(), idx.ravel(), jp.ravel(), jp.ravel(), idx.ravel()])
     v = np.concatenate([gx.ravel(), gx.ravel(), -gx.ravel(), -gx.ravel(), gy.ravel(), gy.ravel(), -gy.ravel(), -gy.ravel()])
-    A = coo_matrix((v, (r, c)), shape=(N, N)).tocsr()
+    A = coo_matrix((v, (r, c)), shape=(N, N)).tocsc()
     A[0, 0] += 1.0
-    E = []
+    lu = splu(A, permc_spec="MMD_AT_PLUS_A", options={"SymmetricMode": True}, diag_pivot_thresh=0.0)
+    J = []
     for g, ax in ((gx, 0), (gy, 1)):
-        b = -(np.roll(g, 1, ax) - g).ravel()                     # unit applied field along ax, V = -E x + phi
-        phi = spsolve(A.tocsc(), -b).reshape(L, L)
-        ex = -(np.roll(phi, -1, 0) - phi) + (1.0 if ax == 0 else 0.0)
-        ey = -(np.roll(phi, -1, 1) - phi) + (1.0 if ax == 1 else 0.0)
-        E.append((ex, ey))
-    sxx = np.sqrt(np.mean(gx * E[0][0]) * np.mean(gy * E[1][1]))   # a finite sample is slightly anisotropic: R_H = s_xy/(s_xx s_yy)
-    cen = lambda e, ax: 0.5 * (e + np.roll(e, 1, ax))            # noqa: E731  field at the cell centre
-    e1x, e1y, e2x, e2y = cen(E[0][0], 0), cen(E[0][1], 1), cen(E[1][0], 0), cen(E[1][1], 1)
-    return sxx, np.mean(sh * (e1x * e2y - e1y * e2x))
+        phi = lu.solve((np.roll(g, 1, ax) - g).ravel()).reshape(L, L)       # unit applied field along ax, V = -E x + phi
+        J.append((gx * (phi - np.roll(phi, -1, 0) + (ax == 0)), gy * (phi - np.roll(phi, -1, 1) + (ax == 1))))
+    sxx = np.sqrt(np.mean(J[0][0]) * np.mean(J[1][1]))             # a finite sample is slightly anisotropic: R_H = s_xy/(s_xx s_yy)
+    cen = lambda e, ax: 0.5 * (e + np.roll(e, 1, ax))            # noqa: E731  current at the cell centre
+    j1x, j1y, j2x, j2y = cen(J[0][0], 0), cen(J[0][1], 1), cen(J[1][0], 0), cen(J[1][1], 1)
+    return sxx, np.mean(sh / sg ** 2 * (j1x * j2y - j1y * j2x))
 
 
 def smooth_field(L, corr, seed):
