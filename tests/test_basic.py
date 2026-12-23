@@ -568,3 +568,42 @@ def test_budget_with_holes_that_keep_apart():
     for n in ("hall B W=60", "hall C W=70"):
         for c in ("damping 0.3 kT", "damping 1.0 kT"):
             assert q[n][c]["rise 20 K over 100 K"][0] < 1.12
+
+
+def test_steps_with_the_charge_that_moves():
+    """run_steps.py: the matrix element against a direct sum, and the heights of Table S3."""
+    import json
+    import numpy as np
+    R = os.path.join(HERE, "..", "results")
+    sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+    import run_steps as st
+    s = json.load(open(os.path.join(R, "steps.json")))
+    # a gas p at a wall with fixed charge sigma = p has no field in the barrier; far-reaching ripples (q -> 0) then move everything together, and the
+    # wall and the charge must cancel up to the pull of the charges behind (none here): M(0)/h = -(e^2/2 eps)(sigma - p) = 0
+    z, U = st.bare_gas(800.0, 0.1, 0.1, 1.9, 1.88, st.E2)
+    M = st.one_hole(z, U, 800.0, 0.1, 1e-4)
+    assert abs(M) < 0.06 * 2 * np.pi * st.E2 * 0.1
+    for n in ("C", "D, AlN below", "E"):
+        g = s[n]["g for 0.26 nm"]
+        assert g["as calculated"]["2.5 nm"] > 5 * g["usual formula"]["2.5 nm"]
+        a, b = s["corrugated"][n]["q=1.2/nm"]["first order"], s["corrugated"][n]["q=1.2/nm"]["h=0.05 nm"]
+        assert abs(a / b - 1) < 0.06
+    h = {n: [s[n]["height_nm closing the gap"]["with second order"][w] for w in ("2 nm", "2.5 nm", "3 nm")] for n in ("C", "D, AlN below", "D, AlN on top", "E")}
+    assert min(v[0] for v in h["C"]) > 1 and min(v[0] for v in h["D, AlN below"] + h["E"]) > 0.34
+    assert max(v[1] for v in h["D, AlN on top"]) < 0.35
+
+
+def test_extra_donors_and_stls():
+    """run_extra_donors.py: STLS code against the exact free gas; donors that close the gaps."""
+    import json
+    import numpy as np
+    sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+    import run_extra_donors as ed
+    k, _, S = ed.stls(1e-4, lambda y: 1 + 0 * y)
+    assert abs(np.interp(1.0, k, S) - 2 / np.pi * (np.arcsin(0.5) + 0.5 * np.sqrt(0.75))) < 5e-3
+    d = json.load(open(os.path.join(HERE, "..", "results", "extra_donors.json")))
+    for n, lim in (("C", 1.3), ("D, AlN below", 1.1), ("D, AlN on top", 1.1), ("E", 1.1)):
+        assert 0.75 < d["theory"][n]["Born rate over that used"]["STLS with thickness"] < lim
+        assert d["theory"][n]["Born rate over that used"]["average repulsion only"] < 0.25
+    m = d["GaN/AlN, donors 1.6e19 in 3 nm"]
+    assert m["average repulsion only"] > 2 * m["as used"] > 4 * max(m["measured, 1/(1/mu_without - 1/mu_with)"])
