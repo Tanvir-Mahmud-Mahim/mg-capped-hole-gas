@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.42.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.43.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -148,8 +148,11 @@ python3 scripts/run_closure_drude.py      # lowest g of the known centres over t
 python3 scripts/run_hall_patches.py       # Hall density against temperature: uneven density with one energy edge (B, C, D), the parallel path against sample A, spread needed above g = 1 (about 40 min; --metals, one minute)
 python3 scripts/run_hall_followups.py     # hopping below the edge, stuck holes not counted, what sets the local density, gases above g = 1 (about 30 min)
 python3 scripts/run_uneven_all.py          # one uneven density for the resistance and the Hall density of the six gases above g = 1 (about 40 min; then with 'tests', 3 min)
+python3 scripts/run_ion_spread.py         # how uneven single random Mg ions make the gas, with the hole profile and the repulsion between the holes (about 5 min)
+python3 scripts/run_ion_maps.py           # maps of B and C above random Mg ions, nothing fitted to the unevenness; groups for comparison (about 25 min)
+python3 scripts/run_uneven_predicted.py   # the six gases above g = 1 with the calculated unevenness (about 25 min)
 python3 scripts/run_grouped_mg.py          # Mg ions in groups: spread of the density, dislocations (10 min; with 'scatter', the scattering by groups, 5 min)
-python3 scripts/run_grouped_maps.py        # density maps from randomly placed groups, fitted to B and C (about 30 min)
+python3 scripts/run_grouped_maps.py        # density maps from randomly placed groups, fitted to B and C, one depth and holes that mirror the ions; superseded by run_ion_maps.py (about 15 min)
 python3 scripts/run_hall_quantum.py 4.5 100   # exact Hall density of a strongly disordered sheet (one case about 12 min; also 3.5, 5.5 and --clean)
 python3 scripts/run_hall_spin.py          # Hall rise from aligned Mg spins (1/T fits, bias needed, 9 T bend); dipole scattering of the alloy barrier (seconds)
 python3 scripts/run_fine_grid.py          # six-band numbers of E on grids two and four times finer, sparse top-state solver (about 8 min; needs kpenvelope 0.42 or later and scipy)
@@ -185,15 +188,18 @@ profiles used by the transport scripts.
 | Tests | F from P1-P4 alone -0.46, D and E then rms 0.028 (flat 0.045); P2 below 20 K predicted within 5 per cent, no better than a flat line; in a gate sweep of E the sign change of dR/dT moves from g = 1.9 (20 K) to 1.3 (40 K) | `run_flat_line_test.py`, `run_full_followups.py` |
 | Hall density and mobility of P1-P4, 56 to 24 K | the mobility is flat or drops slightly in all four; the falling resistance of P1 and P3 goes with a rising Hall density | `run_flat_line_test.py` |
 | Hall density of B, C, D on cooling from 100 to 20 K (plotted points of Fig. 3(c)) | grows 1.40, 1.77 and 1.58 times while the Hall mobility falls; E level; at 20 K 1.5 times the barrier Mg in C and D | `run_hall_patches.py` |
-| Uneven density with one energy edge, resistance and Hall density fitted together, 30 to 100 K | B: spread 0.88 +- 0.09 of the mean, (kl)_c 1.95, rms 0.9 %; C: 1.15 +- 0.16, 1.39, 0.7 %; Hall density at 20 K, not fitted, 1.49 (measured 1.40) and 1.77 (1.77). Random charges alone give a spread of 0.50 and 0.33. D is not described (8 %). Assumes that localized holes count in the Hall voltage | `run_hall_patches.py` |
+| Uneven density with one energy edge, resistance and Hall density fitted together, 30 to 100 K | B: spread 0.88 +- 0.08 of the mean, (kl)_c 1.94, rms 0.8 %; C: 1.02 +- 0.12, 1.34, 0.7 %; Hall density at 20 K, not fitted, 1.52 (measured 1.40) and 1.81 (1.77). D is not described (8 %). Assumes that localized holes count in the Hall voltage | `run_hall_patches.py` |
 | Second current path in the cap, against sample A (same cap as B, almost no gas) | needs g = 0.07 to 0.21 in D; sample A has 0.029 (100 K) and 0.013 (80 K) | `run_hall_patches.py` |
 | Do stuck holes count in the Hall voltage? Exact states of 32 x 32 sheets without interaction | Hall density 0.88 to 0.98 of the true one for g = 0.14 to 0.7, 0.25 to 2 T_F; no rise on cooling; 1.00 without disorder. If they did not count, the fits to B and C miss by 15 and 36 % with the wrong direction | `run_hall_quantum.py`, `run_hall_followups.py` |
 | What sets the local hole density (B, C) | barrier Mg x 0.5 / x 1.5 gives 0.33 / 1.67 and 0.39 / 1.56 of the density; Al fraction +-0.02 under 1 %, barrier thickness +-1.5 nm 12 to 16 % | `run_hall_followups.py` |
-| Uneven density in the six gases above g = 1, resistance and Hall density fitted together (50 values), one F and one phase-breaking rate for all | Hall density missed by 3.9 % against 8.9 % for even gases, resistance by 2.8 against 2.6 %; F -0.46 to -0.49; spread 0.73-0.85 (D), 0.33-0.57 (others). Rise on cooling, calculated / measured: D 35 / 33, P1 11 / 14, P2 5 / 4, P3 4 / 9, P4 7 / 8, E 8 / 0 %. A candidate: one more number per gas, wrong for E, too small below 24 K | `run_uneven_all.py` |
+| Uneven density in the six gases above g = 1, resistance and Hall density fitted together (50 values), one F and one phase-breaking rate for all | Hall density missed by 3.9 % against 8.9 % for even gases, resistance by 2.8 against 2.6 %; F -0.46 to -0.49; spread 0.73-0.85 (D), 0.33-0.57 (others). Rise on cooling, calculated / measured: D 36 / 33, P1 11 / 14, P2 5 / 4, P3 5 / 9, P4 7 / 8, E 9 / 0 %. A candidate: one more number per gas, wrong for E, too small below 24 K | `run_uneven_all.py` |
 | Even gases, each with its own F | F between -0.44 and -0.48 describes every resistance curve within 0.7 to 2.1 % | `run_uneven_all.py` |
-| Density maps from ionized barrier Mg placed at random in groups (B, C), resistance and Hall density from 30 K up | one by one: misfit 3.7 and 13 %; groups of 8 to 16 (B): 1.2 to 0.9 %; groups of 32 to 64 (C): 0.8 to 1.3 %; Hall density at 20 K, not fitted, 1.30 to 1.42 (1.40) and 1.69 to 1.72 (1.77). Not measured in these samples | `run_grouped_maps.py` |
+| Spread of the density (rms over mean) from single Mg ions at random places, holes that repel each other (exchange and correlation of a uniform gas), waves up to k_F to 2 k_F | B 0.53-1.03, C 0.39-0.73, D 0.24-0.65 (both AlN placements), E 0.21-0.33, P3 0.20-0.41, P1, P2, P4 0.29-0.60; from the Al fraction as atom probe maps it (Ahmadi et al. 2014) 0.21 (B), 0.13 (C), 0.04-0.09 (others) | `run_ion_spread.py` |
+| Maps of B and C above random single ions, only g_D and (kl)_c fitted | misfit 2.1 to 2.9 % (B), 8.7 to 10.8 % (C); Hall density at 20 K 1.25 to 1.33 (measured 1.40) and 1.24 to 1.33 (1.77). Holes that do not repel each other: 3.5 to 4.2 and 11.8 to 12.9 %. Groups of 4 to 32 ions in C: 7.6 to 3.3 % | `run_ion_maps.py` |
+| The six gases above g = 1 with the calculated spread, only g_D per gas and one F fitted | Hall density missed by 5.6 to 6.6 % (even gas 8.9), resistance by 2.7 to 3.5 % (2.6). Rise, calculated / measured: D 9-25 / 33 (AlN below; 3-5 with it on top), E 1 / 0, P1 5-20 / 14, P2 5-18 / 4, P3 1-3 / 9, P4 4-13 / 8 % | `run_uneven_predicted.py` |
+| Older maps with groups of Mg at one depth (corrected Hall average) | single ions 3.2 (B) and 11 % (C); best near 8 (B, 0.8 %) and 16 (C, 0.6 %) | `run_grouped_maps.py` |
 | Scattering by such groups against single ions, exact | 0.8 to 1.9 times, so they would not fill the gap in g | `run_grouped_mg.py scatter` |
-| Still not explained | R of B and C at 20 K (a hopping current lowers the excess only to 1.2 and 1.4 times); Hall density of P1 at 8 K | `run_hall_followups.py`, `run_uneven_all.py` |
+| Still not explained | most of the Hall rise of C; R of C at 20 K (1.5 times too high; a hopping current lowers this only to 1.4); Hall density of P1 at 8 K | `run_hall_followups.py`, `run_uneven_all.py` |
 | Spin flips on neutral Mg | sigma_flip/sigma_tr = 0.15 to 0.25; adding them does not improve the fits, and does not exclude them | `run_spin_flip.py`, `run_full_interaction.py` |
 | B and C with holes below k l = (k l)_c localized, g_D matched at 100 K, 30 to 100 K | (k l)_c = 1.50 and 1.02, rms 0.014 and 0.012; overshoots at 20 K by 1.3 and 1.5 times (hopping left out) | `run_mobility_edge.py` |
 | Newest gas, Wang et al. 2026, not used to build the model | rises 1.85 times to 20 K; the (k l)_c of C gives 1.8 to 2.4, that of B 7.6 to 10; own fit 0.85 to 0.98; needs barrier Mg for its density | `run_wang_check.py` |

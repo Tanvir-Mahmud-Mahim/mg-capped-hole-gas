@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.43.0 (2026-12)
+
+Random Mg and holes that repel each other make the gas uneven. One correction.
+
+- CORRECTION: run_hall_patches.network averaged the Hall part with the local fields. Where patches were only a few cells wide this gave a
+  Hall density too low by up to 20 %. It now averages with the local currents, which converge fast (new test). All results that use the
+  network were computed again: hall_patches, uneven_all (tests), hall_followups, grouped_maps. The fits with smooth patches change little (C:
+  spread 1.02, was 1.15). The maps with groups change much: the best sizes are near 8 (B) and 16 (C), not 8 to 16 and 32 to 64.
+- run_ion_spread.py (new): the spread of the density above single random ions with the hole profile, the depth of each ion and the
+  repulsion between the holes (exchange and correlation of a uniform gas, Tanatar and Ceperley 1989). It is 1.3 to 2.0 times
+  that of holes that do not repel each other. The spread from the measured variation of the Al fraction is small.
+- run_ion_maps.py (new): maps of B and C with nothing fitted to the unevenness. B is described within 3 %, C is not.
+- run_uneven_predicted.py (new): the six gases above g = 1 with the calculated unevenness. E comes out level, as measured.
+- So groups of Mg are no longer needed in B, and are only one of several possible causes in C.
+- make_figures.py: Fig. 4 shows the result for random Mg next to the data for eight gases.
+- Two new tests (29 in all).
+
 ## 1.42.0 (2026-12)
 
 What could make the hole density uneven.
