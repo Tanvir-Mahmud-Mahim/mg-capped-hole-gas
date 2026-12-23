@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.46.0 (2026-12)
+
+Strain around steps, spins of neutral Mg, and holes that repel each other.
+
+- run_steps.py: the strain around a step (shift of the band edge and extra piezoelectric charge; Quang et al., Phys. Rev. B 72, 245303 (2005)), solved for a hexagonal crystal. Its two parts
+  mostly cancel. It makes steps 1.1 to 2.3 times weaker in E and D (AlN below), so the conclusion of 1.45.0 stands.
+- run_spin_limit.py (new): the theory with both quantum effects, fitted to all points from 4 K up, with neutral Mg that flips the spins of the holes in 0 to 15 % of the collisions.
+  In every variant P1 and P3 conduct best at 8 to 16 K and worse below. The data neither show nor exclude the spin flips.
+- run_spin_sheets.py (new): the holes of B and C above random Mg with average repulsion, exchange and correlation, spin-up and spin-down settled separately, the state of
+  lowest free energy kept. In C and B most spins are unpaired at 12 K and g falls on cooling; in P3 hardly any are and g keeps rising. The Hall rise and the start of the
+  resistance rise near 100 K are not explained by this.
+- make_figures.py: new Fig. S3 (figS8); the light-hole and spacer figures (figS2, figS7) are no longer in print.
+- Two new tests (34 in all).
+
 ## 1.45.0 (2026-12)
 
 Steps at the interface, with the fixed charge that moves with them. One correction.
