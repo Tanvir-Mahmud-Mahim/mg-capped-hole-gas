@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.44.0 (2026-12)
+
+What slows the holes, counted again. Two corrections.
+
+- CORRECTION 1: the charged centres were taken with screening by the average repulsion only. Holes that keep apart (exchange and correlation, already
+  used for the uneven density in 1.43.0) hide charges less well. From exact states above random ions (run_quantum_uneven.py scatter, new) they scatter
+  about 3 to 4 times more than with the average repulsion alone, not about 1 % of the resistance as said before.
+- CORRECTION 2: run_budget.py let the light holes carry a current of their own. For interface roughness this made the needed height 1.6 to 3.1 nm. The Hall
+  data exclude such light holes. With one rate for all holes (run_budget_xc.py, new) steps of 0.1 to 0.6 nm are enough.
+- Alloy disorder is now given with and without screening (Gold 2013); an Al tail in the cap matters only without.
+- run_quantum_uneven.py density (new): the self-consistent quantum density confirms the spread from the linear response.
+- run_quantum_uneven.py hall (new): independent holes above random Mg show a Hall rise of only 0 (B) to 10 % (C) and no strong rise of the resistance. The energy edge used for B and C
+  is taken from the data, and its origin is open.
+- make_figures.py: Fig. 3(a) shows what makes up the measured resistance of eight samples.
+- make_figures.py: the functions for Figs. S1 to S7 except S4, lost by mistake in 1.43.0, are back.
+- One new test (30 in all).
+
 ## 1.43.0 (2026-12)
 
 Random Mg and holes that repel each other make the gas uneven. One correction.
