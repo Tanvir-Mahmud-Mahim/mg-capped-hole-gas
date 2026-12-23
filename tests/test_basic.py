@@ -531,3 +531,40 @@ def test_grouped_mg():
     assert m["B"]["8"]["rms_ln"] < 0.01 and m["C"]["16"]["rms_ln"] < 0.01
     for n in ("B", "C", "D, AlN below"):
         assert all(0.7 < v < 2 for v in g[n]["scattering_grouped_over_single"].values())
+
+
+def test_budget_with_holes_that_keep_apart():
+    """The disorder budget, Table S3 and Fig. 3(a): charges, all known centres, the steps left over, and two cross-checks."""
+    import json
+    import numpy as np
+    R = os.path.join(HERE, "..", "results")
+    sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+    import run_budget_xc as bx
+    b = json.load(open(os.path.join(R, "budget_xc.json")))
+    q = json.load(open(os.path.join(R, "quantum_uneven.json")))
+    old = json.load(open(os.path.join(R, "budget.json")))
+    for n in ("B", "C", "D, AlN below", "D, AlN on top", "E", "P1", "P2", "P3", "P4"):
+        lo, hi = b[n]["g_charged"]
+        a, c = b[n]["g_charged_average_repulsion_only"]
+        assert 2.2 < a / hi and c / lo < 5.7
+        assert max(b[n]["height_nm"]["holes keep apart"][w][1] for w in ("2 nm", "2.5 nm", "3 nm")) < 0.62
+        assert b[n]["height_nm"]["average repulsion only"]["2 nm"][1] > 1.8 * b[n]["height_nm"]["holes keep apart"]["2 nm"][1]
+    assert all(b[n]["all_over_Drude"][0] < 1 for n in ("B", "P1", "P2", "P3", "P4")) and all(b[n]["all_over_Drude"][0] > 1.2 for n in ("C", "D, AlN on top", "E"))
+    u = b["GaN/AlN 190 cm2/Vs"]["holes keep apart"]
+    assert 0.19 < u["2 nm"] < u["3 nm"] < 0.45
+    k = np.array([b["anneal"]["k_all"][w] for w in ("2 nm", "3 nm")])
+    assert -0.62 < k.min() and k.max() < 0
+    # neutral Mg: heavy holes of B (no light holes) as in the old budget
+    assert abs(b["B"]["g_neutral"][0] / old["Zheng B"]["g_neutral_lo"] - 1) < 0.01
+    # roughness against a direct sum for a gas without thickness and without the holes' answer: f = 1 for a point-like profile at large q only, so test f itself
+    z, w = np.array([0.0]), np.array([1.0])
+    f = bx.hidden(z, w, 0.1, np.array([0.5]), False)[0]
+    assert abs(f - 0.5 * 0.29 / 2 / (1 + 0.5 * 0.29 / 2)) < 1e-9
+    # the self-consistent quantum density agrees with the linear response used for the maps
+    for n in ("B", "C", "D, AlN below"):
+        d = q["density"][n]["20 K"]
+        assert abs(d["quantum, waves up to k_F, 2 k_F, all"][1] / d["linear, same"][1] - 1) < 0.16
+    # independent holes: at most a small rise of the Hall density
+    for n in ("hall B W=60", "hall C W=70"):
+        for c in ("damping 0.3 kT", "damping 1.0 kT"):
+            assert q[n][c]["rise 20 K over 100 K"][0] < 1.12
