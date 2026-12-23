@@ -374,7 +374,7 @@ def fig3():
     a.set_ylim(-0.55, 9.6)
     a.set_xlabel("Share of the measured resistance (%)")
     h = [Patch(color=c, label=t) for c, t in zip(cols, ("neutral Mg", "charged Mg and donors", "random Al and Ga", "quantum effects"))]
-    h.append(Patch(fc="0.95", ec="0.55", lw=0.4, hatch="////", label="left over (steps?)"))
+    h.append(Patch(fc="0.95", ec="0.55", lw=0.4, hatch="////", label="not explained"))
     a.legend(handles=h, loc="upper left", frameon=False, fontsize=6.2, ncol=3, columnspacing=1.0, handlelength=1.2, borderaxespad=0.3, labelspacing=0.3)
     F.label(a, "(a)", x=-0.08)
 
