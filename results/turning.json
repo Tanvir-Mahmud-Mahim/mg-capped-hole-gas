@@ -1,0 +1,119 @@
+{
+ "order": {
+  "gases": 10,
+  "rank correlation": -0.963,
+  "random orders that do as well": "3 of 200000",
+  "rank correlation, the five below g = 1.1": -0.9
+ },
+ "measured (K)": {
+  "B": [
+   100.0,
+   120.0
+  ],
+  "C": [
+   140.0,
+   140.0
+  ],
+  "D": [
+   60.0,
+   80.0
+  ],
+  "E": [
+   20.0,
+   60.0
+  ],
+  "P1": [
+   16.0,
+   16.0
+  ],
+  "P2": [
+   32.0,
+   48.0
+  ],
+  "P3": [
+   24.0,
+   24.0
+  ],
+  "P4": [
+   24.0,
+   48.0
+  ],
+  "Wa": [
+   85.0,
+   100.0
+  ],
+  "X1": [
+   114.0,
+   138.0
+  ]
+ },
+ "interference and interaction": {
+  "one F, vibrations x 0": {
+   "F": -0.458,
+   "D": null,
+   "E": 20.0,
+   "P1": 11.0,
+   "P2": 14.0,
+   "P3": 12.5,
+   "P4": 12.5
+  },
+  "one F, vibrations x 1": {
+   "F": -0.442,
+   "D": null,
+   "E": 20.0,
+   "P1": 11.0,
+   "P2": 14.0,
+   "P3": 12.5,
+   "P4": 14.0
+  },
+  "one F, vibrations x 2": {
+   "F": -0.425,
+   "D": null,
+   "E": 21.5,
+   "P1": 12.5,
+   "P2": 15.5,
+   "P3": 12.5,
+   "P4": 15.5
+  },
+  "own F": {
+   "D": null,
+   "E": 26.0,
+   "P1": 8.0,
+   "P2": 15.5,
+   "P3": 9.5,
+   "P4": 15.5
+  }
+ },
+ "energy edge": {
+  "B": {
+   "edge of B, vibrations x 1": 160.0,
+   "edge of B, vibrations x 2": 104.0,
+   "edge of C, vibrations x 1": 116.0,
+   "edge of C, vibrations x 2": 76.0
+  },
+  "C": {
+   "edge of B, vibrations x 1": 388.0,
+   "edge of B, vibrations x 2": 256.0,
+   "edge of C, vibrations x 1": 288.0,
+   "edge of C, vibrations x 2": 192.0
+  },
+  "X1": {
+   "edge of B, vibrations x 1": 328.0,
+   "edge of B, vibrations x 2": 216.0,
+   "edge of C, vibrations x 1": 236.0,
+   "edge of C, vibrations x 2": 152.0
+  },
+  "Wa": {
+   "edge of B, vibrations x 1": 400.0,
+   "edge of B, vibrations x 2": 304.0,
+   "edge of C, vibrations x 1": 348.0,
+   "edge of C, vibrations x 2": 216.0
+  },
+  "D": {
+   "edge of B, vibrations x 1": 180.0,
+   "edge of B, vibrations x 2": 108.0,
+   "edge of C, vibrations x 1": null,
+   "edge of C, vibrations x 2": null
+  }
+ }
+}
