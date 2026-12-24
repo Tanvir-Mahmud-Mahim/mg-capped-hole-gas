@@ -826,3 +826,32 @@ def test_far_gases_steps_and_turning():
     for v in t["interference and interaction"].values():
         assert v["D"] is None and all(v[n] < m[n][0] for n in ("P2", "P4"))
     assert all(v > m[n][1] for n in ("X1", "Wa") for v in t["energy edge"][n].values())
+
+
+def test_one_sample_with_a_gate():
+    """MoS2 with a gate (Baugher et al. 2013): the temperature of the lowest resistance falls with g in both samples, and the crossover lies where the authors put it (0.8 and 0.3 h/e^2)"""
+    import json
+    d = json.load(open(os.path.join(HERE, "..", "results", "turning.json")))["one sample with a gate (MoS2)"]
+    for s, gc in (("one layer", 1 / 0.8), ("two layers", 1 / 0.3)):
+        v = sorted(d[s].values(), key=lambda q: q["g"])
+        T = [q["T_K"] for q in v]
+        assert all(a >= b for a, b in zip(T, T[1:])) and T[0] > 280 and v[-1]["limit"] == "coldest"
+        turn = [q["g"] for q in v if q["limit"] != "coldest"]
+        none = [q["g"] for q in v if q["limit"] == "coldest"]
+        assert max(turn) < gc < min(none)
+    a, b = d["one layer"]["50 V"], d["two layers"]["-50 V"]
+    assert a["limit"] is None and b["limit"] is None and abs(a["g"] - b["g"]) < 0.05
+
+
+def test_figure_text_size():
+    """text in the figures of the papers is at least 8 pt on paper (indices and powers aside); needs the figures (scripts/make_figures.py) and pymupdf"""
+    import pytest
+    pymupdf = pytest.importorskip("pymupdf")
+    for n, w in (("fig1", 510), ("fig2", 510), ("fig3", 510), ("fig4", 246), ("figS4", 510), ("figS8", 286), ("figS9", 510)):
+        p = os.path.join(HERE, "..", "figures", n + ".pdf")
+        if not os.path.exists(p):
+            pytest.skip("figures not made")
+        page = pymupdf.open(p)[0]
+        k = w * 72 / 72.27 / page.rect.width
+        size = [s["size"] * k for b in page.get_text("dict")["blocks"] for l in b.get("lines", []) for s in l["spans"] if s["text"].strip()]
+        assert abs(k - 1) < 0.03 and all(v > 7.8 or 5.4 < v < 6.6 for v in size)
