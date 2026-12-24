@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.48.0 (2026-12)
+
+The thickness of the gas in the repulsion between the holes. One correction.
+
+- CORRECTION: exchange and correlation were taken for an infinitely thin gas. run_quantum_uneven.thick (new) reduces them by the effect of the real thickness (1.8 nm) on the exchange
+  energy. What changes:
+  - Unpaired spins (run_spin_sheets.py): 1.46.0 said that they hold back the holes of B and C below 20 to 40 K. With the real thickness 11 % (not 61 %) of the spins of C are unpaired at
+    20 K (34 % with stronger site energies), and g grows on cooling to 20 K. So they do not explain the rising resistance of B and C.
+  - Charged Mg and donors (scatter): g is 1.6 to 2.1 times larger. The self-consistent theory of Singwi et al. for the same thickness (run_extra_donors.py) supports the old values
+    instead, so all ranges now cover both. They scatter 1.6 to 4 times (not 3 to 4) more than with the average repulsion alone. The known scatterers explain P1 to P4 and, only at the strong end, B.
+  - Uneven density (run_ion_spread.py, run_ion_maps.py, run_uneven_predicted.py): the spread is up to a third smaller; the calculated Hall rise changes little (B 1.21 to 1.33, C 1.19 to 1.33 at 20 K).
+- run_budget_xc.py, run_steps.py: ranges with both treatments.
+- make_figures.py: Fig. S3 (figS8) now shows sample C with both treatments and the measured g; Figs. 3(a) and 4 with the new ranges.
+- One new test (36 in all); three with the new ranges.
+
 ## 1.47.0 (2026-12)
 
 Can neutral Mg catch a second hole on cooling?
