@@ -8,6 +8,7 @@ the resistance of a warm gas to compression, a_B/2, grows by 1/(1 - exp(-T_F/T))
 4.8 and 6.2 at 100 K, so it stays strong). Where the sum gives less than nothing there are no holes.
 g_D and (k l)_c are fitted to the resistance and the Hall density from 30 K up as in run_grouped_maps.py (3 % errors, 6 maps).
 Cases: 'free' (holes that do not repel each other), 'full', 'thick' and 'thick pair' (as full, with the finite thickness of the gas in two ways), and groups of m ions in place of single ones.
+The resistance fitted is that without lattice vibrations (run_mobility_edge.RT); the entries without 'thick' are older and still contain them.
 usage: python3 scripts/run_ion_maps.py -> results/ion_maps.json (about 40 min)"""
 import json
 import os

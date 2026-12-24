@@ -20,12 +20,16 @@ import os
 import numpy as np
 from scipy.optimize import brentq, minimize_scalar
 
+import phonons
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "..", "results")
 SAMP = json.load(open(os.path.join(HERE, "..", "data", "samples.json")))
 EXTRA = json.load(open(os.path.join(R, "extra_checks.json")))
 RT = json.load(open(os.path.join(HERE, "..", "data", "zhang2026_fig3b_RT_digitized.json")))
 KB = 8.617333e-2                                    # meV / K
+for _n, _p in (("B", 2.9e12), ("C", 4.7e12)):        # what follows is the resistance without lattice vibrations (phonons.py; 10 % in B, 4 % in C at 100 K, nothing at 20 K)
+    RT[_n] = [[t, v - phonons.resistance(_p, t)] for t, v in RT[_n]]
 
 
 def r3(x):
@@ -70,7 +74,7 @@ def fit(name, key, T_min, Tfit=(30.0, 100.0)):
         Rmod, _ = model_R(Ts, EF, g_meas, T_min, klc)
         Rmod0, _ = model_R([T_min], EF, g_meas, T_min, klc)
         return float(np.sum((np.log(Rmod / Rmod0[0]) - np.log(Rm / Rref)) ** 2))
-    res = minimize_scalar(cost, bounds=(0.2, 2.0), method="bounded")
+    res = minimize_scalar(cost, bounds=(0.2, 2.6), method="bounded")
     return {"EF_meV": r3(EF), "g_meas": r3(g_meas), "T_min_K": T_min, "klc_best": r3(res.x),
             "rms_lnR": r3(np.sqrt(res.fun / len(Ts)))}
 

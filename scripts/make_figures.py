@@ -265,11 +265,10 @@ def fig1():
 
 
 # ---------------------------------------------------------------- Fig. 2
-def fig2():
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.55), gridspec_kw={"wspace": 0.36, "width_ratios": [1.3, 1.0, 0.85]})
-    for ax in (a, b):
-        ax.axhspan(G_LO, G_HI, color="0.86", lw=0, zorder=0)
-        ax.axhline(1.0, color="0.45", lw=0.6, ls="--", zorder=0)
+def density_map(a):
+    """g against hole density, all gases"""
+    a.axhspan(G_LO, G_HI, color="0.86", lw=0, zorder=0)
+    a.axhline(1.0, color="0.45", lw=0.6, ls="--", zorder=0)
     off = {"B": (1.15, 1.0), "C": (1.15, 1.0), "D": (1.15, 0.86), "E": (1.15, 0.92),
            "P1": (0.55, 1.45), "P2": (0.4, 1.0), "P3": (0.75, 1.75), "P4": (0.6, 0.72)}
     for name, lab, tr in SAMPLES:
@@ -292,6 +291,15 @@ def fig2():
                fmt="none", ecolor="0.4", elinewidth=0.6, capsize=0, zorder=1)
     mark(a, wa["p2DHG"], H_E2 / wa["R_low"], "I")
     a.text(wa["p2DHG"] * 1.35, H_E2 / wa["R_low"], "Wa", fontsize=6.5, va="center", ha="left")
+    for n in ("X1", "X2", "X3", "X4", "X5"):                # Zhang T. et al. 2025, down to 90 K
+        T_, R_, p_, _ = np.array([[np.nan if u is None else u for u in r] for r in S["Zhang T 2025"][n]["T_R_p_mu"]]).T
+        y_ = H_E2 / np.nanmin(R_)
+        if n == "X1":
+            mark(a, p_[0], y_, "U")
+            a.text(p_[0], y_ * 0.66, n, fontsize=6.5, va="center", ha="left")
+        else:
+            a.plot(p_[0], y_, "o", color="0.45", ms=3.6)
+    a.text(3.6e13, 3.3, "X2 to X4", fontsize=6.5, va="center", ha="center")
     for name, lab, dy in (("Chaudhuri A", "GaN/AlN", 1.0), ("Chaudhuri B", "GaN/AlN, Mg 3 nm off", 1.0)):
         a.plot(S[name]["p2DHG"], g_of(name), "o", color="k", ms=4.5)
         a.text(S[name]["p2DHG"] * 0.85, g_of(name) * dy, lab, fontsize=6.0, va="center", ha="right")
@@ -305,11 +313,41 @@ def fig2():
     a.set_xlabel(r"Hole density $p$ (cm$^{-2}$)")
     a.set_ylabel(r"$g=(h/e^2)/R_{\rm sh}$ at low temperature")
     a.text(5.6e11, 1.08, r"$R_{\rm sh}=h/e^2$", fontsize=6.0, va="bottom", color="0.35")
-    a.text(1.15e14, G_HI * 1.06, "crossover", fontsize=6.0, va="bottom", ha="right", color="0.35")
+    a.text(5.6e11, G_HI * 1.06, "crossover", fontsize=6.0, va="bottom", ha="left", color="0.35")
     h = [Line2D([], [], marker=MK[t], ls="", color=COL[t], mfc=COL[t] if FILLED[t] else "white", ms=4.5, label=TRENDS[t])
          for t in ("M", "F", "U", "I")]
     a.legend(handles=h, loc="lower right", frameon=False, fontsize=6.0, title="On cooling, resistance",
              title_fontsize=6.0, borderaxespad=0.3)
+
+
+def lowest_resistance(a):
+    """temperature of the lowest resistance against g for all gases with a minimum (spacer_series.json); arrows: still falling at the coldest point"""
+    d = load("spacer_series.json")["data"]["lowest resistance"]
+    a.axvspan(G_LO, G_HI, color="0.86", lw=0)
+    lab = {"B": (0.50, 110, "right"), "C": (0.47, 142, "left"), "Wa": (0.75, 91, "left"), "X1": (0.73, 130, "left"), "D": (1.16, 72, "left"), "P2": (1.45, 42, "right"),
+           "P4": (1.56, 22, "right"), "E": (1.78, 48, "left"), "P1": (2.0, 12, "left"), "P3": (2.36, 25, "left")}
+    for n, (x_, y_, ha) in lab.items():
+        v = d[n]
+        if v["still falling"]:
+            a.errorbar(v["g"], v["coldest point"], yerr=9, uplims=True, fmt="o", color=COL["M"], ms=3.6, lw=0.8, capsize=1.8)
+        else:
+            lo, hi = v["within 1.5 %"]
+            y = (lo + hi) / 2
+            a.errorbar(v["g"], y, yerr=[[y - lo], [hi - y]], fmt="o", color=COL["I"], mfc="white", ms=3.8, lw=0.8)
+        a.text(x_, y_, n, fontsize=6.5, va="center", ha=ha)
+    a.text((G_LO + G_HI) / 2, 152, "crossover", fontsize=6.0, va="center", ha="center", color="0.35")
+    a.text(0.25, 60, "more resistive\nwhen colder", fontsize=6.0, va="center", ha="left", color="0.35")
+    a.set_xlim(0.15, 2.75)
+    a.set_ylim(0, 160)
+    a.set_xlabel("Largest conductance $g$")
+    a.set_ylabel("Temperature of lowest resistance (K)")
+
+
+def fig2():
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.55), gridspec_kw={"wspace": 0.36, "width_ratios": [1.1, 1.0, 0.85]})
+    b.axhspan(G_LO, G_HI, color="0.86", lw=0, zorder=0)
+    b.axhline(1.0, color="0.45", lw=0.6, ls="--", zorder=0)
+    lowest_resistance(a)
     F.label(a, "(a)", x=-0.2)
 
     # (b) g(T), the plotted or printed points only
@@ -356,10 +394,10 @@ def fig3():
     # (a) what makes up the measured resistance: middle of the ranges in results/budget_xc.json (run_budget_xc.py); D, mean of both AlN placements.
     X = load("budget_xc.json")
     names = [(["P4"], "P4"), (["P3"], "P3"), (["P2"], "P2"), (["P1"], "P1"), (["E"], "E"), (["D, AlN below", "D, AlN on top"], "D"), (["C"], "C"), (["B"], "B")]
-    cols = ["#009E73", "#CC79A7", "#E69F00", "#56B4E9"]
+    cols = ["#009E73", "#CC79A7", "#E69F00", "#999999", "#56B4E9"]
     for i, (keys, lab) in enumerate(names):
         w = np.mean([[np.mean(X[k]["shares_of_measured_R"][q]) for q in ("neutral", "charged", "alloy")]
-                     + [1 - np.mean([X[k]["g_measured"] / v for v in X[k]["g_Drude"]])] for k in keys], 0) * 100
+                     + [X[k]["share of lattice vibrations"], 1 - X[k]["share of lattice vibrations"] - np.mean([X[k]["g_measured"] / v for v in X[k]["g_Drude"]])] for k in keys], 0) * 100
         w = w * min(1, 100 / w.sum())
         x = 0
         for w_, c in zip(w, cols):
@@ -373,7 +411,7 @@ def fig3():
     a.set_xlim(0, 100)
     a.set_ylim(-0.55, 9.6)
     a.set_xlabel("Share of the measured resistance (%)")
-    h = [Patch(color=c, label=t) for c, t in zip(cols, ("neutral Mg", "charged Mg and donors", "random Al and Ga", "quantum effects"))]
+    h = [Patch(color=c, label=t) for c, t in zip(cols, ("neutral Mg", "charged Mg and donors", "random Al and Ga", "lattice vibrations", "quantum effects"))]
     h.append(Patch(fc="0.95", ec="0.55", lw=0.4, hatch="////", label="not explained"))
     a.legend(handles=h, loc="upper left", frameon=False, fontsize=6.2, ncol=3, columnspacing=1.0, handlelength=1.2, borderaxespad=0.3, labelspacing=0.3)
     F.label(a, "(a)", x=-0.08)
@@ -560,6 +598,24 @@ def figS7():
     F.save(fig, "figS7")
 
 
+def figS9():
+    """(a) g against hole density for all gases; (b) Hall density of X2 to X5 (Zhang T. et al. 2025), with their undoped layers."""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(5.6, 2.35), gridspec_kw={"wspace": 0.3, "width_ratios": [1.25, 1]})
+    density_map(a)
+    x = json.load(open(os.path.join(F.ROOT, "data", "samples.json")))["Zhang T 2025"]
+    for n, col, t in (("X2", "#D55E00", "0 nm"), ("X3", "#E69F00", "5 nm"), ("X4", "#0072B2", "10 nm"), ("X5", "#56B4E9", "15 nm")):
+        v = np.array([[r[0], r[2]] for r in x[n]["T_R_p_mu"]])
+        b.plot(v[:, 0], v[:, 1] / 1e13, "o-", color=col, ms=2.4, lw=0.8)
+        b.text(203, v[-1, 1] / 1e13 + {"X2": 0.25, "X3": -0.22}.get(n, 0), t, color=col, fontsize=TXT, va="center")
+    b.set_xlim(80, 238)
+    b.set_ylim(0, 5.8)
+    b.set_xlabel("Temperature (K)")
+    b.set_ylabel(r"Hall density (10$^{13}$ cm$^{-2}$)")
+    F.label(a, "(a)", x=-0.2)
+    F.label(b, "(b)", x=-0.2)
+    F.save(fig, "figS9")
+
+
 def figS8():
     """Holes of C that repel each other above random Mg (run_phase_breaking.py), with the known centres only and with the disorder made strong enough to give the measured g at 100 K:
     (a) share of unpaired spins, (b) g on cooling, with the measured g. Bands: both ways to put in the thickness of the gas and dampings of 0.05 to 1 k_B T."""
@@ -700,6 +756,7 @@ def figS4():
     """(a) The six gases above g = 1 with the theory (results/flat_line_test.json); (b) B and C with
     their low-energy holes unable to move (results/mobility_edge.json); (c) the two effects for E."""
     import run_full_interaction as rf
+    import phonons
     import run_mobility_edge as me
     ft = load("flat_line_test.json")
     fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.25), gridspec_kw={"wspace": 0.38})
@@ -725,7 +782,7 @@ def figS4():
         mark(bb, arr[:, 0], arr[:, 1] / 1e3, tr, ms=3.4, zorder=2)
         f = fits[name]
         T = np.linspace(17.0, 100.0, 60)
-        y = me.model_R(T, f["EF_meV"], f["g_meas"], f["T_min_K"], f["klc_best"])[0] * H_E2 / 1e3
+        y = me.model_R(T, f["EF_meV"], f["g_meas"], f["T_min_K"], f["klc_best"])[0] * H_E2 / 1e3 + np.array([phonons.resistance({"B": 2.9e12, "C": 4.7e12}[lab], t) for t in T]) / 1e3
         bb.plot(T[T >= 30], y[T >= 30], "-", color="0.25", lw=0.8)
         bb.plot(T[T <= 30], y[T <= 30], ls=(0, (2, 1.5)), color="0.25", lw=0.8)
         bb.text(127, arr[-1, 1] / 1e3, lab, fontsize=TXT + 0.4, va="center", ha="center")
@@ -770,4 +827,5 @@ if __name__ == "__main__":
     figS6()
     figS7()
     figS8()
+    figS9()
     print("figures written to", F.FIG)

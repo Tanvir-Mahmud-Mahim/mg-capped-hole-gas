@@ -35,6 +35,7 @@ from scipy.special import zeta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import phonons  # noqa: E402
 import run_microscopic as rm  # noqa: E402
 import run_scaling_theory as st  # noqa: E402
 
@@ -44,7 +45,8 @@ KB, H_E2, EF, MET = rm.KB, rm.H_E2, rm.EF, rm.MET
 ALL = ["B", "C", "D", "E", "P1", "P2", "P3", "P4"]
 Z3, Z4 = zeta(3), zeta(4)
 V_SOUND = 8.0e3                     # m/s
-R_PH_E_90 = 262.0                   # Ohm, upper bound for E at 90 K
+R_PH_E_90 = 262.0                   # Ohm, older bound for E at 90 K (too small, see phonons.py)
+PUBLISHED = True
 
 
 def r3(x):
@@ -69,7 +71,9 @@ def r_bg(T, name):
 
 
 def r_phonon(name, T):
-    """Phonon resistance of a gas at the upper bound set by E at 90 K."""
+    """Resistance added by acoustic phonons: published strength (phonons.py); PUBLISHED = False gives the old, too small bound from E at 90 K."""
+    if PUBLISHED:
+        return phonons.resistance(rm.PDEN[name], T)
     mE, m = rm.rs("E")[1], rm.rs(name)[1]
     pE, p = rm.PDEN["E"], rm.PDEN[name]
     scale = (m / mE) ** 2 * (p / pE) ** (1 / 3) * (pE / p)
