@@ -1,0 +1,32 @@
+"""How many small defects would the missing scattering need, at least?
+
+A target much smaller than the hole wavelength scatters in one partial wave only, at most at the rate 4 hbar/m per centre and unit area (the quantum limit). A gas of density p with N such
+centres per area then has g = pi p / (2 N). So the difference of 1/g between the known centres together (g_all) and the Drude g of the data needs at least
+N = (pi p / 2) (1/g_Drude - 1/g_all) within the gas. The same formula turns the calculated scattering of the neutral Mg into a number at the limit, for comparison.
+Larger or charged centres can scatter more, so this is a bound for small neutral defects only. Ranges as in results/budget_xc.json.
+usage: python3 scripts/run_missing_count.py -> results/missing_count.json"""
+import json
+import os
+
+import numpy as np
+
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
+P = {"B": 2.9, "C": 4.7, "D, AlN below": 9.6, "D, AlN on top": 9.6, "E": 12.0, "P1": 6.8, "P2": 7.0, "P3": 9.1, "P4": 7.4}      # 1e12 cm^-2, table of samples
+
+
+def count(p, g_drude, g_all):
+    """fewest and most centres at the quantum limit (unit of p) over the ranges of both"""
+    f = lambda a, b: max(np.pi * p / 2 * (1 / a - 1 / b), 0.0)  # noqa: E731
+    return f(max(g_drude), min(g_all)), f(min(g_drude), max(g_all))
+
+
+if __name__ == "__main__":
+    b, out = json.load(open(os.path.join(R, "budget_xc.json"))), {}
+    r3 = lambda v: float("%.3g" % v)  # noqa: E731
+    for n, p in P.items():
+        N = count(p, b[n]["g_Drude"], b[n]["g_all"])
+        mg = [np.pi * p / 2 / g for g in b[n]["g_neutral"]]
+        out[n] = {"missing small centres at the quantum limit (1e12 cm^-2)": [r3(v) for v in N], "neutral Mg, as centres at the limit (1e12 cm^-2)": [r3(min(mg)), r3(max(mg))],
+                  "missing over neutral Mg": [r3(N[0] / max(mg)), r3(N[1] / min(mg))]}
+        print(n, out[n])
+    json.dump(out, open(os.path.join(R, "missing_count.json"), "w"), indent=1)

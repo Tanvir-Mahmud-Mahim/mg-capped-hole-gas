@@ -561,32 +561,33 @@ def figS7():
 
 
 def figS8():
-    """Holes that repel each other above random Mg (run_spin_sheets.py), C and the control P3: (a) share of unpaired spins, (b) g on cooling, with the measured g of C. Bands: both ways to put in the
-    thickness of the gas and both dampings (P3: one way)."""
-    d = load("spin_sheets.json")
+    """Holes of C that repel each other above random Mg (run_phase_breaking.py), with the known centres only and with the disorder made strong enough to give the measured g at 100 K:
+    (a) share of unpaired spins, (b) g on cooling, with the measured g. Bands: both ways to put in the thickness of the gas and dampings of 0.05 to 1 k_B T."""
+    d = load("phase_breaking.json")
+    T = np.array(d["T_K"])
     fig, (a, b) = plt.subplots(1, 2, figsize=(4.2, 1.9), gridspec_kw={"wspace": 0.38})
-    for keys, lab, col in ((("C W=70, thick", "C W=70, thick pair"), "C", "#D55E00"), (("P3 W=73, thick",), "P3", "#0072B2")):
-        T = np.array(d[keys[0]]["T_K"])
-        u = 100 * np.array([d[k]["unpaired share"] for k in keys])
-        g = np.array([d[k]["spins free"][c]["g"] for k in keys for c in ("damping 0.3 kT", "damping 1 kT")])
+    for w, col in (("extra", "#D55E00"), ("known", "#0072B2")):
+        rows = [d["main, %s, free" % w], d["main, %s, pair, free" % w]]
+        u = 100 * np.array([r["unpaired"] for r in rows])
+        g = np.concatenate([np.array(r["g (T, damping)"]).T for r in rows])
         for x, y in ((a, u), (b, g)):
             x.fill_between(T, y.min(0), y.max(0), color=col, alpha=0.3, lw=0)
             x.plot(T, y.mean(0) if x is a else np.exp(np.log(y).mean(0)), "o-", color=col, ms=2.8, lw=0.9)
     r = np.array(json.load(open(os.path.join(F.ROOT, "data", "zhang2026_fig3b_RT_digitized.json")))["C"])
-    r = r[r[:, 0] <= 100]
+    r = r[(r[:, 0] <= 100) & (r[:, 0] >= 20)]
     b.plot(r[:, 0], H_E2 / r[:, 1], "s-", color="k", ms=2.6, lw=0.8)
     a.set_ylim(-3, 100)
     a.set_ylabel("Unpaired spins (%)")
-    a.text(36, 62, "C", color="#D55E00", fontsize=TXT, va="center")
-    a.text(26, 18, "P3", color="#0072B2", fontsize=TXT, va="center")
+    a.text(42, 62, "extra disorder", color="#D55E00", fontsize=TXT, va="center")
+    a.text(24, 3, "known", color="#0072B2", fontsize=TXT, va="center")
     b.set_yscale("log")
-    b.set_ylim(0.008, 8)
-    b.set_yticks([0.01, 0.1, 1])
-    b.set_yticklabels(["0.01", "0.1", "1"])
+    b.set_ylim(0.015, 8)
+    b.set_yticks([0.1, 1])
+    b.set_yticklabels(["0.1", "1"])
     b.set_ylabel("Conductance $g$")
-    b.text(102, 4.4, "P3, calculated", color="#0072B2", fontsize=TXT, va="center", ha="right")
-    b.text(102, 0.8, "C, calculated", color="#D55E00", fontsize=TXT, va="center", ha="right")
-    b.text(102, 0.05, "C, measured", fontsize=TXT, va="center", ha="right")
+    b.text(104, 5.4, "known causes only", color="#0072B2", fontsize=TXT, va="center", ha="right")
+    b.text(24, 0.42, "extra disorder", color="#D55E00", fontsize=TXT, va="center")
+    b.text(104, 0.05, "measured", fontsize=TXT, va="center", ha="right")
     for x in (a, b):
         x.set_xlabel("Temperature (K)")
         x.set_xlim(0, 108)

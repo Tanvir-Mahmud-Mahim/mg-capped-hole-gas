@@ -9,7 +9,10 @@ each temperature three starts are settled and the state of lowest free energy is
 damping 0.3 and 1 k_B T). W = 70 (C), 60 meV (B) as in the mode hall; P3 with W = 73 meV on sites 0.70 nm apart, which alone gives g = 4.2, as neutral Mg and alloy do. Spins point up or down only; fluctuations in time, hopping and noncollinear spins are left out.
 The unpaired share is int |n_up - n_down| / int n.
 With 'thick' or 'thick pair' at the end exchange and correlation are reduced by the finite thickness of the gas (run_quantum_uneven.thick).
-usage: python3 scripts/run_spin_sheets.py B|C|P3|E W sheets [T1,T2,.. first_seed thick [pair]] -> results/spin_sheets.json (default 100, 40, 20, 12 K; 8 sheets about 1.5 h on two cores)"""
+The widths W = 70 (C) and 60 meV (B) are NOT those of the known centres. They were chosen so that g at 100 K comes out near the measured one, so they also stand for the part of the resistance that is not
+explained. With neutral Mg and alloy alone, W = 23.4 (C) and 22.5 meV (B) (run_together.width). donors=N puts N extra donors per cm^3 in the last 10 nm of the cap, each with one more ionized Mg, as in
+run_extra_donors.py: do they, in place of the strong site energies, give the measured rise of resistance and Hall density?
+usage: python3 scripts/run_spin_sheets.py B|C|P3|E|"D, AlN below" W sheets [T1,T2,.. first_seed thick [pair] donors=N] -> results/spin_sheets.json (default 100, 40, 20, 12 K; 8 sheets about 1.5 h on two cores)"""
 import json
 import os
 import sys
@@ -224,6 +227,10 @@ if __name__ == "__main__":
     thick = "thick" in sys.argv
     K = Q.kernel(g)
     K["A"] = 1.25 if g in "BC" else 0.53 / K["kF"]                       # site spacing (nm)
+    N = next((float(a[7:]) for a in sys.argv if a.startswith("donors=")), 0.0)
+    if N:
+        import run_extra_donors
+        K["slabs"] = run_extra_donors.with_donors(g, N)["slabs"]
     if thick:
         K = Q.thick(K, Q.PAIR if "pair" in sys.argv else 1.0)
     S0 = Q.Sheet({**K, "slabs": []}, 40, K["A"], 0.0, 0)
@@ -244,5 +251,5 @@ if __name__ == "__main__":
     res["per sheet"] = r
     print(g, W, json.dumps({k: v for k, v in res.items() if k != "per sheet"}), flush=True)
     o = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    o["%s W=%g" % (g, W) + (", seeds from %d" % S0_ if S0_ else "") + (", thick" + (" pair" if "pair" in sys.argv else "") if thick else "")] = res
+    o["%s W=%g" % (g, W) + (", seeds from %d" % S0_ if S0_ else "") + (", thick" + (" pair" if "pair" in sys.argv else "") if thick else "") + (", %g donors" % N if N else "")] = res
     json.dump(o, open(OUT, "w"), indent=1)
