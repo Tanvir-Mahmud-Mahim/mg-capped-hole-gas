@@ -1,0 +1,770 @@
+{
+ "B, thick": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 22.6,
+  "g aimed at for neutral Mg and alloy": 4.45,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    0.917,
+    1.1
+   ]
+  ],
+  "g charged alone": [
+   [
+    1.83,
+    1.9
+   ]
+  ],
+  "g site energies alone": [
+   [
+    3.85,
+    4.16
+   ]
+  ],
+  "g together, error": [
+   [
+    0.0867,
+    0.0903
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.74,
+    0.843
+   ]
+  ],
+  "error of that": [
+   [
+    0.0227,
+    0.0144
+   ]
+  ]
+ },
+ "C, thick": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 30.0,
+  "g aimed at for neutral Mg and alloy": 6.64,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    2.58,
+    2.84
+   ]
+  ],
+  "g charged alone": [
+   [
+    6.4,
+    6.42
+   ]
+  ],
+  "g site energies alone": [
+   [
+    5.79,
+    6.24
+   ]
+  ],
+  "g together, error": [
+   [
+    0.0809,
+    0.0694
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.848,
+    0.899
+   ]
+  ],
+  "error of that": [
+   [
+    0.0196,
+    0.0236
+   ]
+  ]
+ },
+ "D, AlN below, thick": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 68.4,
+  "g aimed at for neutral Mg and alloy": 5.34,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    2.75,
+    3.26
+   ]
+  ],
+  "g charged alone": [
+   [
+    10.8,
+    12.1
+   ]
+  ],
+  "g site energies alone": [
+   [
+    4.27,
+    4.85
+   ]
+  ],
+  "g together, error": [
+   [
+    0.159,
+    0.14
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.899,
+    0.944
+   ]
+  ],
+  "error of that": [
+   [
+    0.0293,
+    0.0232
+   ]
+  ]
+ },
+ "B, thick pair": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 22.6,
+  "g aimed at for neutral Mg and alloy": 4.45,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    1.65,
+    1.88
+   ]
+  ],
+  "g charged alone": [
+   [
+    3.85,
+    3.97
+   ]
+  ],
+  "g site energies alone": [
+   [
+    3.85,
+    4.16
+   ]
+  ],
+  "g together, error": [
+   [
+    0.0904,
+    0.0937
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.859,
+    0.927
+   ]
+  ],
+  "error of that": [
+   [
+    0.0207,
+    0.0133
+   ]
+  ]
+ },
+ "C, thick pair": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 30.0,
+  "g aimed at for neutral Mg and alloy": 6.64,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    3.34,
+    3.66
+   ]
+  ],
+  "g charged alone": [
+   [
+    10.4,
+    10.5
+   ]
+  ],
+  "g site energies alone": [
+   [
+    5.79,
+    6.24
+   ]
+  ],
+  "g together, error": [
+   [
+    0.064,
+    0.0703
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.899,
+    0.934
+   ]
+  ],
+  "error of that": [
+   [
+    0.0261,
+    0.0298
+   ]
+  ]
+ },
+ "D, AlN below, thick pair": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 68.4,
+  "g aimed at for neutral Mg and alloy": 5.34,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    3.21,
+    3.71
+   ]
+  ],
+  "g charged alone": [
+   [
+    16.8,
+    18.7
+   ]
+  ],
+  "g site energies alone": [
+   [
+    4.27,
+    4.85
+   ]
+  ],
+  "g together, error": [
+   [
+    0.196,
+    0.175
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.943,
+    0.964
+   ]
+  ],
+  "error of that": [
+   [
+    0.0274,
+    0.0246
+   ]
+  ]
+ },
+ "E, thick": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 77.6,
+  "g aimed at for neutral Mg and alloy": 6.49,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    4.42,
+    5.37
+   ]
+  ],
+  "g charged alone": [
+   [
+    60.9,
+    70.7
+   ]
+  ],
+  "g site energies alone": [
+   [
+    5.09,
+    5.84
+   ]
+  ],
+  "g together, error": [
+   [
+    0.234,
+    0.215
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.941,
+    0.996
+   ]
+  ],
+  "error of that": [
+   [
+    0.0357,
+    0.0184
+   ]
+  ]
+ },
+ "P3, thick": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 74.7,
+  "g aimed at for neutral Mg and alloy": 4.03,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    2.8,
+    3.22
+   ]
+  ],
+  "g charged alone": [
+   [
+    48.1,
+    43.7
+   ]
+  ],
+  "g site energies alone": [
+   [
+    3.16,
+    3.62
+   ]
+  ],
+  "g together, error": [
+   [
+    0.107,
+    0.0976
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.945,
+    0.961
+   ]
+  ],
+  "error of that": [
+   [
+    0.0341,
+    0.0153
+   ]
+  ]
+ },
+ "D, AlN on top, thick": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 58.3,
+  "g aimed at for neutral Mg and alloy": 7.36,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    4.86,
+    5.67
+   ]
+  ],
+  "g charged alone": [
+   [
+    39.4,
+    44.4
+   ]
+  ],
+  "g site energies alone": [
+   [
+    6.02,
+    6.73
+   ]
+  ],
+  "g together, error": [
+   [
+    0.271,
+    0.258
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.93,
+    0.97
+   ]
+  ],
+  "error of that": [
+   [
+    0.0322,
+    0.0292
+   ]
+  ]
+ },
+ "E, thick pair": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 77.6,
+  "g aimed at for neutral Mg and alloy": 6.49,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    4.63,
+    5.54
+   ]
+  ],
+  "g charged alone": [
+   [
+    84.3,
+    104.0
+   ]
+  ],
+  "g site energies alone": [
+   [
+    5.09,
+    5.84
+   ]
+  ],
+  "g together, error": [
+   [
+    0.258,
+    0.22
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.964,
+    1.0
+   ]
+  ],
+  "error of that": [
+   [
+    0.0371,
+    0.0142
+   ]
+  ]
+ },
+ "P3, thick pair": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 74.7,
+  "g aimed at for neutral Mg and alloy": 4.03,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    2.83,
+    3.27
+   ]
+  ],
+  "g charged alone": [
+   [
+    54.3,
+    50.4
+   ]
+  ],
+  "g site energies alone": [
+   [
+    3.16,
+    3.62
+   ]
+  ],
+  "g together, error": [
+   [
+    0.108,
+    0.101
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.949,
+    0.967
+   ]
+  ],
+  "error of that": [
+   [
+    0.0286,
+    0.0148
+   ]
+  ]
+ },
+ "D, AlN on top, thick pair": {
+  "sheets": 8,
+  "T_K": [
+   20.0
+  ],
+  "site energies (meV)": 58.3,
+  "g aimed at for neutral Mg and alloy": 7.36,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    5.15,
+    5.97
+   ]
+  ],
+  "g charged alone": [
+   [
+    55.0,
+    63.5
+   ]
+  ],
+  "g site energies alone": [
+   [
+    6.02,
+    6.73
+   ]
+  ],
+  "g together, error": [
+   [
+    0.305,
+    0.258
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.949,
+    0.981
+   ]
+  ],
+  "error of that": [
+   [
+    0.036,
+    0.0279
+   ]
+  ]
+ },
+ "B, thick, 100 K": {
+  "sheets": 8,
+  "T_K": [
+   100.0
+  ],
+  "site energies (meV)": 22.6,
+  "g aimed at for neutral Mg and alloy": 4.45,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    1.37,
+    1.41
+   ]
+  ],
+  "g charged alone": [
+   [
+    3.13,
+    2.83
+   ]
+  ],
+  "g site energies alone": [
+   [
+    2.91,
+    3.05
+   ]
+  ],
+  "g together, error": [
+   [
+    0.0617,
+    0.0716
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.91,
+    0.961
+   ]
+  ],
+  "error of that": [
+   [
+    0.0105,
+    0.0103
+   ]
+  ]
+ },
+ "C, thick, 100 K": {
+  "sheets": 8,
+  "T_K": [
+   100.0
+  ],
+  "site energies (meV)": 30.0,
+  "g aimed at for neutral Mg and alloy": 6.64,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    2.89,
+    2.93
+   ]
+  ],
+  "g charged alone": [
+   [
+    8.44,
+    7.31
+   ]
+  ],
+  "g site energies alone": [
+   [
+    5.15,
+    5.4
+   ]
+  ],
+  "g together, error": [
+   [
+    0.0509,
+    0.0543
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.904,
+    0.944
+   ]
+  ],
+  "error of that": [
+   [
+    0.011,
+    0.0138
+   ]
+  ]
+ },
+ "B, thick pair, 100 K": {
+  "sheets": 8,
+  "T_K": [
+   100.0
+  ],
+  "site energies (meV)": 22.6,
+  "g aimed at for neutral Mg and alloy": 4.45,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    1.58,
+    1.66
+   ]
+  ],
+  "g charged alone": [
+   [
+    4.17,
+    3.9
+   ]
+  ],
+  "g site energies alone": [
+   [
+    2.91,
+    3.05
+   ]
+  ],
+  "g together, error": [
+   [
+    0.061,
+    0.0719
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.924,
+    0.97
+   ]
+  ],
+  "error of that": [
+   [
+    0.0103,
+    0.0103
+   ]
+  ]
+ },
+ "C, thick pair, 100 K": {
+  "sheets": 8,
+  "T_K": [
+   100.0
+  ],
+  "site energies (meV)": 30.0,
+  "g aimed at for neutral Mg and alloy": 6.64,
+  "damping / k_B T": [
+   0.3,
+   1.0
+  ],
+  "g together": [
+   [
+    3.25,
+    3.37
+   ]
+  ],
+  "g charged alone": [
+   [
+    11.4,
+    10.3
+   ]
+  ],
+  "g site energies alone": [
+   [
+    5.15,
+    5.4
+   ]
+  ],
+  "g together, error": [
+   [
+    0.0373,
+    0.0406
+   ]
+  ],
+  "g together over adding the rates": [
+   [
+    0.915,
+    0.951
+   ]
+  ],
+  "error of that": [
+   [
+    0.0114,
+    0.0145
+   ]
+  ]
+ }
+}
