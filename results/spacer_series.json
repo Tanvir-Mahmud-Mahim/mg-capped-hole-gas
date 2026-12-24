@@ -1,0 +1,374 @@
+{
+ "data": {
+  "lowest resistance": {
+   "B": {
+    "g": 0.589,
+    "T_K": 120.0,
+    "within 1.5 %": [
+     100.0,
+     120.0
+    ],
+    "coldest point": 20.0,
+    "still falling": false
+   },
+   "C": {
+    "g": 0.368,
+    "T_K": 140.0,
+    "within 1.5 %": [
+     140.0,
+     140.0
+    ],
+    "coldest point": 15.0,
+    "still falling": false
+   },
+   "D": {
+    "g": 1.06,
+    "T_K": 60.0,
+    "within 1.5 %": [
+     60.0,
+     80.0
+    ],
+    "coldest point": 20.0,
+    "still falling": false
+   },
+   "E": {
+    "g": 1.69,
+    "T_K": 40.0,
+    "within 1.5 %": [
+     20.0,
+     60.0
+    ],
+    "coldest point": 20.0,
+    "still falling": false
+   },
+   "P1": {
+    "g": 1.89,
+    "T_K": 16.0,
+    "within 1.5 %": [
+     16.0,
+     16.0
+    ],
+    "coldest point": 16.0,
+    "still falling": true
+   },
+   "P2": {
+    "g": 1.56,
+    "T_K": 40.0,
+    "within 1.5 %": [
+     32.0,
+     48.0
+    ],
+    "coldest point": 4.437,
+    "still falling": false
+   },
+   "P3": {
+    "g": 2.26,
+    "T_K": 24.0,
+    "within 1.5 %": [
+     24.0,
+     24.0
+    ],
+    "coldest point": 24.0,
+    "still falling": true
+   },
+   "P4": {
+    "g": 1.65,
+    "T_K": 40.0,
+    "within 1.5 %": [
+     24.0,
+     48.0
+    ],
+    "coldest point": 24.0,
+    "still falling": false
+   },
+   "Wa": {
+    "g": 0.655,
+    "T_K": 100.0,
+    "within 1.5 %": [
+     85.0,
+     100.0
+    ],
+    "coldest point": 20.0,
+    "still falling": false
+   },
+   "X1": {
+    "g": 0.633,
+    "T_K": 126.0,
+    "within 1.5 %": [
+     114.0,
+     138.0
+    ],
+    "coldest point": 90.0,
+    "still falling": false
+   },
+   "X2": {
+    "g": 1.86,
+    "T_K": 90.0,
+    "within 1.5 %": [
+     90.0,
+     90.0
+    ],
+    "coldest point": 90.0,
+    "still falling": true
+   },
+   "X3": {
+    "g": 2.17,
+    "T_K": 90.0,
+    "within 1.5 %": [
+     90.0,
+     90.0
+    ],
+    "coldest point": 90.0,
+    "still falling": true
+   },
+   "X4": {
+    "g": 2.46,
+    "T_K": 90.0,
+    "within 1.5 %": [
+     90.0,
+     90.0
+    ],
+    "coldest point": 90.0,
+    "still falling": true
+   },
+   "X5": {
+    "g": 1.64,
+    "T_K": 90.0,
+    "within 1.5 %": [
+     90.0,
+     90.0
+    ],
+    "coldest point": 90.0,
+    "still falling": true
+   }
+  },
+  "X1": {
+   "g_90K": 0.595,
+   "mobility_90K": 16.4,
+   "Hall 90 K over 198 K": null,
+   "R p e mu, 90 to 138 K": [
+    1.01,
+    1.02,
+    1.03,
+    1.04,
+    1.05
+   ],
+   "slope of 1/mu, 90 to 126 K (1e-4 Vs/cm^2/K)": -1.41,
+   "published phonons, same": 0.325
+  },
+  "X2": {
+   "g_90K": 1.86,
+   "mobility_90K": 8.6,
+   "Hall 90 K over 198 K": 1.36,
+   "R p e mu, 90 to 138 K": [
+    1.0,
+    1.0,
+    0.999,
+    1.01,
+    1.03
+   ],
+   "slope of 1/mu, 90 to 126 K (1e-4 Vs/cm^2/K)": -2.3,
+   "published phonons, same": 0.65
+  },
+  "X3": {
+   "g_90K": 2.17,
+   "mobility_90K": 12.2,
+   "Hall 90 K over 198 K": 1.18,
+   "R p e mu, 90 to 138 K": [
+    0.996,
+    0.994,
+    0.995,
+    0.995,
+    1.0
+   ],
+   "slope of 1/mu, 90 to 126 K (1e-4 Vs/cm^2/K)": 1.75,
+   "published phonons, same": 0.602
+  },
+  "X4": {
+   "g_90K": 2.46,
+   "mobility_90K": 28.2,
+   "Hall 90 K over 198 K": 0.91,
+   "R p e mu, 90 to 138 K": [
+    1.01,
+    1.01,
+    1.01,
+    1.01,
+    1.01
+   ],
+   "slope of 1/mu, 90 to 126 K (1e-4 Vs/cm^2/K)": 2.34,
+   "published phonons, same": 0.454
+  },
+  "X5": {
+   "g_90K": 1.64,
+   "mobility_90K": 49.8,
+   "Hall 90 K over 198 K": 0.85,
+   "R p e mu, 90 to 138 K": [
+    1.01,
+    1.01,
+    1.0,
+    0.998,
+    1.01
+   ],
+   "slope of 1/mu, 90 to 126 K (1e-4 Vs/cm^2/K)": 1.42,
+   "published phonons, same": 0.314
+  },
+  "undoped GaN/AlN, 1/mu(77 K) - 1/mu(20 K) (1e-3)": {
+   "measured (54.2 and 85 cm^2/Vs, Chaudhuri et al. 2021)": 6.69,
+   "published phonons": 2.62
+  }
+ },
+ "density": {
+  "X1": {
+   "measured": 8900000000000.0,
+   "most, cap Mg in the AlGaN": 5420000000000.0
+  },
+  "X2": {
+   "measured": 52000000000000.0,
+   "most, cap Mg in the AlGaN": 23600000000000.0,
+   "most, cap Mg in the AlGaN and AlN": 28600000000000.0
+  },
+  "X3": {
+   "measured": 43000000000000.0,
+   "most, cap Mg in the AlGaN": 24800000000000.0,
+   "most, cap Mg in the AlGaN and AlN": 29800000000000.0
+  },
+  "X4": {
+   "measured": 21000000000000.0,
+   "barrier Mg that gives it (cm^-3)": 1.88e+19,
+   "model": 20700000000000.0
+  },
+  "X5": {
+   "measured": 8100000000000.0,
+   "barrier Mg that gives it (cm^-3)": 5.67e+18,
+   "model": 8030000000000.0
+  },
+  "S": {
+   "measured": 13000000000000.0,
+   "barrier Mg that gives it (cm^-3)": 8.94e+18,
+   "model": 12900000000000.0
+  },
+  "Pa": {
+   "measured": 5000000000000.0,
+   "barrier Mg that gives it (cm^-3)": 2.7e+18,
+   "model": 5060000000000.0
+  }
+ },
+ "charged": {
+  "X4": {
+   "T_K": 90.0,
+   "g measured": 2.46,
+   "phonon share of R": 0.0905,
+   "Drude g without phonons": [
+    3.21,
+    3.65
+   ],
+   "g of charged centres alone": {
+    "thick": [
+     1390.0,
+     1440.0,
+     1560.0
+    ],
+    "thick pair": [
+     1560.0,
+     1600.0,
+     1740.0
+    ]
+   },
+   "missing small centres at the quantum limit (1e12 cm^-2)": [
+    9.01,
+    10.3
+   ],
+   "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
+    6.23,
+    7.09
+   ]
+  },
+  "X5": {
+   "T_K": 90.0,
+   "g measured": 1.65,
+   "phonon share of R": 0.126,
+   "Drude g without phonons": [
+    2.4,
+    2.84
+   ],
+   "g of charged centres alone": {
+    "thick": [
+     356.0,
+     356.0,
+     421.0
+    ],
+    "thick pair": [
+     420.0,
+     419.0,
+     506.0
+    ]
+   },
+   "missing small centres at the quantum limit (1e12 cm^-2)": [
+    4.45,
+    5.28
+   ],
+   "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
+    3.09,
+    3.66
+   ]
+  },
+  "S": {
+   "T_K": 77.0,
+   "g measured": 2.53,
+   "phonon share of R": 0.112,
+   "Drude g without phonons": [
+    3.36,
+    3.8
+   ],
+   "g of charged centres alone": {
+    "thick": [
+     36.6,
+     36.0,
+     33.6
+    ],
+    "thick pair": [
+     53.0,
+     53.4,
+     51.1
+    ]
+   },
+   "missing small centres at the quantum limit (1e12 cm^-2)": [
+    4.76,
+    5.69
+   ],
+   "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
+    3.71,
+    4.19
+   ]
+  },
+  "Pa": {
+   "T_K": 77.0,
+   "g measured": 0.496,
+   "phonon share of R": 0.0452,
+   "Drude g without phonons": [
+    1.03,
+    1.47
+   ],
+   "g of charged centres alone": {
+    "thick": [
+     24.3,
+     20.1,
+     16.0
+    ],
+    "thick pair": [
+     34.0,
+     28.5,
+     24.2
+    ]
+   },
+   "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
+    3.68,
+    5.26
+   ],
+   "missing small centres at the quantum limit (1e12 cm^-2)": [
+    4.85,
+    7.39
+   ]
+  }
+ }
+}

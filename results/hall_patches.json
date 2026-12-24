@@ -62,13 +62,13 @@
     1.02
    ],
    "Hall_mobility_cm2Vs": [
-    8.19,
-    23.4,
-    36.9,
-    44.3,
-    47.9,
-    47.6,
-    45.8
+    8.22,
+    24.0,
+    38.8,
+    48.0,
+    53.4,
+    54.4,
+    53.4
    ],
    "Hall_density_20K_over_barrier_Mg": 1.12
   },
@@ -94,14 +94,14 @@
     1.01
    ],
    "Hall_mobility_cm2Vs": [
-    0.91,
-    2.55,
-    5.46,
-    10.6,
-    14.6,
-    17.1,
-    18.6,
-    18.9
+    0.911,
+    2.56,
+    5.5,
+    10.7,
+    15.0,
+    17.8,
+    19.7,
+    20.2
    ],
    "Hall_density_20K_over_barrier_Mg": 1.56
   },
@@ -169,25 +169,25 @@
      "g": 0.141,
      "share_no_Hall": 0.156,
      "g_path_no_Hall": 0.022,
-     "Hall_mobility_needed_if_as_sample_A_cm2Vs": -13.1
+     "Hall_mobility_needed_if_as_sample_A_cm2Vs": -13.2
     },
     "40": {
-     "g": 0.334,
+     "g": 0.341,
      "share_no_Hall": 0.0729,
-     "g_path_no_Hall": 0.0243,
-     "Hall_mobility_needed_if_as_sample_A_cm2Vs": -42.7
+     "g_path_no_Hall": 0.0249,
+     "Hall_mobility_needed_if_as_sample_A_cm2Vs": -45.8
     },
     "60": {
-     "g": 0.474,
+     "g": 0.498,
      "share_no_Hall": 0.0239,
-     "g_path_no_Hall": 0.0113,
-     "Hall_mobility_needed_if_as_sample_A_cm2Vs": 11.1
+     "g_path_no_Hall": 0.0119,
+     "Hall_mobility_needed_if_as_sample_A_cm2Vs": 8.25
     },
     "80": {
-     "g": 0.552,
+     "g": 0.598,
      "share_no_Hall": 0.00905,
-     "g_path_no_Hall": 0.00499,
-     "Hall_mobility_needed_if_as_sample_A_cm2Vs": 55.4
+     "g_path_no_Hall": 0.00541,
+     "Hall_mobility_needed_if_as_sample_A_cm2Vs": 57.1
     }
    },
    "C": {
@@ -198,28 +198,28 @@
      "Hall_mobility_needed_if_as_sample_A_cm2Vs": 0.849
     },
     "30": {
-     "g": 0.0746,
+     "g": 0.0747,
      "share_no_Hall": 0.186,
      "g_path_no_Hall": 0.0139,
-     "Hall_mobility_needed_if_as_sample_A_cm2Vs": -0.275
+     "Hall_mobility_needed_if_as_sample_A_cm2Vs": -0.29
     },
     "40": {
-     "g": 0.139,
+     "g": 0.14,
      "share_no_Hall": 0.129,
-     "g_path_no_Hall": 0.0179,
-     "Hall_mobility_needed_if_as_sample_A_cm2Vs": -4.39
+     "g_path_no_Hall": 0.018,
+     "Hall_mobility_needed_if_as_sample_A_cm2Vs": -4.52
     },
     "60": {
-     "g": 0.233,
+     "g": 0.237,
      "share_no_Hall": 0.0628,
-     "g_path_no_Hall": 0.0146,
-     "Hall_mobility_needed_if_as_sample_A_cm2Vs": -2.21
+     "g_path_no_Hall": 0.0149,
+     "Hall_mobility_needed_if_as_sample_A_cm2Vs": -2.68
     },
     "80": {
-     "g": 0.298,
+     "g": 0.307,
      "share_no_Hall": 0.0281,
-     "g_path_no_Hall": 0.00837,
-     "Hall_mobility_needed_if_as_sample_A_cm2Vs": 11.0
+     "g_path_no_Hall": 0.00863,
+     "Hall_mobility_needed_if_as_sample_A_cm2Vs": 10.8
     }
    },
    "D": {
@@ -263,17 +263,17 @@
   "B": {
    "T_min_K": 30,
    "shape": "lognormal",
-   "s": 0.876,
-   "s_error": 0.0781,
-   "klc": 1.94,
-   "klc_error": 0.0807,
-   "chi2": 0.544,
+   "s": 0.679,
+   "s_error": 0.12,
+   "klc": 2.19,
+   "klc_error": 0.0774,
+   "chi2": 1.04,
    "n_points": 7,
    "n_parameters": 3,
-   "rms_ln": 0.00836,
+   "rms_ln": 0.0115,
    "gases": {
     "B": {
-     "g_D": 0.977,
+     "g_D": 1.02,
      "T_K": [
       20,
       40,
@@ -282,16 +282,16 @@
       100
      ],
      "R_over_measured": [
-      1.39,
-      0.994,
-      1.01,
-      1.01,
-      0.989
+      1.58,
+      0.991,
+      0.991,
+      1.0,
+      0.998
      ],
      "Hall_over_100K": [
-      1.52,
-      1.16,
-      1.06,
+      1.44,
+      1.13,
+      1.05,
       1.02,
       1.0
      ],
@@ -315,49 +315,49 @@
       100.0
      ],
      "curve_R": [
-      275000.0,
-      162000.0,
-      116000.0,
-      92900.0,
-      79200.0,
-      64100.0,
-      56200.0,
-      48200.0,
-      44300.0
+      305000.0,
+      170000.0,
+      117000.0,
+      91400.0,
+      76400.0,
+      60300.0,
+      52000.0,
+      43800.0,
+      39800.0
      ],
      "curve_Hall": [
-      1.51,
-      1.37,
-      1.27,
-      1.2,
-      1.16,
-      1.09,
-      1.06,
+      1.44,
+      1.31,
+      1.23,
+      1.17,
+      1.13,
+      1.08,
+      1.05,
       1.02,
       1.0
      ],
      "Hall_over_100K_at_20_40K_if_stuck_holes_give_none": [
-      0.298,
-      0.663
+      0.23,
+      0.606
      ]
     }
    },
-   "rms_ln_other_larger_networks": 0.00905
+   "rms_ln_other_larger_networks": 0.0139
   },
   "C": {
    "T_min_K": 30,
    "shape": "lognormal",
-   "s": 1.02,
-   "s_error": 0.122,
-   "klc": 1.34,
-   "klc_error": 0.0767,
-   "chi2": 0.486,
+   "s": 0.996,
+   "s_error": 0.125,
+   "klc": 1.41,
+   "klc_error": 0.057,
+   "chi2": 0.372,
    "n_points": 9,
    "n_parameters": 3,
-   "rms_ln": 0.00697,
+   "rms_ln": 0.0061,
    "gases": {
     "C": {
-     "g_D": 0.692,
+     "g_D": 0.716,
      "T_K": [
       20,
       30,
@@ -367,15 +367,15 @@
       100
      ],
      "R_over_measured": [
-      1.59,
-      0.991,
-      1.02,
-      0.995,
+      1.65,
+      0.997,
+      1.01,
+      0.987,
       1.0,
-      0.994
+      1.0
      ],
      "Hall_over_100K": [
-      1.81,
+      1.8,
       1.48,
       1.29,
       1.12,
@@ -390,7 +390,7 @@
       1.04,
       1.0
      ],
-     "Hall_100K_over_mean_density": 1.05,
+     "Hall_100K_over_mean_density": 1.06,
      "curve_T": [
       20.0,
       25.0,
@@ -403,15 +403,15 @@
       100.0
      ],
      "curve_R": [
-      1520000.0,
-      642000.0,
-      374000.0,
-      260000.0,
-      200000.0,
-      142000.0,
-      115000.0,
-      89500.0,
-      78100.0
+      1570000.0,
+      651000.0,
+      375000.0,
+      258000.0,
+      198000.0,
+      139000.0,
+      112000.0,
+      86700.0,
+      75400.0
      ],
      "curve_Hall": [
       1.8,
@@ -425,27 +425,27 @@
       1.0
      ],
      "Hall_over_100K_at_20_40K_if_stuck_holes_give_none": [
-      0.143,
-      0.544
+      0.134,
+      0.533
      ]
     }
    },
-   "rms_ln_other_larger_networks": 0.013
+   "rms_ln_other_larger_networks": 0.0132
   },
   "B gamma": {
    "T_min_K": 30,
    "shape": "gamma",
-   "s": 0.73,
-   "s_error": 0.0608,
-   "klc": 1.95,
-   "klc_error": 0.0795,
-   "chi2": 0.65,
+   "s": 0.584,
+   "s_error": 0.0568,
+   "klc": 2.15,
+   "klc_error": 0.137,
+   "chi2": 1.73,
    "n_points": 7,
    "n_parameters": 3,
-   "rms_ln": 0.00914,
+   "rms_ln": 0.0149,
    "gases": {
     "B": {
-     "g_D": 0.97,
+     "g_D": 0.995,
      "T_K": [
       20,
       40,
@@ -454,16 +454,16 @@
       100
      ],
      "R_over_measured": [
-      1.34,
-      0.99,
+      1.53,
+      0.989,
+      0.995,
       1.01,
-      1.01,
-      0.991
+      1.0
      ],
      "Hall_over_100K": [
-      1.5,
-      1.16,
-      1.06,
+      1.4,
+      1.12,
+      1.05,
       1.02,
       1.0
      ],
@@ -474,76 +474,25 @@
       1.02,
       1.0
      ],
-     "Hall_100K_over_mean_density": 1.07
+     "Hall_100K_over_mean_density": 1.04
     }
    },
-   "rms_ln_other_larger_networks": 0.0143
-  },
-  "C gamma": {
-   "T_min_K": 30,
-   "shape": "gamma",
-   "s": 0.831,
-   "s_error": 0.074,
-   "klc": 1.41,
-   "klc_error": 0.0809,
-   "chi2": 0.629,
-   "n_points": 9,
-   "n_parameters": 3,
-   "rms_ln": 0.00793,
-   "gases": {
-    "C": {
-     "g_D": 0.704,
-     "T_K": [
-      20,
-      30,
-      40,
-      60,
-      80,
-      100
-     ],
-     "R_over_measured": [
-      1.57,
-      0.989,
-      1.02,
-      0.996,
-      1.0,
-      0.992
-     ],
-     "Hall_over_100K": [
-      1.78,
-      1.47,
-      1.29,
-      1.12,
-      1.04,
-      1.0
-     ],
-     "Hall_over_100K_measured": [
-      1.77,
-      1.48,
-      1.29,
-      1.12,
-      1.04,
-      1.0
-     ],
-     "Hall_100K_over_mean_density": 1.14
-    }
-   },
-   "rms_ln_other_larger_networks": 0.0302
+   "rms_ln_other_larger_networks": 0.0177
   },
   "B and C shared": {
    "T_min_K": 30,
    "shape": "lognormal",
-   "s": 0.964,
-   "s_error": 0.0983,
-   "klc": 1.43,
-   "klc_error": 0.0474,
-   "chi2": 27.2,
+   "s": 0.918,
+   "s_error": 0.0629,
+   "klc": 1.54,
+   "klc_error": 0.0507,
+   "chi2": 50.5,
    "n_points": 16,
    "n_parameters": 4,
-   "rms_ln": 0.0391,
+   "rms_ln": 0.0533,
    "gases": {
     "B": {
-     "g_D": 0.88,
+     "g_D": 0.926,
      "T_K": [
       20,
       40,
@@ -552,11 +501,11 @@
       100
      ],
      "R_over_measured": [
-      0.866,
-      0.907,
-      1.02,
-      1.07,
-      1.07
+      0.855,
+      0.882,
+      1.01,
+      1.09,
+      1.12
      ],
      "Hall_over_100K": [
       1.45,
@@ -575,7 +524,7 @@
      "Hall_100K_over_mean_density": 1.01
     },
     "C": {
-     "g_D": 0.713,
+     "g_D": 0.749,
      "T_K": [
       20,
       30,
@@ -585,15 +534,15 @@
       100
      ],
      "R_over_measured": [
-      1.75,
+      1.89,
+      1.05,
       1.02,
-      1.02,
-      0.975,
-      0.972,
-      0.957
+      0.959,
+      0.957,
+      0.949
      ],
      "Hall_over_100K": [
-      1.79,
+      1.78,
       1.47,
       1.29,
       1.11,
@@ -611,69 +560,22 @@
      "Hall_100K_over_mean_density": 1.06
     }
    },
-   "rms_ln_other_larger_networks": 0.0411
+   "rms_ln_other_larger_networks": 0.0552
   },
-  "B from 20 K": {
-   "T_min_K": 20,
-   "shape": "lognormal",
-   "s": 0.766,
-   "s_error": 0.083,
-   "klc": 1.57,
-   "klc_error": 0.0667,
-   "chi2": 10.0,
+  "C gamma": {
+   "T_min_K": 30,
+   "shape": "gamma",
+   "s": 0.817,
+   "s_error": 0.0686,
+   "klc": 1.48,
+   "klc_error": 0.084,
+   "chi2": 0.422,
    "n_points": 9,
    "n_parameters": 3,
-   "rms_ln": 0.0317,
-   "gases": {
-    "B": {
-     "g_D": 0.867,
-     "T_K": [
-      20,
-      40,
-      60,
-      80,
-      100
-     ],
-     "R_over_measured": [
-      1.03,
-      0.927,
-      1.0,
-      1.03,
-      1.02
-     ],
-     "Hall_over_100K": [
-      1.42,
-      1.12,
-      1.05,
-      1.02,
-      1.0
-     ],
-     "Hall_over_100K_measured": [
-      1.4,
-      1.16,
-      1.05,
-      1.02,
-      1.0
-     ],
-     "Hall_100K_over_mean_density": 1.02
-    }
-   },
-   "rms_ln_other_larger_networks": 0.0339
-  },
-  "C from 20 K": {
-   "T_min_K": 20,
-   "shape": "lognormal",
-   "s": 1.0,
-   "s_error": 0.0784,
-   "klc": 1.08,
-   "klc_error": 0.0426,
-   "chi2": 55.6,
-   "n_points": 11,
-   "n_parameters": 3,
-   "rms_ln": 0.0674,
+   "rms_ln": 0.0065,
    "gases": {
     "C": {
-     "g_D": 0.606,
+     "g_D": 0.727,
      "T_K": [
       20,
       30,
@@ -683,18 +585,18 @@
       100
      ],
      "R_over_measured": [
-      1.11,
-      0.848,
-      0.955,
+      1.63,
+      0.996,
       1.01,
-      1.06,
-      1.07
+      0.989,
+      1.0,
+      1.0
      ],
      "Hall_over_100K": [
-      1.76,
-      1.44,
-      1.27,
-      1.1,
+      1.78,
+      1.47,
+      1.29,
+      1.12,
       1.04,
       1.0
      ],
@@ -706,25 +608,25 @@
       1.04,
       1.0
      ],
-     "Hall_100K_over_mean_density": 1.05
+     "Hall_100K_over_mean_density": 1.13
     }
    },
-   "rms_ln_other_larger_networks": 0.0735
+   "rms_ln_other_larger_networks": 0.0301
   },
-  "B s calculated": {
-   "T_min_K": 30,
+  "B from 20 K": {
+   "T_min_K": 20,
    "shape": "lognormal",
-   "s": 0.497,
-   "s_error": 0,
-   "klc": 1.74,
-   "klc_error": 0.117,
-   "chi2": 6.56,
-   "n_points": 7,
-   "n_parameters": 2,
-   "rms_ln": 0.029,
+   "s": 0.716,
+   "s_error": 0.0511,
+   "klc": 1.75,
+   "klc_error": 0.0581,
+   "chi2": 20.1,
+   "n_points": 9,
+   "n_parameters": 3,
+   "rms_ln": 0.0449,
    "gases": {
     "B": {
-     "g_D": 0.839,
+     "g_D": 0.934,
      "T_K": [
       20,
       40,
@@ -733,15 +635,113 @@
       100
      ],
      "R_over_measured": [
-      1.41,
-      1.0,
-      1.01,
-      1.01,
-      0.982
+      1.04,
+      0.897,
+      0.978,
+      1.03,
+      1.04
      ],
      "Hall_over_100K": [
+      1.41,
+      1.12,
+      1.05,
+      1.02,
+      1.0
+     ],
+     "Hall_over_100K_measured": [
+      1.4,
+      1.16,
+      1.05,
+      1.02,
+      1.0
+     ],
+     "Hall_100K_over_mean_density": 1.02
+    }
+   },
+   "rms_ln_other_larger_networks": 0.0473
+  },
+  "C from 20 K": {
+   "T_min_K": 20,
+   "shape": "lognormal",
+   "s": 1.05,
+   "s_error": 0.107,
+   "klc": 1.16,
+   "klc_error": 0.0438,
+   "chi2": 64.3,
+   "n_points": 11,
+   "n_parameters": 3,
+   "rms_ln": 0.0725,
+   "gases": {
+    "C": {
+     "g_D": 0.649,
+     "T_K": [
+      20,
+      30,
+      40,
+      60,
+      80,
+      100
+     ],
+     "R_over_measured": [
+      1.12,
+      0.835,
+      0.934,
+      0.993,
+      1.05,
+      1.07
+     ],
+     "Hall_over_100K": [
+      1.78,
+      1.45,
+      1.27,
+      1.11,
+      1.04,
+      1.0
+     ],
+     "Hall_over_100K_measured": [
+      1.77,
+      1.48,
       1.29,
-      1.08,
+      1.12,
+      1.04,
+      1.0
+     ],
+     "Hall_100K_over_mean_density": 1.04
+    }
+   },
+   "rms_ln_other_larger_networks": 0.0772
+  },
+  "B s calculated": {
+   "T_min_K": 30,
+   "shape": "lognormal",
+   "s": 0.497,
+   "s_error": 0,
+   "klc": 2.09,
+   "klc_error": 0.0993,
+   "chi2": 5.27,
+   "n_points": 7,
+   "n_parameters": 2,
+   "rms_ln": 0.026,
+   "gases": {
+    "B": {
+     "g_D": 0.947,
+     "T_K": [
+      20,
+      40,
+      60,
+      80,
+      100
+     ],
+     "R_over_measured": [
+      1.64,
+      1.0,
+      0.996,
+      1.01,
+      0.997
+     ],
+     "Hall_over_100K": [
+      1.3,
+      1.09,
       1.03,
       1.01,
       1.0
@@ -756,69 +756,22 @@
      "Hall_100K_over_mean_density": 1.02
     }
    },
-   "rms_ln_other_larger_networks": 0.0307
-  },
-  "B no patches": {
-   "T_min_K": 30,
-   "shape": "lognormal",
-   "s": 0.001,
-   "s_error": 0,
-   "klc": 1.56,
-   "klc_error": 0.0869,
-   "chi2": 28.9,
-   "n_points": 7,
-   "n_parameters": 2,
-   "rms_ln": 0.061,
-   "gases": {
-    "B": {
-     "g_D": 0.75,
-     "T_K": [
-      20,
-      40,
-      60,
-      80,
-      100
-     ],
-     "R_over_measured": [
-      1.39,
-      0.996,
-      1.01,
-      1.01,
-      0.985
-     ],
-     "Hall_over_100K": [
-      1.0,
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "Hall_over_100K_measured": [
-      1.4,
-      1.16,
-      1.05,
-      1.02,
-      1.0
-     ],
-     "Hall_100K_over_mean_density": 1.0
-    }
-   },
-   "rms_ln_other_larger_networks": 0.061
+   "rms_ln_other_larger_networks": 0.028
   },
   "C s calculated": {
    "T_min_K": 30,
    "shape": "lognormal",
    "s": 0.33,
    "s_error": 0,
-   "klc": 1.11,
-   "klc_error": 0.0229,
-   "chi2": 124.0,
+   "klc": 1.16,
+   "klc_error": 0.0484,
+   "chi2": 123.0,
    "n_points": 9,
    "n_parameters": 2,
    "rms_ln": 0.111,
    "gases": {
     "C": {
-     "g_D": 0.533,
+     "g_D": 0.553,
      "T_K": [
       20,
       30,
@@ -828,15 +781,15 @@
       100
      ],
      "R_over_measured": [
-      1.54,
-      0.999,
+      1.59,
+      1.0,
       1.02,
-      0.994,
-      0.996,
-      0.983
+      0.989,
+      0.999,
+      0.996
      ],
      "Hall_over_100K": [
-      1.24,
+      1.25,
       1.13,
       1.08,
       1.03,
@@ -856,20 +809,67 @@
    },
    "rms_ln_other_larger_networks": 0.114
   },
+  "B no patches": {
+   "T_min_K": 30,
+   "shape": "lognormal",
+   "s": 0.001,
+   "s_error": 0,
+   "klc": 1.88,
+   "klc_error": 0.113,
+   "chi2": 28.5,
+   "n_points": 7,
+   "n_parameters": 2,
+   "rms_ln": 0.0606,
+   "gases": {
+    "B": {
+     "g_D": 0.848,
+     "T_K": [
+      20,
+      40,
+      60,
+      80,
+      100
+     ],
+     "R_over_measured": [
+      1.63,
+      1.0,
+      0.995,
+      1.01,
+      1.0
+     ],
+     "Hall_over_100K": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "Hall_over_100K_measured": [
+      1.4,
+      1.16,
+      1.05,
+      1.02,
+      1.0
+     ],
+     "Hall_100K_over_mean_density": 1.0
+    }
+   },
+   "rms_ln_other_larger_networks": 0.0606
+  },
   "C no patches": {
    "T_min_K": 30,
    "shape": "lognormal",
    "s": 0.001,
    "s_error": 0,
-   "klc": 1.03,
-   "klc_error": 0.0104,
-   "chi2": 258.0,
+   "klc": 1.1,
+   "klc_error": 0.0302,
+   "chi2": 257.0,
    "n_points": 9,
    "n_parameters": 2,
    "rms_ln": 0.16,
    "gases": {
     "C": {
-     "g_D": 0.498,
+     "g_D": 0.524,
      "T_K": [
       20,
       30,
@@ -879,12 +879,12 @@
       100
      ],
      "R_over_measured": [
-      1.51,
-      0.988,
-      1.02,
-      0.997,
-      1.0,
-      0.993
+      1.58,
+      0.998,
+      1.01,
+      0.985,
+      0.998,
+      0.996
      ],
      "Hall_over_100K": [
       1.0,
@@ -1009,9 +1009,9 @@
     60.0
    ],
    "s_calculated": 0.202,
-   "Hall_change_percent": 3.36,
+   "Hall_change_percent": 4.01,
    "Hall_rise_measured": 1.33,
-   "Hall_rise_at_s_0p6": 1.17
+   "Hall_rise_at_s_0p6": 1.19
   },
   "E": {
    "T_K": [
@@ -1019,7 +1019,7 @@
     60.0
    ],
    "s_calculated": 0.161,
-   "Hall_change_percent": 1.0
+   "Hall_change_percent": 1.21
   },
   "P1": {
    "T_K": [
@@ -1027,10 +1027,10 @@
     56.0
    ],
    "s_calculated": 0.185,
-   "Hall_change_percent": 2.01,
+   "Hall_change_percent": 2.06,
    "Hall_rise_measured": 1.14,
-   "s_needed": 0.461,
-   "g_change_on_cooling_from_these_patches_percent": -21.4
+   "s_needed": 0.463,
+   "g_change_on_cooling_from_these_patches_percent": -19.4
   },
   "P2": {
    "T_K": [
@@ -1038,10 +1038,10 @@
     56.0
    ],
    "s_calculated": 0.185,
-   "Hall_change_percent": 2.41,
+   "Hall_change_percent": 2.53,
    "Hall_rise_measured": 1.04,
-   "s_needed": 0.235,
-   "g_change_on_cooling_from_these_patches_percent": -8.97
+   "s_needed": 0.23,
+   "g_change_on_cooling_from_these_patches_percent": -8.11
   },
   "P3": {
    "T_K": [
@@ -1049,10 +1049,10 @@
     56.0
    ],
    "s_calculated": 0.185,
-   "Hall_change_percent": 0.977,
+   "Hall_change_percent": 1.17,
    "Hall_rise_measured": 1.09,
-   "s_needed": 0.478,
-   "g_change_on_cooling_from_these_patches_percent": -17.1
+   "s_needed": 0.459,
+   "g_change_on_cooling_from_these_patches_percent": -15.3
   },
   "P4": {
    "T_K": [
@@ -1060,10 +1060,10 @@
     56.0
    ],
    "s_calculated": 0.185,
-   "Hall_change_percent": 2.1,
+   "Hall_change_percent": 2.12,
    "Hall_rise_measured": 1.08,
-   "s_needed": 0.351,
-   "g_change_on_cooling_from_these_patches_percent": -15.9
+   "s_needed": 0.35,
+   "g_change_on_cooling_from_these_patches_percent": -14.0
   }
  },
  "Wu_density_from_mu_and_R": {

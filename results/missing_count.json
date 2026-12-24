@@ -1,78 +1,78 @@
 {
  "B": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   0.111,
-   2.24
+   0.0,
+   2.03
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    0.784,
    1.01
   ],
   "missing over neutral Mg": [
-   0.109,
-   2.86
+   0.0,
+   2.59
   ]
  },
  "C": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   3.23,
-   6.95
+   3.14,
+   6.71
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    0.753,
    0.964
   ],
   "missing over neutral Mg": [
-   3.35,
-   9.23
+   3.26,
+   8.91
   ]
  },
  "D, AlN below": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   1.67,
-   6.47
+   1.74,
+   6.53
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    1.87,
    2.32
   ],
   "missing over neutral Mg": [
-   0.72,
-   3.46
+   0.747,
+   3.5
   ]
  },
  "D, AlN on top": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   4.18,
-   7.42
+   4.24,
+   7.48
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    1.84,
    2.26
   ],
   "missing over neutral Mg": [
-   1.85,
-   4.03
+   1.88,
+   4.06
   ]
  },
  "E": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   2.53,
-   5.64
+   2.55,
+   5.6
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    1.75,
    2.25
   ],
   "missing over neutral Mg": [
-   1.12,
-   3.23
+   1.13,
+   3.21
   ]
  },
  "P1": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
    0.0,
-   1.44
+   1.46
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    2.19,
@@ -80,13 +80,13 @@
   ],
   "missing over neutral Mg": [
    0.0,
-   0.657
+   0.665
   ]
  },
  "P2": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
    0.0,
-   2.16
+   2.21
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    2.19,
@@ -94,13 +94,13 @@
   ],
   "missing over neutral Mg": [
    0.0,
-   0.99
+   1.01
   ]
  },
  "P3": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
    0.0,
-   2.34
+   2.32
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    2.12,
@@ -108,13 +108,13 @@
   ],
   "missing over neutral Mg": [
    0.0,
-   1.1
+   1.09
   ]
  },
  "P4": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
    0.0,
-   2.1
+   2.12
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    2.17,
@@ -122,7 +122,7 @@
   ],
   "missing over neutral Mg": [
    0.0,
-   0.965
+   0.975
   ]
  }
 }
