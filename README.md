@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.52.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.53.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -162,7 +162,7 @@ python3 scripts/run_together.py 8 thick     # (and '8 pair', and '8 thick B,C 10
 python3 scripts/run_phase_breaking.py main 4 # (and 'main 4 pair', 'size 4') conductance of C against the rate of phase loss (about 40 min each)
 python3 scripts/run_missing_count.py        # fewest small centres that could fill the gap in C, D and E
 python3 scripts/run_spacer_series.py        # five gases with 0 to 15 nm of undoped GaN (T. Zhang et al. 2025), and those of Shao and Pardon (about 1 h)
-python3 scripts/run_turning.py              # does theory give the temperature at which a gas conducts best? (under 1 min)
+python3 scripts/run_turning.py              # does theory give the temperature at which a gas conducts best? the same in one MoS2 sample with a gate (under 1 min)
 python3 scripts/run_phonons.py              # what the published strength of the lattice vibrations changes (about 20 min)
 python3 scripts/run_mg_level.py           # density with a Mg level that depends on the doping (about 3 min)
 python3 scripts/run_ion_spread.py         # how uneven single random Mg ions make the gas, with the hole profile and the repulsion between the holes (about 5 min)
@@ -226,6 +226,7 @@ profiles used by the transport scripts.
 | Fewest small centres (quantum limit) that fill the gap | 3.2 to 7.0 (C), 2.5 to 5.6 (E), 1.7 to 6.5 (D, AlN below), 4.2 to 7.4 (D, AlN on top) e12 cm^-2 | `run_missing_count.py` |
 | Temperature of the lowest resistance against the largest g | C >= 140 K (0.37), X1 126 (0.63), B 100-120 (0.59), Wa 85-100 (0.65), D 60-80 (1.06), P2 32-48 (1.56), P4 24-48 (1.65), E 20-60 (1.69); P1 (1.89) and P3 (2.26) still fall at 16 and 24 K | `run_spacer_series.py data` |
 | Gases 10 to 20 nm from the doped cap: Drude g / g of charged centres alone / neutral Mg that Eq. (1) would need | X4 3.2-3.7 / > 1000 / 6-7e19; X5 2.4-2.8 / > 350 / 3-4e19; S 3.4-3.8 / 34-53 / 4e19; Pa 1.0-1.5 / 16-34 / 4-5e19 cm^-3 | `run_spacer_series.py charged` |
+| The same temperature within one gated MoS2 sample (Baugher et al. 2013, contacts excluded) | one layer: 300 K or more (g = 0.10, 0.28), 200-300 (0.65), 100-200 (1.16), 10 or less (2.3); two layers: 280 or more (0.32), 160-190 (1.14), 24-100 (3.0), coldest point from 6.8 on | `run_turning.py` |
 | Rms height of steps (1.5 to 3 nm wide) that would close the gap of these gases | X5 0.13-0.25 (AlN at the holes), X4 1.3-1.9, S 0.47-2.6, Pa 3.4-5.3 nm | `run_spacer_series.py steps` |
 | Is that temperature given by theory? | rank correlation with g -0.96; interference and interaction: P2, P4 12-16 K, E 20-26 K, D none; energy edge: X1 150-330 K, Wa above 210 K. No | `run_turning.py` |
 | Most holes the stacks of X1, X2, X3 can hold with the Mg of the cap everywhere in the barrier, against the Hall density at 90 K | 5.4e12, 2.9e13, 3.0e13 against 8.9e12, 5.2e13, 4.3e13 | `run_spacer_series.py density` |

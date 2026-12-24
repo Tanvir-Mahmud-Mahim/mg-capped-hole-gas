@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.53.0 (2026-12)
+
+The turning temperature in one sample with a gate, and figures drawn at their printed size.
+
+- data/mos2_baugher2013.json (new): four-terminal resistivity of MoS2, one and two layers thick, at five and seven gate voltages (Baugher et al., Nano Lett. 13, 4212 (2013), Fig. 2(e,f), read from the vector figure).
+- run_turning.py, new part 'one sample with a gate': the temperature of the lowest resistance falls with g in both samples, from 280 to 300 K or more at g = 0.3 to 100 to 200 K at 1.15; at g = 2.3 (one layer) and
+  6.8 (two layers) no clear turn is left. At equal g these temperatures are higher than in the GaN gases.
+- make_figures.py, figstyle.py: every figure of the papers is drawn at the width at which it is printed, with no text below 8 pt (indices and powers aside); before, some text of the Supplement was printed at 4 pt.
+  Fig. S1 has a new panel (c). Fonts are stored in the common form if ghostscript is present.
+
 ## 1.52.0 (2026-12)
 
 The turning temperature tested against theory, steps in the gases far from the Mg, and the last fits redone with the published lattice vibrations.
