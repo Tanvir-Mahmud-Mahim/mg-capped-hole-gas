@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.49.0 (2026-12)
+
+The repulsion between the holes settled with quantum Monte Carlo data. Two corrections of 1.48.0.
+
+- The response of the holes to a charge now follows the local field fitted to quantum Monte Carlo data (Davoudi et al., Phys. Rev. B 64, 153101 (2001)), which grows with q up to about 2.5 k_F.
+  1.48.0 reduced it by the thickness of the gas but still held it constant beyond k_F, which made charged centres scatter too weakly.
+- The thickness is put in in two ways that bracket the energy: exchange only, and the first-order change with the pair structure (De Palo et al. 2005; run_thickness.py, new).
+  The independent STLS theory with thickness lies between the two in B, C, D, E and P3.
+- CORRECTION 1: charged centres scatter 1.5 to 2.8 times more than with the average repulsion alone (1.48.0: 1.6 to 4). The known scatterers explain P1 to P4; B is 1.04 to 2.2 times short.
+- CORRECTION 2: unpaired spins. run_spin_sheets.py now uses the spin-dependent energies of Attaccalite et al. (2002) and the spin local field of Davoudi et al. (2001). At 20 K 47 to 78 % of the spins
+  of C and 41 to 76 % of B are unpaired and hold the holes back; in the control P3 16 %, and its g grows on cooling. 1.48.0 had dropped this effect; it is there, but far too weak to
+  explain the measured resistance of C.
+- run_mg_level.py (new): a Mg level that depends on the doping changes the densities by 1.5 to 5.7 %.
+- run_steps.py, run_extra_donors.py, run_budget_xc.py, run_ion_spread.py, run_ion_maps.py, run_uneven_predicted.py: same repulsion.
+- One new test (37 in all).
+
 ## 1.48.0 (2026-12)
 
 The thickness of the gas in the repulsion between the holes. One correction.
