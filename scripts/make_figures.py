@@ -98,31 +98,27 @@ def device(ax, aspect=1.0):
     ax.set_xlim(0, 10.4)
     ax.set_ylim(0, 10)
     ax.axis("off")
-    x0, x1 = 0.05, 4.3
+    x0, x1 = 0.05, 4.75
     xc = (x0 + x1) / 2
-    for y0, y1, c in ((0.55, 1.75, C_SI), (1.75, 5.15, C_GAN), (5.15, 6.25, C_BAR), (6.25, 8.75, C_CAP)):
+    y_h = 5.75                                              # where the holes sit
+    for y0, y1, c in ((0.55, 1.45, C_SI), (1.45, 4.05, C_GAN), (4.05, y_h, C_BAR), (y_h, 8.75, C_CAP)):
         ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc=c, ec="0.35", lw=0.6, zorder=1))
-    ax.text(xc, 1.15, "Si substrate", ha="center", va="center", fontsize=6.3)
-    ax.text(xc, 3.6, "undoped GaN channel", ha="center", va="center", fontsize=6.3)
-    ax.text(xc, 3.2, "and buffer", ha="center", va="center", fontsize=6.3)
-    ax.plot([x0 + 0.1, x1 - 0.7], [5.05, 5.05], color="0.45", lw=0.6, ls=(0, (2, 1.5)), zorder=2)
-    ax.text(xc, 4.68, "no electron gas (depleted)", ha="center", va="center", fontsize=5.8, color="0.3")
-    ax.text(xc, 5.90, r"Mg-doped Al$_{0.25}$Ga$_{0.75}$N, 12 nm", ha="center", va="center", fontsize=6.3)
-    ax.text(xc, 5.50, r"Mg $1.3\times10^{13}$ cm$^{-2}$", ha="center", va="center", fontsize=5.8)
-    ax.text(xc, 8.12, "Mg-doped GaN cap, 85 nm", ha="center", va="center", fontsize=6.3)
-    ax.text(xc, 7.70, r"Mg $3\times10^{19}$ cm$^{-3}$", ha="center", va="center", fontsize=5.8)
-    ax.text(xc, 7.32, r"(about $10^{19}$ in the last 10 nm)", ha="center", va="center", fontsize=5.8)
-    ax.text(0.25, 6.62, "hole gas", ha="left", va="center", fontsize=5.8, color=C_HOLE)
-    ax.text(x1 - 0.12, 6.62, r"$-\sigma$", ha="right", va="center", fontsize=6.3, color="0.25")
-    ax.text(x1 - 0.12, 4.92, r"$+\sigma$", ha="right", va="center", fontsize=6.3, color="0.25")
-    for yb in (2.3, 1.2):                       # break marks: layers not to scale
+    ax.text(xc, 1.0, "Si wafer", ha="center", va="center", fontsize=8)
+    ax.text(xc, 2.75, "undoped GaN", ha="center", va="center", fontsize=8)
+    ax.text(xc, 5.25, r"barrier, Al$_{0.25}$Ga$_{0.75}$N, 12 nm", ha="center", va="center", fontsize=8)
+    ax.text(xc, 4.55, r"Mg $1.3\times10^{13}$ cm$^{-2}$", ha="center", va="center", fontsize=8)
+    ax.text(xc, 8.2, "cap, GaN, 85 nm", ha="center", va="center", fontsize=8)
+    ax.text(xc, 7.55, r"Mg $3\times10^{19}$ cm$^{-3}$,", ha="center", va="center", fontsize=8)
+    ax.text(xc, 6.9, r"about $10^{19}$ near the barrier", ha="center", va="center", fontsize=8)
+    ax.text(x0 + 0.12, y_h + 0.42, "hole gas", ha="left", va="center", fontsize=8, color=C_HOLE)
+    for yb in (2.0, 1.0):                       # break marks: layers not to scale
         ax.plot([x0 - 0.08, x0 + 0.12], [yb - 0.08, yb + 0.08], color="0.2", lw=0.6, zorder=3)
         ax.plot([x1 - 0.12, x1 + 0.08], [yb - 0.08, yb + 0.08], color="0.2", lw=0.6, zorder=3)
-    for cx in (0.2, 3.95):
+    for cx in (0.2, x1 - 0.75):
         ax.add_patch(Rectangle((cx, 8.75), 0.6, 0.3, fc=C_AU, ec="0.3", lw=0.5, zorder=2))
-    ax.text(xc, 9.22, "Ni/Au contacts (van der Pauw)", ha="center", va="center", fontsize=5.8)
-    ax.add_patch(Rectangle((x0, 6.25), x1 - x0, 0.1, fc=C_HOLE, ec="none", zorder=3))
-    ax.text(x0, 0.12, "layers not to scale", fontsize=5.5, color="0.4", style="italic")
+    ax.text(xc, 9.0, "metal contacts", ha="center", va="center", fontsize=8)
+    ax.add_patch(Rectangle((x0, y_h), x1 - x0, 0.1, fc=C_HOLE, ec="none", zorder=3))
+    ax.text(x0, 0.1, "layers not to scale", fontsize=8, color="0.35", style="italic")
 
     # magnified interface, drawn to scale: a 10 nm x 10 nm window seen from the side, with one
     # symbol for each hole and each Mg atom expected in a 10 nm deep slice (counts from the
@@ -142,16 +138,16 @@ def device(ax, aspect=1.0):
     n_bar0 = int(round((na - ni)[bar].sum() * dz * area))
     from holegas import materials as M
     n_sig = int(round(abs(M.sheet_charge_cm2(d.get("x_bar", 0.25), "BFV")) * 1e-14 * area))
-    yI, s = 5.0, 0.66                                       # interface at y = 5; 0.66 y-units per nm
+    yI, s = 5.35, 0.62                                       # interface at y = 5.35; 0.62 y-units per nm
     wx = 10 * s * aspect                                    # 10 nm in x-units
-    bx1 = 9.1
+    bx1 = 9.15
     bx0 = bx1 - wx
     ytop, ybot = yI + 5 * s, yI - 5 * s
     ax.add_patch(Rectangle((bx0, yI), wx, ytop - yI, fc=C_CAP, ec="none", zorder=0))
     ax.add_patch(Rectangle((bx0, ybot), wx, yI - ybot, fc=C_BAR, ec="none", zorder=0))
     ax.add_patch(Rectangle((bx0, ybot), wx, ytop - ybot, fc="none", ec="0.35", lw=0.6, zorder=6))
     for yy in (ytop, ybot):
-        ax.plot([x1, bx0], [6.3, yy], color="0.55", lw=0.5, ls=(0, (2, 2)), zorder=0)
+        ax.plot([x1, bx0], [y_h + 0.05, yy], color="0.55", lw=0.5, ls=(0, (2, 2)), zorder=0)
     L90 = next(L for L in np.arange(0.5, 4.0, 0.1) if ph[np.abs(z) < L].sum() / ph.sum() >= 0.9)
     L90 = round(float(L90), 1)                              # 90 % of the holes within |z| < L90
     ax.add_patch(Rectangle((bx0, yI - L90 * s), wx, 2 * L90 * s, fc=C_HOLE, alpha=0.13, ec="none", zorder=1))
@@ -187,32 +183,32 @@ def device(ax, aspect=1.0):
     for i in range(n_sig):
         xa = bx0 + i * seg + 0.2 * seg
         ax.plot([xa, xa + 0.6 * seg], [yI, yI], color="0.15", lw=1.6, solid_capstyle="butt", zorder=6)
-    ax.text(bx0 + 0.08, ytop - 0.1, "cap", fontsize=6.0, va="top")
-    ax.text(bx0 + 0.08, ybot + 0.08, "barrier", fontsize=6.0, va="bottom")
+    ax.text(bx0 + 0.08, ytop - 0.1, "cap", fontsize=8, va="top")
+    ax.text(bx0 + 0.08, ybot + 0.08, "barrier", fontsize=8, va="bottom")
     # bracket for the band holding 90 % of the holes (right of the box); 5 nm scale bar below the box
     xr = bx1 + 0.12
     ax.plot([xr, xr], [yI - L90 * s, yI + L90 * s], color=C_HOLE, lw=0.8)
     for yy in (yI - L90 * s, yI + L90 * s):
         ax.plot([xr - 0.06, xr + 0.06], [yy, yy], color=C_HOLE, lw=0.8)
-    ax.text(xr + 0.08, yI + 0.12, "90%", fontsize=5.5, ha="left", va="bottom", color=C_HOLE)
-    ax.text(xr + 0.08, yI - 0.12, "\u00b1%.1f nm" % L90, fontsize=5.5, ha="left", va="top", color=C_HOLE)
-    ysb = ybot - 0.28
+    ax.text(xr + 0.08, yI + 0.12, "90%", fontsize=8, ha="left", va="bottom", color=C_HOLE)
+    ax.text(xr + 0.08, yI - 0.12, "\u00b1%.1f nm" % L90, fontsize=8, ha="left", va="top", color=C_HOLE)
+    ysb = ybot - 0.42
     ax.plot([bx1 - 5 * s * aspect, bx1], [ysb, ysb], color="0.3", lw=0.8)
     for xx in (bx1 - 5 * s * aspect, bx1):
         ax.plot([xx, xx], [ysb - 0.06, ysb + 0.06], color="0.3", lw=0.8)
-    ax.text(bx1 - 5 * s * aspect - 0.08, ysb, "5 nm", fontsize=5.5, ha="right", va="center", color="0.3")
-    ly1, ly2 = 1.05, 0.4
-    lx, lx2 = bx0 + 0.05, bx0 + 1.95
+    ax.text(bx1 - 5 * s * aspect - 0.08, ysb, "5 nm", fontsize=8, ha="right", va="center", color="0.3")
+    ly1, ly2 = 0.95, 0.2
+    lx, lx2 = bx0 - 0.25, bx0 + 1.9
     hole(ax, lx + 0.1, ly1)
-    ax.text(lx + 0.3, ly1, "hole", fontsize=6.0, va="center")
+    ax.text(lx + 0.3, ly1, "hole", fontsize=8, va="center")
     neutral_mg(ax, lx2 + 0.1, ly1)
-    ax.text(lx2 + 0.3, ly1, "neutral Mg", fontsize=6.0, va="center")
+    ax.text(lx2 + 0.3, ly1, "neutral Mg", fontsize=8, va="center")
     ionized_mg(ax, lx + 0.1, ly2)
-    ax.text(lx + 0.3, ly2, "ionized Mg", fontsize=6.0, va="center")
+    ax.text(lx + 0.3, ly2, "charged Mg", fontsize=8, va="center")
     ax.plot([lx2 - 0.02, lx2 + 0.22], [ly2, ly2], color="0.15", lw=1.6, solid_capstyle="butt")
-    ax.text(lx2 + 0.3, ly2, r"fixed charge $-\sigma$", fontsize=6.0, va="center")
-    ax.text(bx0 + wx / 2, 9.22, "interface, 10 nm $\\times$ 10 nm, to scale", ha="center", va="center",
-            fontsize=6.0)
+    ax.text(lx2 + 0.3, ly2, "fixed charge", fontsize=8, va="center")
+    ax.text(bx0 + wx / 2, 9.22, "the interface, enlarged", ha="center", va="center",
+            fontsize=8)
     return {"holes": n_h, "cap_neutral_Mg": n_cap0, "barrier_ionized_Mg": n_bar_ion, "barrier_neutral_Mg": n_bar0,
             "polarization_charges": n_sig}
 
@@ -225,7 +221,7 @@ def fig1():
     aspect = (pos.height * 2.75 / 10.0) / (pos.width * 7.0 / 10.4)    # x-units per y-unit for equal inches
     counts = device(a, aspect)
     print("Fig. 1(a) symbol counts per 10 nm x 10 nm x 10 nm:", counts)
-    a.text(0.0, 1.0, "(a)", transform=a.transAxes, fontsize=9, fontweight="bold", va="bottom")
+    a.text(0.0, 1.0, "(a)", transform=a.transAxes, fontsize=10, fontweight="bold", va="bottom")
     b = fig.add_subplot(gs[1])
     d = load("band_profile_E.json")
     z = np.array(d["z_nm"])
@@ -242,11 +238,10 @@ def fig1():
     b.set_xlim(-tb - 5, 15)
     b.set_ylim(-2.4, 0.9)
     b.set_xlabel("Distance from the interface (nm)")
-    b.set_ylabel(r"Band edge, $E_v - E_F$ (eV)")
-    b.text(-tb / 2, 0.68, "barrier", ha="center", fontsize=6.5)
-    b.text(7.5, 0.68, "cap", ha="center", fontsize=6.5)
-    b.text(-tb - 2.5, 0.68, "GaN", ha="center", fontsize=6.5)
-    b.text(14.5, 0.05, r"$E_F$", ha="right", va="bottom", fontsize=6.5, color="0.3")
+    b.set_ylabel("Energy of the valence band (eV)")
+    b.text(-tb / 2, 0.68, "barrier", ha="center", fontsize=8)
+    b.text(7.5, 0.68, "cap", ha="center", fontsize=8)
+    b.text(-tb - 2.5, 0.68, "GaN", ha="center", fontsize=8)
     b2 = b.twinx()
     b2.fill_between(z[m], 0, p[m] / 1e19, color=C_HOLE, alpha=0.35, lw=0)
     b2.plot(z[m], na[m] / 1e19, color=C_MG0, lw=0.9)
@@ -254,14 +249,14 @@ def fig1():
     b2.set_ylim(0, 11.5)
     b2.set_ylabel(r"Density ($10^{19}$ cm$^{-3}$)")
     b.tick_params(right=False)
-    h = [Line2D([], [], color="k", lw=1.0, label="band edge"),
+    h = [Line2D([], [], color="k", lw=1.0, label="valence band"),
          Patch(color=C_HOLE, alpha=0.35, label="holes"),
          Line2D([], [], color=C_MG0, lw=0.9, label="all Mg"),
-         Line2D([], [], color=C_MGM, lw=0.9, ls=(0, (2, 1.2)), label="ionized Mg")]
-    b.legend(handles=h, loc="center right", bbox_to_anchor=(1.0, 0.47), frameon=False, fontsize=6.0,
+         Line2D([], [], color=C_MGM, lw=0.9, ls=(0, (2, 1.2)), label="charged Mg")]
+    b.legend(handles=h, loc="center right", bbox_to_anchor=(1.0, 0.44), frameon=False, fontsize=8, labelspacing=0.25,
              handlelength=1.6, borderaxespad=0.3)
     F.label(b, "(b)", x=-0.27)
-    F.save(fig, "fig1")
+    F.save(fig, "fig1", F.WIDE)
 
 
 # ---------------------------------------------------------------- Fig. 2
@@ -269,55 +264,51 @@ def density_map(a):
     """g against hole density, all gases"""
     a.axhspan(G_LO, G_HI, color="0.86", lw=0, zorder=0)
     a.axhline(1.0, color="0.45", lw=0.6, ls="--", zorder=0)
-    off = {"B": (1.15, 1.0), "C": (1.15, 1.0), "D": (1.15, 0.86), "E": (1.15, 0.92),
-           "P1": (0.55, 1.45), "P2": (0.4, 1.0), "P3": (0.75, 1.75), "P4": (0.6, 0.72)}
+    off = {"B": (0.84, 1.0, "right"), "C": (0.95, 0.5, "center"), "D": (1.16, 1.0, "left"), "E": (1.18, 1.0, "left")}
     for name, lab, tr in SAMPLES:
         x_, y_ = S[name]["p2DHG"], g_of(name)
         mark(a, x_, y_, tr)
-        fx, fy = off[lab]
-        if lab.startswith("P"):
-            a.annotate(lab, xy=(x_, y_), xytext=(x_ * fx, y_ * fy), fontsize=6.5, ha="center", va="center",
-                       arrowprops=dict(arrowstyle="-", color="0.4", lw=0.5, shrinkA=2.5, shrinkB=3))
-        else:
-            a.text(x_ * fx, y_ * fy, lab, fontsize=6.5, va="center", ha="left")
+        if lab in off:
+            fx, fy, ha = off[lab]
+            a.text(x_ * fx, y_ * fy, lab, fontsize=8, va="center", ha=ha)
+    a.annotate("P1 to P4", xy=(6.6e12, 1.9), xytext=(2.6e12, 3.6), fontsize=8, ha="center", va="center", arrowprops=dict(arrowstyle="-", color="0.4", lw=0.5, shrinkA=1, shrinkB=3))
     a.plot(1.3e13, H_E2 / S["Shao A"]["R_low"], "o", color="0.45", ms=5)
-    a.text(1.3e13 * 1.12, H_E2 / S["Shao A"]["R_low"], "S", fontsize=6.5, va="center")
+    a.text(1.3e13, 1.55 * H_E2 / S["Shao A"]["R_low"], "S", fontsize=8, va="center", ha="center")
     a.plot(S["Pardon 2026"]["p2DHG"], H_E2 / S["Pardon 2026"]["R_low"], "o", color="0.45", ms=5)
-    a.text(S["Pardon 2026"]["p2DHG"] * 1.16, H_E2 / S["Pardon 2026"]["R_low"], "Pa", fontsize=6.5, va="center")
+    a.text(S["Pardon 2026"]["p2DHG"] * 0.95, 1.55 * H_E2 / S["Pardon 2026"]["R_low"], "Pa", fontsize=8, va="center", ha="center")
     mark(a, S["Wu 2024"]["p2DHG"], H_E2 / S["Wu 2024"]["R_low"], "X")
-    a.text(S["Wu 2024"]["p2DHG"] * 1.12, H_E2 / S["Wu 2024"]["R_low"], "W", fontsize=6.5, va="center")
+    a.text(S["Wu 2024"]["p2DHG"] * 1.12, H_E2 / S["Wu 2024"]["R_low"], "W", fontsize=8, va="center")
     wa = S["Wang 2026"]                                   # newest gas, not used to build the model
     a.errorbar(wa["p2DHG"], H_E2 / wa["R_low"], xerr=[[wa["p2DHG"] - wa["p_range"][0]], [wa["p_range"][1] - wa["p2DHG"]]],
                fmt="none", ecolor="0.4", elinewidth=0.6, capsize=0, zorder=1)
     mark(a, wa["p2DHG"], H_E2 / wa["R_low"], "I")
-    a.text(wa["p2DHG"] * 1.35, H_E2 / wa["R_low"], "Wa", fontsize=6.5, va="center", ha="left")
+    a.text(wa["p2DHG"] * 1.35, H_E2 / wa["R_low"], "Wa", fontsize=8, va="center", ha="left")
     for n in ("X1", "X2", "X3", "X4", "X5"):                # Zhang T. et al. 2025, down to 90 K
         T_, R_, p_, _ = np.array([[np.nan if u is None else u for u in r] for r in S["Zhang T 2025"][n]["T_R_p_mu"]]).T
         y_ = H_E2 / np.nanmin(R_)
         if n == "X1":
             mark(a, p_[0], y_, "U")
-            a.text(p_[0], y_ * 0.66, n, fontsize=6.5, va="center", ha="left")
+            a.text(p_[0], y_ * 0.55, n, fontsize=8, va="center", ha="center")
         else:
             a.plot(p_[0], y_, "o", color="0.45", ms=3.6)
-    a.text(3.6e13, 3.3, "X2 to X4", fontsize=6.5, va="center", ha="center")
-    for name, lab, dy in (("Chaudhuri A", "GaN/AlN", 1.0), ("Chaudhuri B", "GaN/AlN, Mg 3 nm off", 1.0)):
+    a.text(3.6e13, 3.9, "X2 to X4", fontsize=8, va="center", ha="center")
+    for name, lab, dy in (("Chaudhuri A", "no Mg", 1.0), ("Chaudhuri B", "Mg 3 nm off", 1.0)):
         a.plot(S[name]["p2DHG"], g_of(name), "o", color="k", ms=4.5)
-        a.text(S[name]["p2DHG"] * 0.85, g_of(name) * dy, lab, fontsize=6.0, va="center", ha="right")
+        a.text(S[name]["p2DHG"] * 0.85, g_of(name) * dy, lab, fontsize=8, va="center", ha="right")
     yu = S["Yu 2024 N-polar"]
     a.plot(yu["p2DHG"], H_E2 / yu["R_low"], "s", color="k", ms=4.0)
-    a.text(yu["p2DHG"] * 0.86, H_E2 / yu["R_low"], "N-polar, Mg 5 nm off", fontsize=6.0, va="center", ha="right")
+    a.text(yu["p2DHG"] * 0.86, H_E2 / yu["R_low"], "Mg 5 nm off", fontsize=8, va="center", ha="right")
     a.set_xscale("log")
     a.set_yscale("log")
     a.set_xlim(5e11, 1.2e14)
-    a.set_ylim(0.03, 60)
-    a.set_xlabel(r"Hole density $p$ (cm$^{-2}$)")
-    a.set_ylabel(r"$g=(h/e^2)/R_{\rm sh}$ at low temperature")
-    a.text(5.6e11, 1.08, r"$R_{\rm sh}=h/e^2$", fontsize=6.0, va="bottom", color="0.35")
-    a.text(5.6e11, G_HI * 1.06, "crossover", fontsize=6.0, va="bottom", ha="left", color="0.35")
+    a.set_ylim(0.008, 60)
+    a.set_xlabel(r"Hole density (cm$^{-2}$)")
+    a.set_ylabel("Conductance $g$")
+    a.text(5.6e11, G_HI * 1.08, "crossover", fontsize=8, va="bottom", ha="left", color="0.35")
     h = [Line2D([], [], marker=MK[t], ls="", color=COL[t], mfc=COL[t] if FILLED[t] else "white", ms=4.5, label=TRENDS[t])
          for t in ("M", "F", "U", "I")]
-    a.legend(handles=h, loc="lower right", frameon=False, fontsize=6.0, title="On cooling, resistance",
-             title_fontsize=6.0, borderaxespad=0.3)
+    a.legend(handles=h, loc="lower right", frameon=False, fontsize=8, title="On cooling, resistance",
+             title_fontsize=8, borderaxespad=0.3, labelspacing=0.2, handletextpad=0.2)
 
 
 def lowest_resistance(a):
@@ -336,9 +327,9 @@ def lowest_resistance(a):
             if n == "C":                                              # readings end here: the true value may be higher
                 a.errorbar(v["g"], y, yerr=9, lolims=True, fmt="none", color=COL["I"], lw=0.8, capsize=1.8)
             a.errorbar(v["g"], y, yerr=[[y - lo], [hi - y]], fmt="o", color=COL["I"], mfc="white", ms=3.8, lw=0.8)
-        a.text(x_, y_, n, fontsize=6.5, va="center", ha=ha)
-    a.text((G_LO + G_HI) / 2, 152, "crossover", fontsize=6.0, va="center", ha="center", color="0.35")
-    a.text(0.25, 60, "more resistive\nwhen colder", fontsize=6.0, va="center", ha="left", color="0.35")
+        a.text(x_, y_, n, fontsize=8.5, va="center", ha=ha)
+    a.text((G_LO + G_HI) / 2, 152, "crossover", fontsize=8, va="center", ha="center", color="0.3")
+    a.text(0.24, 34, "more resistive\nwhen colder", fontsize=8, va="center", ha="left", color="0.35")
     a.set_xlim(0.15, 2.75)
     a.set_ylim(0, 160)
     a.set_xlabel("Largest conductance $g$")
@@ -346,7 +337,7 @@ def lowest_resistance(a):
 
 
 def fig2():
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.55), gridspec_kw={"wspace": 0.36, "width_ratios": [1.1, 1.0, 0.85]})
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 3.0), gridspec_kw={"wspace": 0.36, "width_ratios": [1.1, 1.0, 0.85]})
     b.axhspan(G_LO, G_HI, color="0.86", lw=0, zorder=0)
     b.axhline(1.0, color="0.45", lw=0.6, ls="--", zorder=0)
     lowest_resistance(a)
@@ -363,11 +354,11 @@ def fig2():
     b.plot(wt[0], H_E2 / np.array(wt[1]), ls=(0, (1, 1.2)), color=COL["I"], lw=1.0)
     for lab, x_, y_ in (("P3", 24, 2.42), ("P1", 13, 2.05), ("P2", 5, 1.32), ("P4", 85, 1.36), ("E", 107, 1.60),
                         ("D", 107, 1.02), ("Wa", 107, 0.76), ("B", 107, 0.55), ("C", 107, 0.30)):
-        b.text(x_, y_, lab, fontsize=6.5, va="center", ha="center")
+        b.text(x_, y_, lab, fontsize=8.5, va="center", ha="center")
     b.set_xlim(0, 115)
     b.set_ylim(0, 2.65)
     b.set_xlabel("Temperature (K)")
-    b.set_ylabel(r"$g=(h/e^2)/R_{\rm sh}$")
+    b.set_ylabel("Conductance $g$")
     F.label(b, "(b)", x=-0.22)
 
     # (c) change of g from 56 K (60 K for D and E) to the lowest temperature (results/flat_line_test.json)
@@ -384,15 +375,15 @@ def fig2():
     c.tick_params(axis="x", top=False)
     c.set_xlim(-0.5, 5.5)
     c.set_ylim(-68, 62)
-    c.set_ylabel("Change of $g$ on cooling (%)", labelpad=1)
-    c.legend(loc="upper left", frameon=False, fontsize=6.0, handletextpad=0.3, borderaxespad=0.2)
+    c.set_ylabel("Change of $g$ on cooling (%)", labelpad=0)
+    c.legend(loc="upper left", frameon=False, fontsize=8, handletextpad=0.3, borderaxespad=0.2)
     F.label(c, "(c)", x=-0.24)
-    F.save(fig, "fig2")
+    F.save(fig, "fig2", F.WIDE)
 
 
 # ---------------------------------------------------------------- Fig. 3
 def fig3():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.5), gridspec_kw={"width_ratios": [1.35, 1.0], "wspace": 0.24})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 3.0), gridspec_kw={"width_ratios": [1.45, 1.0], "wspace": 0.22})
     # (a) what makes up the measured resistance: middle of the ranges in results/budget_xc.json (run_budget_xc.py); D, mean of both AlN placements.
     X = load("budget_xc.json")
     names = [(["P4"], "P4"), (["P3"], "P3"), (["P2"], "P2"), (["P1"], "P1"), (["E"], "E"), (["D, AlN below", "D, AlN on top"], "D"), (["C"], "C"), (["B"], "B")]
@@ -415,7 +406,7 @@ def fig3():
     a.set_xlabel("Share of the measured resistance (%)")
     h = [Patch(color=c, label=t) for c, t in zip(cols, ("neutral Mg", "charged Mg and donors", "random Al and Ga", "lattice vibrations", "quantum effects"))]
     h.append(Patch(fc="0.95", ec="0.55", lw=0.4, hatch="////", label="not explained"))
-    a.legend(handles=h, loc="upper left", frameon=False, fontsize=6.2, ncol=3, columnspacing=1.0, handlelength=1.2, borderaxespad=0.3, labelspacing=0.3)
+    a.legend(handles=h, loc="upper left", frameon=False, fontsize=8, ncol=3, columnspacing=0.8, handlelength=1.2, borderaxespad=0.3, labelspacing=0.3)
     F.label(a, "(a)", x=-0.08)
 
     # (b) how strongly one neutral Mg scatters a heavy hole, against its height, sample E
@@ -429,25 +420,23 @@ def fig3():
     b.fill_between(z0, lo, hi, color="k", alpha=0.35, lw=0)
     b.plot(z0, 0.5 * (lo + hi), color="k", lw=0.9, label="one neutral Mg")
     b.axhline(1.0, color="#D55E00", lw=0.8)
-    b.text(5.85, 1.03, "most possible (quantum limit)", fontsize=6.0, color="#D55E00", ha="right", va="bottom")
+    b.text(5.85, 1.03, "most that is possible", fontsize=8, color="#D55E00", ha="right", va="bottom")
     b.axvline(0, color="0.5", lw=0.5)
-    b.text(-0.15, 1.52, "barrier", fontsize=6.0, color="0.3", ha="right", va="center")
-    b.text(0.15, 1.52, "cap", fontsize=6.0, color="0.3", ha="left", va="center")
+    b.text(-0.15, 1.52, "barrier", fontsize=8, color="0.3", ha="right", va="center")
+    b.text(0.15, 1.52, "cap", fontsize=8, color="0.3", ha="left", va="center")
     b.set_xlim(-4, 6)
     b.set_ylim(0, 1.6)
-    b.set_xlabel("Height of the Mg atom above the interface (nm)")
-    b.set_ylabel("Scattering strength (limit = 1)")
-    b.legend(loc="upper right", frameon=False, fontsize=5.8, handlelength=1.6, borderaxespad=0.3)
+    b.set_xlabel("Height above the interface (nm)")
+    b.set_ylabel("Scattering by one neutral Mg")
+    b.legend(loc="upper right", frameon=False, fontsize=8, handlelength=1.4, borderaxespad=0.3)
     F.label(b, "(b)", x=-0.2)
-    F.save(fig, "fig3")
+    F.save(fig, "fig3", F.WIDE)
 
 
 # ---------------------------------------------------------------- SM figures
-# SM figures are drawn at the size they are printed (widths in inches below), so that
-# tick labels are 7 pt and other text 6.5 to 8 pt on paper.
-SM_FONT = {"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
-           "legend.fontsize": 6.8}
-TXT = 6.8                                           # in-plot text, pt
+# All figures are drawn at the size they are printed (F.save with a width), so that no text is smaller than 8 pt on paper (indices and powers aside).
+SM_FONT = {}
+TXT = 8                                           # in-plot text, pt
 
 
 def fig4():
@@ -456,7 +445,7 @@ def fig4():
     above random Mg ions with no number fitted to the unevenness (bars, same range)."""
     d, im, up = load("hall_patches.json"), load("ion_maps.json"), load("uneven_predicted.json")["network"]
     up = {k: v for k, v in up.items() if k.startswith("thick")}
-    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.05), gridspec_kw={"wspace": 0.42})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.36), gridspec_kw={"wspace": 0.44})
     blue = "#0072B2"
     cuts = {n: [im["%s %s cut=%s m=1" % (n, w, c)]["Hall_over_100K"] for w in ("thick", "thick pair") for c in ("1", "1.5", "2")] for n in "BC"}
     t = np.arange(20.0, 100.1, 1.0)
@@ -471,9 +460,9 @@ def fig4():
         a.plot(t[t >= 30], y[t >= 30], color="k", lw=0.8)
         a.plot(t[t <= 30], y[t <= 30], color="k", lw=0.8, ls=(0, (2, 1.4)))
     for lab, x_, y_ in (("C", 13, 1.80), ("B", 13, 1.41)):
-        a.text(x_, y_, lab, fontsize=6.5, ha="center", va="center")
-    a.text(52, 1.62, "lines, spread\nof density fitted", fontsize=5.6, ha="left", va="center")
-    a.text(52, 1.40, "band, random\nMg, not fitted", fontsize=5.6, ha="left", va="center", color=blue)
+        a.text(x_, y_, lab, fontsize=8.5, ha="center", va="center")
+    a.text(48, 1.78, "fitted", fontsize=8, ha="left", va="center")
+    a.text(48, 1.60, "random Mg", fontsize=8, ha="left", va="center", color=blue)
     a.set_ylim(0.95, 1.95)
     a.set_xlim(5, 108)
     a.set_xticks([20, 40, 60, 80, 100])
@@ -494,15 +483,15 @@ def fig4():
         b.bar(i, max(hi - lo, 1.0), 0.5, bottom=min(lo, (lo + hi) / 2 - 0.5), color=blue, alpha=0.45, lw=0, label="random Mg" if i == 0 else None)
     b.plot(range(8), [100 * (meas[n] - 1) for n in order], "o", color="k", ms=3.4, label="measured")
     b.set_xticks(range(8))
-    b.set_xticklabels(order, fontsize=6.0)
+    b.set_xticklabels(order, fontsize=8)
     b.tick_params(axis="x", top=False)
     b.set_xlim(-0.7, 7.6)
     b.set_ylim(-5, 66)
     b.set_ylabel("Rise on cooling (%)", labelpad=1)
-    b.legend(loc="upper right", frameon=False, fontsize=6.0, handletextpad=0.4, borderaxespad=0.2, handlelength=0.9)
+    b.legend(loc="upper right", frameon=False, fontsize=8, handletextpad=0.4, borderaxespad=0.2, handlelength=0.9)
     F.label(a, "(a)", x=-0.3)
     F.label(b, "(b)", x=-0.28)
-    F.save(fig, "fig4")
+    F.save(fig, "fig4", F.COLUMN)
     print({n: (round(100 * (meas[n] - 1), 1), [round(100 * (v - 1), 1) for v in calc[n]]) for n in order})
 
 
@@ -600,22 +589,58 @@ def figS7():
     F.save(fig, "figS7")
 
 
+def gate_test(a):
+    """temperature of the lowest resistance against g in two MoS2 samples with a gate (Baugher et al. 2013, results/turning.json); GaN gases in grey"""
+    low = load("spacer_series.json")["data"]["lowest resistance"]
+    for n in ("B", "C", "Wa", "X1", "D", "P2", "P4", "E", "P1", "P3"):
+        v = low[n]
+        a.plot(v["g"], v["coldest point"] if v["still falling"] else np.mean(v["within 1.5 %"]), "o", color="0.72", ms=3.2)
+    a.text(0.21, 45, "GaN", fontsize=TXT, color="0.45")
+    for s_, col, mk in (("one layer", "#0072B2", "o"), ("two layers", "#D55E00", "s")):
+        x, y = [], []
+        for v in load("turning.json")["one sample with a gate (MoS2)"][s_].values():
+            lo, hi = v["within 1.5 %"]
+            if v["g"] > 8:
+                continue
+            m = {"warmest": lo, "coldest": hi}.get(v["limit"], np.sqrt(lo * hi))
+            kw = {"warmest": dict(yerr=[[0], [0.35 * m]], lolims=True), "coldest": dict(yerr=[[0.3 * m], [0]], uplims=True)}.get(v["limit"], dict(yerr=[[m - lo], [hi - m]]))
+            a.errorbar(v["g"], m, fmt=mk, color=col, ms=4, lw=0.9, capsize=1.8, **kw)
+            x.append(v["g"])
+            y.append(m)
+        a.plot(x, y, "-", color=col, lw=0.7)
+    a.text(0.13, 185, "one layer", fontsize=TXT, color="#0072B2", ha="left", va="center")
+    a.text(3.4, 62, "two\nlayers", fontsize=TXT, color="#D55E00", ha="left", va="center")
+    a.set_xscale("log")
+    a.set_yscale("log")
+    a.set_xlim(0.08, 11)
+    a.set_ylim(5, 600)
+    a.set_xticks([0.1, 1, 10])
+    a.set_xticklabels(["0.1", "1", "10"])
+    a.set_yticks([10, 100])
+    a.set_yticklabels(["10", "100"])
+    a.set_xlabel("Largest conductance $g$")
+    a.set_ylabel("Temperature of\nlowest resistance (K)", labelpad=0)
+
+
 def figS9():
-    """(a) g against hole density for all gases; (b) Hall density of X2 to X5 (Zhang T. et al. 2025), with their undoped layers."""
-    fig, (a, b) = plt.subplots(1, 2, figsize=(5.6, 2.35), gridspec_kw={"wspace": 0.3, "width_ratios": [1.25, 1]})
+    """(a) g against hole density for all gases; (b) Hall density of X2 to X5 (Zhang T. et al. 2025), with their undoped layers; (c) one sample with a gate."""
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.55), gridspec_kw={"wspace": 0.36, "width_ratios": [1.3, 1, 1]})
     density_map(a)
     x = json.load(open(os.path.join(F.ROOT, "data", "samples.json")))["Zhang T 2025"]
     for n, col, t in (("X2", "#D55E00", "0 nm"), ("X3", "#E69F00", "5 nm"), ("X4", "#0072B2", "10 nm"), ("X5", "#56B4E9", "15 nm")):
         v = np.array([[r[0], r[2]] for r in x[n]["T_R_p_mu"]])
-        b.plot(v[:, 0], v[:, 1] / 1e13, "o-", color=col, ms=2.4, lw=0.8)
-        b.text(203, v[-1, 1] / 1e13 + {"X2": 0.25, "X3": -0.22}.get(n, 0), t, color=col, fontsize=TXT, va="center")
-    b.set_xlim(80, 238)
+        b.plot(v[:, 0], v[:, 1] / 1e13, "o-", color=col, ms=2.6, lw=0.8)
+        b.text(206, v[-1, 1] / 1e13 + {"X2": 0.27, "X3": -0.22}.get(n, 0), t, color=col, fontsize=TXT, va="center")
+    b.set_xlim(75, 262)
+    b.set_xticks([100, 150, 200])
     b.set_ylim(0, 5.8)
     b.set_xlabel("Temperature (K)")
-    b.set_ylabel(r"Hall density (10$^{13}$ cm$^{-2}$)")
+    b.set_ylabel(r"Hall density (10$^{13}$ cm$^{-2}$)", labelpad=2)
+    gate_test(c)
     F.label(a, "(a)", x=-0.2)
     F.label(b, "(b)", x=-0.2)
-    F.save(fig, "figS9")
+    F.label(c, "(c)", x=-0.3)
+    F.save(fig, "figS9", F.WIDE)
 
 
 def figS8():
@@ -623,7 +648,7 @@ def figS8():
     (a) share of unpaired spins, (b) g on cooling, with the measured g. Bands: both ways to put in the thickness of the gas and dampings of 0.05 to 1 k_B T."""
     d = load("phase_breaking.json")
     T = np.array(d["T_K"])
-    fig, (a, b) = plt.subplots(1, 2, figsize=(4.2, 1.9), gridspec_kw={"wspace": 0.38})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(4.0, 2.1), gridspec_kw={"wspace": 0.46})
     for w, col in (("extra", "#D55E00"), ("known", "#0072B2")):
         rows = [d["main, %s, free" % w], d["main, %s, pair, free" % w]]
         u = 100 * np.array([r["unpaired"] for r in rows])
@@ -636,14 +661,14 @@ def figS8():
     b.plot(r[:, 0], H_E2 / r[:, 1], "s-", color="k", ms=2.6, lw=0.8)
     a.set_ylim(-3, 100)
     a.set_ylabel("Unpaired spins (%)")
-    a.text(42, 62, "extra disorder", color="#D55E00", fontsize=TXT, va="center")
-    a.text(24, 3, "known", color="#0072B2", fontsize=TXT, va="center")
+    a.text(37, 72, "extra disorder", color="#D55E00", fontsize=TXT, va="center")
+    a.text(35, 26, "known", color="#0072B2", fontsize=TXT, va="center")
     b.set_yscale("log")
     b.set_ylim(0.015, 8)
     b.set_yticks([0.1, 1])
     b.set_yticklabels(["0.1", "1"])
     b.set_ylabel("Conductance $g$")
-    b.text(104, 5.4, "known causes only", color="#0072B2", fontsize=TXT, va="center", ha="right")
+    b.text(104, 5.6, "known", color="#0072B2", fontsize=TXT, va="center", ha="right")
     b.text(24, 0.42, "extra disorder", color="#D55E00", fontsize=TXT, va="center")
     b.text(104, 0.05, "measured", fontsize=TXT, va="center", ha="right")
     for x in (a, b):
@@ -651,7 +676,7 @@ def figS8():
         x.set_xlim(0, 108)
     F.label(a, "(a)", x=-0.24)
     F.label(b, "(b)", x=-0.24)
-    F.save(fig, "figS8")
+    F.save(fig, "figS8", 0.56 * F.WIDE)
 
 
 def figS5():
@@ -761,7 +786,7 @@ def figS4():
     import phonons
     import run_mobility_edge as me
     ft = load("flat_line_test.json")
-    fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.25), gridspec_kw={"wspace": 0.38})
+    fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.2), gridspec_kw={"wspace": 0.36})
     cur = low_t_curves(120.0, 80.0)
     # (a) the six gases above g = 1 with the theory (results/flat_line_test.json, run_flat_line_test.py)
     th = load("flat_line_test.json")["theory"]["theory, t integral"]
@@ -772,11 +797,11 @@ def figS4():
         T = np.linspace(arr[0, 0], arr[-1, 0], 40)
         a.plot(T, H_E2 / rf.model_R(lab, T, th["g_D"][lab], th["F"], th["alpha_meV_nm"], mode="full") + up, "-", color="0.2", lw=0.8, zorder=1)
         mark(a, arr[:, 0], H_E2 / arr[:, 1] + up, tr, ms=3, zorder=2)
-        a.text(74, H_E2 / arr[-1, 1] + up, lab, fontsize=6.5, va="center", ha="left")
-    a.set_xlim(0, 86)
+        a.text(74, H_E2 / arr[-1, 1] + up, lab, fontsize=8, va="center", ha="left")
+    a.set_xlim(0, 88)
     a.set_ylim(0.6, 4.35)
     a.set_xlabel("Temperature (K)")
-    a.set_ylabel(r"$g$, curves shifted")
+    a.set_ylabel("$g$ (curves shifted)")
     F.label(a, "(a)", x=-0.24)
     fits = load("mobility_edge.json")["fits"]
     for lab, name in (("B", "Zheng B"), ("C", "Zheng C")):
@@ -792,14 +817,14 @@ def figS4():
     bb.set_xlim(0, 135)
     bb.set_ylim(30, 3500)
     bb.set_xlabel("Temperature (K)")
-    bb.set_ylabel(r"$R_{\rm sh}$ (k$\Omega$)")
+    bb.set_ylabel(r"Sheet resistance (k$\Omega$)", labelpad=1)
     F.label(bb, "(b)", x=-0.24)
     th = ft["theory"]["theory, t integral"]
     gd, Fv, al = th["g_D"]["E"], th["F"], th["alpha_meV_nm"]
     T = np.linspace(18.0, 72.0, 40)
     g = lambda **k: H_E2 / rf.model_R("E", T, gd, Fv, al, **k)  # noqa: E731
     c.axhline(gd, color="0.5", lw=0.6, ls="--")
-    c.text(20, gd + 0.04, "neither, $g_D$", fontsize=TXT, va="bottom")
+    c.text(20, gd + 0.04, "neither", fontsize=TXT, va="bottom")
     c.plot(T, g(mode="full", wl=False), "-", color=COL["M"], lw=0.9, label="interaction only")
     c.plot(T, g(mode="full"), "-", color="k", lw=1.0, label="both")
     c.plot(T, g(mode="none"), "-", color=COL["I"], lw=0.9, label="interference only")
@@ -807,12 +832,12 @@ def figS4():
     arr = arr[arr[:, 0] <= 70]
     mark(c, arr[:, 0], H_E2 / arr[:, 1], tr, ms=3.4, zorder=3)
     c.set_xlim(10, 80)
-    c.set_ylim(0.8, 3.4)
+    c.set_ylim(0.35, 3.4)
     c.set_xlabel("Temperature (K)")
-    c.set_ylabel(r"$g$ of sample E")
-    c.legend(loc="lower left", frameon=False, borderaxespad=0.2)
+    c.set_ylabel("$g$ of sample E")
+    c.legend(loc="lower left", frameon=False, borderaxespad=0.2, labelspacing=0.25, handlelength=1.4)
     F.label(c, "(c)", x=-0.24)
-    F.save(fig, "figS4")
+    F.save(fig, "figS4", F.WIDE)
 
 
 if __name__ == "__main__":

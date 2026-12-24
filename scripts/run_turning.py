@@ -5,6 +5,8 @@ The data (spacer_series.json, 'lowest resistance') show that this temperature fa
 2. interference: the theory of the six gases above g = 1 (run_full_interaction.py, one F and alpha, several strengths of the lattice vibrations, and each gas with its own F): local minimum of the
    resistance below 56 K, the range where it was fitted (warmer, k_B T comes close to the Fermi energy and the theory fails);
 3. edge: holes below an energy edge do not move (run_mobility_edge.py), g_D set by the largest measured g, (kl)_c of B and of C, lattice vibrations with 1 and 2 times the published strength.
+4. gate: the same temperature in one sample whose number of carriers is set by a gate, electrons in MoS2 one and two layers thick, measured without the contacts (Baugher et al., Nano Lett. 13, 4212 (2013),
+   data/mos2_baugher2013.json). 'limit' says that the resistance is lowest at the warmest or the coldest point.
 usage: python3 scripts/run_turning.py -> results/turning.json (about 5 min)"""
 import json
 import os
@@ -74,8 +76,20 @@ def edge(low):
     return out
 
 
+def gate():
+    d, out = json.load(open(os.path.join(HERE, "..", "data", "mos2_baugher2013.json"))), {}
+    for s in ("one layer", "two layers"):
+        for v, c in sorted(d[s].items(), key=lambda q: float(q[0])):
+            c = np.array(c)
+            i = int(c[:, 1].argmin())
+            near = c[c[:, 1] < 1.015 * c[i, 1], 0]
+            out.setdefault(s, {})[v + " V"] = {"g": r3(fi.H_E2 / c[i, 1]), "T_K": r3(c[i, 0]), "within 1.5 %": [r3(near.min()), r3(near.max())],
+                                               "limit": "warmest" if near.max() > 290 and near.min() > 150 else "coldest" if near.min() < 6 else None, "rise to the coldest point": r3(c[0, 1] / c[i, 1])}
+    return out
+
+
 if __name__ == "__main__":
     low = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"]
-    o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low)}
+    o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low), "one sample with a gate (MoS2)": gate()}
     json.dump(o, open(os.path.join(R, "turning.json"), "w"), indent=1)
     print(json.dumps(o, indent=0))
