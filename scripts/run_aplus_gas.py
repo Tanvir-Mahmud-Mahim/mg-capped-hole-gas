@@ -74,27 +74,12 @@ def push(K, r, n, T, L=40, xc=True):
     return F[1] - F[0] + im, lin + im, float(dens[0][0, 0] + dens[1][0, 0]) / K["p"], err
 
 
-def thickness(K):
-    """exchange energy of the gas of finite thickness over that of a thin sheet; scales exchange and correlation in the 'thick' variant"""
-    x = np.linspace(0, 1, 4001)[:-1] + 1 / 8000                       # q / 2 k_F
-    o = np.arccos(x) - x * np.sqrt(1 - x ** 2)
-    return float(np.sum(o * np.interp(2 * K["kF"] * x, K["q"], K["F"])) / np.sum(o))
-
-
-E_THIN, V_THIN = ss.e_xc, ss.V_.copy()
-
-
-def set_xc(c):
-    ss.e_xc = lambda n, z: c * E_THIN(n, z)
-    ss.V_ = c * V_THIN
-
-
 def gas_job(a):
     g, thick, L = a
     K = Q.kernel(g)
     K["A"] = 0.53 / K["kF"]
-    c = thickness(K) if thick else 1.0
-    set_xc(c)
+    c = ss.thickness(K) if thick else 1.0
+    ss.set_xc(c)
     K["x"] = K["x"] * c
     out = {}
     for lab, rad in A.RADII.items():

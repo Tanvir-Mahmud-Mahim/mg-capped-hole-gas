@@ -7,7 +7,7 @@ shorter patches than the hole wavelength cannot act as places with their own con
 the resistance of a warm gas to compression, a_B/2, grows by 1/(1 - exp(-T_F/T)); the interaction part is kept (e^2/(4 pi eps a k_B T) is
 4.8 and 6.2 at 100 K, so it stays strong). Where the sum gives less than nothing there are no holes.
 g_D and (k l)_c are fitted to the resistance and the Hall density from 30 K up as in run_grouped_maps.py (3 % errors, 6 maps).
-Cases: 'free' (holes that do not repel each other) and 'full', and groups of m ions in place of single ones.
+Cases: 'free' (holes that do not repel each other), 'full', 'thick' (as full, with the repulsion reduced by the finite thickness of the gas), and groups of m ions in place of single ones.
 usage: python3 scripts/run_ion_maps.py -> results/ion_maps.json (about 40 min)"""
 import json
 import os
@@ -25,6 +25,7 @@ import run_mobility_edge as me  # noqa: E402
 
 L, A = 128, 1.5
 Q = np.geomspace(1e-3, 60, 300)
+NAMES = {True: "full", False: "free", "thick": "thick"}
 NAME = {"B": "Zheng B", "C": "Zheng C"}
 
 
@@ -83,6 +84,9 @@ def fit(job):
     EF, Ts, Rm, pm = hp.gas_info(n, 30)
     TF = EF / 0.0861733 if EF > 1 else EF / 8.61733e-5
     K = KS[n]
+    if full == "thick":                                                # repulsion reduced by the finite thickness of the gas (run_quantum_uneven.thick)
+        from run_quantum_uneven import thick
+        K = {**K, "x": thick(K)["x"]}
     allT = [20] + list(Ts)
     U = [maps(K, allT, TF, cut, full, m, s) for s in range(1, 7)]
 
@@ -108,7 +112,7 @@ def fit(job):
     f = least_squares(res, [np.log({"B": 1.2, "C": 0.8}[n]), np.log(2.0)], diff_step=1e-2, max_nfev=8)
     R, P = model(f.x, allT)
     s = {T: hp.r3(np.mean([u[T].std() for u in U])) for T in (20, 60, 100) if T in allT}
-    return "%s %s cut=%s m=%d" % (n, "full" if full else "free", cut, m), {
+    return "%s %s cut=%s m=%d" % (n, NAMES[full], cut, m), {
         "T_F": hp.r3(TF), "s_at_T": s, "empty_share": hp.r3(np.mean([(u[20] < 0.01).mean() for u in U])),
         "g_D": hp.r3(np.exp(f.x[0])), "klc": hp.r3(np.exp(f.x[1])), "rms_ln": hp.r3(np.sqrt(np.mean((0.03 * f.fun) ** 2))),
         "R_20K_over_measured": hp.r3(R[0] / hp.RT[n][20]),
@@ -122,7 +126,8 @@ if __name__ == "__main__":
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
     jobs = [(n, fu, c, 1) for fu, c in ((True, 1), (True, 2), (True, 1.5), (False, 1), (False, 2)) for n in "BC"]
     jobs += [("C", True, 1, m) for m in (4, 8, 16, 32)] + [("B", True, 1, m) for m in (2, 4, 8)] + [("C", True, 2, m) for m in (2, 4, 8)] + [("B", True, 2, 2)]
-    jobs = [j for j in jobs if "%s %s cut=%s m=%d" % (j[0], "full" if j[1] else "free", j[2], j[3]) not in out]
+    jobs += [(n, "thick", c, 1) for c in (1, 2, 1.5) for n in "BC"]
+    jobs = [j for j in jobs if "%s %s cut=%s m=%d" % (j[0], NAMES[j[1]], j[2], j[3]) not in out]
     with Pool(2) as pool:
         for k, r in pool.imap(fit, jobs):
             out[k] = r

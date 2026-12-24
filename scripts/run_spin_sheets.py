@@ -8,7 +8,8 @@ exchange scaled exactly with the polarization, correlation interpolated with the
 each temperature three starts are settled and the state of lowest free energy is kept; the state with equal spins is also kept for comparison. Kubo formula as before (6 flux quanta, both signs,
 damping 0.3 and 1 k_B T). W = 70 (C), 60 meV (B) as in the mode hall; P3 with W = 73 meV on sites 0.70 nm apart, which alone gives g = 4.2, as neutral Mg and alloy do. Spins point up or down only; fluctuations in time, hopping and noncollinear spins are left out.
 The unpaired share is int |n_up - n_down| / int n.
-usage: python3 scripts/run_spin_sheets.py B|C|P3|E W sheets [T1,T2,.. first_seed] -> results/spin_sheets.json (default 100, 40, 20, 12 K; 8 sheets about 1.5 h on two cores)"""
+With 'thick' as last argument exchange and correlation are reduced by the finite thickness of the gas (run_quantum_uneven.thick).
+usage: python3 scripts/run_spin_sheets.py B|C|P3|E W sheets [T1,T2,.. first_seed thick] -> results/spin_sheets.json (default 100, 40, 20, 12 K; 8 sheets about 1.5 h on two cores)"""
 import json
 import os
 import sys
@@ -47,6 +48,24 @@ def table():
 
 
 S_, V_ = table()
+E_THIN, V_THIN = e_xc, V_.copy()
+
+
+def thickness(K):
+    """exchange energy of the gas of finite thickness over that of an infinitely thin sheet, at its mean density"""
+    return float(np.interp(K["p"], Q._n, Q.thick(K)["ratio"]))
+
+
+def set_xc(c=1.0, ratio=None):
+    """exchange and correlation multiplied by the number c, or by the ratio (at the densities Q._n) of run_quantum_uneven.thick"""
+    global e_xc, V_
+    e_xc = E_THIN
+    if ratio is not None:
+        e_xc = lambda n, z: E_THIN(n, z) * np.interp(n, Q._n, ratio)  # noqa: E731
+        V_ = table()[1]
+    else:
+        e_xc = (lambda n, z: c * E_THIN(n, z)) if c != 1 else E_THIN
+        V_ = c * V_THIN
 
 
 def v_xc(u, d):
@@ -131,6 +150,7 @@ def kubo(S, V, T):
 def job(a):
     """at each temperature three starts (equal spins; the best state of the last temperature; strong random spin fields) are settled, and the one of lowest free energy is kept"""
     K, W, seed = a
+    set_xc(ratio=K.get("ratio"))
     S = Q.Sheet(K, 40, K["A"], W, seed)
     rng = np.random.default_rng(1000 + seed)
     V0 = np.fft.ifft2(np.fft.fft2(S.ext) / np.maximum(S.linear(TS[0])[1], 0.5)).real
@@ -164,8 +184,11 @@ if __name__ == "__main__":
     if len(sys.argv) > 4:
         TS = tuple(float(v) for v in sys.argv[4].split(","))
         S0_ = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+    thick = "thick" in sys.argv
     K = Q.kernel(g)
     K["A"] = 1.25 if g in "BC" else 0.53 / K["kF"]                       # site spacing (nm)
+    if thick:
+        K = Q.thick(K)
     S0 = Q.Sheet({**K, "slabs": []}, 40, K["A"], 0.0, 0)
     dens = lambda k: k[..., 0] ** 2 / k[..., 1] + k[..., 1]  # noqa: E731
     clean = np.array([kubo(S0, np.zeros((2, 40, 40)), T) for T in TS])
@@ -184,5 +207,5 @@ if __name__ == "__main__":
     res["per sheet"] = r
     print(g, W, json.dumps({k: v for k, v in res.items() if k != "per sheet"}), flush=True)
     o = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    o["%s W=%g" % (g, W) + (", seeds from %d" % S0_ if S0_ else "")] = res
+    o["%s W=%g" % (g, W) + (", seeds from %d" % S0_ if S0_ else "") + (", thick" if thick else "")] = res
     json.dump(o, open(OUT, "w"), indent=1)

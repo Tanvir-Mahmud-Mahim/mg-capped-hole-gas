@@ -12,8 +12,8 @@ perfectly (Fogler, Phys. Rev. B 69, 121409 (2004): mean-square variation n_i/(8 
    a uniform gas (Tanatar and Ceperley, Phys. Rev. B 39, 5005 (1989)), G = -(2 eps/e^2) q d^2(n e_xc)/dn^2 up to k_F and held at
    that value beyond (cautious: it grows further in the uniform gas up to about 2 k_F).
    m = 1.9 m0 and 10.4 for the dielectric constant give a_B = 0.29 nm.
-The rms variation is s^2 = (1/2 pi p^2) int q dq sum_j n_j R^2. Four versions: 'mean height' (as before), 'profile' (R = E up to
-k_F, zero beyond), 'free' (no G), 'full'; each for all waves, and for waves up to 2 k_F and k_F only. Written for the ionized Mg and donors within 40 nm.
+The rms variation is s^2 = (1/2 pi p^2) int q dq sum_j n_j R^2. Five versions: 'mean height' (as before), 'profile' (R = E up to
+k_F, zero beyond), 'free' (no G), 'full', 'thick' (G reduced by the finite thickness of the gas); each for all waves, and for waves up to 2 k_F and k_F only. Written for the ionized Mg and donors within 40 nm.
 Also: 'uneven Al', the spread from the Al fraction as atom probe maps it in Al0.15Ga0.85N (rms 0.0114, correlation length 12.3 nm, mean
 over 3 nm in depth; Ahmadi et al., J. Appl. Phys. 116, 133702 (2014)). The polarization charge at the hole interface then varies by
 0.0114 times 5.5e13 cm^-2; its mirror charge at the lower interface, t below, takes part of this back: (1 - exp(-q t))^2.
@@ -69,7 +69,7 @@ def charges(name, below, p):
     return zg, wg, zz, np.where(zz < 0, mg, 0), np.where(zz < 0, 0, mg) + nd
 
 
-def response(q, zg, wg, zz, p, mode="full"):
+def response(q, zg, wg, zz, p, mode="full", x=None):
     """R(q, z0), rows q, columns z0."""
     kF = np.sqrt(2 * PI * p)
     E, F = np.empty((len(q), len(zz))), np.empty(len(q))
@@ -79,7 +79,7 @@ def response(q, zg, wg, zz, p, mode="full"):
         F[i] = wg @ np.exp(-k * d2) @ wg
     if mode == "profile":
         return E * (q <= kF)[:, None]
-    G = np.minimum(q, kF) * xc_length(p) if mode == "full" else 0
+    G = np.minimum(q, kF) * (x or xc_length(p)) if mode == "full" else 0
     return E / (F + q * AB / 2 / stern(q, kF) - G)[:, None]
 
 
@@ -98,8 +98,10 @@ def one(job):
     dq = q[1] - q[0]
     row = {"r_s": 1 / np.sqrt(PI * p) / AB, "k_F": kF, "xc_length_nm": float(xc_length(p)), "exchange_only_nm": float(xc_length(p, False)),
            "ionized_barrier_Mg_cm2": nmg.sum() * 1e14, "mean_height": np.sqrt(np.sum((nmg + rest) / (8 * PI * ((zz - zc) ** 2 + 0.25)))) / p}
-    for m in ("profile", "free", "full"):
-        R = response(q, zg, wg, zz, p, m)
+    from run_quantum_uneven import kernel, thick                      # that script imports this one
+    row["xc_length_thick_nm"] = thick(kernel(lab))["x"]
+    for m in ("profile", "free", "full", "thick"):
+        R = response(q, zg, wg, zz, p, "full" if m == "thick" else m, row["xc_length_thick_nm"] if m == "thick" else None)
         for tag, sel in (("", q > 0), (" q<2kF", q <= 2 * kF), (" q<1.5kF", q <= 1.5 * kF), (" q<kF", q <= kF)):
             v = lambda n: float(np.sum(q[sel] * (R[sel] ** 2 @ n)) * dq / (2 * PI) / p ** 2)  # noqa: B023, E731
             row[m + tag] = np.sqrt(v(nmg + rest))

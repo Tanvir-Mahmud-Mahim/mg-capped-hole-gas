@@ -1,7 +1,7 @@
 """The gases above g = 1 with the unevenness that single random ions give (run_ion_spread.py), not fitted.
 
 run_uneven_all.py fits a spread s to each gas. Here s is set to the calculated value with the holes' own interaction, for waves up to
-k_F, 1.5 k_F or 2 k_F, so each gas keeps only its g_D (fitted to R and the Hall density together), and all six share F and the phase-breaking
+k_F, 1.5 k_F or 2 k_F ('thick': with their interaction reduced by the finite thickness of the gas), so each gas keeps only its g_D (fitted to R and the Hall density together), and all six share F and the phase-breaking
 factor c. D: AlN below ('D, AlN below') or on top. For comparison an even gas (s = 0) and fitted spreads (uneven_all.json).
 Fits use effective-medium formulas; 'network' repeats the best cases (D with its AlN below) on random resistor networks, not refitted (Fig. 4(b)).
 usage: python3 scripts/run_uneven_predicted.py -> results/uneven_predicted.json (about 25 min)"""
@@ -19,7 +19,7 @@ import run_uneven_all as ua  # noqa: E402
 
 hp, r3 = ua.hp, ua.r3
 SP = json.load(open(os.path.join(hp.R, "ion_spread.json")))
-CUTS = ("full q<kF", "full q<1.5kF", "full q<2kF")
+CUTS = ("full q<kF", "full q<1.5kF", "full q<2kF", "thick q<kF", "thick q<2kF")
 SETS = {"%s; %s" % (cut, d): {n: SP[d if n == "D" else n][cut] for n in ua.NAMES} for cut in CUTS for d in ("D, AlN below", "D, AlN on top")}
 SETS["even"] = dict.fromkeys(ua.NAMES, 1e-3)
 
