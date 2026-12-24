@@ -324,7 +324,7 @@ def lowest_resistance(a):
     """temperature of the lowest resistance against g for all gases with a minimum (spacer_series.json); arrows: still falling at the coldest point"""
     d = load("spacer_series.json")["data"]["lowest resistance"]
     a.axvspan(G_LO, G_HI, color="0.86", lw=0)
-    lab = {"B": (0.50, 110, "right"), "C": (0.47, 142, "left"), "Wa": (0.75, 91, "left"), "X1": (0.73, 130, "left"), "D": (1.16, 72, "left"), "P2": (1.45, 42, "right"),
+    lab = {"B": (0.50, 110, "right"), "C": (0.47, 140, "left"), "Wa": (0.75, 91, "left"), "X1": (0.73, 130, "left"), "D": (1.16, 72, "left"), "P2": (1.45, 42, "right"),
            "P4": (1.56, 22, "right"), "E": (1.78, 48, "left"), "P1": (2.0, 12, "left"), "P3": (2.36, 25, "left")}
     for n, (x_, y_, ha) in lab.items():
         v = d[n]
@@ -333,6 +333,8 @@ def lowest_resistance(a):
         else:
             lo, hi = v["within 1.5 %"]
             y = (lo + hi) / 2
+            if n == "C":                                              # readings end here: the true value may be higher
+                a.errorbar(v["g"], y, yerr=9, lolims=True, fmt="none", color=COL["I"], lw=0.8, capsize=1.8)
             a.errorbar(v["g"], y, yerr=[[y - lo], [hi - y]], fmt="o", color=COL["I"], mfc="white", ms=3.8, lw=0.8)
         a.text(x_, y_, n, fontsize=6.5, va="center", ha=ha)
     a.text((G_LO + G_HI) / 2, 152, "crossover", fontsize=6.0, va="center", ha="center", color="0.35")
@@ -433,7 +435,7 @@ def fig3():
     b.text(0.15, 1.52, "cap", fontsize=6.0, color="0.3", ha="left", va="center")
     b.set_xlim(-4, 6)
     b.set_ylim(0, 1.6)
-    b.set_xlabel("Height of the Mg atom, $z_0$ (nm)")
+    b.set_xlabel("Height of the Mg atom above the interface (nm)")
     b.set_ylabel("Scattering strength (limit = 1)")
     b.legend(loc="upper right", frameon=False, fontsize=5.8, handlelength=1.6, borderaxespad=0.3)
     F.label(b, "(b)", x=-0.2)

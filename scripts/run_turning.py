@@ -1,0 +1,81 @@
+"""Does theory give the temperature at which a gas conducts best?
+
+The data (spacer_series.json, 'lowest resistance') show that this temperature falls steadily as g grows. Three checks:
+1. order: rank correlation of the temperature with g over the ten gases measured cold enough, with the chance that a random order does as well (P1 and P3, which only give an upper limit, are tied);
+2. interference: the theory of the six gases above g = 1 (run_full_interaction.py, one F and alpha, several strengths of the lattice vibrations, and each gas with its own F): local minimum of the
+   resistance below 56 K, the range where it was fitted (warmer, k_B T comes close to the Fermi energy and the theory fails);
+3. edge: holes below an energy edge do not move (run_mobility_edge.py), g_D set by the largest measured g, (kl)_c of B and of C, lattice vibrations with 1 and 2 times the published strength.
+usage: python3 scripts/run_turning.py -> results/turning.json (about 5 min)"""
+import json
+import os
+import sys
+
+import numpy as np
+from scipy.optimize import brentq
+from scipy.stats import spearmanr
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import phonons  # noqa: E402
+import run_full_interaction as fi  # noqa: E402
+import run_microscopic as rm  # noqa: E402
+import run_mobility_edge as me  # noqa: E402
+
+R = os.path.join(HERE, "..", "results")
+r3 = lambda v: float("%.3g" % v)  # noqa: E731
+COLD = ("B", "C", "D", "E", "P1", "P2", "P3", "P4", "Wa", "X1")
+
+
+def order(low, n=200000, seed=1):
+    g = np.array([low[k]["g"] for k in COLD])
+    T = np.array([np.mean(low[k]["within 1.5 %"]) for k in COLD])
+    T[[COLD.index("P1"), COLD.index("P3")]] = 10.0                        # still falling at the lowest temperature: lowest rank, tied
+    r = spearmanr(g, T)[0]
+    from scipy.stats import rankdata
+    a, b = rankdata(g) - 5.5, rankdata(T) - 5.5
+    rng, k = np.random.default_rng(seed), 0
+    for _ in range(n):
+        k += (rng.permutation(a) @ b) / np.sqrt(a @ a * (b @ b)) <= r + 1e-12
+    low4 = [COLD.index(k) for k in ("C", "B", "X1", "Wa", "D")]
+    return {"gases": len(COLD), "rank correlation": r3(r), "random orders that do as well": "%d of %d" % (k, n), "rank correlation, the five below g = 1.1": r3(spearmanr(g[low4], T[low4])[0])}
+
+
+def local_minimum(n, gd, F, a, T=np.arange(5.0, 57.0, 1.5)):
+    v = np.array(fi.model_R(n, T, gd, F, a))
+    i = [j for j in range(1, len(T) - 1) if v[j] < v[j - 1] and v[j] <= v[j + 1]]
+    return T[i[0]] if i else None
+
+
+def interference():
+    ph, out = json.load(open(os.path.join(R, "phonons.json"))), {}
+    for s in ("0", "1", "2"):
+        q = ph["strength"][s]
+        phonons.STRENGTH = float(s)
+        out["one F, vibrations x " + s] = {"F": q["F"], **{n: local_minimum(n, q["g_D"][n], q["F"], q["alpha"]) for n in fi.MET}}
+    phonons.STRENGTH = 1.0
+    out["own F"] = {n: local_minimum(n, v["g_D"], v["F"], 0.26) for n, v in ph["own F"].items()}
+    return out
+
+
+def edge(low):
+    ef3, p3 = me.EXTRA["Patelli 860C"]["subbands"]["EF_heavy_at_measured_p_meV"], 9.1e12          # heavy-hole Fermi energy for X1, Wa: that of P3 scaled with the density
+    ph = json.load(open(os.path.join(R, "phonons.json")))["edge"]
+    T, out = np.arange(20.0, 401.0, 4.0), {}
+    for n, p in (("B", None), ("C", None), ("X1", 8.9e12), ("Wa", 1.5e13), ("D", None)):
+        ef, p = (rm.EF[n], rm.PDEN[n]) if p is None else (ef3 * p / p3, p)
+        for k in "BC":
+            klc = ph[k]["with"]["klc"]
+            for s in (1.0, 2.0):
+                def curve(gd):
+                    return np.array([fi.H_E2 / (gd * me.frac(t, ef, klc * ef / gd)) + s * phonons.resistance(p, t) for t in T])
+                gd = brentq(lambda v: fi.H_E2 / curve(v).min() - low[n]["g"], 0.2, 8)
+                i = int(curve(gd).argmin())
+                out.setdefault(n, {})["edge of %s, vibrations x %g" % (k, s)] = T[i] if i else None        # None: still falling at 20 K
+    return out
+
+
+if __name__ == "__main__":
+    low = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"]
+    o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low)}
+    json.dump(o, open(os.path.join(R, "turning.json"), "w"), indent=1)
+    print(json.dumps(o, indent=0))

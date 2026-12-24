@@ -6,8 +6,10 @@ Zhang T. et al., Fundam. Res. 5, 2901 (2025) measured five gases down to 90 K (d
 2. density: the model of the Supplement (150 K, field-lowered Mg level) for a uniform Mg in the barrier; the most it can hold with the Mg of the cap everywhere in the barrier, also in the AlN.
 3. charged: g of the charged centres alone, exact states (run_quantum_uneven.py scatter), barrier Mg set to give the measured density, both ways to put in the thickness of the gas; the small centres
    that would still be missing (run_missing_count.count), with the same estimate of the quantum effects as for B and C.
+4. steps: g of the alloy disorder (part of the holes inside the AlGaN; the AlN has none) and rms height of steps, counted with the fixed charge that moves with them (run_steps.py), that would close the gap that
+   the charged centres and the alloy leave, for step sizes of 1.5 to 4 nm.
 Not known and left out: Mg that diffuses into the undoped layer, and donors in it.
-usage: python3 scripts/run_spacer_series.py [data density charged] -> results/spacer_series.json (about 1 h)"""
+usage: python3 scripts/run_spacer_series.py [data density charged steps] -> results/spacer_series.json (about 1 h)"""
 import json
 import os
 import sys
@@ -156,9 +158,52 @@ def charged(ns=8):
     return out
 
 
+def steps():
+    import run_budget_xc as bx
+    import run_ion_spread as sp
+    import run_steps as rs
+    from holegas import materials as MM
+    old = json.load(open(OUT))
+    ch, out, m = old["charged"], {}, 1.87                                      # heavy-hole mass in the plane of D, E, P3 (1.85 to 1.89, sixband_shares.json)
+    for n in NAMES:
+        kw = GASES[n][0]
+        st, r, _ = solve(kw, old["density"][n]["barrier Mg that gives it (cm^-3)"])
+        x, p = kw.get("x_interlayer", kw["x_bar"]), GASES[n][1] * 1e-14
+        z = r["z"] - st.z_top + st.dz / 2
+        c = (z > -6) & (z < 14)
+        z, U = z[c], -1e3 * r["Ev"][c]
+        off, s = -1e3 * MM.alloy(x)["Ev"], abs(MM.sheet_charge_cm2(x)) * 1e-14
+        w = rs.subbands(z, U, rs.MZ, 1)[1][:, 0] ** 2
+        dz = z[1] - z[0]
+        al = (z < -kw["t_interlayer"]) if "x_interlayer" in kw else (z < 0)
+        i4 = float((w[al] ** 2).sum() * dz * 1e9)
+        ga = [bx.g_alloy(p, m, kw["x_bar"], i4, u) for u in (0.8, 0.6)]
+        k = w > 1e-6 * w.max()
+        zg, wg = z[k], w[k] / w[k].sum()
+        h = bx.left_over((zg, wg), p)
+        g = [v for t in ch[n]["g of charged centres alone"].values() for v in t]
+        lo, hi = bx.par(min(g), ga[0]), bx.par(max(g), ga[1] / h)
+        d = ch[n]["Drude g without phonons"]
+        inv = [max(1 / max(d) - 1 / lo, 0), max(1 / min(d) - 1 / hi, 0)]
+        q = rs.waves(p)
+        xc = sp.thick_field(zg, wg, p)
+        W, _ = rs.element(z, U, off, s, p, m, q, xc=xc)
+        g1 = {L: rs.g_steps(W, q, p, m, L) for L in rs.LS}
+        var = {"exponential correlation": {L: rs.g_steps(W, q, p, m, L, "exp") for L in rs.LS}}
+        for t, a, b in (("fixed charge +20 %", 1, 1.2), ("fixed charge -20 %", 1, 0.8), ("wall +20 %", 1.2, 1), ("wall -20 %", 0.8, 1)):          # as run_steps.py
+            w1 = rs.element(z, U + (a - 1) * off * (z < 0), a * off, b * s, p, m, q, xc=xc)[0]
+            var[t] = {L: rs.g_steps(w1, q, p, m, L) for L in rs.LS}
+        out[n] = {"Al fraction at the holes": x, "fixed charge (cm^-2)": r3(s * 1e14), "wall (meV)": r3(off), "g of alloy": [r3(v) if v < 1e6 else None for v in ga], "alloy rate left if hidden": r3(h),
+                  "g of charges and alloy": [r3(lo), r3(hi)], "over Drude g": [r3(lo / max(d)), r3(hi / min(d))], "g for 0.26 nm": {"%g nm" % L: r3(v / 0.26 ** 2) for L, v in g1.items()},
+                  "height that closes the gap (nm)": {"%g nm" % L: [r3(np.sqrt(v * i)) for i in inv] for L, v in g1.items()},
+                  "variants, height (nm)": {t: {"%g nm" % L: [r3(np.sqrt(v * i)) for i in inv] for L, v in g.items()} for t, g in var.items()}}
+        print(n, json.dumps(out[n]), flush=True)
+    return out
+
+
 if __name__ == "__main__":
     o = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for part in (sys.argv[1:] or ["data", "density", "charged"]):
-        o[part] = {"data": data, "density": density, "charged": charged}[part]()
+    for part in (sys.argv[1:] or ["data", "density", "charged", "steps"]):
+        o[part] = {"data": data, "density": density, "charged": charged, "steps": steps}[part]()
         json.dump(o, open(OUT, "w"), indent=1)
     print(json.dumps(o["data"], indent=0)[:6000])
