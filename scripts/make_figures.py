@@ -581,7 +581,7 @@ def figS8():
     b.set_ylabel("Calculated $g$")
     b.plot([], [], "o-", color="0.3", ms=3.2, lw=0.9, label="spins free")
     b.plot([], [], "o:", color="0.3", mfc="white", ms=3.2, lw=0.9, label="spins paired")
-    b.legend(frameon=False, fontsize=TXT, handlelength=1.6, loc="center right", bbox_to_anchor=(1.03, 0.56), labelspacing=0.2)
+    b.legend(frameon=False, fontsize=TXT, handlelength=1.6, loc="center right", bbox_to_anchor=(1.03, 0.52), labelspacing=0.15)
     for x in (a, b):
         x.set_xlabel("Temperature (K)")
         x.set_xlim(0, 108)
