@@ -10,7 +10,7 @@ scatter: conductance g of the charged centres alone (barrier Mg, ionized cap Mg,
 hall: Kubo formula as in run_hall_quantum.py (6 flux quanta, both signs, damping c k_B T, c = 0.3 and 1) for the screened potential of the ions (linear
    response) plus random site energies of width W (meV), which stand for the short-range centres. Spacing 1.25 nm. The Hall density is divided by that of a
    clean sheet of the same lattice. Holes below an edge, hopping and the holes' interaction beyond the average potential are not put in.
-With 'thick' as last argument (density, scatter) exchange and correlation are reduced by the finite thickness of the gas.
+With 'thick' or 'thick pair' at the end (density, scatter) the finite thickness of the gas is put in, in two ways (thick()).
 usage: python3 scripts/run_quantum_uneven.py density [sheets]      (all gases, about 25 min)
        python3 scripts/run_quantum_uneven.py scatter sheets [T] [B,C]   (all gases about 1 h)
        python3 scripts/run_quantum_uneven.py hall B|C W sheets     (about 10 s per sheet) -> results/quantum_uneven.json"""
@@ -57,15 +57,21 @@ _f = _n * (np.array([sum(sp.e_xc(v)) for v in _n]))
 _vxc = np.gradient(_f, _n) * E2 / (2 * sp.AB)                    # Ry* = e^2/(8 pi eps a_B)
 
 
-def thick(K):
-    """the same gas with exchange and correlation reduced by its finite thickness: the energy per hole at density n is multiplied by the ratio of the exchange energies with and
-    without the form factor F(q) of the hole profile (0.83 in B to 0.77 in E at the density of the gas; the slope that sets the response to charges falls to 0.63 to 0.53)"""
+PAIR = 1.35
+
+
+def thick(K, c=1.0):
+    """the same gas with its finite thickness. The exchange and correlation energy per hole at density n is multiplied by 1 - c (1 - r), r the ratio of the exchange energies with and without the
+    form factor F(q) of the hole profile. c = 1: exchange only (too small a reduction, since correlation is reduced as well). c = PAIR = 1.35: the first-order change of the whole energy with the
+    pair structure of the gas, as in De Palo et al., Phys. Rev. Lett. 94, 226405 (2005) (too large, since the first order is an upper bound of the energy); 1.35 fits all gases (run_thickness.py).
+    'field': the response to a wave q then grows as in quantum Monte Carlo data (run_ion_spread.qmc_field) instead of staying constant beyond k_F."""
     x = (np.arange(2000) + 0.5) / 2000                                # q / 2 k_F
     o = np.arccos(x) - x * np.sqrt(1 - x ** 2)
-    ratio = np.array([o @ np.interp(2 * np.sqrt(2 * np.pi * v) * x, K["q"], K["F"]) for v in _n]) / o.sum()
+    r = np.array([o @ np.interp(2 * np.sqrt(2 * np.pi * v) * x, K["q"], K["F"]) for v in _n]) / o.sum()
+    ratio = 1 - c * (1 - r)
     v = np.gradient(_f * ratio, _n)
     slope = np.gradient(v, _n)
-    return {**K, "ratio": ratio, "vxc": v * E2 / (2 * sp.AB), "x": float(-np.interp(K["p"], _n, slope) / (4 * np.pi * sp.AB))}
+    return {**K, "ratio": ratio, "vxc": v * E2 / (2 * sp.AB), "x": float(-np.interp(K["p"], _n, slope) / (4 * np.pi * sp.AB)), "field": True}
 
 
 class Sheet:
@@ -80,7 +86,7 @@ class Sheet:
         self.kF = K["kF"]
         qs = np.where(q > 0, q, 1.0)
         self.v = np.where(q > 0, 2 * np.pi * E2 / qs, 0) * np.interp(q, K["q"], K["F"])
-        self.sm = np.sqrt(np.minimum(1, self.kF / qs))
+        self.sm = np.sqrt(np.maximum(sp.qmc_field(q / self.kF, 1 / np.sqrt(np.pi * K["p"]) / sp.AB)[0], 0) if K.get("field") else np.minimum(1, self.kF / qs))
         ext = np.zeros((L, L), complex)
         for sgn, nn, E, _ in K["slabs"]:
             c = np.zeros((L, L))
@@ -94,7 +100,7 @@ class Sheet:
         """response of free holes and the screening factor of the potential, as in run_ion_maps.py"""
         q, K = np.where(self.q > 0, self.q, 1.0), self.K
         chi = sp.stern(q, self.kF) * (1 - np.exp(-np.pi * HB2M * K["p"] / KB / T)) / (np.pi * HB2M)
-        return chi, 1 + (self.v - 2 * np.pi * E2 / q * np.minimum(q, self.kF) * K["x"] * self.xc) * chi
+        return chi, 1 + (self.v - 2 * np.pi * E2 * self.sm ** 2 * K["x"] * self.xc) * chi
 
     def potential(self, n):
         nt = np.fft.ifft2(np.fft.fft2(n) * self.sm).real
@@ -233,10 +239,10 @@ def save(key, val):
 if __name__ == "__main__":
     from multiprocessing import Pool
     r3 = lambda v: float("%.3g" % v)  # noqa: E731
-    TH = "thick" in sys.argv
+    TH = ", thick" + (" pair" if "pair" in sys.argv else "") if "thick" in sys.argv else ""
     if TH:
-        sys.argv.remove("thick")
-        kernel = lambda n, k=kernel: thick(k(n))  # noqa: E731
+        kernel = lambda n, k=kernel, c=PAIR if "pair" in TH else 1.0: thick(k(n), c)  # noqa: E731
+        sys.argv = [a for a in sys.argv if a not in ("thick", "pair")]
     if sys.argv[1] == "density":
         ns, out = int(sys.argv[2]) if len(sys.argv) > 2 else 6, {}
         for n in GASES:
@@ -248,7 +254,7 @@ if __name__ == "__main__":
                 out[n]["%g K" % T] = {"quantum, waves up to k_F, 2 k_F, all": [r3(v) for v in a.mean(0)], "linear, same": [r3(v) for v in b.mean(0)],
                                       "error": [r3(v) for v in a.std(0) / ns ** 0.5], "worst mismatch": r3(max(x[2] for x in r))}
             print(n, json.dumps(out[n]), flush=True)
-            save("density" + (", thick" if TH else ""), {"sheets": ns, **out})
+            save("density" + TH, {"sheets": ns, **out})
     elif sys.argv[1] == "scatter":
         ns, T, out = int(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 20.0, {}
         for n in (sys.argv[4].split(",") if len(sys.argv) > 4 else GASES):
@@ -260,7 +266,7 @@ if __name__ == "__main__":
                 g = 1 / (1 / a - 1 / cl)                              # the damping taken out
                 out[n][lab] = {"g": [r3(v) for v in g], "error": [r3(v) for v in g * r[:, 0].std(0) / ns ** 0.5 / a * g / a], "g with damping": [r3(v) for v in a]}
             print(n, json.dumps(out[n]), flush=True)
-            save("scatter" + ("" if T == 20 else " %g K" % T) + (", thick" if TH else ""), {"sheets": ns, "T_K": T, "damping / k_B T": [0.1, 0.3, 1.0], **out})
+            save("scatter" + ("" if T == 20 else " %g K" % T) + TH, {"sheets": ns, "T_K": T, "damping / k_B T": [0.1, 0.3, 1.0], **out})
     else:
         n, W, ns = sys.argv[2], float(sys.argv[3]), int(sys.argv[4])
         K = kernel(n)

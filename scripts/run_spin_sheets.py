@@ -8,8 +8,8 @@ exchange scaled exactly with the polarization, correlation interpolated with the
 each temperature three starts are settled and the state of lowest free energy is kept; the state with equal spins is also kept for comparison. Kubo formula as before (6 flux quanta, both signs,
 damping 0.3 and 1 k_B T). W = 70 (C), 60 meV (B) as in the mode hall; P3 with W = 73 meV on sites 0.70 nm apart, which alone gives g = 4.2, as neutral Mg and alloy do. Spins point up or down only; fluctuations in time, hopping and noncollinear spins are left out.
 The unpaired share is int |n_up - n_down| / int n.
-With 'thick' as last argument exchange and correlation are reduced by the finite thickness of the gas (run_quantum_uneven.thick).
-usage: python3 scripts/run_spin_sheets.py B|C|P3|E W sheets [T1,T2,.. first_seed thick] -> results/spin_sheets.json (default 100, 40, 20, 12 K; 8 sheets about 1.5 h on two cores)"""
+With 'thick' or 'thick pair' at the end exchange and correlation are reduced by the finite thickness of the gas (run_quantum_uneven.thick).
+usage: python3 scripts/run_spin_sheets.py B|C|P3|E W sheets [T1,T2,.. first_seed thick [pair]] -> results/spin_sheets.json (default 100, 40, 20, 12 K; 8 sheets about 1.5 h on two cores)"""
 import json
 import os
 import sys
@@ -51,17 +51,47 @@ S_, V_ = table()
 E_THIN, V_THIN = e_xc, V_.copy()
 
 
+def amgb(rs, z):
+    """correlation energy per hole (Ry*) of the uniform gas with polarization z, Attaccalite, Moroni, Gori-Giorgi and Bachelet, Phys. Rev. Lett. 88, 256601 (2002); checked against libxc"""
+    a, b, c = (-0.1925, 0.117331, 0.0234188), (0.0863136, -3.394e-2, -0.037093), (0.057234, -7.66765e-3, 0.0163618)
+    e, f, g, h = (1.0022, 0.4133, 1.424301), (-0.02069, 0, 0), (0.340, 6.68467e-2, 0), (1.747e-2, 7.799e-4, 1.163099)
+    x = np.sqrt(rs)
+    al = [a[i] + (b[i] * rs + c[i] * rs ** 2 - a[i] * h[i] * rs ** 3) * np.log1p(1 / (e[i] * rs + f[i] * rs * x + g[i] * rs ** 2 + h[i] * rs ** 3)) for i in range(3)]
+    ex = -4 * np.sqrt(2) / (3 * np.pi) / rs
+    full = ex * ((1 + z) ** 1.5 + (1 - z) ** 1.5) / 2
+    ex6 = full - ex * (1 + 3 / 8 * z ** 2 + 3 / 128 * z ** 4)
+    return 2 * ((np.exp(-1.3386 * rs) - 1) * ex6 + al[0] + al[1] * z ** 2 + al[2] * z ** 4)
+
+
+def spin_field(y, rs):
+    """G_-(q)/(A_- y), y = q/k_F: local field of the spin response, fit of Davoudi, Polini, Giuliani and Tosi, Phys. Rev. B 64, 233110 (2001) to quantum Monte Carlo data (r_s up to 10)"""
+    rs, y = min(rs, 10.0), np.maximum(y, 1e-6)
+    x, A, k = rs / 10, 1 / (np.pi + 1.4954 * rs + 0.3193 * np.sqrt(rs)), np.sqrt(1 + 0.0082 * rs ** 2)
+    e = lambda r: amgb(r, 0.0)  # noqa: E731
+    B, C = 0.5 / (1 + 1.372 * rs + 0.083 * rs ** 2), -rs / (2 * np.sqrt(2)) * (e(rs) + rs * (e(rs * 1.001) - e(rs * 0.999)) / (0.002 * rs))
+    al, be = np.exp(-(0.2231 + 81.2115 * x) / (1 + 54.6665 * x + 50.7534 * x ** 2)), 0.8089 - 0.4025 * x ** 3 - 0.0941 * np.sqrt(x)
+    P = (np.exp(-(12.6262 + 20.9673 * x) / (1 + 12.4002 * x)) * y ** 2 + (0.0531 * (1 - np.exp(-2.154 * rs ** 2)) - 0.4984 * x ** 1.5 + 0.4021 * x ** 2) * y ** 4
+         + (-0.0076 * (1 - np.exp(-rs)) + 0.0977 * x ** 1.5 - 0.0726 * x ** 2) * y ** 6 - 0.0027 * x * y ** 8)
+    return (A * y * (k / np.sqrt(1 + (A * k * y / B) ** 2) + (1 - k) * np.exp(-y ** 2 / 4)) + C * y * (1 - np.exp(-be * y ** 2)) + P * np.exp(-al * y ** 2)) / (A * y)
+
+
 def thickness(K):
     """exchange energy of the gas of finite thickness over that of an infinitely thin sheet, at its mean density"""
     return float(np.interp(K["p"], Q._n, Q.thick(K)["ratio"]))
 
 
-def set_xc(c=1.0, ratio=None):
-    """exchange and correlation multiplied by the number c, or by the ratio (at the densities Q._n) of run_quantum_uneven.thick"""
+def set_xc(c=1.0, K=None):
+    """exchange and correlation multiplied by the number c, or, for K from run_quantum_uneven.thick, the modern spin-dependent energies (amgb), all reduced by the
+    thickness of the gas at the local density (exchange and correlation nearly cancel in the spin response, so reducing them by different factors would be wrong)"""
     global e_xc, V_
     e_xc = E_THIN
-    if ratio is not None:
-        e_xc = lambda n, z: E_THIN(n, z) * np.interp(n, Q._n, ratio)  # noqa: E731
+    if K is not None:
+        r = lambda n: np.interp(n, Q._n, K["ratio"])  # noqa: E731
+
+        def e_xc(n, z):
+            rs = 1 / np.sqrt(np.pi * n) / sp.AB
+            ex = -8 * np.sqrt(2) / (3 * np.pi) / rs
+            return (ex / 2 * ((1 + z) ** 1.5 + (1 - z) ** 1.5) + amgb(rs, z)) * r(n)
         V_ = table()[1]
     else:
         e_xc = (lambda n, z: c * E_THIN(n, z)) if c != 1 else E_THIN
@@ -75,8 +105,14 @@ def v_xc(u, d):
     return f(np.stack([c(u), c(d)], -1)), f(np.stack([c(d), c(u)], -1))
 
 
-def smooth(S, a):
-    return np.fft.ifft2(np.fft.fft2(a) * S.sm).real
+def smooth(S, a, spin=False):
+    return np.fft.ifft2(np.fft.fft2(a) * (getattr(S, "sms", S.sm) if spin else S.sm)).real
+
+
+def both(S, u, d):
+    """sum and difference of two fields, each smoothed with its own range, back as up and down"""
+    s, m = smooth(S, u + d), smooth(S, u - d, True)
+    return (s + m) / 2, (s - m) / 2
 
 
 def solve(S, T, V, spin, nmax=60, tol=0.02):
@@ -92,8 +128,8 @@ def solve(S, T, V, spin, nmax=60, tol=0.02):
         if not spin:
             n = [(n[0] + n[1]) / 2] * 2
         hart = S.ext + np.fft.ifft2(np.fft.fft2(n[0] + n[1]) * S.v).real
-        x = v_xc(np.maximum(smooth(S, n[0]), 0), np.maximum(smooth(S, n[1]), 0))
-        new = [hart + smooth(S, a) for a in x]
+        x = v_xc(*[np.maximum(a, 0) for a in both(S, *n)])
+        new = [hart + a for a in both(S, *x)]
         r = np.array([new[i] - V[i] for i in (0, 1)])
         mean, dif = (r[0] + r[1]) / 2, (r[0] - r[1]) / 2
         mean = np.fft.ifft2(np.where(S.q > 0, np.fft.fft2(mean) / np.maximum(eps, 0.5), 0)).real
@@ -120,7 +156,7 @@ def free_energy(S, V, T):
     f = fermi(ev, kT, 2 * S.num)
     n = [((u ** 2) @ np.interp(e, ev, f)).reshape(L, L) / S.A ** 2 for e, u in zip(E, U)]
     g = np.clip(f, 1e-14, 1 - 1e-14)
-    ns, a, b = n[0] + n[1], np.maximum(smooth(S, n[0]), 1e-9), np.maximum(smooth(S, n[1]), 1e-9)
+    ns, (a, b) = n[0] + n[1], [np.maximum(v, 1e-9) for v in both(S, *n)]
     hart = np.fft.ifft2(np.fft.fft2(ns) * S.v).real
     out = np.sum(f * ev) + kT * np.sum(g * np.log(g) + (1 - g) * np.log(1 - g)) - S.A ** 2 * np.sum(n[0] * V[0] + n[1] * V[1])
     out += S.A ** 2 * np.sum(ns * (S.ext + 0.5 * hart) + (a + b) * e_xc(a + b, (a - b) / (a + b)) * E2 / (2 * sp.AB))
@@ -150,8 +186,9 @@ def kubo(S, V, T):
 def job(a):
     """at each temperature three starts (equal spins; the best state of the last temperature; strong random spin fields) are settled, and the one of lowest free energy is kept"""
     K, W, seed = a
-    set_xc(ratio=K.get("ratio"))
+    set_xc(K=K if "ratio" in K else None)
     S = Q.Sheet(K, 40, K["A"], W, seed)
+    S.sms = np.sqrt(np.maximum(spin_field(S.q / S.kF, 1 / np.sqrt(np.pi * K["p"]) / sp.AB), 0)) if "ratio" in K else S.sm
     rng = np.random.default_rng(1000 + seed)
     V0 = np.fft.ifft2(np.fft.fft2(S.ext) / np.maximum(S.linear(TS[0])[1], 0.5)).real
     eq, best, out = np.array([V0, V0]), None, []
@@ -188,7 +225,7 @@ if __name__ == "__main__":
     K = Q.kernel(g)
     K["A"] = 1.25 if g in "BC" else 0.53 / K["kF"]                       # site spacing (nm)
     if thick:
-        K = Q.thick(K)
+        K = Q.thick(K, Q.PAIR if "pair" in sys.argv else 1.0)
     S0 = Q.Sheet({**K, "slabs": []}, 40, K["A"], 0.0, 0)
     dens = lambda k: k[..., 0] ** 2 / k[..., 1] + k[..., 1]  # noqa: E731
     clean = np.array([kubo(S0, np.zeros((2, 40, 40)), T) for T in TS])
@@ -207,5 +244,5 @@ if __name__ == "__main__":
     res["per sheet"] = r
     print(g, W, json.dumps({k: v for k, v in res.items() if k != "per sheet"}), flush=True)
     o = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    o["%s W=%g" % (g, W) + (", seeds from %d" % S0_ if S0_ else "") + (", thick" if thick else "")] = res
+    o["%s W=%g" % (g, W) + (", seeds from %d" % S0_ if S0_ else "") + (", thick" + (" pair" if "pair" in sys.argv else "") if thick else "")] = res
     json.dump(o, open(OUT, "w"), indent=1)

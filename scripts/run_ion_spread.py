@@ -12,8 +12,9 @@ perfectly (Fogler, Phys. Rev. B 69, 121409 (2004): mean-square variation n_i/(8 
    a uniform gas (Tanatar and Ceperley, Phys. Rev. B 39, 5005 (1989)), G = -(2 eps/e^2) q d^2(n e_xc)/dn^2 up to k_F and held at
    that value beyond (cautious: it grows further in the uniform gas up to about 2 k_F).
    m = 1.9 m0 and 10.4 for the dielectric constant give a_B = 0.29 nm.
-The rms variation is s^2 = (1/2 pi p^2) int q dq sum_j n_j R^2. Five versions: 'mean height' (as before), 'profile' (R = E up to
-k_F, zero beyond), 'free' (no G), 'full', 'thick' (G reduced by the finite thickness of the gas); each for all waves, and for waves up to 2 k_F and k_F only. Written for the ionized Mg and donors within 40 nm.
+The rms variation is s^2 = (1/2 pi p^2) int q dq sum_j n_j R^2. Six versions: 'mean height' (as before), 'profile' (R = E up to
+k_F, zero beyond), 'free' (no G), 'full', 'thick' and 'thick pair' (G reduced by the finite thickness of the
+gas in two ways, run_quantum_uneven.thick, and growing with q as in quantum Monte Carlo data, qmc_field); each for all waves, and for waves up to 2 k_F and k_F only. Written for the ionized Mg and donors within 40 nm.
 Also: 'uneven Al', the spread from the Al fraction as atom probe maps it in Al0.15Ga0.85N (rms 0.0114, correlation length 12.3 nm, mean
 over 3 nm in depth; Ahmadi et al., J. Appl. Phys. 116, 133702 (2014)). The polarization charge at the hole interface then varies by
 0.0114 times 5.5e13 cm^-2; its mirror charge at the lower interface, t below, takes part of this back: (1 - exp(-q t))^2.
@@ -51,6 +52,30 @@ def xc_length(n, corr=True):
     return -(f(n + h) - 2 * f(n) + f(n - h)) / h ** 2 / (4 * PI * AB)
 
 
+def qmc_field(y, rs):
+    """G_+(q)/q in units of its small-q value: local field of the infinitely thin uniform gas, fit of Davoudi, Polini, Giuliani and Tosi, Phys. Rev. B 64, 153101 (2001), Eqs. (5)-(11),
+    to quantum Monte Carlo data of r_s = 1 to 10 (used at 10 for the slightly more dilute B); correlation energy of Tanatar and Ceperley. y = q/k_F. Returns (G_+/(A_+ y), A_+)."""
+    rs, e = min(rs, 10.0), lambda r: e_xc(1 / (PI * (r * AB) ** 2))[1]
+    h = 1e-3 * rs
+    d1, d2 = (e(rs + h) - e(rs - h)) / 2 / h, (e(rs + h) - 2 * e(rs) + e(rs - h)) / h ** 2
+    A = (np.sqrt(2) / PI * rs - rs ** 4 / 8 * (d2 - d1 / rs)) / (rs * np.sqrt(2))
+    B, C, x = 1 - 0.5 / (1 + 1.372 * rs + 0.083 * rs ** 2), -rs / (2 * np.sqrt(2)) * (e(rs) + rs * d1), rs / 10
+    y, E = np.maximum(y, 1e-6), np.exp(x)
+    P = (0.5824 * x ** 2 - 0.4272 * x) * y ** 2 + (0.296 * x - 1.003 * x ** 2.5 + 0.9466 * x ** 3) * y ** 4 - 0.0585 * x ** 2 * y ** 6 + 0.0131 * x ** 2 * y ** 8
+    a = (0.1598 + 0.8931 * x ** 0.9218) / (1 + 0.8793 * x ** 0.9218)
+    G = A * y * (E / np.sqrt(1 + (A * E * y / B) ** 2) + (1 - E) * np.exp(-y ** 2 / 4)) + C * y * (1 - np.exp(-y ** 2)) + P * np.exp(-a * y ** 2)
+    return G / (A * y), A
+
+
+def thick_field(zg, wg, p, c=1.0):
+    """G(q), the part by which holes that keep apart weaken their answer to a wave q, for the hole profile wg on zg (thickness as in run_quantum_uneven.thick, growth with q as in qmc_field)"""
+    from run_quantum_uneven import thick                              # that script imports this one
+    q = np.linspace(0, 6, 260)
+    F = np.array([wg @ np.exp(-k * np.abs(zg[:, None] - zg[None, :])) @ wg for k in q])
+    x, kF = thick({"p": p, "q": q, "F": F}, c)["x"], np.sqrt(2 * PI * p)
+    return lambda k: k * x * qmc_field(k / kF, 1 / np.sqrt(PI * p) / AB)[0]
+
+
 def stern(q, kF):
     r = np.minimum(2 * kF / q, 1)
     return 1 - np.sqrt(1 - r ** 2)
@@ -79,7 +104,7 @@ def response(q, zg, wg, zz, p, mode="full", x=None):
         F[i] = wg @ np.exp(-k * d2) @ wg
     if mode == "profile":
         return E * (q <= kF)[:, None]
-    G = np.minimum(q, kF) * (x or xc_length(p)) if mode == "full" else 0
+    G = 0 if mode != "full" else np.minimum(q, kF) * xc_length(p) if x is None else q * x * qmc_field(q / kF, 1 / np.sqrt(PI * p) / AB)[0]
     return E / (F + q * AB / 2 / stern(q, kF) - G)[:, None]
 
 
@@ -98,10 +123,11 @@ def one(job):
     dq = q[1] - q[0]
     row = {"r_s": 1 / np.sqrt(PI * p) / AB, "k_F": kF, "xc_length_nm": float(xc_length(p)), "exchange_only_nm": float(xc_length(p, False)),
            "ionized_barrier_Mg_cm2": nmg.sum() * 1e14, "mean_height": np.sqrt(np.sum((nmg + rest) / (8 * PI * ((zz - zc) ** 2 + 0.25)))) / p}
-    from run_quantum_uneven import kernel, thick                      # that script imports this one
-    row["xc_length_thick_nm"] = thick(kernel(lab))["x"]
-    for m in ("profile", "free", "full", "thick"):
-        R = response(q, zg, wg, zz, p, "full" if m == "thick" else m, row["xc_length_thick_nm"] if m == "thick" else None)
+    from run_quantum_uneven import PAIR, kernel, thick                      # that script imports this one
+    xt = {"thick": thick(kernel(lab))["x"], "thick pair": thick(kernel(lab), PAIR)["x"]}
+    row["xc_length_thick_nm"], row["xc_length_thick_pair_nm"] = xt.values()
+    for m in ("profile", "free", "full", "thick", "thick pair"):
+        R = response(q, zg, wg, zz, p, "full" if m in xt else m, xt.get(m))
         for tag, sel in (("", q > 0), (" q<2kF", q <= 2 * kF), (" q<1.5kF", q <= 1.5 * kF), (" q<kF", q <= kF)):
             v = lambda n: float(np.sum(q[sel] * (R[sel] ** 2 @ n)) * dq / (2 * PI) / p ** 2)  # noqa: B023, E731
             row[m + tag] = np.sqrt(v(nmg + rest))

@@ -44,7 +44,7 @@ def hidden(zg, wg, p, q, xc):
     kF = np.sqrt(2 * PI * p)
     F = np.array([wg @ np.exp(-k * np.abs(zg[:, None] - zg[None, :])) @ wg for k in q])
     kin = q * sp.AB / 2 / sp.stern(q, kF)
-    return kin / (F + kin - (np.minimum(q, kF) * sp.xc_length(p) if xc else 0))
+    return kin / (F + kin - (sp.thick_field(zg, wg, p)(q) if xc else 0))
 
 
 def g_rough(prof, p, m, L, xc, D=1.0):
@@ -83,7 +83,8 @@ def heights(prof, p, m, lo, hi, Dr):
 
 def main():
     neu, SH, qu, qh = load("neutral_2d.json"), load("sixband_shares.json"), load("quantum_uneven.json")["scatter"], load("quantum_uneven.json")["scatter 100 K"]
-    tu, th_ = load("quantum_uneven.json")["scatter, thick"], load("quantum_uneven.json")["scatter 100 K, thick"]
+    qk = load("quantum_uneven.json")                                  # finite thickness of the gas put in in two ways (run_quantum_uneven.thick)
+    tk = {w: {**qk["scatter, " + w], **{n: qk["scatter 100 K, " + w][n] for n in "BC"}} for w in ("thick", "thick pair")}
     th = load("flat_line_test.json")["theory"]
     use = ["theory, t integral", "theory, t = f", "theory, spin flips r=0.04 alpha=0.15", "theory, collisions x4", "theory, collisions x8"]
     drude = {n: [min(th[u]["g_D"][n] for u in use), max(th[u]["g_D"][n] for u in use)] for n in ("D", "E", "P1", "P2", "P3", "P4")}
@@ -106,11 +107,12 @@ def main():
             p3 = sp.SAMP["Patelli 860C"]["p2DHG"] * 1e-14
             gn = [2 * PI * HB * p3 * 1e18 / (m * M0 * nk[k]["rates_per_band"][0]) * r ** (1 + scal["neutral " + k if "neutral " + k in scal else "neutral from E_A 0.41 nm"]) for k in AK]
             ga = [g_alloy(p3, m, nk["x_al"], nk["int_psi4_AlGaN_per_m"], u) * r ** (1 + scal["alloy"]) for u in UA]
-        gc, h = ch[WAYS[0]]["g"] + (th_ if lab in "BC" else tu)[lab][WAYS[0]]["g"], left_over(prof, p)   # both treatments of the thickness of the gas
+        gt = [tk[w][lab][WAYS[0]]["g"] for w in tk]
+        gc, h = gt[0] + gt[1], left_over(prof, p)
         lo, hi = par(min(gc), gn[0], ga[0]), par(max(gc), gn[1], ga[1] / h)
         gm = 25812.807 / sp.SAMP[name]["R_low"]
         Dr = drude[lab[0] if lab[0] in "DE" else lab] if lab not in "BC" else [gm + 0.51, gm + 0.95]
-        row = {"g_measured": r3(gm), "g_Drude": [r3(v) for v in Dr], "g_charged": [r3(min(gc)), r3(max(gc))], "g_charged_thin": [r3(min(gc[:3])), r3(max(gc[:3]))], "g_charged_thick": [r3(min(gc[3:])), r3(max(gc[3:]))],
+        row = {"g_measured": r3(gm), "g_Drude": [r3(v) for v in Dr], "g_charged": [r3(min(gc)), r3(max(gc))], "g_charged_thin": [r3(min(ch[WAYS[0]]["g"])), r3(max(ch[WAYS[0]]["g"]))], "g_charged_thick": [[r3(min(v)), r3(max(v))] for v in gt],
                "g_charged_average_repulsion_only": [r3(min(ch[WAYS[1]]["g"])), r3(max(ch[WAYS[1]]["g"]))], "g_neutral": [r3(v) for v in gn],
                "g_alloy": [r3(v) if v < 1e6 else None for v in ga], "alloy_rate_left_if_hidden": r3(h), "g_all": [r3(lo), r3(hi)],
                "all_over_measured": [r3(lo / gm), r3(hi / gm)], "all_over_Drude": [r3(lo / max(Dr)), r3(hi / min(Dr))],
@@ -135,14 +137,14 @@ def main():
         p = sp.SAMP[name]["p2DHG"] * 1e-14
         zg, wg, _, _, _ = sp.charges(name, below, p)
         q = 2 * np.sqrt(2 * PI * p) * np.sin(TH / 2)
-        a, b = [np.sum(np.mean((1 - np.cos(TH))[:, None] * sp.response(q, zg, wg, zs, p, w) ** 2, 0)) for w in ("full", "free")]
+        a, b = [np.sum(np.mean((1 - np.cos(TH))[:, None] * sp.response(q, zg, wg, zs, p, w, sp.thick_field(zg, wg, p)(1e-6) / 1e-6 if w == "full" else None) ** 2, 0)) for w in ("full", "free")]
         out["dislocations_1e10_per_cm2"][lab] = {"stronger": r3(a / b), "g": r3(ex[name]["dislocations_f1"]["1e+10"]["g"] * b / a)}
     print(out["dislocations_1e10_per_cm2"], flush=True)
     # mobility against density in the wafer of Patelli et al.: exponent k of g/p at 6 to 9.5e12, roughness height as needed for P3
     P = np.array([0.060, 0.070, 0.080, 0.095])
     pr = [sp.charges("Patelli 780C", False, v)[:2] for v in P]
     p3, a = 0.091, out["P3"]
-    lgc = np.log([np.mean(qu[n][WAYS[0]]["g"]) / sp.SAMP[k]["p2DHG"] for n, k in (("P1", "Patelli pristine"), ("P2", "Patelli 780C"), ("P3", "Patelli 860C"), ("P4", "Patelli 900C"))])
+    lgc = np.log([np.mean(tk["thick"][n][WAYS[0]]["g"] + tk["thick pair"][n][WAYS[0]]["g"]) / sp.SAMP[k]["p2DHG"] for n, k in (("P1", "Patelli pristine"), ("P2", "Patelli 780C"), ("P3", "Patelli 860C"), ("P4", "Patelli 900C"))])
     lpc = np.log([sp.SAMP[k]["p2DHG"] for k in ("Patelli pristine", "Patelli 780C", "Patelli 860C", "Patelli 900C")])
     kc = float(np.polyfit(lpc, lgc, 1)[0])
     out["anneal"] = {"k_charged": r3(kc), "k_neutral": [r3(scal[k]) for k in scal if k.startswith("neutral")], "k_alloy": r3(scal["alloy"]), "k_roughness": {}, "k_all": {}}

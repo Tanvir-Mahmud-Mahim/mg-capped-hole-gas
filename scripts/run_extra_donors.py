@@ -4,7 +4,7 @@ sheets: g of the charged centres (exact states, run_quantum_uneven.py scatter) w
    Mg, both at random places; the N that closes the gap between the known centres and the Drude g (budget_xc.json).
 density: the calculated hole density with these donors (150 K, version (4) of the Supplement).
 theory: the part 'holes keep apart' from the self-consistent theory of Singwi, Tosi, Land and Sjolander (STLS) for a gas of the calculated thickness, against the
-   simple form used here (slope of the uniform gas up to k_F, constant beyond); Born rate of the charged centres with both.
+   form used here (run_ion_spread.thick_field, two ways) and the older one (thin gas, slope up to k_F, constant beyond); Born rate of the charged centres with both.
 GaN/AlN: gases without and with impurity-blocking layers (Chaudhuri et al., arXiv:2106.15952): 5.48e13 and 4.86e13 cm^-2, 19.1 and 54.2 cm^2/Vs at 77 K; Si and O
    at the interface 1.6e19 against 1e18 cm^-3, peak about 3 nm wide. Mobility that these donors alone would allow, in the three ways, and the measured difference.
 usage: python3 scripts/run_extra_donors.py [sheets] -> results/extra_donors.json (about 3 min; with sheets about 30 min)"""
@@ -33,7 +33,7 @@ def with_donors(lab, N):
         E = np.array([np.mean([wg @ np.exp(-k * np.abs(z0 - zg)) for z0 in zz[i][::4]]) for k in K["q"]])
         for sign in (1, -1):
             K["slabs"].append((sign, N * 1e-21 * 2.0, E, None))
-    return K
+    return Q.thick(K)
 
 
 def density(name, below, N):
@@ -73,8 +73,8 @@ def factors(zg, wg, p):
     Ft = np.array([wg @ np.exp(-a * kF * np.abs(zg[:, None] - zg[None, :])) @ wg for a in kk])
     k, G, _ = stls(1 / np.sqrt(PI * p) / sp.AB, lambda y: np.interp(y, kk, Ft))
     F, kin, y = np.interp(q / kF, kk, Ft), q * sp.AB / 2 / sp.stern(q, kF), np.array([0.5, 1, 1.5, 2])
-    f = {"average repulsion only": kin / (F + kin), "as used": kin / (F + kin - np.minimum(q, kF) * x), "STLS with thickness": kin / (F * (1 - np.interp(q / kF, k, G)) + kin)}
-    return q, f, {"as used": [r3(a) for a in np.minimum(y, 1) * kF * x], "STLS": [r3(a) for a in np.interp(y, k, G) * np.interp(y, kk, Ft)]}
+    f = {"average repulsion only": kin / (F + kin), "as used": kin / (F + kin - sp.thick_field(zg, wg, p)(q)), "pair structure": kin / (F + kin - sp.thick_field(zg, wg, p, Q.PAIR)(q)), "thin gas, constant beyond k_F": kin / (F + kin - np.minimum(q, kF) * x), "STLS with thickness": kin / (F * (1 - np.interp(q / kF, k, G)) + kin)}
+    return q, f, {"as used": [r3(a) for a in sp.thick_field(zg, wg, p)(y * kF)], "STLS": [r3(a) for a in np.interp(y, k, G) * np.interp(y, kk, Ft)]}
 
 
 def born(q, f, zg, wg, zz, n, p, m):

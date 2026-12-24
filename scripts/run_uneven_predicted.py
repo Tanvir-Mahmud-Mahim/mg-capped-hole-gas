@@ -19,7 +19,7 @@ import run_uneven_all as ua  # noqa: E402
 
 hp, r3 = ua.hp, ua.r3
 SP = json.load(open(os.path.join(hp.R, "ion_spread.json")))
-CUTS = ("full q<kF", "full q<1.5kF", "full q<2kF", "thick q<kF", "thick q<2kF")
+CUTS = ("full q<kF", "full q<1.5kF", "full q<2kF", "thick q<kF", "thick q<2kF", "thick pair q<kF", "thick pair q<2kF")
 SETS = {"%s; %s" % (cut, d): {n: SP[d if n == "D" else n][cut] for n in ua.NAMES} for cut in CUTS for d in ("D, AlN below", "D, AlN on top")}
 SETS["even"] = dict.fromkeys(ua.NAMES, 1e-3)
 

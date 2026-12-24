@@ -5,7 +5,7 @@ interface a step moves two things at once: the wall (valence-band offset W) and 
 gas, the wall pushes the holes up by h W |psi(0)|^2, and the charge, now closer, pulls them down. For a ripple of wave number q (first order in h)
     M_ij(q)/h = W psi_i(0) psi_j(0) - (e^2 s / 2 eps) int psi_i psi_j sgn(z) exp(-q|z|) dz .
 Reviews of electron gases ask for this (Hong, Neal, Mou, Semicond. Sci. Technol. 41, 063001 (2026)). The holes then move along the plane (static response at the wave number q, with
-exchange and correlation as in run_ion_spread.py) and across it (mixing with 19 higher subbands). W(q), the hidden matrix element, enters the golden rule.
+exchange and correlation of the gas with its thickness, run_ion_spread.thick_field) and across it (mixing with 19 higher subbands). W(q), the hidden matrix element, enters the golden rule.
 Strain: the barrier is stretched to fit the GaN, so a ripple also strains the crystal around it. This shifts the valence-band edge and makes extra piezoelectric charge (Quang et al., Phys.
 Rev. B 72, 245303 (2005), for electrons). Here the strain is solved exactly to first order in h for a hexagonal crystal with the elastic constants of GaN (strain()), with
 the edge shift -(D1 + D3) e_zz - (D2 + D4)(e_xx + e_yy); D1 + D3 = 5.8 or 4.5 eV, D2 + D4 = -0.8 or 0.4 eV (Vurgaftman et al. 2001; Vurgaftman and Meyer 2003).
@@ -92,7 +92,7 @@ def element(z, U, off, s, p, m, q, mz=MZ, eps2=E2, xc=0.0, across=True, sheet=Tr
             M = M + dz * (P.T @ sum(strain(k, z, *strained)))
         chi = np.array([-sp.stern(k, kF) * m / (PI * H2)] + [-2 * p * np.mean(1 / (w[j] - w[0] + H2 / 2 / m * (k * k + 2 * k * r[:, None] * c[None, :]))) for j in range(1, n)])
         K = 2 * PI * eps2 / k * dz * dz * (P[:, :n].T @ np.exp(-k * dist) @ P[:, :n])
-        K[0, 0] -= 2 * PI * eps2 / k * min(k, kF) * xc
+        K[0, 0] -= 2 * PI * eps2 / k * (xc(k) if callable(xc) else min(k, kF) * xc)
         hid.append(np.linalg.solve(np.eye(n) - K * chi[None, :], M[:n])[0])
         bare.append(M[0])
     return np.array(hid), np.array(bare)
@@ -104,7 +104,7 @@ def g_steps(W, q, p, m, L, kind="gauss"):
     return 2 * PI * H2 / m * p / (m / H2 * np.mean((1 - np.cos(TH)) * S * W ** 2))
 
 
-def second_order(z, U, off, s, L, p, m, q):
+def second_order(z, U, off, s, L, p, m, q, x):
     """The part ~ h^2 for finite steps: lowest level E0(h) with the wall and the sheet of charge moved by +-0.26 nm (in-plane decay exp(-k|z|), the holes free to move
     across the gas), even part over h^2. Its ripple has the spectrum of h^2 for Gaussian heights. Returns the g of this part for an rms height of 1 nm, and the even part (meV/nm^2)."""
     zf = np.arange(round(-5 / 0.025), round(12 / 0.025)) * 0.025 + 0.0125
@@ -114,7 +114,7 @@ def second_order(z, U, off, s, L, p, m, q):
         e = [subbands(zf, Uf + off * (np.clip((h - zf) / 0.025 + 0.5, 0, 1) - np.clip(-zf / 0.025 + 0.5, 0, 1))
                       - 2 * PI * E2 * s / k * (np.exp(-k * np.abs(zf - h)) - np.exp(-k * np.abs(zf))), MZ, 1)[0][0] - e0 for h in (0.26, -0.26)]
         ev.append((e[0] + e[1]) / 2 / 0.26 ** 2)
-    hid = element(z, U, off, 0.0, p, m, q, xc=sp.xc_length(p), across=False)
+    hid = element(z, U, off, 0.0, p, m, q, xc=x, across=False)
     W2, S = np.interp(q, ks, ev) * hid[0] / hid[1], 2 * PI * L * L / 2 * np.exp(-(q * L) ** 2 / 8)
     return 2 * PI * H2 / m * p / (m / H2 * np.mean((1 - np.cos(TH)) * S * W2 ** 2)), [ev[0], ev[3], ev[6]]
 
@@ -187,7 +187,7 @@ def main():
     out = {}
     for lab, name, below in GASES:
         z, U, off, s, p = sample(name, below)
-        m, q, x = shares["Patelli 860C" if lab[0] == "P" else name]["m_heavy"], waves(p), sp.xc_length(p)
+        m, q, x = shares["Patelli 860C" if lab[0] == "P" else name]["m_heavy"], waves(p), sp.thick_field(*sp.charges(name, below, p)[:2], p)
         W, bare = element(z, U, off, s, p, m, q, xc=x)
         f = element(z, U, off, 0.0, p, m, q, xc=x, across=False)
         simple = 2 * PI * E2 * p * f[0] / f[1]
@@ -210,7 +210,7 @@ def main():
             g1 = {L: g_steps(w, q, p, m, L, kind) for L in LS}
             row["g for 0.26 nm"][t] = {"%g nm" % L: r3(g1[L] / 0.26 ** 2) for L in LS}
             row["height_nm closing the gap"][t] = {"%g nm" % L: [r3(np.sqrt(g1[L] * i)) for i in inv] for L in LS}
-        so = {L: second_order(z, U, off, s, L, p, m, q) for L in LS}
+        so = {L: second_order(z, U, off, s, L, p, m, q, x) for L in LS}
         row["second order, meV/nm^2 at q = 0.1, 1.05, 2 k_F"] = [r3(v) for v in so[2.0][1]]
         row["second order, g for 0.26 nm"] = {"%g nm" % L: r3(so[L][0] / 0.26 ** 4) for L in LS}
         # height with first and second order together

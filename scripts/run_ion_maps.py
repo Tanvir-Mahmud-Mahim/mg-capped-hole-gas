@@ -7,7 +7,7 @@ shorter patches than the hole wavelength cannot act as places with their own con
 the resistance of a warm gas to compression, a_B/2, grows by 1/(1 - exp(-T_F/T)); the interaction part is kept (e^2/(4 pi eps a k_B T) is
 4.8 and 6.2 at 100 K, so it stays strong). Where the sum gives less than nothing there are no holes.
 g_D and (k l)_c are fitted to the resistance and the Hall density from 30 K up as in run_grouped_maps.py (3 % errors, 6 maps).
-Cases: 'free' (holes that do not repel each other), 'full', 'thick' (as full, with the repulsion reduced by the finite thickness of the gas), and groups of m ions in place of single ones.
+Cases: 'free' (holes that do not repel each other), 'full', 'thick' and 'thick pair' (as full, with the finite thickness of the gas in two ways), and groups of m ions in place of single ones.
 usage: python3 scripts/run_ion_maps.py -> results/ion_maps.json (about 40 min)"""
 import json
 import os
@@ -25,7 +25,7 @@ import run_mobility_edge as me  # noqa: E402
 
 L, A = 128, 1.5
 Q = np.geomspace(1e-3, 60, 300)
-NAMES = {True: "full", False: "free", "thick": "thick"}
+NAMES = {True: "full", False: "free", "thick": "thick", "thick pair": "thick pair"}
 NAME = {"B": "Zheng B", "C": "Zheng C"}
 
 
@@ -55,7 +55,7 @@ def kernels(n):
 
 def ratio(K, T, TF, cut, full):
     q, kF = K["q"], K["kF"]
-    G = np.minimum(q, kF) * K["x"] if full else 0
+    G = (q * K["field"] if "field" in K else np.minimum(q, kF)) * K["x"] if full else 0
     return (q <= cut * kF) / (K["F"] + q * sp.AB / 2 / sp.stern(q, kF) / (1 - np.exp(-TF / T)) - G)
 
 
@@ -84,9 +84,9 @@ def fit(job):
     EF, Ts, Rm, pm = hp.gas_info(n, 30)
     TF = EF / 0.0861733 if EF > 1 else EF / 8.61733e-5
     K = KS[n]
-    if full == "thick":                                                # repulsion reduced by the finite thickness of the gas (run_quantum_uneven.thick)
-        from run_quantum_uneven import thick
-        K = {**K, "x": thick(K)["x"]}
+    if full in ("thick", "thick pair"):                                # finite thickness of the gas, in two ways (run_quantum_uneven.thick)
+        from run_quantum_uneven import PAIR, thick
+        K = {**K, "x": thick(K, PAIR if "pair" in full else 1.0)["x"], "field": sp.qmc_field(K["q"] / K["kF"], 1 / np.sqrt(np.pi * K["p"]) / sp.AB)[0]}
     allT = [20] + list(Ts)
     U = [maps(K, allT, TF, cut, full, m, s) for s in range(1, 7)]
 
@@ -126,7 +126,7 @@ if __name__ == "__main__":
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
     jobs = [(n, fu, c, 1) for fu, c in ((True, 1), (True, 2), (True, 1.5), (False, 1), (False, 2)) for n in "BC"]
     jobs += [("C", True, 1, m) for m in (4, 8, 16, 32)] + [("B", True, 1, m) for m in (2, 4, 8)] + [("C", True, 2, m) for m in (2, 4, 8)] + [("B", True, 2, 2)]
-    jobs += [(n, "thick", c, 1) for c in (1, 2, 1.5) for n in "BC"]
+    jobs += [(n, w, c, 1) for w in ("thick", "thick pair") for c in (1, 2, 1.5) for n in "BC"]
     jobs = [j for j in jobs if "%s %s cut=%s m=%d" % (j[0], NAMES[j[1]], j[2], j[3]) not in out]
     with Pool(2) as pool:
         for k, r in pool.imap(fit, jobs):

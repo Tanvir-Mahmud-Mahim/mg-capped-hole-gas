@@ -415,9 +415,10 @@ def fig4():
     k_F to 2 k_F), and with the spread of the density fitted (lines). (b) Rise of the Hall density of eight gases, measured and calculated
     above random Mg ions with no number fitted to the unevenness (bars, same range)."""
     d, im, up = load("hall_patches.json"), load("ion_maps.json"), load("uneven_predicted.json")["network"]
+    up = {k: v for k, v in up.items() if k.startswith("thick")}
     fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.05), gridspec_kw={"wspace": 0.42})
     blue = "#0072B2"
-    cuts = {n: [im["%s %s cut=%s m=1" % (n, w, c)]["Hall_over_100K"] for w in ("full", "thick") for c in ("1", "1.5", "2")] for n in "BC"}
+    cuts = {n: [im["%s %s cut=%s m=1" % (n, w, c)]["Hall_over_100K"] for w in ("thick", "thick pair") for c in ("1", "1.5", "2")] for n in "BC"}
     t = np.arange(20.0, 100.1, 1.0)
     cur = np.array([PchipInterpolator(sorted(float(k) for k in c), [c[k] for k in sorted(c, key=float)])(t) for n in "BC" for c in cuts[n]])
     a.fill_between(t, cur.min(0), cur.max(0), color=blue, alpha=0.35, lw=0)
@@ -560,27 +561,32 @@ def figS7():
 
 
 def figS8():
-    """Holes of C that repel each other above random Mg (run_spin_sheets.py), repulsion of an infinitely thin gas and of the real gas: (a) share of unpaired spins, (b) g on cooling, with the measured g."""
+    """Holes that repel each other above random Mg (run_spin_sheets.py), C and the control P3: (a) share of unpaired spins, (b) g on cooling, with the measured g of C. Bands: both ways to put in the
+    thickness of the gas and both dampings (P3: one way)."""
     d = load("spin_sheets.json")
     fig, (a, b) = plt.subplots(1, 2, figsize=(4.2, 1.9), gridspec_kw={"wspace": 0.38})
-    for key, lab, col in (("C W=70", "gas taken as\ninfinitely thin", "#E69F00"), ("C W=70, thick", "real thickness", "#0072B2")):
-        v = d[key]
-        T = np.array(v["T_K"])
-        a.plot(T, 100 * np.array(v["unpaired share"]), "o-", color=col, ms=3.2, lw=0.9, label=lab)
-        b.plot(T, np.mean([v["spins free"][c]["g"] for c in ("damping 0.3 kT", "damping 1 kT")], 0), "o-", color=col, ms=3.2, lw=0.9)
+    for keys, lab, col in ((("C W=70, thick", "C W=70, thick pair"), "C", "#D55E00"), (("P3 W=73, thick",), "P3", "#0072B2")):
+        T = np.array(d[keys[0]]["T_K"])
+        u = 100 * np.array([d[k]["unpaired share"] for k in keys])
+        g = np.array([d[k]["spins free"][c]["g"] for k in keys for c in ("damping 0.3 kT", "damping 1 kT")])
+        for x, y in ((a, u), (b, g)):
+            x.fill_between(T, y.min(0), y.max(0), color=col, alpha=0.3, lw=0)
+            x.plot(T, y.mean(0) if x is a else np.exp(np.log(y).mean(0)), "o-", color=col, ms=2.8, lw=0.9)
     r = np.array(json.load(open(os.path.join(F.ROOT, "data", "zhang2026_fig3b_RT_digitized.json")))["C"])
     r = r[r[:, 0] <= 100]
     b.plot(r[:, 0], H_E2 / r[:, 1], "s-", color="k", ms=2.6, lw=0.8)
-    a.set_ylim(-3, 85)
-    a.set_ylabel("Unpaired spins in C (%)")
-    a.legend(frameon=False, fontsize=TXT, handlelength=1.2)
+    a.set_ylim(-3, 100)
+    a.set_ylabel("Unpaired spins (%)")
+    a.text(36, 62, "C", color="#D55E00", fontsize=TXT, va="center")
+    a.text(26, 18, "P3", color="#0072B2", fontsize=TXT, va="center")
     b.set_yscale("log")
-    b.set_ylim(0.008, 4)
+    b.set_ylim(0.008, 8)
     b.set_yticks([0.01, 0.1, 1])
     b.set_yticklabels(["0.01", "0.1", "1"])
-    b.set_ylabel("$g$ of sample C")
-    b.text(50, 0.05, "measured", fontsize=TXT, va="center")
-    b.text(62, 1.35, "calculated", fontsize=TXT, va="center")
+    b.set_ylabel("Conductance $g$")
+    b.text(102, 4.4, "P3, calculated", color="#0072B2", fontsize=TXT, va="center", ha="right")
+    b.text(102, 0.8, "C, calculated", color="#D55E00", fontsize=TXT, va="center", ha="right")
+    b.text(102, 0.05, "C, measured", fontsize=TXT, va="center", ha="right")
     for x in (a, b):
         x.set_xlabel("Temperature (K)")
         x.set_xlim(0, 108)
