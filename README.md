@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.51.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.52.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -162,6 +162,7 @@ python3 scripts/run_together.py 8 thick     # (and '8 pair', and '8 thick B,C 10
 python3 scripts/run_phase_breaking.py main 4 # (and 'main 4 pair', 'size 4') conductance of C against the rate of phase loss (about 40 min each)
 python3 scripts/run_missing_count.py        # fewest small centres that could fill the gap in C, D and E
 python3 scripts/run_spacer_series.py        # five gases with 0 to 15 nm of undoped GaN (T. Zhang et al. 2025), and those of Shao and Pardon (about 1 h)
+python3 scripts/run_turning.py              # does theory give the temperature at which a gas conducts best? (under 1 min)
 python3 scripts/run_phonons.py              # what the published strength of the lattice vibrations changes (about 20 min)
 python3 scripts/run_mg_level.py           # density with a Mg level that depends on the doping (about 3 min)
 python3 scripts/run_ion_spread.py         # how uneven single random Mg ions make the gas, with the hole profile and the repulsion between the holes (about 5 min)
@@ -206,10 +207,10 @@ profiles used by the transport scripts.
 | Hall density of B, C, D on cooling from 100 to 20 K (plotted points of Fig. 3(c)) | grows 1.40, 1.77 and 1.58 times while the Hall mobility falls; E level; at 20 K 1.5 times the barrier Mg in C and D | `run_hall_patches.py` |
 | Uneven density with one energy edge, resistance and Hall density fitted together, 30 to 100 K | B: spread 0.68 +- 0.12 of the mean, (kl)_c 2.19, rms 1.2 %; C: 1.00 +- 0.13, 1.41, 0.6 %; Hall density at 20 K, not fitted, 1.44 (measured 1.40) and 1.80 (1.77). D is not described (8 %). Assumes that localized holes count in the Hall voltage | `run_hall_patches.py` |
 | Second current path in the cap, against sample A (same cap as B, almost no gas) | needs g = 0.07 to 0.21 in D; sample A has 0.029 (100 K) and 0.013 (80 K) | `run_hall_patches.py` |
-| Do stuck holes count in the Hall voltage? Exact states of 32 x 32 sheets without interaction | Hall density 0.88 to 0.98 of the true one for g = 0.14 to 0.7, 0.25 to 2 T_F; no rise on cooling; 1.00 without disorder. If they did not count, the fits to B and C miss by 15 and 36 % with the wrong direction | `run_hall_quantum.py`, `run_hall_followups.py` |
+| Do stuck holes count in the Hall voltage? Exact states of 32 x 32 sheets without interaction | Hall density 0.88 to 0.98 of the true one for g = 0.14 to 0.7, 0.25 to 2 T_F; no rise on cooling; 1.00 without disorder. If they did not count, the fits to B and C miss by 17 and 37 % with the wrong direction | `run_hall_quantum.py`, `run_hall_followups.py` |
 | What sets the local hole density (B, C) | barrier Mg x 0.5 / x 1.5 gives 0.33 / 1.67 and 0.39 / 1.56 of the density; Al fraction +-0.02 under 1 %, barrier thickness +-1.5 nm 12 to 16 % | `run_hall_followups.py` |
-| Uneven density in the six gases above g = 1, resistance and Hall density fitted together (50 values), one F and one phase-breaking rate for all | Hall density missed by 3.9 % against 8.9 % for even gases, resistance by 2.8 against 2.6 %; F -0.46 to -0.49; spread 0.73-0.85 (D), 0.33-0.57 (others). Rise on cooling, calculated / measured: D 36 / 33, P1 11 / 14, P2 5 / 4, P3 5 / 9, P4 7 / 8, E 9 / 0 %. A candidate: one more number per gas, wrong for E, too small below 24 K | `run_uneven_all.py` |
-| Even gases, each with its own F | F between -0.44 and -0.48 describes every resistance curve within 0.7 to 2.1 % | `run_uneven_all.py` |
+| Uneven density in the six gases above g = 1, resistance and Hall density fitted together (50 values), one F and one phase-breaking rate for all | Hall density missed by 3.8 % against 8.9 % for even gases, resistance by 2.7 against 2.3 %; F -0.47 (-0.44 to -0.47 with one gas left out); spread 0.73 (D), 0.34-0.50 (others). Rise on cooling, calculated / measured: D 37 / 33, P1 12 / 14, P2 6 / 4, P3 6 / 9, P4 8 / 8, E 10 / 0 %. A candidate: one more number per gas, wrong for E, too small below 24 K | `run_uneven_all.py` |
+| Even gases, each with its own F | F between -0.42 and -0.46 describes every resistance curve within 0.2 to 2.0 % | `run_uneven_all.py` |
 | Charged centres (barrier Mg, cap Mg, donors) with holes that keep apart, exact states of sheets, repulsion from quantum Monte Carlo data with the thickness of the gas put in in two ways | g = 2.7-4.3 (B), 6.9-12 (C), 7.8-17 (D, AlN below), 36-67 (D, on top), 44-86 (E), 15-25 (P1), 18-29 (P2), 47-72 (P3), 18-27 (P4); with the average repulsion alone 1.5 to 2.8 times larger. Replaces the values of 1.44 to 1.48 | `run_quantum_uneven.py scatter .. thick [pair]`, `run_budget_xc.py` |
 | All known centres, all holes at the heavy-hole rate, against the Drude g | within range for P1-P4; 1.04 to 2.2 times short in B, 1.3 to 5.8 in C, D, E | `run_budget_xc.py` |
 | Reduction of the exchange and correlation energy by the thickness of the gas | exchange only 17 % (B) to 23 % (E); whole energy to first order, with the pair structure, 1.35 times as much. STLS theory with the thickness gives charged-centre rates of 0.82 to 0.93 of the first way, 0.36 to 0.52 for the second | `run_thickness.py`, `run_extra_donors.py` |
@@ -225,6 +226,8 @@ profiles used by the transport scripts.
 | Fewest small centres (quantum limit) that fill the gap | 3.2 to 7.0 (C), 2.5 to 5.6 (E), 1.7 to 6.5 (D, AlN below), 4.2 to 7.4 (D, AlN on top) e12 cm^-2 | `run_missing_count.py` |
 | Temperature of the lowest resistance against the largest g | C >= 140 K (0.37), X1 126 (0.63), B 100-120 (0.59), Wa 85-100 (0.65), D 60-80 (1.06), P2 32-48 (1.56), P4 24-48 (1.65), E 20-60 (1.69); P1 (1.89) and P3 (2.26) still fall at 16 and 24 K | `run_spacer_series.py data` |
 | Gases 10 to 20 nm from the doped cap: Drude g / g of charged centres alone / neutral Mg that Eq. (1) would need | X4 3.2-3.7 / > 1000 / 6-7e19; X5 2.4-2.8 / > 350 / 3-4e19; S 3.4-3.8 / 34-53 / 4e19; Pa 1.0-1.5 / 16-34 / 4-5e19 cm^-3 | `run_spacer_series.py charged` |
+| Rms height of steps (1.5 to 3 nm wide) that would close the gap of these gases | X5 0.13-0.25 (AlN at the holes), X4 1.3-1.9, S 0.47-2.6, Pa 3.4-5.3 nm | `run_spacer_series.py steps` |
+| Is that temperature given by theory? | rank correlation with g -0.96; interference and interaction: P2, P4 12-16 K, E 20-26 K, D none; energy edge: X1 150-330 K, Wa above 210 K. No | `run_turning.py` |
 | Most holes the stacks of X1, X2, X3 can hold with the Mg of the cap everywhere in the barrier, against the Hall density at 90 K | 5.4e12, 2.9e13, 3.0e13 against 8.9e12, 5.2e13, 4.3e13 | `run_spacer_series.py density` |
 | Lattice vibrations with the published strength: resistance; share of the lowest resistance | 1.3 kOhm (P1, 56 K), 1.5 kOhm (E, 90 K), 4.5 kOhm (B, 100 K); B 10, C 7, D 4, E 3, P2 and P4 5, P1 and P3 1-2 % | `phonons.py`, `run_budget_xc.py` |
 | C with 3e18 cm^-3 extra donors, both spins settled separately | g 0.40 to 0.78 at 100 K, 0.47 to 1.3 at 20 K (measured 0.34, 0.03); Hall density +0 to +22 % (measured +77 %) | `run_spin_sheets.py .. donors=3e18` |
@@ -240,7 +243,7 @@ profiles used by the transport scripts.
 | Still not explained | most of the Hall rise of C; R of C at 20 K (1.5 times too high; a hopping current lowers this only to 1.4); Hall density of P1 at 8 K | `run_hall_followups.py`, `run_uneven_all.py` |
 | Spin flips on neutral Mg | sigma_flip/sigma_tr = 0.15 to 0.25; adding them does not improve the fits, and does not exclude them | `run_spin_flip.py`, `run_full_interaction.py` |
 | B and C with holes below k l = (k l)_c localized, g_D matched at 100 K, 30 to 100 K | (k l)_c = 1.88 and 1.09, rms 0.004 and 0.009 (without lattice vibrations, up to 1.50.0: 1.50 and 1.02, 0.014 and 0.012); overshoots at 20 K by 1.6 times (hopping left out) | `run_mobility_edge.py` |
-| Newest gas, Wang et al. 2026, not used to build the model | rises 1.85 times to 20 K; the (k l)_c of C gives 2.5 to 3.0 (1.8 to 2.4 with the older value 1.02); own fit 0.85 to 0.98; needs barrier Mg for its density | `run_wang_check.py` |
+| Newest gas, Wang et al. 2026, not used to build the model | rises 1.85 times to 20 K; the (k l)_c of C gives 2.2 to 3.0; own fit 0.85 to 0.98; needs barrier Mg for its density | `run_wang_check.py` |
 | Lowest g the known centres allow over the Drude g (neutral Mg at the quantum limit, largest cap Mg of SIMS): with 1.3 times all neutral Mg / with a 1 nm Al tail | E 0.83 to 1.04 / 0.67 to 1.02; D, AlN below 0.91 to 1.26 / 0.74 to 1.24; D, AlN on top 1.12 to 1.55 / 0.78 to 1.35; P3 reached without either | `run_closure_drude.py` |
 | Localization flow of the 2D Anderson model (hamop, L = 16 to 64) against the interpolation used for B and C | 21 slopes, g = 0.001 to 2.8, chi^2 per point 1.16 | `run_flow_check.py` |
 | Six-band spin splitting of E at k_F with the k-linear term A7 (Rinke 2008: 0.046 eV A) of either sign and an Al0.25Ga0.75N barrier (linear or bowed parameters) | 0.08 to 0.45 meV, alpha = 0.05 to 0.26 meV nm (0.56 meV with A7 = 0.19); light bands alpha = 4.5, 4.7 meV nm; heavy hole no linear term | `run_hole_spin_orbit.py` |

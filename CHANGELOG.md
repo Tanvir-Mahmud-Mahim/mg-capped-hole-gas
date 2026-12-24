@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.52.0 (2026-12)
+
+The turning temperature tested against theory, steps in the gases far from the Mg, and the last fits redone with the published lattice vibrations.
+
+- run_turning.py (new). The temperature of the lowest resistance and g have a rank correlation of -0.96 over ten gases (3 of 200000 random orders do as well). Theory does not give it: 12 to 16 K in P2 and P4
+  (measured 24 to 48), none in D; the energy edge of B or C gives 150 K or more in X1 and more than 200 K in Wa (measured 126 and 90).
+- run_spacer_series.py steps (new part). Alloy disorder and steps in the gases 10 to 20 nm from the doped cap. Steps of 0.13 to 0.25 nm would close the gap in X5, where AlN touches the holes; X4 would need
+  1.3 nm or more, the gases of Shao and Pardon 0.47 and 3.4 nm or more. Version 1.51.0 called the cause unknown in all four.
+- run_uneven_all.py, run_hall_followups.py and run_wang_check.py rerun with the lattice vibrations of phonons.py.
+
 ## 1.51.0 (2026-12)
 
 Five new gases (T. Zhang et al., Fundam. Res. 5, 2901 (2025)), and the strength of the lattice vibrations corrected.
