@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.47.0 (2026-12)
+
+Can neutral Mg catch a second hole on cooling?
+
+- run_aplus_gas.py (new): energy of a second hole on a neutral Mg inside the filled hole gas (run_aplus.py had it for the empty layer only), the share of holes caught in this
+  way at 20 to 150 K, and the Hall density of sheets with caught holes. The estimate has 70 to 84 % of the holes of B and 30 to 51 % of C
+  caught at 20 K, 0 to 21 % of E. Caught holes drop out of the Hall density, which rises in the data, and B would lose more holes than C, the more resistive gas. So the estimate is
+  too high for B and C, and nothing shows that caught holes cause their resistance.
+- make_figures.py: the legend of figS8(b) no longer touches a curve.
+- One new test (35 in all).
+
 ## 1.46.0 (2026-12)
 
 Strain around steps, spins of neutral Mg, and holes that repel each other.

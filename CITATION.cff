@@ -8,8 +8,8 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas"
 doi: 10.5281/zenodo.24816268
-version: "1.46.0"
-date-released: "2026-12-23"
+version: "1.47.0"
+date-released: "2026-12-24"
 keywords:
   - GaN
   - AlGaN
