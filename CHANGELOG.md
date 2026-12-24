@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.50.0 (2026-12)
+
+What is missing in C, D and E, and one claim of 1.49.0 narrowed.
+
+- CORRECTION: the statement that unpaired spins hold back the holes of B and C holds only with extra disorder. The site energies of run_spin_sheets.py (W = 70 meV in C, 60 meV in B) were chosen to give
+  about the measured g at 100 K, so they include the part of the resistance that is not explained; the papers did not say so. With the known centres only (W = 23.4 and 22.5 meV) 3 to 27 % of the spins are
+  unpaired at 20 K and g is 0.96 to 3.8 times its value at 100 K, while the measured g falls 4 (B) and 11 times (C).
+- run_phase_breaking.py (new): g of C against the rate at which holes lose their phase, 0.05 to 1 k_B T. With the known centres C stays a conductor. With the extra disorder and unpaired spins g at 20 K falls to 0.05
+  or 0.39 (two ways to put in the thickness of the gas; measured 0.03). The Hall density does not rise as measured. A possible part of the answer, not an explanation.
+- run_together.py (new): all known centres on the same sheets. g is 0.90 to 1.00 of what adding the rates gives at the temperatures of the table (0.74 to 0.93 for B and C at 20 K).
+- run_missing_count.py (new): the fewest small centres that could fill the gap, 3.2 to 7.0 (C), 2.5 to 5.6 (E), 1.7 to 7.4e12 cm^-2 (D).
+- run_spin_sheets.py: option donors=N. In C 3e18 cm^-3 extra donors give about the measured g at 100 K, but not its fall or the rise of the Hall density on cooling.
+- figS8 redrawn: known centres only against extra disorder. Two new tests (39 in all).
+
 ## 1.49.0 (2026-12)
 
 The repulsion between the holes settled with quantum Monte Carlo data. Two corrections of 1.48.0.

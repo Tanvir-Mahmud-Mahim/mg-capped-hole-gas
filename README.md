@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.49.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.50.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -158,6 +158,9 @@ python3 scripts/run_aplus_gas.py          # second hole on a neutral Mg inside t
 python3 scripts/run_spin_sheets.py C 70 8  # (also B 60 8 and P3 73 6; used in the papers: 6 sheets with '100,40,20,12 0 thick' and '.. thick pair') holes that repel each other above random Mg, spin-up and spin-down settled separately: conductance and Hall density (about 1 h)
 python3 scripts/run_extra_donors.py sheets # extra donors near the interface; the 'holes keep apart' term from STLS theory; test on published GaN/AlN gases (about 40 min)
 python3 scripts/run_thickness.py          # how much the thickness of the gas reduces exchange and correlation (about 5 min)
+python3 scripts/run_together.py 8 thick     # (and '8 pair', and '8 thick B,C 100') all known centres at once against adding their rates (about 40 min)
+python3 scripts/run_phase_breaking.py main 4 # (and 'main 4 pair', 'size 4') conductance of C against the rate of phase loss (about 40 min each)
+python3 scripts/run_missing_count.py        # fewest small centres that could fill the gap in C, D and E
 python3 scripts/run_mg_level.py           # density with a Mg level that depends on the doping (about 3 min)
 python3 scripts/run_ion_spread.py         # how uneven single random Mg ions make the gas, with the hole profile and the repulsion between the holes (about 5 min)
 python3 scripts/run_ion_maps.py           # maps of B and C above random Mg ions, nothing fitted to the unevenness; groups for comparison (about 25 min)
@@ -214,6 +217,11 @@ profiles used by the transport scripts.
 | Spins of neutral Mg flipping those of the holes | 5 to 15 % of the collisions in the spin-1/2 picture; the data neither show nor exclude them (P1, P2, P3 alone fit best without, E with) | `run_spin_limit.py` |
 | Second hole on a neutral Mg inside the gas (thin and 1.8 nm thick gas, both acceptor radii) | net binding at 20 K 18 to 24 meV (B), 15 to 26 (C), 3 to 31 (D), -5 to 26 (E), 2 to 27 (P3); 5 to 18 meV less at 100 K. Share of holes caught at 20 K: B 70-84 %, C 30-51 %, D 8-36 %, E 0-21 %, P3 9-47 %; with 10 meV less B 28-39 %, C 11-21 %. Hall density with 44 % caught: 0.59-0.64 of the true one (g = 1.6-2.8), 0.64-0.87 (g = 0.1-0.2). Against the measured rise of the Hall density | `run_aplus_gas.py` |
 | Holes that repel each other above random Mg, both spins settled separately (mean field; energies and local fields from quantum Monte Carlo data, thickness in two ways) | unpaired share at 20 K: C 47-78 %, B 41-76 %, control P3 16 %. g of C at 20 K 0.15-0.8 (paired spins 0.7-1.4, measured 0.03); g of P3 grows from 100 to 20 K. Hall density 20 K over 100 K: C +2 to +29 %, B 0 to +14 % (measured 77 and 40 %). Without 'thick': older version (thin gas, response constant beyond k_F; C 61 %, B 26 %, P3 2 %) | `run_spin_sheets.py` |
+| The same with the known centres only (W = 23.4 meV in C, 22.5 in B, against 70 and 60 above, which were chosen to give about the measured g at 100 K) | unpaired share at 20 K 3 to 27 %; g at 20 K 0.96 to 3.8 times that at 100 K; Hall density changes by -3 to +7 % | `run_spin_sheets.py` |
+| g of C at 20 K when holes lose their phase at 0.05 k_B T instead of 0.3 to 1 | known centres 1.5 and 5.3; extra disorder 0.05 and 0.39 (paired spins 0.53 and 1.39); measured 0.03 | `run_phase_breaking.py` |
+| All known centres in one calculation, over adding their rates | 0.90 to 1.00 (B, C at 100 K; D, E, P3 at 20 K); 0.74 to 0.93 (B, C at 20 K) | `run_together.py` |
+| Fewest small centres (quantum limit) that fill the gap | 3.2 to 7.0 (C), 2.5 to 5.6 (E), 1.7 to 6.5 (D, AlN below), 4.2 to 7.4 (D, AlN on top) e12 cm^-2 | `run_missing_count.py` |
+| C with 3e18 cm^-3 extra donors, both spins settled separately | g 0.40 to 0.78 at 100 K, 0.47 to 1.3 at 20 K (measured 0.34, 0.03); Hall density +0 to +22 % (measured +77 %) | `run_spin_sheets.py .. donors=3e18` |
 | Extra donors in the last 10 nm of the cap that would close the gap | 2.2 to 4.2 (C), 3.2 to 11 (E), 1.3 to 8.7 (D, AlN below), 4.3 to 8.4 (D, AlN on top) e18 cm^-3; the calculated density then falls by 31 to 53, 17 to 46, 8 to 41 and 24 to 40 % | `run_extra_donors.py` |
 | Checks of how well the holes hide a charge | STLS theory with the thickness of the gas: charged centres 0.8 to 1.2 times as strong (1.7 in B); donors at a GaN/AlN interface (Chaudhuri et al. 2021): mobility 135 calculated, 350 with the average repulsion alone, about 30 measured | `run_extra_donors.py` |
 | Self-consistent quantum density against the linear response | rms spread within 15 % (all gases; waves up to 2 k_F) | `run_quantum_uneven.py density` |
