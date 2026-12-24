@@ -115,5 +115,131 @@
    "edge of C, vibrations x 1": null,
    "edge of C, vibrations x 2": null
   }
+ },
+ "one sample with a gate (MoS2)": {
+  "one layer": {
+   "-20 V": {
+    "g": 0.102,
+    "T_K": 300.0,
+    "within 1.5 %": [
+     300.0,
+     300.0
+    ],
+    "limit": "warmest",
+    "rise to the coldest point": 39.6
+   },
+   "0 V": {
+    "g": 0.275,
+    "T_K": 300.0,
+    "within 1.5 %": [
+     300.0,
+     300.0
+    ],
+    "limit": "warmest",
+    "rise to the coldest point": 35.4
+   },
+   "25 V": {
+    "g": 0.648,
+    "T_K": 200.0,
+    "within 1.5 %": [
+     200.0,
+     300.0
+    ],
+    "limit": "warmest",
+    "rise to the coldest point": 3.21
+   },
+   "50 V": {
+    "g": 1.16,
+    "T_K": 100.0,
+    "within 1.5 %": [
+     100.0,
+     200.0
+    ],
+    "limit": null,
+    "rise to the coldest point": 1.11
+   },
+   "75 V": {
+    "g": 2.32,
+    "T_K": 10.0,
+    "within 1.5 %": [
+     3.0,
+     10.0
+    ],
+    "limit": "coldest",
+    "rise to the coldest point": 1.01
+   }
+  },
+  "two layers": {
+   "-75 V": {
+    "g": 0.315,
+    "T_K": 293.0,
+    "within 1.5 %": [
+     278.0,
+     301.0
+    ],
+    "limit": "warmest",
+    "rise to the coldest point": 122.0
+   },
+   "-50 V": {
+    "g": 1.14,
+    "T_K": 171.0,
+    "within 1.5 %": [
+     159.0,
+     190.0
+    ],
+    "limit": null,
+    "rise to the coldest point": 3.36
+   },
+   "-25 V": {
+    "g": 3.05,
+    "T_K": 39.3,
+    "within 1.5 %": [
+     24.0,
+     101.0
+    ],
+    "limit": null,
+    "rise to the coldest point": 1.03
+   },
+   "0 V": {
+    "g": 6.77,
+    "T_K": 3.0,
+    "within 1.5 %": [
+     3.0,
+     24.0
+    ],
+    "limit": "coldest",
+    "rise to the coldest point": 1.0
+   },
+   "25 V": {
+    "g": 9.18,
+    "T_K": 3.0,
+    "within 1.5 %": [
+     3.0,
+     19.8
+    ],
+    "limit": "coldest",
+    "rise to the coldest point": 1.0
+   },
+   "50 V": {
+    "g": 13.0,
+    "T_K": 3.0,
+    "within 1.5 %": [
+     3.0,
+     22.9
+    ],
+    "limit": "coldest",
+    "rise to the coldest point": 1.0
+   },
+   "75 V": {
+    "g": 19.8,
+    "T_K": 3.0,
+    "within 1.5 %": [
+     3.0,
+     24.3
+    ],
+    "limit": "coldest",
+    "rise to the coldest point": 1.0
+   }
+  }
  }
 }
