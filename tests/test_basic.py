@@ -653,3 +653,25 @@ def test_spin_limit_and_spin_sheets():
     v = float(ss.v_xc(np.array([n0 / 2]), np.array([n0 / 2]))[0][0])
     F0, F1 = ss.free_energy(S, np.zeros((2, 12, 12)), 40.0), ss.free_energy(S, np.full((2, 12, 12), v), 40.0)
     assert abs(F0 - F1) < 1e-6 * abs(F0)
+
+
+def test_second_hole_on_neutral_mg():
+    """energy of a charge in the gas: free-energy difference close to the linear response for a small charge; stored results: caught holes drop out of the Hall density"""
+    import json
+    import numpy as np
+    import run_aplus_gas as ag
+    K = ag.Q.kernel("E")
+    K["A"] = 0.53 / K["kF"]
+    r = np.arange(0.005, 12, 0.01)
+    n = np.exp(-r ** 2 / 2 / 0.9 ** 2)
+    n = 0.1 * n / np.sum(2 * np.pi * r * n * 0.01)                 # a tenth of a hole
+    d, lin, n0, err = ag.push(K, r, n, 100.0, 20)
+    assert abs(d / lin - 1) < 0.15 and d < 0 and err < 0.01
+    o = json.load(open(os.path.join(HERE, "..", "results", "aplus_gas.json")))
+    for h in o["Hall"]:
+        if h["random site energies (meV)"] == 0:
+            assert abs(h["Hall density over true density"][1] - h["share of holes not captured"]) < 0.06
+        elif h["share of holes not captured"] < 0.6:
+            assert h["Hall density over true density"][1] < 0.8
+    share = {k: [v["captured share at 20, 60, 100, 150 K"][0] for v in a.values()] for k, a in o["captured"].items()}
+    assert min(share["B, thin"] + share["B, thick"]) > max(share["C, thin"] + share["C, thick"]) > max(share["E, thin"] + share["E, thick"])
