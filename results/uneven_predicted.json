@@ -309,47 +309,47 @@
   "thick q<kF; D, AlN below": {
    "F": -0.47,
    "c": 1.0,
-   "chi2": 310.0,
+   "chi2": 311.0,
    "rms_R": 0.0279,
-   "rms_Hall": 0.0709,
+   "rms_Hall": 0.0711,
    "gases": {
     "D": {
-     "s": 0.325,
+     "s": 0.323,
      "g_D": 2.44,
      "Hall_rise": 1.05,
      "measured": 1.33,
-     "g_change": 0.855
+     "g_change": 0.856
     },
     "E": {
-     "s": 0.178,
-     "g_D": 3.07,
+     "s": 0.177,
+     "g_D": 3.06,
      "Hall_rise": 1.01,
      "measured": 1.0,
      "g_change": 1.08
     },
     "P1": {
-     "s": 0.274,
+     "s": 0.272,
      "g_D": 3.29,
      "Hall_rise": 1.04,
      "measured": 1.14,
-     "g_change": 0.993
+     "g_change": 0.994
     },
     "P2": {
-     "s": 0.26,
-     "g_D": 3.01,
+     "s": 0.258,
+     "g_D": 3.0,
      "Hall_rise": 1.04,
      "measured": 1.04,
-     "g_change": 0.97
+     "g_change": 0.971
     },
     "P3": {
-     "s": 0.162,
+     "s": 0.161,
      "g_D": 3.54,
      "Hall_rise": 1.01,
      "measured": 1.09,
      "g_change": 1.1
     },
     "P4": {
-     "s": 0.24,
+     "s": 0.239,
      "g_D": 3.11,
      "Hall_rise": 1.03,
      "measured": 1.08,
@@ -360,60 +360,264 @@
   "thick q<kF; D, AlN on top": {
    "F": -0.46,
    "c": 1.0,
-   "chi2": 354.0,
-   "rms_R": 0.0312,
-   "rms_Hall": 0.075,
+   "chi2": 355.0,
+   "rms_R": 0.0311,
+   "rms_Hall": 0.0751,
    "gases": {
     "D": {
-     "s": 0.206,
-     "g_D": 2.31,
+     "s": 0.205,
+     "g_D": 2.3,
      "Hall_rise": 1.03,
      "measured": 1.33,
      "g_change": 0.848
     },
     "E": {
-     "s": 0.178,
+     "s": 0.177,
      "g_D": 3.03,
      "Hall_rise": 1.01,
      "measured": 1.0,
      "g_change": 1.03
     },
     "P1": {
-     "s": 0.274,
+     "s": 0.272,
      "g_D": 3.2,
      "Hall_rise": 1.04,
      "measured": 1.14,
-     "g_change": 0.944
+     "g_change": 0.945
     },
     "P2": {
-     "s": 0.26,
+     "s": 0.258,
      "g_D": 2.93,
      "Hall_rise": 1.04,
      "measured": 1.04,
-     "g_change": 0.922
+     "g_change": 0.923
     },
     "P3": {
-     "s": 0.162,
+     "s": 0.161,
      "g_D": 3.48,
      "Hall_rise": 1.01,
      "measured": 1.09,
      "g_change": 1.06
     },
     "P4": {
-     "s": 0.24,
+     "s": 0.239,
      "g_D": 3.04,
      "Hall_rise": 1.03,
      "measured": 1.08,
-     "g_change": 0.964
+     "g_change": 0.965
     }
    }
   },
   "thick q<2kF; D, AlN below": {
+   "F": -0.48,
+   "c": 4.0,
+   "chi2": 255.0,
+   "rms_R": 0.0335,
+   "rms_Hall": 0.0584,
+   "gases": {
+    "D": {
+     "s": 0.558,
+     "g_D": 2.15,
+     "Hall_rise": 1.13,
+     "measured": 1.33,
+     "g_change": 0.824
+    },
+    "E": {
+     "s": 0.276,
+     "g_D": 2.75,
+     "Hall_rise": 1.01,
+     "measured": 1.0,
+     "g_change": 1.11
+    },
+    "P1": {
+     "s": 0.546,
+     "g_D": 3.18,
+     "Hall_rise": 1.15,
+     "measured": 1.14,
+     "g_change": 0.95
+    },
+    "P2": {
+     "s": 0.513,
+     "g_D": 2.84,
+     "Hall_rise": 1.13,
+     "measured": 1.04,
+     "g_change": 0.934
+    },
+    "P3": {
+     "s": 0.354,
+     "g_D": 3.37,
+     "Hall_rise": 1.02,
+     "measured": 1.09,
+     "g_change": 1.11
+    },
+    "P4": {
+     "s": 0.473,
+     "g_D": 2.95,
+     "Hall_rise": 1.09,
+     "measured": 1.08,
+     "g_change": 0.985
+    }
+   }
+  },
+  "thick q<2kF; D, AlN on top": {
+   "F": -0.48,
+   "c": 4.0,
+   "chi2": 370.0,
+   "rms_R": 0.0381,
+   "rms_Hall": 0.0723,
+   "gases": {
+    "D": {
+     "s": 0.339,
+     "g_D": 1.97,
+     "Hall_rise": 1.05,
+     "measured": 1.33,
+     "g_change": 0.939
+    },
+    "E": {
+     "s": 0.276,
+     "g_D": 2.75,
+     "Hall_rise": 1.01,
+     "measured": 1.0,
+     "g_change": 1.11
+    },
+    "P1": {
+     "s": 0.546,
+     "g_D": 3.18,
+     "Hall_rise": 1.15,
+     "measured": 1.14,
+     "g_change": 0.95
+    },
+    "P2": {
+     "s": 0.513,
+     "g_D": 2.84,
+     "Hall_rise": 1.13,
+     "measured": 1.04,
+     "g_change": 0.934
+    },
+    "P3": {
+     "s": 0.354,
+     "g_D": 3.37,
+     "Hall_rise": 1.02,
+     "measured": 1.09,
+     "g_change": 1.11
+    },
+    "P4": {
+     "s": 0.473,
+     "g_D": 2.95,
+     "Hall_rise": 1.09,
+     "measured": 1.08,
+     "g_change": 0.985
+    }
+   }
+  },
+  "thick pair q<kF; D, AlN below": {
+   "F": -0.46,
+   "c": 1.0,
+   "chi2": 318.0,
+   "rms_R": 0.0297,
+   "rms_Hall": 0.0709,
+   "gases": {
+    "D": {
+     "s": 0.308,
+     "g_D": 2.39,
+     "Hall_rise": 1.06,
+     "measured": 1.33,
+     "g_change": 0.81
+    },
+    "E": {
+     "s": 0.17,
+     "g_D": 3.03,
+     "Hall_rise": 1.01,
+     "measured": 1.0,
+     "g_change": 1.03
+    },
+    "P1": {
+     "s": 0.26,
+     "g_D": 3.19,
+     "Hall_rise": 1.04,
+     "measured": 1.14,
+     "g_change": 0.952
+    },
+    "P2": {
+     "s": 0.247,
+     "g_D": 2.92,
+     "Hall_rise": 1.04,
+     "measured": 1.04,
+     "g_change": 0.929
+    },
+    "P3": {
+     "s": 0.153,
+     "g_D": 3.47,
+     "Hall_rise": 1.01,
+     "measured": 1.09,
+     "g_change": 1.07
+    },
+    "P4": {
+     "s": 0.228,
+     "g_D": 3.03,
+     "Hall_rise": 1.03,
+     "measured": 1.08,
+     "g_change": 0.97
+    }
+   }
+  },
+  "thick pair q<kF; D, AlN on top": {
+   "F": -0.46,
+   "c": 1.0,
+   "chi2": 357.0,
+   "rms_R": 0.0301,
+   "rms_Hall": 0.076,
+   "gases": {
+    "D": {
+     "s": 0.198,
+     "g_D": 2.3,
+     "Hall_rise": 1.03,
+     "measured": 1.33,
+     "g_change": 0.85
+    },
+    "E": {
+     "s": 0.17,
+     "g_D": 3.03,
+     "Hall_rise": 1.01,
+     "measured": 1.0,
+     "g_change": 1.03
+    },
+    "P1": {
+     "s": 0.26,
+     "g_D": 3.19,
+     "Hall_rise": 1.04,
+     "measured": 1.14,
+     "g_change": 0.952
+    },
+    "P2": {
+     "s": 0.247,
+     "g_D": 2.92,
+     "Hall_rise": 1.04,
+     "measured": 1.04,
+     "g_change": 0.929
+    },
+    "P3": {
+     "s": 0.153,
+     "g_D": 3.47,
+     "Hall_rise": 1.01,
+     "measured": 1.09,
+     "g_change": 1.07
+    },
+    "P4": {
+     "s": 0.228,
+     "g_D": 3.03,
+     "Hall_rise": 1.03,
+     "measured": 1.08,
+     "g_change": 0.97
+    }
+   }
+  },
+  "thick pair q<2kF; D, AlN below": {
    "F": -0.47,
    "c": 4.0,
-   "chi2": 243.0,
-   "rms_R": 0.0292,
-   "rms_Hall": 0.0598,
+   "chi2": 246.0,
+   "rms_R": 0.0301,
+   "rms_Hall": 0.0597,
    "gases": {
     "D": {
      "s": 0.464,
@@ -423,90 +627,90 @@
      "g_change": 0.837
     },
     "E": {
-     "s": 0.236,
+     "s": 0.233,
      "g_D": 2.69,
      "Hall_rise": 1.01,
      "measured": 1.0,
      "g_change": 1.07
     },
     "P1": {
-     "s": 0.423,
-     "g_D": 2.99,
-     "Hall_rise": 1.08,
+     "s": 0.438,
+     "g_D": 3.0,
+     "Hall_rise": 1.09,
      "measured": 1.14,
-     "g_change": 0.967
+     "g_change": 0.96
     },
     "P2": {
-     "s": 0.399,
-     "g_D": 2.67,
+     "s": 0.412,
+     "g_D": 2.68,
      "Hall_rise": 1.08,
      "measured": 1.04,
-     "g_change": 0.948
+     "g_change": 0.941
     },
     "P3": {
-     "s": 0.274,
+     "s": 0.278,
      "g_D": 3.22,
      "Hall_rise": 1.01,
      "measured": 1.09,
      "g_change": 1.09
     },
     "P4": {
-     "s": 0.369,
-     "g_D": 2.78,
-     "Hall_rise": 1.05,
+     "s": 0.38,
+     "g_D": 2.79,
+     "Hall_rise": 1.06,
      "measured": 1.08,
-     "g_change": 0.99
+     "g_change": 0.985
     }
    }
   },
-  "thick q<2kF; D, AlN on top": {
+  "thick pair q<2kF; D, AlN on top": {
    "F": -0.47,
    "c": 4.0,
-   "chi2": 329.0,
-   "rms_R": 0.0324,
-   "rms_Hall": 0.0707,
+   "chi2": 330.0,
+   "rms_R": 0.0331,
+   "rms_Hall": 0.0704,
    "gases": {
     "D": {
-     "s": 0.28,
+     "s": 0.286,
      "g_D": 1.91,
      "Hall_rise": 1.04,
      "measured": 1.33,
-     "g_change": 0.913
+     "g_change": 0.911
     },
     "E": {
-     "s": 0.236,
+     "s": 0.233,
      "g_D": 2.69,
      "Hall_rise": 1.01,
      "measured": 1.0,
      "g_change": 1.07
     },
     "P1": {
-     "s": 0.423,
-     "g_D": 2.99,
-     "Hall_rise": 1.08,
+     "s": 0.438,
+     "g_D": 3.0,
+     "Hall_rise": 1.09,
      "measured": 1.14,
-     "g_change": 0.967
+     "g_change": 0.96
     },
     "P2": {
-     "s": 0.399,
-     "g_D": 2.67,
+     "s": 0.412,
+     "g_D": 2.68,
      "Hall_rise": 1.08,
      "measured": 1.04,
-     "g_change": 0.948
+     "g_change": 0.941
     },
     "P3": {
-     "s": 0.274,
+     "s": 0.278,
      "g_D": 3.22,
      "Hall_rise": 1.01,
      "measured": 1.09,
      "g_change": 1.09
     },
     "P4": {
-     "s": 0.369,
-     "g_D": 2.78,
-     "Hall_rise": 1.05,
+     "s": 0.38,
+     "g_D": 2.79,
+     "Hall_rise": 1.06,
      "measured": 1.08,
-     "g_change": 0.99
+     "g_change": 0.985
     }
    }
   },
@@ -862,106 +1066,302 @@
    },
    "thick q<kF; D, AlN below": {
     "chi2": 429.0,
-    "rms_R": 0.0525,
-    "rms_Hall": 0.0667,
+    "rms_R": 0.0523,
+    "rms_Hall": 0.0669,
     "gases": {
      "D": {
-      "s": 0.325,
-      "g_D": 2.35,
+      "s": 0.323,
+      "g_D": 2.34,
       "Hall_rise": 1.07,
       "measured": 1.33,
-      "g_change": 0.714
+      "g_change": 0.715
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.98,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 0.943
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.05,
       "Hall_rise": 1.05,
       "measured": 1.14,
-      "g_change": 0.868
+      "g_change": 0.869
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.8,
       "Hall_rise": 1.05,
       "measured": 1.04,
-      "g_change": 0.846
+      "g_change": 0.847
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.37,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 0.997
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.92,
       "Hall_rise": 1.03,
       "measured": 1.08,
-      "g_change": 0.887
+      "g_change": 0.888
      }
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 461.0,
-    "rms_R": 0.0507,
-    "rms_Hall": 0.0733,
+    "chi2": 460.0,
+    "rms_R": 0.0505,
+    "rms_Hall": 0.0734,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 2.26,
       "Hall_rise": 1.04,
       "measured": 1.33,
       "g_change": 0.751
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.98,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 0.943
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.05,
       "Hall_rise": 1.05,
       "measured": 1.14,
-      "g_change": 0.868
+      "g_change": 0.869
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.8,
       "Hall_rise": 1.05,
       "measured": 1.04,
-      "g_change": 0.846
+      "g_change": 0.847
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.37,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 0.997
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.92,
       "Hall_rise": 1.03,
       "measured": 1.08,
-      "g_change": 0.887
+      "g_change": 0.888
      }
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 581.0,
-    "rms_R": 0.0753,
-    "rms_Hall": 0.0559,
+    "chi2": 893.0,
+    "rms_R": 0.0958,
+    "rms_Hall": 0.0641,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.58,
+      "Hall_rise": 1.16,
+      "measured": 1.33,
+      "g_change": 0.611
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.07,
+      "Hall_rise": 1.03,
+      "measured": 1.0,
+      "g_change": 0.903
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.28,
+      "Hall_rise": 1.19,
+      "measured": 1.14,
+      "g_change": 0.739
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.02,
+      "Hall_rise": 1.17,
+      "measured": 1.04,
+      "g_change": 0.723
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.55,
+      "Hall_rise": 1.05,
+      "measured": 1.09,
+      "g_change": 0.938
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.13,
+      "Hall_rise": 1.13,
+      "measured": 1.08,
+      "g_change": 0.776
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 888.0,
+    "rms_R": 0.0899,
+    "rms_Hall": 0.0752,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 2.36,
+      "Hall_rise": 1.08,
+      "measured": 1.33,
+      "g_change": 0.708
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.07,
+      "Hall_rise": 1.03,
+      "measured": 1.0,
+      "g_change": 0.903
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.28,
+      "Hall_rise": 1.19,
+      "measured": 1.14,
+      "g_change": 0.739
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.02,
+      "Hall_rise": 1.17,
+      "measured": 1.04,
+      "g_change": 0.723
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.55,
+      "Hall_rise": 1.05,
+      "measured": 1.09,
+      "g_change": 0.938
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.13,
+      "Hall_rise": 1.13,
+      "measured": 1.08,
+      "g_change": 0.776
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 426.0,
+    "rms_R": 0.0506,
+    "rms_Hall": 0.0684,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 2.33,
+      "Hall_rise": 1.07,
+      "measured": 1.33,
+      "g_change": 0.721
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.97,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 0.946
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.04,
+      "Hall_rise": 1.04,
+      "measured": 1.14,
+      "g_change": 0.874
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.79,
+      "Hall_rise": 1.04,
+      "measured": 1.04,
+      "g_change": 0.852
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.36,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 0.998
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.91,
+      "Hall_rise": 1.03,
+      "measured": 1.08,
+      "g_change": 0.892
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 457.0,
+    "rms_R": 0.0491,
+    "rms_Hall": 0.0743,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 2.25,
+      "Hall_rise": 1.04,
+      "measured": 1.33,
+      "g_change": 0.753
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.97,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 0.946
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.04,
+      "Hall_rise": 1.04,
+      "measured": 1.14,
+      "g_change": 0.874
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.79,
+      "Hall_rise": 1.04,
+      "measured": 1.04,
+      "g_change": 0.852
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.36,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 0.998
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.91,
+      "Hall_rise": 1.03,
+      "measured": 1.08,
+      "g_change": 0.892
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 606.0,
+    "rms_R": 0.0771,
+    "rms_Hall": 0.0567,
     "gases": {
      "D": {
       "s": 0.464,
@@ -971,88 +1371,88 @@
       "g_change": 0.652
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.03,
       "Hall_rise": 1.02,
       "measured": 1.0,
-      "g_change": 0.921
+      "g_change": 0.922
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.17,
-      "Hall_rise": 1.11,
+      "s": 0.438,
+      "g_D": 3.18,
+      "Hall_rise": 1.12,
       "measured": 1.14,
-      "g_change": 0.797
+      "g_change": 0.79
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.91,
-      "Hall_rise": 1.11,
+      "s": 0.412,
+      "g_D": 2.93,
+      "Hall_rise": 1.12,
       "measured": 1.04,
-      "g_change": 0.778
+      "g_change": 0.771
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.47,
       "Hall_rise": 1.03,
       "measured": 1.09,
-      "g_change": 0.967
+      "g_change": 0.965
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.03,
-      "Hall_rise": 1.08,
+      "s": 0.38,
+      "g_D": 3.04,
+      "Hall_rise": 1.09,
       "measured": 1.08,
-      "g_change": 0.827
+      "g_change": 0.822
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 602.0,
-    "rms_R": 0.0709,
-    "rms_Hall": 0.0672,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 625.0,
+    "rms_R": 0.0728,
+    "rms_Hall": 0.0674,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 2.31,
       "Hall_rise": 1.06,
       "measured": 1.33,
-      "g_change": 0.731
+      "g_change": 0.729
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.03,
       "Hall_rise": 1.02,
       "measured": 1.0,
-      "g_change": 0.921
+      "g_change": 0.922
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.17,
-      "Hall_rise": 1.11,
+      "s": 0.438,
+      "g_D": 3.18,
+      "Hall_rise": 1.12,
       "measured": 1.14,
-      "g_change": 0.797
+      "g_change": 0.79
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.91,
-      "Hall_rise": 1.11,
+      "s": 0.412,
+      "g_D": 2.93,
+      "Hall_rise": 1.12,
       "measured": 1.04,
-      "g_change": 0.778
+      "g_change": 0.771
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.47,
       "Hall_rise": 1.03,
       "measured": 1.09,
-      "g_change": 0.967
+      "g_change": 0.965
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.03,
-      "Hall_rise": 1.08,
+      "s": 0.38,
+      "g_D": 3.04,
+      "Hall_rise": 1.09,
       "measured": 1.08,
-      "g_change": 0.827
+      "g_change": 0.822
      }
     }
    },
@@ -1405,46 +1805,46 @@
    },
    "thick q<kF; D, AlN below": {
     "chi2": 355.0,
-    "rms_R": 0.0407,
-    "rms_Hall": 0.068,
+    "rms_R": 0.0405,
+    "rms_Hall": 0.0681,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 2.37,
       "Hall_rise": 1.07,
       "measured": 1.33,
-      "g_change": 0.756
+      "g_change": 0.757
      },
      "E": {
-      "s": 0.178,
-      "g_D": 3.01,
+      "s": 0.177,
+      "g_D": 3.0,
       "Hall_rise": 1.01,
       "measured": 1.0,
-      "g_change": 0.983
+      "g_change": 0.984
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.12,
       "Hall_rise": 1.05,
       "measured": 1.14,
-      "g_change": 0.903
+      "g_change": 0.904
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 2.87,
-      "Hall_rise": 1.05,
+      "s": 0.258,
+      "g_D": 2.86,
+      "Hall_rise": 1.04,
       "measured": 1.04,
-      "g_change": 0.881
+      "g_change": 0.882
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.42,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.03
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.98,
       "Hall_rise": 1.03,
       "measured": 1.08,
@@ -1454,46 +1854,46 @@
    },
    "thick q<kF; D, AlN on top": {
     "chi2": 392.0,
-    "rms_R": 0.0395,
-    "rms_Hall": 0.0741,
+    "rms_R": 0.0393,
+    "rms_Hall": 0.0743,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 2.28,
       "Hall_rise": 1.03,
       "measured": 1.33,
       "g_change": 0.798
      },
      "E": {
-      "s": 0.178,
-      "g_D": 3.01,
+      "s": 0.177,
+      "g_D": 3.0,
       "Hall_rise": 1.01,
       "measured": 1.0,
-      "g_change": 0.983
+      "g_change": 0.984
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.12,
       "Hall_rise": 1.05,
       "measured": 1.14,
-      "g_change": 0.903
+      "g_change": 0.904
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 2.87,
-      "Hall_rise": 1.05,
+      "s": 0.258,
+      "g_D": 2.86,
+      "Hall_rise": 1.04,
       "measured": 1.04,
-      "g_change": 0.881
+      "g_change": 0.882
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.42,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.03
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.98,
       "Hall_rise": 1.03,
       "measured": 1.08,
@@ -1502,9 +1902,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 461.0,
-    "rms_R": 0.0629,
-    "rms_Hall": 0.0573,
+    "chi2": 734.0,
+    "rms_R": 0.0834,
+    "rms_Hall": 0.0651,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.61,
+      "Hall_rise": 1.15,
+      "measured": 1.33,
+      "g_change": 0.646
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.1,
+      "Hall_rise": 1.03,
+      "measured": 1.0,
+      "g_change": 0.944
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.36,
+      "Hall_rise": 1.19,
+      "measured": 1.14,
+      "g_change": 0.765
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.09,
+      "Hall_rise": 1.17,
+      "measured": 1.04,
+      "g_change": 0.749
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.61,
+      "Hall_rise": 1.04,
+      "measured": 1.09,
+      "g_change": 0.969
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.2,
+      "Hall_rise": 1.13,
+      "measured": 1.08,
+      "g_change": 0.804
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 751.0,
+    "rms_R": 0.0784,
+    "rms_Hall": 0.0762,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 2.39,
+      "Hall_rise": 1.07,
+      "measured": 1.33,
+      "g_change": 0.749
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.1,
+      "Hall_rise": 1.03,
+      "measured": 1.0,
+      "g_change": 0.944
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.36,
+      "Hall_rise": 1.19,
+      "measured": 1.14,
+      "g_change": 0.765
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.09,
+      "Hall_rise": 1.17,
+      "measured": 1.04,
+      "g_change": 0.749
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.61,
+      "Hall_rise": 1.04,
+      "measured": 1.09,
+      "g_change": 0.969
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.2,
+      "Hall_rise": 1.13,
+      "measured": 1.08,
+      "g_change": 0.804
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 356.0,
+    "rms_R": 0.0389,
+    "rms_Hall": 0.0696,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 2.36,
+      "Hall_rise": 1.06,
+      "measured": 1.33,
+      "g_change": 0.764
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 3.0,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 0.986
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.11,
+      "Hall_rise": 1.04,
+      "measured": 1.14,
+      "g_change": 0.91
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.86,
+      "Hall_rise": 1.04,
+      "measured": 1.04,
+      "g_change": 0.888
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.42,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 1.03
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.97,
+      "Hall_rise": 1.03,
+      "measured": 1.08,
+      "g_change": 0.928
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 391.0,
+    "rms_R": 0.038,
+    "rms_Hall": 0.0752,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 2.28,
+      "Hall_rise": 1.03,
+      "measured": 1.33,
+      "g_change": 0.8
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 3.0,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 0.986
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.11,
+      "Hall_rise": 1.04,
+      "measured": 1.14,
+      "g_change": 0.91
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.86,
+      "Hall_rise": 1.04,
+      "measured": 1.04,
+      "g_change": 0.888
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.42,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 1.03
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.97,
+      "Hall_rise": 1.03,
+      "measured": 1.08,
+      "g_change": 0.928
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 483.0,
+    "rms_R": 0.0647,
+    "rms_Hall": 0.058,
     "gases": {
      "D": {
       "s": 0.464,
@@ -1514,88 +2110,88 @@
       "g_change": 0.689
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.06,
       "Hall_rise": 1.02,
       "measured": 1.0,
-      "g_change": 0.961
+      "g_change": 0.962
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.25,
-      "Hall_rise": 1.11,
+      "s": 0.438,
+      "g_D": 3.26,
+      "Hall_rise": 1.12,
       "measured": 1.14,
-      "g_change": 0.827
+      "g_change": 0.82
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.99,
+      "s": 0.412,
+      "g_D": 3.0,
       "Hall_rise": 1.11,
       "measured": 1.04,
-      "g_change": 0.808
+      "g_change": 0.801
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.52,
+      "s": 0.278,
+      "g_D": 3.53,
       "Hall_rise": 1.02,
       "measured": 1.09,
-      "g_change": 0.999
+      "g_change": 0.997
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.09,
+      "s": 0.38,
+      "g_D": 3.1,
       "Hall_rise": 1.08,
       "measured": 1.08,
-      "g_change": 0.859
+      "g_change": 0.854
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 496.0,
-    "rms_R": 0.0593,
-    "rms_Hall": 0.0682,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 516.0,
+    "rms_R": 0.0613,
+    "rms_Hall": 0.0684,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 2.34,
-      "Hall_rise": 1.05,
+      "Hall_rise": 1.06,
       "measured": 1.33,
-      "g_change": 0.775
+      "g_change": 0.773
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.06,
       "Hall_rise": 1.02,
       "measured": 1.0,
-      "g_change": 0.961
+      "g_change": 0.962
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.25,
-      "Hall_rise": 1.11,
+      "s": 0.438,
+      "g_D": 3.26,
+      "Hall_rise": 1.12,
       "measured": 1.14,
-      "g_change": 0.827
+      "g_change": 0.82
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.99,
+      "s": 0.412,
+      "g_D": 3.0,
       "Hall_rise": 1.11,
       "measured": 1.04,
-      "g_change": 0.808
+      "g_change": 0.801
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.52,
+      "s": 0.278,
+      "g_D": 3.53,
       "Hall_rise": 1.02,
       "measured": 1.09,
-      "g_change": 0.999
+      "g_change": 0.997
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.09,
+      "s": 0.38,
+      "g_D": 3.1,
       "Hall_rise": 1.08,
       "measured": 1.08,
-      "g_change": 0.859
+      "g_change": 0.854
      }
     }
    },
@@ -1947,107 +2543,303 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 312.0,
-    "rms_R": 0.0309,
-    "rms_Hall": 0.0693,
+    "chi2": 313.0,
+    "rms_R": 0.0308,
+    "rms_Hall": 0.0695,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 2.4,
       "Hall_rise": 1.06,
       "measured": 1.33,
-      "g_change": 0.802
+      "g_change": 0.803
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 3.03,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.03
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.2,
       "Hall_rise": 1.04,
       "measured": 1.14,
-      "g_change": 0.944
+      "g_change": 0.945
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.93,
       "Hall_rise": 1.04,
       "measured": 1.04,
-      "g_change": 0.922
+      "g_change": 0.923
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.48,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.06
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 3.04,
       "Hall_rise": 1.03,
       "measured": 1.08,
-      "g_change": 0.964
+      "g_change": 0.965
      }
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 354.0,
-    "rms_R": 0.0312,
-    "rms_Hall": 0.075,
+    "chi2": 355.0,
+    "rms_R": 0.0311,
+    "rms_Hall": 0.0751,
     "gases": {
      "D": {
-      "s": 0.206,
-      "g_D": 2.31,
+      "s": 0.205,
+      "g_D": 2.3,
       "Hall_rise": 1.03,
       "measured": 1.33,
       "g_change": 0.848
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 3.03,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.03
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.2,
       "Hall_rise": 1.04,
       "measured": 1.14,
-      "g_change": 0.944
+      "g_change": 0.945
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.93,
       "Hall_rise": 1.04,
       "measured": 1.04,
-      "g_change": 0.922
+      "g_change": 0.923
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.48,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.06
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 3.04,
       "Hall_rise": 1.03,
       "measured": 1.08,
-      "g_change": 0.964
+      "g_change": 0.965
      }
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 363.0,
-    "rms_R": 0.0502,
-    "rms_Hall": 0.0589,
+    "chi2": 593.0,
+    "rms_R": 0.0705,
+    "rms_Hall": 0.0662,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.65,
+      "Hall_rise": 1.14,
+      "measured": 1.33,
+      "g_change": 0.688
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.14,
+      "Hall_rise": 1.02,
+      "measured": 1.0,
+      "g_change": 0.989
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.46,
+      "Hall_rise": 1.19,
+      "measured": 1.14,
+      "g_change": 0.795
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.17,
+      "Hall_rise": 1.17,
+      "measured": 1.04,
+      "g_change": 0.78
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.68,
+      "Hall_rise": 1.04,
+      "measured": 1.09,
+      "g_change": 1.0
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.27,
+      "Hall_rise": 1.13,
+      "measured": 1.08,
+      "g_change": 0.839
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 634.0,
+    "rms_R": 0.0669,
+    "rms_Hall": 0.0772,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 2.42,
+      "Hall_rise": 1.06,
+      "measured": 1.33,
+      "g_change": 0.795
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.14,
+      "Hall_rise": 1.02,
+      "measured": 1.0,
+      "g_change": 0.989
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.46,
+      "Hall_rise": 1.19,
+      "measured": 1.14,
+      "g_change": 0.795
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.17,
+      "Hall_rise": 1.17,
+      "measured": 1.04,
+      "g_change": 0.78
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.68,
+      "Hall_rise": 1.04,
+      "measured": 1.09,
+      "g_change": 1.0
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.27,
+      "Hall_rise": 1.13,
+      "measured": 1.08,
+      "g_change": 0.839
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 318.0,
+    "rms_R": 0.0297,
+    "rms_Hall": 0.0709,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 2.39,
+      "Hall_rise": 1.06,
+      "measured": 1.33,
+      "g_change": 0.81
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 3.03,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.03
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.19,
+      "Hall_rise": 1.04,
+      "measured": 1.14,
+      "g_change": 0.952
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.92,
+      "Hall_rise": 1.04,
+      "measured": 1.04,
+      "g_change": 0.929
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.47,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 1.07
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 3.03,
+      "Hall_rise": 1.03,
+      "measured": 1.08,
+      "g_change": 0.97
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 357.0,
+    "rms_R": 0.0301,
+    "rms_Hall": 0.076,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 2.3,
+      "Hall_rise": 1.03,
+      "measured": 1.33,
+      "g_change": 0.85
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 3.03,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.03
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.19,
+      "Hall_rise": 1.04,
+      "measured": 1.14,
+      "g_change": 0.952
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.92,
+      "Hall_rise": 1.04,
+      "measured": 1.04,
+      "g_change": 0.929
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.47,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 1.07
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 3.03,
+      "Hall_rise": 1.03,
+      "measured": 1.08,
+      "g_change": 0.97
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 381.0,
+    "rms_R": 0.0522,
+    "rms_Hall": 0.0595,
     "gases": {
      "D": {
       "s": 0.464,
@@ -2057,88 +2849,88 @@
       "g_change": 0.734
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.09,
       "Hall_rise": 1.02,
       "measured": 1.0,
       "g_change": 1.01
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.34,
-      "Hall_rise": 1.11,
+      "s": 0.438,
+      "g_D": 3.35,
+      "Hall_rise": 1.12,
       "measured": 1.14,
-      "g_change": 0.863
+      "g_change": 0.855
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 3.06,
-      "Hall_rise": 1.1,
+      "s": 0.412,
+      "g_D": 3.07,
+      "Hall_rise": 1.11,
       "measured": 1.04,
-      "g_change": 0.845
+      "g_change": 0.837
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.58,
+      "s": 0.278,
+      "g_D": 3.59,
       "Hall_rise": 1.02,
       "measured": 1.09,
       "g_change": 1.03
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.16,
+      "s": 0.38,
+      "g_D": 3.17,
       "Hall_rise": 1.08,
       "measured": 1.08,
-      "g_change": 0.898
+      "g_change": 0.892
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 414.0,
-    "rms_R": 0.0483,
-    "rms_Hall": 0.0691,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 430.0,
+    "rms_R": 0.0503,
+    "rms_Hall": 0.0694,
     "gases": {
      "D": {
-      "s": 0.28,
-      "g_D": 2.36,
+      "s": 0.286,
+      "g_D": 2.37,
       "Hall_rise": 1.05,
       "measured": 1.33,
-      "g_change": 0.822
+      "g_change": 0.819
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.09,
       "Hall_rise": 1.02,
       "measured": 1.0,
       "g_change": 1.01
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.34,
-      "Hall_rise": 1.11,
+      "s": 0.438,
+      "g_D": 3.35,
+      "Hall_rise": 1.12,
       "measured": 1.14,
-      "g_change": 0.863
+      "g_change": 0.855
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 3.06,
-      "Hall_rise": 1.1,
+      "s": 0.412,
+      "g_D": 3.07,
+      "Hall_rise": 1.11,
       "measured": 1.04,
-      "g_change": 0.845
+      "g_change": 0.837
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.58,
+      "s": 0.278,
+      "g_D": 3.59,
       "Hall_rise": 1.02,
       "measured": 1.09,
       "g_change": 1.03
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.16,
+      "s": 0.38,
+      "g_D": 3.17,
       "Hall_rise": 1.08,
       "measured": 1.08,
-      "g_change": 0.898
+      "g_change": 0.892
      }
     }
    },
@@ -2490,47 +3282,47 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 310.0,
+    "chi2": 311.0,
     "rms_R": 0.0279,
-    "rms_Hall": 0.0709,
+    "rms_Hall": 0.0711,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 2.44,
       "Hall_rise": 1.05,
       "measured": 1.33,
-      "g_change": 0.855
+      "g_change": 0.856
      },
      "E": {
-      "s": 0.178,
-      "g_D": 3.07,
+      "s": 0.177,
+      "g_D": 3.06,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.08
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.29,
       "Hall_rise": 1.04,
       "measured": 1.14,
-      "g_change": 0.993
+      "g_change": 0.994
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 3.01,
+      "s": 0.258,
+      "g_D": 3.0,
       "Hall_rise": 1.04,
       "measured": 1.04,
-      "g_change": 0.97
+      "g_change": 0.971
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.54,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.1
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 3.11,
       "Hall_rise": 1.03,
       "measured": 1.08,
@@ -2539,47 +3331,47 @@
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 358.0,
+    "chi2": 359.0,
     "rms_R": 0.0303,
-    "rms_Hall": 0.0761,
+    "rms_Hall": 0.0762,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 2.33,
       "Hall_rise": 1.03,
       "measured": 1.33,
       "g_change": 0.905
      },
      "E": {
-      "s": 0.178,
-      "g_D": 3.07,
+      "s": 0.177,
+      "g_D": 3.06,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.08
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.29,
       "Hall_rise": 1.04,
       "measured": 1.14,
-      "g_change": 0.993
+      "g_change": 0.994
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 3.01,
+      "s": 0.258,
+      "g_D": 3.0,
       "Hall_rise": 1.04,
       "measured": 1.04,
-      "g_change": 0.97
+      "g_change": 0.971
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.54,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.1
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 3.11,
       "Hall_rise": 1.03,
       "measured": 1.08,
@@ -2588,9 +3380,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 302.0,
-    "rms_R": 0.0399,
-    "rms_Hall": 0.0605,
+    "chi2": 484.0,
+    "rms_R": 0.0583,
+    "rms_Hall": 0.0677,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.69,
+      "Hall_rise": 1.13,
+      "measured": 1.33,
+      "g_change": 0.737
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.17,
+      "Hall_rise": 1.02,
+      "measured": 1.0,
+      "g_change": 1.04
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.57,
+      "Hall_rise": 1.19,
+      "measured": 1.14,
+      "g_change": 0.831
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.25,
+      "Hall_rise": 1.16,
+      "measured": 1.04,
+      "g_change": 0.818
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.75,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 1.04
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.36,
+      "Hall_rise": 1.12,
+      "measured": 1.08,
+      "g_change": 0.879
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 549.0,
+    "rms_R": 0.0568,
+    "rms_Hall": 0.0783,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 2.45,
+      "Hall_rise": 1.06,
+      "measured": 1.33,
+      "g_change": 0.848
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.17,
+      "Hall_rise": 1.02,
+      "measured": 1.0,
+      "g_change": 1.04
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.57,
+      "Hall_rise": 1.19,
+      "measured": 1.14,
+      "g_change": 0.831
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.25,
+      "Hall_rise": 1.16,
+      "measured": 1.04,
+      "g_change": 0.818
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.75,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 1.04
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.36,
+      "Hall_rise": 1.12,
+      "measured": 1.08,
+      "g_change": 0.879
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 320.0,
+    "rms_R": 0.0279,
+    "rms_Hall": 0.0724,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 2.42,
+      "Hall_rise": 1.05,
+      "measured": 1.33,
+      "g_change": 0.864
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 3.06,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.08
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.28,
+      "Hall_rise": 1.04,
+      "measured": 1.14,
+      "g_change": 1.0
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 3.0,
+      "Hall_rise": 1.04,
+      "measured": 1.04,
+      "g_change": 0.977
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.54,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.1
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 3.1,
+      "Hall_rise": 1.03,
+      "measured": 1.08,
+      "g_change": 1.02
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 365.0,
+    "rms_R": 0.0301,
+    "rms_Hall": 0.077,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 2.33,
+      "Hall_rise": 1.03,
+      "measured": 1.33,
+      "g_change": 0.907
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 3.06,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.08
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.28,
+      "Hall_rise": 1.04,
+      "measured": 1.14,
+      "g_change": 1.0
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 3.0,
+      "Hall_rise": 1.04,
+      "measured": 1.04,
+      "g_change": 0.977
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.54,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.1
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 3.1,
+      "Hall_rise": 1.03,
+      "measured": 1.08,
+      "g_change": 1.02
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 317.0,
+    "rms_R": 0.0417,
+    "rms_Hall": 0.0611,
     "gases": {
      "D": {
       "s": 0.464,
@@ -2600,88 +3588,88 @@
       "g_change": 0.785
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.12,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.06
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.44,
-      "Hall_rise": 1.11,
+      "s": 0.438,
+      "g_D": 3.45,
+      "Hall_rise": 1.12,
       "measured": 1.14,
-      "g_change": 0.904
+      "g_change": 0.895
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 3.14,
+      "s": 0.412,
+      "g_D": 3.15,
       "Hall_rise": 1.1,
       "measured": 1.04,
-      "g_change": 0.888
+      "g_change": 0.88
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.65,
       "Hall_rise": 1.02,
       "measured": 1.09,
       "g_change": 1.07
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.24,
-      "Hall_rise": 1.07,
+      "s": 0.38,
+      "g_D": 3.25,
+      "Hall_rise": 1.08,
       "measured": 1.08,
-      "g_change": 0.942
+      "g_change": 0.936
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 369.0,
-    "rms_R": 0.0404,
-    "rms_Hall": 0.0702,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 381.0,
+    "rms_R": 0.0421,
+    "rms_Hall": 0.0705,
     "gases": {
      "D": {
-      "s": 0.28,
-      "g_D": 2.39,
+      "s": 0.286,
+      "g_D": 2.4,
       "Hall_rise": 1.04,
       "measured": 1.33,
-      "g_change": 0.876
+      "g_change": 0.874
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.12,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.06
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.44,
-      "Hall_rise": 1.11,
+      "s": 0.438,
+      "g_D": 3.45,
+      "Hall_rise": 1.12,
       "measured": 1.14,
-      "g_change": 0.904
+      "g_change": 0.895
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 3.14,
+      "s": 0.412,
+      "g_D": 3.15,
       "Hall_rise": 1.1,
       "measured": 1.04,
-      "g_change": 0.888
+      "g_change": 0.88
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.65,
       "Hall_rise": 1.02,
       "measured": 1.09,
       "g_change": 1.07
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.24,
-      "Hall_rise": 1.07,
+      "s": 0.38,
+      "g_D": 3.25,
+      "Hall_rise": 1.08,
       "measured": 1.08,
-      "g_change": 0.942
+      "g_change": 0.936
      }
     }
    },
@@ -3033,47 +4021,47 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 361.0,
-    "rms_R": 0.0358,
-    "rms_Hall": 0.0728,
+    "chi2": 363.0,
+    "rms_R": 0.0359,
+    "rms_Hall": 0.073,
     "gases": {
      "D": {
-      "s": 0.325,
-      "g_D": 2.48,
+      "s": 0.323,
+      "g_D": 2.47,
       "Hall_rise": 1.04,
       "measured": 1.33,
-      "g_change": 0.917
+      "g_change": 0.918
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 3.1,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.13
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.39,
       "Hall_rise": 1.04,
       "measured": 1.14,
       "g_change": 1.05
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 3.09,
+      "s": 0.258,
+      "g_D": 3.08,
       "Hall_rise": 1.04,
       "measured": 1.04,
       "g_change": 1.03
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.6,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.15
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 3.19,
       "Hall_rise": 1.03,
       "measured": 1.08,
@@ -3082,47 +4070,47 @@
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 416.0,
+    "chi2": 418.0,
     "rms_R": 0.0395,
-    "rms_Hall": 0.0774,
+    "rms_Hall": 0.0775,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 2.36,
       "Hall_rise": 1.02,
       "measured": 1.33,
       "g_change": 0.972
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 3.1,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.13
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.39,
       "Hall_rise": 1.04,
       "measured": 1.14,
       "g_change": 1.05
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 3.09,
+      "s": 0.258,
+      "g_D": 3.08,
       "Hall_rise": 1.04,
       "measured": 1.04,
       "g_change": 1.03
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.6,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.15
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 3.19,
       "Hall_rise": 1.03,
       "measured": 1.08,
@@ -3131,9 +4119,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 290.0,
-    "rms_R": 0.0358,
-    "rms_Hall": 0.0624,
+    "chi2": 416.0,
+    "rms_R": 0.0485,
+    "rms_Hall": 0.0692,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.73,
+      "Hall_rise": 1.11,
+      "measured": 1.33,
+      "g_change": 0.794
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.21,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.1
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.69,
+      "Hall_rise": 1.18,
+      "measured": 1.14,
+      "g_change": 0.873
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.36,
+      "Hall_rise": 1.16,
+      "measured": 1.04,
+      "g_change": 0.86
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.83,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 1.09
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.46,
+      "Hall_rise": 1.12,
+      "measured": 1.08,
+      "g_change": 0.924
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 503.0,
+    "rms_R": 0.0498,
+    "rms_Hall": 0.0796,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 2.49,
+      "Hall_rise": 1.05,
+      "measured": 1.33,
+      "g_change": 0.909
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.21,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.1
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.69,
+      "Hall_rise": 1.18,
+      "measured": 1.14,
+      "g_change": 0.873
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.36,
+      "Hall_rise": 1.16,
+      "measured": 1.04,
+      "g_change": 0.86
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.83,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 1.09
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.46,
+      "Hall_rise": 1.12,
+      "measured": 1.08,
+      "g_change": 0.924
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 377.0,
+    "rms_R": 0.0368,
+    "rms_Hall": 0.0742,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 2.46,
+      "Hall_rise": 1.04,
+      "measured": 1.33,
+      "g_change": 0.926
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 3.09,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.13
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.38,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 1.06
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 3.07,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 1.03
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.6,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.15
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 3.18,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.07
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 427.0,
+    "rms_R": 0.0401,
+    "rms_Hall": 0.0783,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 2.35,
+      "Hall_rise": 1.02,
+      "measured": 1.33,
+      "g_change": 0.975
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 3.09,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.13
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.38,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 1.06
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 3.07,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 1.03
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.6,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.15
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 3.18,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.07
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 300.0,
+    "rms_R": 0.037,
+    "rms_Hall": 0.0629,
     "gases": {
      "D": {
       "s": 0.464,
@@ -3143,88 +4327,88 @@
       "g_change": 0.844
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.16,
       "Hall_rise": 1.01,
       "measured": 1.0,
-      "g_change": 1.11
+      "g_change": 1.12
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.55,
-      "Hall_rise": 1.1,
+      "s": 0.438,
+      "g_D": 3.57,
+      "Hall_rise": 1.11,
       "measured": 1.14,
-      "g_change": 0.952
+      "g_change": 0.942
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 3.23,
-      "Hall_rise": 1.09,
+      "s": 0.412,
+      "g_D": 3.24,
+      "Hall_rise": 1.1,
       "measured": 1.04,
-      "g_change": 0.938
+      "g_change": 0.928
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.72,
-      "Hall_rise": 1.01,
+      "Hall_rise": 1.02,
       "measured": 1.09,
       "g_change": 1.12
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.33,
+      "s": 0.38,
+      "g_D": 3.34,
       "Hall_rise": 1.07,
       "measured": 1.08,
-      "g_change": 0.993
+      "g_change": 0.985
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 372.0,
-    "rms_R": 0.0394,
-    "rms_Hall": 0.0715,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 379.0,
+    "rms_R": 0.0404,
+    "rms_Hall": 0.0717,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 2.43,
       "Hall_rise": 1.04,
       "measured": 1.33,
-      "g_change": 0.94
+      "g_change": 0.937
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.16,
       "Hall_rise": 1.01,
       "measured": 1.0,
-      "g_change": 1.11
+      "g_change": 1.12
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.55,
-      "Hall_rise": 1.1,
+      "s": 0.438,
+      "g_D": 3.57,
+      "Hall_rise": 1.11,
       "measured": 1.14,
-      "g_change": 0.952
+      "g_change": 0.942
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 3.23,
-      "Hall_rise": 1.09,
+      "s": 0.412,
+      "g_D": 3.24,
+      "Hall_rise": 1.1,
       "measured": 1.04,
-      "g_change": 0.938
+      "g_change": 0.928
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.72,
-      "Hall_rise": 1.01,
+      "Hall_rise": 1.02,
       "measured": 1.09,
       "g_change": 1.12
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.33,
+      "s": 0.38,
+      "g_D": 3.34,
       "Hall_rise": 1.07,
       "measured": 1.08,
-      "g_change": 0.993
+      "g_change": 0.985
      }
     }
    },
@@ -3576,47 +4760,47 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 479.0,
-    "rms_R": 0.0516,
-    "rms_Hall": 0.0747,
+    "chi2": 482.0,
+    "rms_R": 0.0518,
+    "rms_Hall": 0.0749,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 2.52,
       "Hall_rise": 1.04,
       "measured": 1.33,
-      "g_change": 0.985
+      "g_change": 0.986
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 3.14,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.2
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.51,
       "Hall_rise": 1.04,
       "measured": 1.14,
       "g_change": 1.12
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 3.18,
+      "s": 0.258,
+      "g_D": 3.17,
       "Hall_rise": 1.03,
       "measured": 1.04,
-      "g_change": 1.09
+      "g_change": 1.1
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.67,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.2
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 3.28,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -3625,47 +4809,47 @@
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 541.0,
-    "rms_R": 0.0554,
-    "rms_Hall": 0.0788,
+    "chi2": 542.0,
+    "rms_R": 0.0555,
+    "rms_Hall": 0.0789,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 2.39,
       "Hall_rise": 1.02,
       "measured": 1.33,
       "g_change": 1.04
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 3.14,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.2
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.51,
       "Hall_rise": 1.04,
       "measured": 1.14,
       "g_change": 1.12
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 3.18,
+      "s": 0.258,
+      "g_D": 3.17,
       "Hall_rise": 1.03,
       "measured": 1.04,
-      "g_change": 1.09
+      "g_change": 1.1
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.67,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.2
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 3.28,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -3674,9 +4858,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 343.0,
-    "rms_R": 0.0423,
-    "rms_Hall": 0.0646,
+    "chi2": 404.0,
+    "rms_R": 0.0452,
+    "rms_Hall": 0.0708,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.78,
+      "Hall_rise": 1.1,
+      "measured": 1.33,
+      "g_change": 0.855
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.26,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.17
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.83,
+      "Hall_rise": 1.18,
+      "measured": 1.14,
+      "g_change": 0.926
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.47,
+      "Hall_rise": 1.15,
+      "measured": 1.04,
+      "g_change": 0.911
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.92,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.14
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.57,
+      "Hall_rise": 1.11,
+      "measured": 1.08,
+      "g_change": 0.98
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 512.0,
+    "rms_R": 0.0496,
+    "rms_Hall": 0.0809,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 2.53,
+      "Hall_rise": 1.04,
+      "measured": 1.33,
+      "g_change": 0.975
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 3.26,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.17
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.83,
+      "Hall_rise": 1.18,
+      "measured": 1.14,
+      "g_change": 0.926
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 3.47,
+      "Hall_rise": 1.15,
+      "measured": 1.04,
+      "g_change": 0.911
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.92,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.14
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.57,
+      "Hall_rise": 1.11,
+      "measured": 1.08,
+      "g_change": 0.98
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 500.0,
+    "rms_R": 0.053,
+    "rms_Hall": 0.076,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 2.5,
+      "Hall_rise": 1.03,
+      "measured": 1.33,
+      "g_change": 0.995
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 3.13,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.2
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.5,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 1.13
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 3.16,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 1.1
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.66,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.2
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 3.27,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.14
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 556.0,
+    "rms_R": 0.0564,
+    "rms_Hall": 0.0796,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 2.39,
+      "Hall_rise": 1.02,
+      "measured": 1.33,
+      "g_change": 1.05
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 3.13,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.2
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.5,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 1.13
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 3.16,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 1.1
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.66,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.2
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 3.27,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.14
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 347.0,
+    "rms_R": 0.0425,
+    "rms_Hall": 0.065,
     "gases": {
      "D": {
       "s": 0.464,
@@ -3686,85 +5066,85 @@
       "g_change": 0.913
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.2,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.18
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.68,
-      "Hall_rise": 1.1,
+      "s": 0.438,
+      "g_D": 3.69,
+      "Hall_rise": 1.11,
       "measured": 1.14,
-      "g_change": 1.01
+      "g_change": 1.0
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 3.33,
+      "s": 0.412,
+      "g_D": 3.35,
       "Hall_rise": 1.09,
       "measured": 1.04,
-      "g_change": 0.998
+      "g_change": 0.987
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.8,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.17
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.43,
+      "s": 0.38,
+      "g_D": 3.45,
       "Hall_rise": 1.06,
       "measured": 1.08,
       "g_change": 1.05
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 435.0,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 436.0,
     "rms_R": 0.0476,
-    "rms_Hall": 0.0728,
+    "rms_Hall": 0.073,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 2.47,
       "Hall_rise": 1.03,
       "measured": 1.33,
       "g_change": 1.01
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 3.2,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.18
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.68,
-      "Hall_rise": 1.1,
+      "s": 0.438,
+      "g_D": 3.69,
+      "Hall_rise": 1.11,
       "measured": 1.14,
-      "g_change": 1.01
+      "g_change": 1.0
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 3.33,
+      "s": 0.412,
+      "g_D": 3.35,
       "Hall_rise": 1.09,
       "measured": 1.04,
-      "g_change": 0.998
+      "g_change": 0.987
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.8,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.17
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 3.43,
+      "s": 0.38,
+      "g_D": 3.45,
       "Hall_rise": 1.06,
       "measured": 1.08,
       "g_change": 1.05
@@ -4120,105 +5500,301 @@
    },
    "thick q<kF; D, AlN below": {
     "chi2": 358.0,
-    "rms_R": 0.0383,
-    "rms_Hall": 0.0704,
+    "rms_R": 0.0381,
+    "rms_Hall": 0.0706,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 1.88,
       "Hall_rise": 1.06,
       "measured": 1.33,
-      "g_change": 0.778
+      "g_change": 0.779
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.58,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 0.975
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.67,
       "Hall_rise": 1.04,
       "measured": 1.14,
-      "g_change": 0.916
+      "g_change": 0.917
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.41,
       "Hall_rise": 1.03,
       "measured": 1.04,
-      "g_change": 0.896
+      "g_change": 0.897
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.0,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.01
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.54,
       "Hall_rise": 1.03,
       "measured": 1.08,
-      "g_change": 0.928
+      "g_change": 0.929
      }
     }
    },
    "thick q<kF; D, AlN on top": {
     "chi2": 399.0,
-    "rms_R": 0.0378,
-    "rms_Hall": 0.0764,
+    "rms_R": 0.0377,
+    "rms_Hall": 0.0765,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 1.82,
       "Hall_rise": 1.03,
       "measured": 1.33,
-      "g_change": 0.807
+      "g_change": 0.808
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.58,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 0.975
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.67,
       "Hall_rise": 1.04,
       "measured": 1.14,
-      "g_change": 0.916
+      "g_change": 0.917
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.41,
       "Hall_rise": 1.03,
       "measured": 1.04,
-      "g_change": 0.896
+      "g_change": 0.897
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.0,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.01
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.54,
       "Hall_rise": 1.03,
       "measured": 1.08,
-      "g_change": 0.928
+      "g_change": 0.929
      }
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 365.0,
-    "rms_R": 0.0526,
+    "chi2": 485.0,
+    "rms_R": 0.0672,
+    "rms_Hall": 0.0541,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.04,
+      "Hall_rise": 1.16,
+      "measured": 1.33,
+      "g_change": 0.686
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.64,
+      "Hall_rise": 1.02,
+      "measured": 1.0,
+      "g_change": 0.946
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.84,
+      "Hall_rise": 1.15,
+      "measured": 1.14,
+      "g_change": 0.814
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.56,
+      "Hall_rise": 1.14,
+      "measured": 1.04,
+      "g_change": 0.8
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.13,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 0.971
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.68,
+      "Hall_rise": 1.11,
+      "measured": 1.08,
+      "g_change": 0.845
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 540.0,
+    "rms_R": 0.0637,
+    "rms_Hall": 0.0686,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.89,
+      "Hall_rise": 1.07,
+      "measured": 1.33,
+      "g_change": 0.773
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.64,
+      "Hall_rise": 1.02,
+      "measured": 1.0,
+      "g_change": 0.946
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.84,
+      "Hall_rise": 1.15,
+      "measured": 1.14,
+      "g_change": 0.814
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.56,
+      "Hall_rise": 1.14,
+      "measured": 1.04,
+      "g_change": 0.8
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.13,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 0.971
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.68,
+      "Hall_rise": 1.11,
+      "measured": 1.08,
+      "g_change": 0.845
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 363.0,
+    "rms_R": 0.0372,
+    "rms_Hall": 0.072,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.87,
+      "Hall_rise": 1.06,
+      "measured": 1.33,
+      "g_change": 0.783
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.58,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 0.977
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.67,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 0.921
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.41,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 0.9
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.0,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 1.01
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.53,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 0.932
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 401.0,
+    "rms_R": 0.0369,
+    "rms_Hall": 0.0773,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.82,
+      "Hall_rise": 1.03,
+      "measured": 1.33,
+      "g_change": 0.809
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.58,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 0.977
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.67,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 0.921
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.41,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 0.9
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.0,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 1.01
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.53,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 0.932
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 375.0,
+    "rms_R": 0.0539,
     "rms_Hall": 0.056,
     "gases": {
      "D": {
@@ -4229,88 +5805,88 @@
       "g_change": 0.728
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.61,
       "Hall_rise": 1.02,
       "measured": 1.0,
-      "g_change": 0.959
+      "g_change": 0.96
      },
      "P1": {
-      "s": 0.423,
+      "s": 0.438,
       "g_D": 2.76,
-      "Hall_rise": 1.09,
+      "Hall_rise": 1.1,
       "measured": 1.14,
-      "g_change": 0.862
+      "g_change": 0.856
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.49,
-      "Hall_rise": 1.08,
+      "s": 0.412,
+      "g_D": 2.5,
+      "Hall_rise": 1.09,
       "measured": 1.04,
-      "g_change": 0.844
+      "g_change": 0.839
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.07,
       "Hall_rise": 1.02,
       "measured": 1.09,
-      "g_change": 0.992
+      "g_change": 0.991
      },
      "P4": {
-      "s": 0.369,
+      "s": 0.38,
       "g_D": 2.61,
-      "Hall_rise": 1.06,
+      "Hall_rise": 1.07,
       "measured": 1.08,
-      "g_change": 0.884
+      "g_change": 0.88
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 425.0,
-    "rms_R": 0.0507,
-    "rms_Hall": 0.0681,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 433.0,
+    "rms_R": 0.052,
+    "rms_Hall": 0.0678,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 1.86,
       "Hall_rise": 1.05,
       "measured": 1.33,
-      "g_change": 0.791
+      "g_change": 0.789
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.61,
       "Hall_rise": 1.02,
       "measured": 1.0,
-      "g_change": 0.959
+      "g_change": 0.96
      },
      "P1": {
-      "s": 0.423,
+      "s": 0.438,
       "g_D": 2.76,
-      "Hall_rise": 1.09,
+      "Hall_rise": 1.1,
       "measured": 1.14,
-      "g_change": 0.862
+      "g_change": 0.856
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.49,
-      "Hall_rise": 1.08,
+      "s": 0.412,
+      "g_D": 2.5,
+      "Hall_rise": 1.09,
       "measured": 1.04,
-      "g_change": 0.844
+      "g_change": 0.839
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.07,
       "Hall_rise": 1.02,
       "measured": 1.09,
-      "g_change": 0.992
+      "g_change": 0.991
      },
      "P4": {
-      "s": 0.369,
+      "s": 0.38,
       "g_D": 2.61,
-      "Hall_rise": 1.06,
+      "Hall_rise": 1.07,
       "measured": 1.08,
-      "g_change": 0.884
+      "g_change": 0.88
      }
     }
    },
@@ -4662,48 +6238,48 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 323.0,
-    "rms_R": 0.0302,
-    "rms_Hall": 0.0713,
+    "chi2": 324.0,
+    "rms_R": 0.0301,
+    "rms_Hall": 0.0715,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 1.9,
       "Hall_rise": 1.06,
       "measured": 1.33,
-      "g_change": 0.814
+      "g_change": 0.815
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.6,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.01
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.74,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 0.951
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 2.47,
+      "s": 0.258,
+      "g_D": 2.46,
       "Hall_rise": 1.03,
       "measured": 1.04,
-      "g_change": 0.929
+      "g_change": 0.93
      },
      "P3": {
-      "s": 0.162,
-      "g_D": 3.05,
+      "s": 0.161,
+      "g_D": 3.04,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.04
      },
      "P4": {
-      "s": 0.24,
-      "g_D": 2.59,
+      "s": 0.239,
+      "g_D": 2.58,
       "Hall_rise": 1.02,
       "measured": 1.08,
       "g_change": 0.961
@@ -4711,48 +6287,48 @@
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 367.0,
-    "rms_R": 0.0306,
-    "rms_Hall": 0.0771,
+    "chi2": 368.0,
+    "rms_R": 0.0305,
+    "rms_Hall": 0.0772,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 1.84,
       "Hall_rise": 1.03,
       "measured": 1.33,
       "g_change": 0.846
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.6,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.01
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.74,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 0.951
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 2.47,
+      "s": 0.258,
+      "g_D": 2.46,
       "Hall_rise": 1.03,
       "measured": 1.04,
-      "g_change": 0.929
+      "g_change": 0.93
      },
      "P3": {
-      "s": 0.162,
-      "g_D": 3.05,
+      "s": 0.161,
+      "g_D": 3.04,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.04
      },
      "P4": {
-      "s": 0.24,
-      "g_D": 2.59,
+      "s": 0.239,
+      "g_D": 2.58,
       "Hall_rise": 1.02,
       "measured": 1.08,
       "g_change": 0.961
@@ -4760,9 +6336,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 301.0,
-    "rms_R": 0.0428,
-    "rms_Hall": 0.0572,
+    "chi2": 396.0,
+    "rms_R": 0.057,
+    "rms_Hall": 0.0552,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.06,
+      "Hall_rise": 1.15,
+      "measured": 1.33,
+      "g_change": 0.716
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.67,
+      "Hall_rise": 1.02,
+      "measured": 1.0,
+      "g_change": 0.982
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.91,
+      "Hall_rise": 1.15,
+      "measured": 1.14,
+      "g_change": 0.841
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.62,
+      "Hall_rise": 1.14,
+      "measured": 1.04,
+      "g_change": 0.827
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.18,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 0.999
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.74,
+      "Hall_rise": 1.1,
+      "measured": 1.08,
+      "g_change": 0.873
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 464.0,
+    "rms_R": 0.0545,
+    "rms_Hall": 0.0694,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.91,
+      "Hall_rise": 1.06,
+      "measured": 1.33,
+      "g_change": 0.81
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.67,
+      "Hall_rise": 1.02,
+      "measured": 1.0,
+      "g_change": 0.982
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.91,
+      "Hall_rise": 1.15,
+      "measured": 1.14,
+      "g_change": 0.841
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.62,
+      "Hall_rise": 1.14,
+      "measured": 1.04,
+      "g_change": 0.827
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.18,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 0.999
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.74,
+      "Hall_rise": 1.1,
+      "measured": 1.08,
+      "g_change": 0.873
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 331.0,
+    "rms_R": 0.0295,
+    "rms_Hall": 0.0729,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.89,
+      "Hall_rise": 1.05,
+      "measured": 1.33,
+      "g_change": 0.82
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.6,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.01
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.73,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 0.956
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.46,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 0.934
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.04,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.04
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.58,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 0.965
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 371.0,
+    "rms_R": 0.0298,
+    "rms_Hall": 0.078,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.83,
+      "Hall_rise": 1.03,
+      "measured": 1.33,
+      "g_change": 0.848
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.6,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.01
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.73,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 0.956
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.46,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 0.934
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.04,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.04
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.58,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 0.965
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 309.0,
+    "rms_R": 0.0441,
+    "rms_Hall": 0.0571,
     "gases": {
      "D": {
       "s": 0.464,
@@ -4772,88 +6544,88 @@
       "g_change": 0.761
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.64,
       "Hall_rise": 1.01,
       "measured": 1.0,
-      "g_change": 0.994
+      "g_change": 0.995
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.82,
+      "s": 0.438,
+      "g_D": 2.83,
       "Hall_rise": 1.09,
       "measured": 1.14,
-      "g_change": 0.892
+      "g_change": 0.886
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.55,
-      "Hall_rise": 1.08,
+      "s": 0.412,
+      "g_D": 2.56,
+      "Hall_rise": 1.09,
       "measured": 1.04,
-      "g_change": 0.874
+      "g_change": 0.869
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.11,
+      "s": 0.278,
+      "g_D": 3.12,
       "Hall_rise": 1.02,
       "measured": 1.09,
       "g_change": 1.02
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.66,
+      "s": 0.38,
+      "g_D": 2.67,
       "Hall_rise": 1.06,
       "measured": 1.08,
-      "g_change": 0.915
+      "g_change": 0.911
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 369.0,
-    "rms_R": 0.042,
-    "rms_Hall": 0.0689,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 375.0,
+    "rms_R": 0.0433,
+    "rms_Hall": 0.0685,
     "gases": {
      "D": {
-      "s": 0.28,
-      "g_D": 1.87,
+      "s": 0.286,
+      "g_D": 1.88,
       "Hall_rise": 1.05,
       "measured": 1.33,
-      "g_change": 0.828
+      "g_change": 0.827
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.64,
       "Hall_rise": 1.01,
       "measured": 1.0,
-      "g_change": 0.994
+      "g_change": 0.995
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.82,
+      "s": 0.438,
+      "g_D": 2.83,
       "Hall_rise": 1.09,
       "measured": 1.14,
-      "g_change": 0.892
+      "g_change": 0.886
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.55,
-      "Hall_rise": 1.08,
+      "s": 0.412,
+      "g_D": 2.56,
+      "Hall_rise": 1.09,
       "measured": 1.04,
-      "g_change": 0.874
+      "g_change": 0.869
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.11,
+      "s": 0.278,
+      "g_D": 3.12,
       "Hall_rise": 1.02,
       "measured": 1.09,
       "g_change": 1.02
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.66,
+      "s": 0.38,
+      "g_D": 2.67,
       "Hall_rise": 1.06,
       "measured": 1.08,
-      "g_change": 0.915
+      "g_change": 0.911
      }
     }
    },
@@ -5205,107 +6977,303 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 313.0,
+    "chi2": 314.0,
     "rms_R": 0.0259,
-    "rms_Hall": 0.0724,
+    "rms_Hall": 0.0726,
     "gases": {
      "D": {
-      "s": 0.325,
-      "g_D": 1.92,
+      "s": 0.323,
+      "g_D": 1.91,
       "Hall_rise": 1.05,
       "measured": 1.33,
-      "g_change": 0.854
+      "g_change": 0.855
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.62,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.05
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.8,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 0.99
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.52,
       "Hall_rise": 1.03,
       "measured": 1.04,
-      "g_change": 0.966
+      "g_change": 0.967
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.09,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.07
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.64,
       "Hall_rise": 1.02,
       "measured": 1.08,
-      "g_change": 0.998
+      "g_change": 0.999
      }
     }
    },
    "thick q<kF; D, AlN on top": {
     "chi2": 360.0,
-    "rms_R": 0.0275,
-    "rms_Hall": 0.0778,
+    "rms_R": 0.0274,
+    "rms_Hall": 0.078,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 1.85,
-      "Hall_rise": 1.03,
+      "Hall_rise": 1.02,
       "measured": 1.33,
       "g_change": 0.888
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.62,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.05
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.8,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 0.99
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.52,
       "Hall_rise": 1.03,
       "measured": 1.04,
-      "g_change": 0.966
+      "g_change": 0.967
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.09,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.07
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.64,
       "Hall_rise": 1.02,
       "measured": 1.08,
-      "g_change": 0.998
+      "g_change": 0.999
      }
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 259.0,
-    "rms_R": 0.0342,
-    "rms_Hall": 0.0585,
+    "chi2": 324.0,
+    "rms_R": 0.0471,
+    "rms_Hall": 0.0562,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.09,
+      "Hall_rise": 1.14,
+      "measured": 1.33,
+      "g_change": 0.749
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.69,
+      "Hall_rise": 1.02,
+      "measured": 1.0,
+      "g_change": 1.02
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.99,
+      "Hall_rise": 1.15,
+      "measured": 1.14,
+      "g_change": 0.872
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.68,
+      "Hall_rise": 1.13,
+      "measured": 1.04,
+      "g_change": 0.858
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.24,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 1.03
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.8,
+      "Hall_rise": 1.1,
+      "measured": 1.08,
+      "g_change": 0.905
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 407.0,
+    "rms_R": 0.0461,
+    "rms_Hall": 0.0703,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.92,
+      "Hall_rise": 1.06,
+      "measured": 1.33,
+      "g_change": 0.849
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.69,
+      "Hall_rise": 1.02,
+      "measured": 1.0,
+      "g_change": 1.02
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.99,
+      "Hall_rise": 1.15,
+      "measured": 1.14,
+      "g_change": 0.872
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.68,
+      "Hall_rise": 1.13,
+      "measured": 1.04,
+      "g_change": 0.858
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.24,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 1.03
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.8,
+      "Hall_rise": 1.1,
+      "measured": 1.08,
+      "g_change": 0.905
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 323.0,
+    "rms_R": 0.0258,
+    "rms_Hall": 0.0739,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.9,
+      "Hall_rise": 1.05,
+      "measured": 1.33,
+      "g_change": 0.86
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.62,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.05
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.8,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 0.995
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.52,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 0.971
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.09,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.07
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.63,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.0
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 366.0,
+    "rms_R": 0.0272,
+    "rms_Hall": 0.0787,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.85,
+      "Hall_rise": 1.02,
+      "measured": 1.33,
+      "g_change": 0.89
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.62,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.05
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.8,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 0.995
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.52,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 0.971
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.09,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.07
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.63,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.0
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 265.0,
+    "rms_R": 0.0355,
+    "rms_Hall": 0.0584,
     "gases": {
      "D": {
       "s": 0.464,
@@ -5315,88 +7283,88 @@
       "g_change": 0.798
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.66,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.03
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.9,
+      "s": 0.438,
+      "g_D": 2.91,
       "Hall_rise": 1.09,
       "measured": 1.14,
-      "g_change": 0.927
+      "g_change": 0.92
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.6,
+      "s": 0.412,
+      "g_D": 2.61,
       "Hall_rise": 1.08,
       "measured": 1.04,
-      "g_change": 0.908
+      "g_change": 0.902
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.16,
+      "s": 0.278,
+      "g_D": 3.17,
       "Hall_rise": 1.02,
       "measured": 1.09,
       "g_change": 1.05
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.72,
+      "s": 0.38,
+      "g_D": 2.73,
       "Hall_rise": 1.06,
       "measured": 1.08,
-      "g_change": 0.95
+      "g_change": 0.945
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 336.0,
-    "rms_R": 0.035,
-    "rms_Hall": 0.0698,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 339.0,
+    "rms_R": 0.0362,
+    "rms_Hall": 0.0694,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 1.89,
       "Hall_rise": 1.04,
       "measured": 1.33,
-      "g_change": 0.869
+      "g_change": 0.867
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.66,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.03
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.9,
+      "s": 0.438,
+      "g_D": 2.91,
       "Hall_rise": 1.09,
       "measured": 1.14,
-      "g_change": 0.927
+      "g_change": 0.92
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.6,
+      "s": 0.412,
+      "g_D": 2.61,
       "Hall_rise": 1.08,
       "measured": 1.04,
-      "g_change": 0.908
+      "g_change": 0.902
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.16,
+      "s": 0.278,
+      "g_D": 3.17,
       "Hall_rise": 1.02,
       "measured": 1.09,
       "g_change": 1.05
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.72,
+      "s": 0.38,
+      "g_D": 2.73,
       "Hall_rise": 1.06,
       "measured": 1.08,
-      "g_change": 0.95
+      "g_change": 0.945
      }
     }
    },
@@ -5748,47 +7716,47 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 333.0,
-    "rms_R": 0.0286,
-    "rms_Hall": 0.0736,
+    "chi2": 334.0,
+    "rms_R": 0.0287,
+    "rms_Hall": 0.0738,
     "gases": {
      "D": {
-      "s": 0.325,
-      "g_D": 1.94,
+      "s": 0.323,
+      "g_D": 1.93,
       "Hall_rise": 1.05,
       "measured": 1.33,
       "g_change": 0.898
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.65,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.09
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.88,
       "Hall_rise": 1.03,
       "measured": 1.14,
-      "g_change": 1.03
+      "g_change": 1.04
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.58,
       "Hall_rise": 1.03,
       "measured": 1.04,
       "g_change": 1.01
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.14,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.11
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.69,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -5797,47 +7765,47 @@
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 382.0,
+    "chi2": 383.0,
     "rms_R": 0.0311,
-    "rms_Hall": 0.0787,
+    "rms_Hall": 0.0788,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 1.87,
       "Hall_rise": 1.02,
       "measured": 1.33,
       "g_change": 0.934
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.65,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.09
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.88,
       "Hall_rise": 1.03,
       "measured": 1.14,
-      "g_change": 1.03
+      "g_change": 1.04
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.58,
       "Hall_rise": 1.03,
       "measured": 1.04,
       "g_change": 1.01
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.14,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.11
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.69,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -5846,9 +7814,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 243.0,
+    "chi2": 275.0,
+    "rms_R": 0.0384,
+    "rms_Hall": 0.0573,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.12,
+      "Hall_rise": 1.14,
+      "measured": 1.33,
+      "g_change": 0.785
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.72,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.06
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.08,
+      "Hall_rise": 1.15,
+      "measured": 1.14,
+      "g_change": 0.908
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.75,
+      "Hall_rise": 1.13,
+      "measured": 1.04,
+      "g_change": 0.893
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.3,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 1.07
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.87,
+      "Hall_rise": 1.1,
+      "measured": 1.08,
+      "g_change": 0.942
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 373.0,
+    "rms_R": 0.0399,
+    "rms_Hall": 0.0713,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.95,
+      "Hall_rise": 1.05,
+      "measured": 1.33,
+      "g_change": 0.892
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.72,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.06
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.08,
+      "Hall_rise": 1.15,
+      "measured": 1.14,
+      "g_change": 0.908
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.75,
+      "Hall_rise": 1.13,
+      "measured": 1.04,
+      "g_change": 0.893
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.3,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 1.07
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.87,
+      "Hall_rise": 1.1,
+      "measured": 1.08,
+      "g_change": 0.942
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 345.0,
     "rms_R": 0.0292,
-    "rms_Hall": 0.0598,
+    "rms_Hall": 0.075,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.92,
+      "Hall_rise": 1.04,
+      "measured": 1.33,
+      "g_change": 0.904
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.64,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.09
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.88,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 1.04
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.57,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 1.01
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.13,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.11
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.69,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.04
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 390.0,
+    "rms_R": 0.0314,
+    "rms_Hall": 0.0795,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.86,
+      "Hall_rise": 1.02,
+      "measured": 1.33,
+      "g_change": 0.936
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.64,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.09
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.88,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 1.04
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.57,
+      "Hall_rise": 1.03,
+      "measured": 1.04,
+      "g_change": 1.01
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.13,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.11
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.69,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.04
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 246.0,
+    "rms_R": 0.0301,
+    "rms_Hall": 0.0597,
     "gases": {
      "D": {
       "s": 0.464,
@@ -5858,88 +8022,88 @@
       "g_change": 0.837
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.69,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.07
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.99,
-      "Hall_rise": 1.08,
+      "s": 0.438,
+      "g_D": 3.0,
+      "Hall_rise": 1.09,
       "measured": 1.14,
-      "g_change": 0.967
+      "g_change": 0.96
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.67,
+      "s": 0.412,
+      "g_D": 2.68,
       "Hall_rise": 1.08,
       "measured": 1.04,
-      "g_change": 0.948
+      "g_change": 0.941
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.22,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.09
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.78,
-      "Hall_rise": 1.05,
+      "s": 0.38,
+      "g_D": 2.79,
+      "Hall_rise": 1.06,
       "measured": 1.08,
-      "g_change": 0.99
+      "g_change": 0.985
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 329.0,
-    "rms_R": 0.0324,
-    "rms_Hall": 0.0707,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 330.0,
+    "rms_R": 0.0331,
+    "rms_Hall": 0.0704,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 1.91,
       "Hall_rise": 1.04,
       "measured": 1.33,
-      "g_change": 0.913
+      "g_change": 0.911
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.69,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.07
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.99,
-      "Hall_rise": 1.08,
+      "s": 0.438,
+      "g_D": 3.0,
+      "Hall_rise": 1.09,
       "measured": 1.14,
-      "g_change": 0.967
+      "g_change": 0.96
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.67,
+      "s": 0.412,
+      "g_D": 2.68,
       "Hall_rise": 1.08,
       "measured": 1.04,
-      "g_change": 0.948
+      "g_change": 0.941
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.22,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.09
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.78,
-      "Hall_rise": 1.05,
+      "s": 0.38,
+      "g_D": 2.79,
+      "Hall_rise": 1.06,
       "measured": 1.08,
-      "g_change": 0.99
+      "g_change": 0.985
      }
     }
    },
@@ -6291,47 +8455,47 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 390.0,
-    "rms_R": 0.0381,
-    "rms_Hall": 0.0749,
+    "chi2": 392.0,
+    "rms_R": 0.0383,
+    "rms_Hall": 0.0751,
     "gases": {
      "D": {
-      "s": 0.325,
-      "g_D": 1.96,
+      "s": 0.323,
+      "g_D": 1.95,
       "Hall_rise": 1.04,
       "measured": 1.33,
-      "g_change": 0.945
+      "g_change": 0.946
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.67,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.13
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.97,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 1.09
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.64,
       "Hall_rise": 1.03,
       "measured": 1.04,
       "g_change": 1.06
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.19,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.15
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.76,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -6340,47 +8504,47 @@
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 442.0,
+    "chi2": 444.0,
     "rms_R": 0.0409,
-    "rms_Hall": 0.0796,
+    "rms_Hall": 0.0797,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 1.88,
       "Hall_rise": 1.02,
       "measured": 1.33,
       "g_change": 0.984
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.67,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.13
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.97,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 1.09
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.64,
       "Hall_rise": 1.03,
       "measured": 1.04,
       "g_change": 1.06
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.19,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.15
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.76,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -6389,9 +8553,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 261.0,
-    "rms_R": 0.0313,
-    "rms_Hall": 0.0613,
+    "chi2": 255.0,
+    "rms_R": 0.0335,
+    "rms_Hall": 0.0584,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.15,
+      "Hall_rise": 1.13,
+      "measured": 1.33,
+      "g_change": 0.824
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.75,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.11
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.18,
+      "Hall_rise": 1.15,
+      "measured": 1.14,
+      "g_change": 0.95
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.84,
+      "Hall_rise": 1.13,
+      "measured": 1.04,
+      "g_change": 0.934
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.37,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.11
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.95,
+      "Hall_rise": 1.09,
+      "measured": 1.08,
+      "g_change": 0.985
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 370.0,
+    "rms_R": 0.0381,
+    "rms_Hall": 0.0723,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.97,
+      "Hall_rise": 1.05,
+      "measured": 1.33,
+      "g_change": 0.939
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.75,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.11
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.18,
+      "Hall_rise": 1.15,
+      "measured": 1.14,
+      "g_change": 0.95
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.84,
+      "Hall_rise": 1.13,
+      "measured": 1.04,
+      "g_change": 0.934
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.37,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.11
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.95,
+      "Hall_rise": 1.09,
+      "measured": 1.08,
+      "g_change": 0.985
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 406.0,
+    "rms_R": 0.0391,
+    "rms_Hall": 0.0763,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.94,
+      "Hall_rise": 1.04,
+      "measured": 1.33,
+      "g_change": 0.952
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.67,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.14
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.96,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 1.09
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.64,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.06
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.19,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.15
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.75,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.09
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 453.0,
+    "rms_R": 0.0415,
+    "rms_Hall": 0.0804,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.88,
+      "Hall_rise": 1.02,
+      "measured": 1.33,
+      "g_change": 0.986
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.67,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.14
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.96,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 1.09
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.64,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.06
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.19,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.15
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.75,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.09
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 262.0,
+    "rms_R": 0.0316,
+    "rms_Hall": 0.0612,
     "gases": {
      "D": {
       "s": 0.464,
@@ -6401,88 +8761,88 @@
       "g_change": 0.881
      },
      "E": {
-      "s": 0.236,
-      "g_D": 2.72,
+      "s": 0.233,
+      "g_D": 2.71,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.12
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.08,
-      "Hall_rise": 1.08,
+      "s": 0.438,
+      "g_D": 3.09,
+      "Hall_rise": 1.09,
       "measured": 1.14,
       "g_change": 1.01
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.74,
-      "Hall_rise": 1.07,
+      "s": 0.412,
+      "g_D": 2.75,
+      "Hall_rise": 1.08,
       "measured": 1.04,
-      "g_change": 0.994
+      "g_change": 0.987
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.28,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.13
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.86,
+      "s": 0.38,
+      "g_D": 2.87,
       "Hall_rise": 1.05,
       "measured": 1.08,
-      "g_change": 1.04
+      "g_change": 1.03
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 356.0,
-    "rms_R": 0.0363,
-    "rms_Hall": 0.0717,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 354.0,
+    "rms_R": 0.0364,
+    "rms_Hall": 0.0714,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 1.93,
       "Hall_rise": 1.03,
       "measured": 1.33,
-      "g_change": 0.962
+      "g_change": 0.96
      },
      "E": {
-      "s": 0.236,
-      "g_D": 2.72,
+      "s": 0.233,
+      "g_D": 2.71,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.12
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.08,
-      "Hall_rise": 1.08,
+      "s": 0.438,
+      "g_D": 3.09,
+      "Hall_rise": 1.09,
       "measured": 1.14,
       "g_change": 1.01
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.74,
-      "Hall_rise": 1.07,
+      "s": 0.412,
+      "g_D": 2.75,
+      "Hall_rise": 1.08,
       "measured": 1.04,
-      "g_change": 0.994
+      "g_change": 0.987
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.28,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.13
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.86,
+      "s": 0.38,
+      "g_D": 2.87,
       "Hall_rise": 1.05,
       "measured": 1.08,
-      "g_change": 1.04
+      "g_change": 1.03
      }
     }
    },
@@ -6834,47 +9194,47 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 496.0,
-    "rms_R": 0.0521,
-    "rms_Hall": 0.0764,
+    "chi2": 498.0,
+    "rms_R": 0.0523,
+    "rms_Hall": 0.0766,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 1.98,
       "Hall_rise": 1.04,
       "measured": 1.33,
-      "g_change": 0.998
+      "g_change": 0.999
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.7,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.18
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.06,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 1.15
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 2.72,
+      "s": 0.258,
+      "g_D": 2.71,
       "Hall_rise": 1.02,
       "measured": 1.04,
       "g_change": 1.12
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.25,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.19
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.83,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -6883,47 +9243,47 @@
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 551.0,
-    "rms_R": 0.0548,
-    "rms_Hall": 0.0807,
+    "chi2": 552.0,
+    "rms_R": 0.0549,
+    "rms_Hall": 0.0808,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 1.9,
       "Hall_rise": 1.02,
       "measured": 1.33,
       "g_change": 1.04
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.7,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.18
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 3.06,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 1.15
      },
      "P2": {
-      "s": 0.26,
-      "g_D": 2.72,
+      "s": 0.258,
+      "g_D": 2.71,
       "Hall_rise": 1.02,
       "measured": 1.04,
       "g_change": 1.12
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.25,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.19
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.83,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -6932,9 +9292,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 325.0,
-    "rms_R": 0.041,
-    "rms_Hall": 0.063,
+    "chi2": 276.0,
+    "rms_R": 0.036,
+    "rms_Hall": 0.0599,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 2.18,
+      "Hall_rise": 1.12,
+      "measured": 1.33,
+      "g_change": 0.871
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.78,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.16
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.3,
+      "Hall_rise": 1.14,
+      "measured": 1.14,
+      "g_change": 1.0
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.93,
+      "Hall_rise": 1.13,
+      "measured": 1.04,
+      "g_change": 0.982
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.44,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.15
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.04,
+      "Hall_rise": 1.09,
+      "measured": 1.08,
+      "g_change": 1.04
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 408.0,
+    "rms_R": 0.043,
+    "rms_Hall": 0.0734,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.99,
+      "Hall_rise": 1.04,
+      "measured": 1.33,
+      "g_change": 0.992
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.78,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.16
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.3,
+      "Hall_rise": 1.14,
+      "measured": 1.14,
+      "g_change": 1.0
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.93,
+      "Hall_rise": 1.13,
+      "measured": 1.04,
+      "g_change": 0.982
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.44,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.15
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 3.04,
+      "Hall_rise": 1.09,
+      "measured": 1.08,
+      "g_change": 1.04
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 514.0,
+    "rms_R": 0.0532,
+    "rms_Hall": 0.0777,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.97,
+      "Hall_rise": 1.03,
+      "measured": 1.33,
+      "g_change": 1.01
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.7,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.18
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.06,
+      "Hall_rise": 1.02,
+      "measured": 1.14,
+      "g_change": 1.16
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.71,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.12
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.24,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.19
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.82,
+      "Hall_rise": 1.01,
+      "measured": 1.08,
+      "g_change": 1.15
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 563.0,
+    "rms_R": 0.0556,
+    "rms_Hall": 0.0815,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.9,
+      "Hall_rise": 1.01,
+      "measured": 1.33,
+      "g_change": 1.04
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.7,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.18
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.06,
+      "Hall_rise": 1.02,
+      "measured": 1.14,
+      "g_change": 1.16
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.71,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.12
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.24,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.19
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.82,
+      "Hall_rise": 1.01,
+      "measured": 1.08,
+      "g_change": 1.15
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 322.0,
+    "rms_R": 0.0407,
+    "rms_Hall": 0.0628,
     "gases": {
      "D": {
       "s": 0.464,
@@ -6944,88 +9500,88 @@
       "g_change": 0.931
      },
      "E": {
-      "s": 0.236,
-      "g_D": 2.75,
+      "s": 0.233,
+      "g_D": 2.74,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.17
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.18,
+      "s": 0.438,
+      "g_D": 3.2,
       "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 1.07
+      "g_change": 1.06
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.83,
+      "s": 0.412,
+      "g_D": 2.84,
       "Hall_rise": 1.07,
       "measured": 1.04,
-      "g_change": 1.05
+      "g_change": 1.04
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.35,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.17
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.94,
+      "s": 0.38,
+      "g_D": 2.95,
       "Hall_rise": 1.05,
       "measured": 1.08,
-      "g_change": 1.09
+      "g_change": 1.08
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 429.0,
-    "rms_R": 0.0467,
-    "rms_Hall": 0.0729,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 423.0,
+    "rms_R": 0.0462,
+    "rms_Hall": 0.0725,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 1.95,
       "Hall_rise": 1.03,
       "measured": 1.33,
-      "g_change": 1.02
+      "g_change": 1.01
      },
      "E": {
-      "s": 0.236,
-      "g_D": 2.75,
+      "s": 0.233,
+      "g_D": 2.74,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.17
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.18,
+      "s": 0.438,
+      "g_D": 3.2,
       "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 1.07
+      "g_change": 1.06
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.83,
+      "s": 0.412,
+      "g_D": 2.84,
       "Hall_rise": 1.07,
       "measured": 1.04,
-      "g_change": 1.05
+      "g_change": 1.04
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.35,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.17
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.94,
+      "s": 0.38,
+      "g_D": 2.95,
       "Hall_rise": 1.05,
       "measured": 1.08,
-      "g_change": 1.09
+      "g_change": 1.08
      }
     }
    },
@@ -7377,107 +9933,303 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 337.0,
+    "chi2": 338.0,
     "rms_R": 0.0281,
-    "rms_Hall": 0.0746,
+    "rms_Hall": 0.0747,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 1.7,
-      "Hall_rise": 1.05,
+      "Hall_rise": 1.04,
       "measured": 1.33,
       "g_change": 0.87
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.44,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.05
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.6,
       "Hall_rise": 1.03,
       "measured": 1.14,
-      "g_change": 0.983
+      "g_change": 0.984
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.33,
       "Hall_rise": 1.03,
       "measured": 1.04,
-      "g_change": 0.977
+      "g_change": 0.978
      },
      "P3": {
-      "s": 0.162,
-      "g_D": 2.91,
+      "s": 0.161,
+      "g_D": 2.9,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.07
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.45,
       "Hall_rise": 1.02,
       "measured": 1.08,
-      "g_change": 1.0
+      "g_change": 1.01
      }
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 379.0,
+    "chi2": 380.0,
     "rms_R": 0.0294,
-    "rms_Hall": 0.0793,
+    "rms_Hall": 0.0794,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 1.65,
       "Hall_rise": 1.02,
       "measured": 1.33,
-      "g_change": 0.895
+      "g_change": 0.896
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.44,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.05
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.6,
       "Hall_rise": 1.03,
       "measured": 1.14,
-      "g_change": 0.983
+      "g_change": 0.984
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.33,
       "Hall_rise": 1.03,
       "measured": 1.04,
-      "g_change": 0.977
+      "g_change": 0.978
      },
      "P3": {
-      "s": 0.162,
-      "g_D": 2.91,
+      "s": 0.161,
+      "g_D": 2.9,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.07
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.45,
       "Hall_rise": 1.02,
       "measured": 1.08,
-      "g_change": 1.0
+      "g_change": 1.01
      }
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 274.0,
-    "rms_R": 0.0341,
-    "rms_Hall": 0.0612,
+    "chi2": 307.0,
+    "rms_R": 0.0441,
+    "rms_Hall": 0.0568,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 1.85,
+      "Hall_rise": 1.13,
+      "measured": 1.33,
+      "g_change": 0.792
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.5,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.03
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.75,
+      "Hall_rise": 1.13,
+      "measured": 1.14,
+      "g_change": 0.875
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.46,
+      "Hall_rise": 1.12,
+      "measured": 1.04,
+      "g_change": 0.88
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.04,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 1.03
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.58,
+      "Hall_rise": 1.09,
+      "measured": 1.08,
+      "g_change": 0.923
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 397.0,
+    "rms_R": 0.0446,
+    "rms_Hall": 0.0705,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.71,
+      "Hall_rise": 1.05,
+      "measured": 1.33,
+      "g_change": 0.866
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.5,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.03
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.75,
+      "Hall_rise": 1.13,
+      "measured": 1.14,
+      "g_change": 0.875
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.46,
+      "Hall_rise": 1.12,
+      "measured": 1.04,
+      "g_change": 0.88
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.04,
+      "Hall_rise": 1.03,
+      "measured": 1.09,
+      "g_change": 1.03
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.58,
+      "Hall_rise": 1.09,
+      "measured": 1.08,
+      "g_change": 0.923
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 347.0,
+    "rms_R": 0.028,
+    "rms_Hall": 0.0759,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.69,
+      "Hall_rise": 1.04,
+      "measured": 1.33,
+      "g_change": 0.874
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.44,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.05
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.6,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 0.988
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.32,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 0.981
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 2.9,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.07
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.44,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.01
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 385.0,
+    "rms_R": 0.0292,
+    "rms_Hall": 0.0801,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.65,
+      "Hall_rise": 1.02,
+      "measured": 1.33,
+      "g_change": 0.897
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.44,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.05
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.6,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 0.988
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.32,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 0.981
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 2.9,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.07
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.44,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.01
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 279.0,
+    "rms_R": 0.0351,
+    "rms_Hall": 0.061,
     "gases": {
      "D": {
       "s": 0.464,
@@ -7487,88 +10239,88 @@
       "g_change": 0.827
      },
      "E": {
-      "s": 0.236,
-      "g_D": 2.48,
+      "s": 0.233,
+      "g_D": 2.47,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.04
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.68,
+      "s": 0.438,
+      "g_D": 2.69,
       "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 0.926
+      "g_change": 0.92
      },
      "P2": {
-      "s": 0.399,
+      "s": 0.412,
       "g_D": 2.4,
       "Hall_rise": 1.07,
       "measured": 1.04,
-      "g_change": 0.926
+      "g_change": 0.921
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 2.98,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.05
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.52,
+      "s": 0.38,
+      "g_D": 2.53,
       "Hall_rise": 1.05,
       "measured": 1.08,
-      "g_change": 0.963
+      "g_change": 0.959
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 350.0,
-    "rms_R": 0.0355,
-    "rms_Hall": 0.0715,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 352.0,
+    "rms_R": 0.0364,
+    "rms_Hall": 0.071,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 1.68,
-      "Hall_rise": 1.03,
+      "Hall_rise": 1.04,
       "measured": 1.33,
-      "g_change": 0.881
+      "g_change": 0.88
      },
      "E": {
-      "s": 0.236,
-      "g_D": 2.48,
+      "s": 0.233,
+      "g_D": 2.47,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.04
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.68,
+      "s": 0.438,
+      "g_D": 2.69,
       "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 0.926
+      "g_change": 0.92
      },
      "P2": {
-      "s": 0.399,
+      "s": 0.412,
       "g_D": 2.4,
       "Hall_rise": 1.07,
       "measured": 1.04,
-      "g_change": 0.926
+      "g_change": 0.921
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 2.98,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.05
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.52,
+      "s": 0.38,
+      "g_D": 2.53,
       "Hall_rise": 1.05,
       "measured": 1.08,
-      "g_change": 0.963
+      "g_change": 0.959
      }
     }
    },
@@ -7920,47 +10672,47 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 358.0,
+    "chi2": 360.0,
     "rms_R": 0.0313,
-    "rms_Hall": 0.0755,
+    "rms_Hall": 0.0757,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 1.72,
       "Hall_rise": 1.04,
       "measured": 1.33,
-      "g_change": 0.91
+      "g_change": 0.911
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.47,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.08
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.67,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 1.02
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.38,
       "Hall_rise": 1.03,
       "measured": 1.04,
       "g_change": 1.01
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 2.95,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.1
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.5,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -7971,45 +10723,45 @@
    "thick q<kF; D, AlN on top": {
     "chi2": 402.0,
     "rms_R": 0.0332,
-    "rms_Hall": 0.0799,
+    "rms_Hall": 0.08,
     "gases": {
      "D": {
-      "s": 0.206,
-      "g_D": 1.67,
+      "s": 0.205,
+      "g_D": 1.66,
       "Hall_rise": 1.02,
       "measured": 1.33,
       "g_change": 0.937
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.47,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.08
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.67,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 1.02
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.38,
       "Hall_rise": 1.03,
       "measured": 1.04,
       "g_change": 1.01
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 2.95,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.1
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.5,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -8018,9 +10770,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 273.0,
-    "rms_R": 0.0322,
-    "rms_Hall": 0.0625,
+    "chi2": 285.0,
+    "rms_R": 0.0393,
+    "rms_Hall": 0.0582,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 1.87,
+      "Hall_rise": 1.12,
+      "measured": 1.33,
+      "g_change": 0.828
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.53,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.06
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.83,
+      "Hall_rise": 1.13,
+      "measured": 1.14,
+      "g_change": 0.9
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.53,
+      "Hall_rise": 1.12,
+      "measured": 1.04,
+      "g_change": 0.907
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.09,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.06
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.64,
+      "Hall_rise": 1.09,
+      "measured": 1.08,
+      "g_change": 0.952
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 386.0,
+    "rms_R": 0.0416,
+    "rms_Hall": 0.0716,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.73,
+      "Hall_rise": 1.04,
+      "measured": 1.33,
+      "g_change": 0.906
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.53,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.06
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.83,
+      "Hall_rise": 1.13,
+      "measured": 1.14,
+      "g_change": 0.9
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.53,
+      "Hall_rise": 1.12,
+      "measured": 1.04,
+      "g_change": 0.907
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.09,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.06
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.64,
+      "Hall_rise": 1.09,
+      "measured": 1.08,
+      "g_change": 0.952
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 370.0,
+    "rms_R": 0.0316,
+    "rms_Hall": 0.0768,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.71,
+      "Hall_rise": 1.04,
+      "measured": 1.33,
+      "g_change": 0.915
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.46,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.09
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.66,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 1.02
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.37,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.02
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 2.95,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.1
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.5,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.04
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 408.0,
+    "rms_R": 0.0333,
+    "rms_Hall": 0.0806,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.66,
+      "Hall_rise": 1.02,
+      "measured": 1.33,
+      "g_change": 0.938
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.46,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.09
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.66,
+      "Hall_rise": 1.03,
+      "measured": 1.14,
+      "g_change": 1.02
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.37,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.02
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 2.95,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.1
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.5,
+      "Hall_rise": 1.02,
+      "measured": 1.08,
+      "g_change": 1.04
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 276.0,
+    "rms_R": 0.033,
+    "rms_Hall": 0.0623,
     "gases": {
      "D": {
       "s": 0.464,
@@ -8030,88 +10978,88 @@
       "g_change": 0.866
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.5,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.07
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.75,
+      "s": 0.438,
+      "g_D": 2.76,
       "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 0.956
+      "g_change": 0.949
      },
      "P2": {
-      "s": 0.399,
+      "s": 0.412,
       "g_D": 2.46,
       "Hall_rise": 1.07,
       "measured": 1.04,
-      "g_change": 0.957
+      "g_change": 0.952
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.02,
+      "s": 0.278,
+      "g_D": 3.03,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.08
      },
      "P4": {
-      "s": 0.369,
+      "s": 0.38,
       "g_D": 2.58,
       "Hall_rise": 1.05,
       "measured": 1.08,
-      "g_change": 0.995
+      "g_change": 0.991
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
+   "thick pair q<2kF; D, AlN on top": {
     "chi2": 354.0,
-    "rms_R": 0.0351,
-    "rms_Hall": 0.0723,
+    "rms_R": 0.0357,
+    "rms_Hall": 0.0719,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 1.7,
       "Hall_rise": 1.03,
       "measured": 1.33,
-      "g_change": 0.922
+      "g_change": 0.92
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.5,
       "Hall_rise": 1.01,
       "measured": 1.0,
       "g_change": 1.07
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.75,
+      "s": 0.438,
+      "g_D": 2.76,
       "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 0.956
+      "g_change": 0.949
      },
      "P2": {
-      "s": 0.399,
+      "s": 0.412,
       "g_D": 2.46,
       "Hall_rise": 1.07,
       "measured": 1.04,
-      "g_change": 0.957
+      "g_change": 0.952
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.02,
+      "s": 0.278,
+      "g_D": 3.03,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.08
      },
      "P4": {
-      "s": 0.369,
+      "s": 0.38,
       "g_D": 2.58,
       "Hall_rise": 1.05,
       "measured": 1.08,
-      "g_change": 0.995
+      "g_change": 0.991
      }
     }
    },
@@ -8463,47 +11411,47 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 406.0,
-    "rms_R": 0.0388,
-    "rms_Hall": 0.0766,
+    "chi2": 408.0,
+    "rms_R": 0.0389,
+    "rms_Hall": 0.0767,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 1.74,
       "Hall_rise": 1.04,
       "measured": 1.33,
       "g_change": 0.954
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.49,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.12
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.74,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 1.06
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.44,
       "Hall_rise": 1.02,
       "measured": 1.04,
       "g_change": 1.05
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.0,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.13
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.56,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -8512,47 +11460,47 @@
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 450.0,
+    "chi2": 451.0,
     "rms_R": 0.0409,
     "rms_Hall": 0.0806,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 1.68,
       "Hall_rise": 1.02,
       "measured": 1.33,
-      "g_change": 0.981
+      "g_change": 0.982
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.49,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.12
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.74,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 1.06
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.44,
       "Hall_rise": 1.02,
       "measured": 1.04,
       "g_change": 1.05
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.0,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.13
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.56,
       "Hall_rise": 1.02,
       "measured": 1.08,
@@ -8561,9 +11509,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
+    "chi2": 284.0,
+    "rms_R": 0.0376,
+    "rms_Hall": 0.0597,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 1.89,
+      "Hall_rise": 1.11,
+      "measured": 1.33,
+      "g_change": 0.867
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.56,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.1
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.92,
+      "Hall_rise": 1.14,
+      "measured": 1.14,
+      "g_change": 0.929
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.6,
+      "Hall_rise": 1.12,
+      "measured": 1.04,
+      "g_change": 0.937
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.15,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.1
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.71,
+      "Hall_rise": 1.08,
+      "measured": 1.08,
+      "g_change": 0.984
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 396.0,
+    "rms_R": 0.0417,
+    "rms_Hall": 0.0728,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.75,
+      "Hall_rise": 1.04,
+      "measured": 1.33,
+      "g_change": 0.95
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.56,
+      "Hall_rise": 1.01,
+      "measured": 1.0,
+      "g_change": 1.1
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 2.92,
+      "Hall_rise": 1.14,
+      "measured": 1.14,
+      "g_change": 0.929
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.6,
+      "Hall_rise": 1.12,
+      "measured": 1.04,
+      "g_change": 0.937
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.15,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.1
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.71,
+      "Hall_rise": 1.08,
+      "measured": 1.08,
+      "g_change": 0.984
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 419.0,
+    "rms_R": 0.0395,
+    "rms_Hall": 0.0778,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.73,
+      "Hall_rise": 1.03,
+      "measured": 1.33,
+      "g_change": 0.958
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.49,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.13
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.73,
+      "Hall_rise": 1.02,
+      "measured": 1.14,
+      "g_change": 1.06
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.43,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.06
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.0,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.14
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.55,
+      "Hall_rise": 1.01,
+      "measured": 1.08,
+      "g_change": 1.08
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 458.0,
+    "rms_R": 0.0413,
+    "rms_Hall": 0.0813,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.68,
+      "Hall_rise": 1.01,
+      "measured": 1.33,
+      "g_change": 0.983
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.49,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.13
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.73,
+      "Hall_rise": 1.02,
+      "measured": 1.14,
+      "g_change": 1.06
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.43,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.06
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.0,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.14
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.55,
+      "Hall_rise": 1.01,
+      "measured": 1.08,
+      "g_change": 1.08
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
     "chi2": 296.0,
-    "rms_R": 0.035,
-    "rms_Hall": 0.0638,
+    "rms_R": 0.0354,
+    "rms_Hall": 0.0636,
     "gases": {
      "D": {
       "s": 0.464,
@@ -8573,35 +11717,35 @@
       "g_change": 0.907
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.53,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.11
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.83,
+      "s": 0.438,
+      "g_D": 2.84,
       "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 0.99
+      "g_change": 0.982
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.52,
-      "Hall_rise": 1.06,
+      "s": 0.412,
+      "g_D": 2.53,
+      "Hall_rise": 1.07,
       "measured": 1.04,
-      "g_change": 0.992
+      "g_change": 0.986
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.07,
+      "s": 0.278,
+      "g_D": 3.08,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.12
      },
      "P4": {
-      "s": 0.369,
+      "s": 0.38,
       "g_D": 2.64,
       "Hall_rise": 1.05,
       "measured": 1.08,
@@ -8609,48 +11753,48 @@
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 381.0,
-    "rms_R": 0.0389,
-    "rms_Hall": 0.0732,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 380.0,
+    "rms_R": 0.0391,
+    "rms_Hall": 0.0728,
     "gases": {
      "D": {
-      "s": 0.28,
-      "g_D": 1.71,
+      "s": 0.286,
+      "g_D": 1.72,
       "Hall_rise": 1.03,
       "measured": 1.33,
-      "g_change": 0.966
+      "g_change": 0.964
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.53,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.11
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.83,
+      "s": 0.438,
+      "g_D": 2.84,
       "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 0.99
+      "g_change": 0.982
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.52,
-      "Hall_rise": 1.06,
+      "s": 0.412,
+      "g_D": 2.53,
+      "Hall_rise": 1.07,
       "measured": 1.04,
-      "g_change": 0.992
+      "g_change": 0.986
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.07,
+      "s": 0.278,
+      "g_D": 3.08,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.12
      },
      "P4": {
-      "s": 0.369,
+      "s": 0.38,
       "g_D": 2.64,
       "Hall_rise": 1.05,
       "measured": 1.08,
@@ -9006,47 +12150,47 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 486.0,
-    "rms_R": 0.0495,
-    "rms_Hall": 0.0777,
+    "chi2": 487.0,
+    "rms_R": 0.0496,
+    "rms_Hall": 0.0778,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 1.76,
       "Hall_rise": 1.03,
       "measured": 1.33,
       "g_change": 1.0
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.52,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.17
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.82,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 1.1
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.5,
       "Hall_rise": 1.02,
       "measured": 1.04,
-      "g_change": 1.09
+      "g_change": 1.1
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.05,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.17
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.62,
       "Hall_rise": 1.01,
       "measured": 1.08,
@@ -9055,47 +12199,47 @@
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 530.0,
+    "chi2": 531.0,
     "rms_R": 0.0516,
-    "rms_Hall": 0.0813,
+    "rms_Hall": 0.0814,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 1.69,
       "Hall_rise": 1.01,
       "measured": 1.33,
       "g_change": 1.03
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.52,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.17
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.82,
       "Hall_rise": 1.03,
       "measured": 1.14,
       "g_change": 1.1
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.5,
       "Hall_rise": 1.02,
       "measured": 1.04,
-      "g_change": 1.09
+      "g_change": 1.1
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.05,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.17
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.62,
       "Hall_rise": 1.01,
       "measured": 1.08,
@@ -9104,9 +12248,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 347.0,
+    "chi2": 310.0,
+    "rms_R": 0.0403,
+    "rms_Hall": 0.0613,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 1.91,
+      "Hall_rise": 1.1,
+      "measured": 1.33,
+      "g_change": 0.911
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.58,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.15
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.02,
+      "Hall_rise": 1.14,
+      "measured": 1.14,
+      "g_change": 0.964
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.67,
+      "Hall_rise": 1.11,
+      "measured": 1.04,
+      "g_change": 0.972
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.21,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.13
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.79,
+      "Hall_rise": 1.08,
+      "measured": 1.08,
+      "g_change": 1.02
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 431.0,
+    "rms_R": 0.0457,
+    "rms_Hall": 0.074,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.77,
+      "Hall_rise": 1.03,
+      "measured": 1.33,
+      "g_change": 0.997
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.58,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.15
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.02,
+      "Hall_rise": 1.14,
+      "measured": 1.14,
+      "g_change": 0.964
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.67,
+      "Hall_rise": 1.11,
+      "measured": 1.04,
+      "g_change": 0.972
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.21,
+      "Hall_rise": 1.02,
+      "measured": 1.09,
+      "g_change": 1.13
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.79,
+      "Hall_rise": 1.08,
+      "measured": 1.08,
+      "g_change": 1.02
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 501.0,
+    "rms_R": 0.0503,
+    "rms_Hall": 0.0789,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.75,
+      "Hall_rise": 1.03,
+      "measured": 1.33,
+      "g_change": 1.01
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.51,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.17
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.81,
+      "Hall_rise": 1.02,
+      "measured": 1.14,
+      "g_change": 1.11
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.5,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.1
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.05,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.17
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.61,
+      "Hall_rise": 1.01,
+      "measured": 1.08,
+      "g_change": 1.13
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 540.0,
+    "rms_R": 0.0521,
+    "rms_Hall": 0.082,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.69,
+      "Hall_rise": 1.01,
+      "measured": 1.33,
+      "g_change": 1.03
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.51,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.17
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.81,
+      "Hall_rise": 1.02,
+      "measured": 1.14,
+      "g_change": 1.11
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.5,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.1
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.05,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.17
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.61,
+      "Hall_rise": 1.01,
+      "measured": 1.08,
+      "g_change": 1.13
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 345.0,
     "rms_R": 0.0422,
-    "rms_Hall": 0.0653,
+    "rms_Hall": 0.0651,
     "gases": {
      "D": {
       "s": 0.464,
@@ -9116,86 +12456,86 @@
       "g_change": 0.953
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.55,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.16
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.92,
-      "Hall_rise": 1.07,
+      "s": 0.438,
+      "g_D": 2.93,
+      "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 1.03
+      "g_change": 1.02
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.59,
-      "Hall_rise": 1.06,
+      "s": 0.412,
+      "g_D": 2.6,
+      "Hall_rise": 1.07,
       "measured": 1.04,
       "g_change": 1.03
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.13,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.15
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.7,
-      "Hall_rise": 1.04,
+      "s": 0.38,
+      "g_D": 2.71,
+      "Hall_rise": 1.05,
       "measured": 1.08,
       "g_change": 1.07
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 438.0,
-    "rms_R": 0.0465,
-    "rms_Hall": 0.0742,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 434.0,
+    "rms_R": 0.0464,
+    "rms_Hall": 0.0738,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 1.73,
       "Hall_rise": 1.02,
       "measured": 1.33,
       "g_change": 1.01
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.55,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.16
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 2.92,
-      "Hall_rise": 1.07,
+      "s": 0.438,
+      "g_D": 2.93,
+      "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 1.03
+      "g_change": 1.02
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.59,
-      "Hall_rise": 1.06,
+      "s": 0.412,
+      "g_D": 2.6,
+      "Hall_rise": 1.07,
       "measured": 1.04,
       "g_change": 1.03
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.13,
       "Hall_rise": 1.01,
       "measured": 1.09,
       "g_change": 1.15
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.7,
-      "Hall_rise": 1.04,
+      "s": 0.38,
+      "g_D": 2.71,
+      "Hall_rise": 1.05,
       "measured": 1.08,
       "g_change": 1.07
      }
@@ -9549,47 +12889,47 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 605.0,
-    "rms_R": 0.0625,
-    "rms_Hall": 0.079,
+    "chi2": 607.0,
+    "rms_R": 0.0626,
+    "rms_Hall": 0.0791,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 1.78,
       "Hall_rise": 1.03,
       "measured": 1.33,
       "g_change": 1.05
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.54,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.22
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.91,
-      "Hall_rise": 1.03,
+      "Hall_rise": 1.02,
       "measured": 1.14,
       "g_change": 1.15
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.57,
       "Hall_rise": 1.02,
       "measured": 1.04,
       "g_change": 1.15
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.1,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.21
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.68,
       "Hall_rise": 1.01,
       "measured": 1.08,
@@ -9598,47 +12938,47 @@
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 649.0,
-    "rms_R": 0.0644,
-    "rms_Hall": 0.0822,
+    "chi2": 650.0,
+    "rms_R": 0.0645,
+    "rms_Hall": 0.0823,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 1.71,
       "Hall_rise": 1.01,
       "measured": 1.33,
       "g_change": 1.08
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.54,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.22
      },
      "P1": {
-      "s": 0.274,
+      "s": 0.272,
       "g_D": 2.91,
-      "Hall_rise": 1.03,
+      "Hall_rise": 1.02,
       "measured": 1.14,
       "g_change": 1.15
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.57,
       "Hall_rise": 1.02,
       "measured": 1.04,
       "g_change": 1.15
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.1,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.21
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.68,
       "Hall_rise": 1.01,
       "measured": 1.08,
@@ -9647,9 +12987,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 435.0,
-    "rms_R": 0.0531,
-    "rms_Hall": 0.067,
+    "chi2": 368.0,
+    "rms_R": 0.0475,
+    "rms_Hall": 0.0631,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 1.94,
+      "Hall_rise": 1.09,
+      "measured": 1.33,
+      "g_change": 0.96
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.61,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.2
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.12,
+      "Hall_rise": 1.14,
+      "measured": 1.14,
+      "g_change": 1.0
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.76,
+      "Hall_rise": 1.11,
+      "measured": 1.04,
+      "g_change": 1.01
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.28,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 1.18
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.87,
+      "Hall_rise": 1.08,
+      "measured": 1.08,
+      "g_change": 1.06
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 499.0,
+    "rms_R": 0.0535,
+    "rms_Hall": 0.0754,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.79,
+      "Hall_rise": 1.03,
+      "measured": 1.33,
+      "g_change": 1.05
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.61,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.2
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.12,
+      "Hall_rise": 1.14,
+      "measured": 1.14,
+      "g_change": 1.0
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.76,
+      "Hall_rise": 1.11,
+      "measured": 1.04,
+      "g_change": 1.01
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.28,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 1.18
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.87,
+      "Hall_rise": 1.08,
+      "measured": 1.08,
+      "g_change": 1.06
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 622.0,
+    "rms_R": 0.0633,
+    "rms_Hall": 0.0801,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.77,
+      "Hall_rise": 1.02,
+      "measured": 1.33,
+      "g_change": 1.06
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.54,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.22
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.91,
+      "Hall_rise": 1.02,
+      "measured": 1.14,
+      "g_change": 1.16
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.57,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.15
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.1,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.21
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.68,
+      "Hall_rise": 1.01,
+      "measured": 1.08,
+      "g_change": 1.17
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 660.0,
+    "rms_R": 0.065,
+    "rms_Hall": 0.0828,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.71,
+      "Hall_rise": 1.01,
+      "measured": 1.33,
+      "g_change": 1.08
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.54,
+      "Hall_rise": 1.0,
+      "measured": 1.0,
+      "g_change": 1.22
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 2.91,
+      "Hall_rise": 1.02,
+      "measured": 1.14,
+      "g_change": 1.16
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.57,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.15
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.1,
+      "Hall_rise": 1.0,
+      "measured": 1.09,
+      "g_change": 1.21
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.68,
+      "Hall_rise": 1.01,
+      "measured": 1.08,
+      "g_change": 1.17
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 431.0,
+    "rms_R": 0.0527,
+    "rms_Hall": 0.0667,
     "gases": {
      "D": {
       "s": 0.464,
@@ -9659,88 +13195,88 @@
       "g_change": 1.0
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.58,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.21
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.02,
-      "Hall_rise": 1.07,
+      "s": 0.438,
+      "g_D": 3.03,
+      "Hall_rise": 1.08,
       "measured": 1.14,
       "g_change": 1.07
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.67,
+      "s": 0.412,
+      "g_D": 2.68,
       "Hall_rise": 1.06,
       "measured": 1.04,
-      "g_change": 1.08
+      "g_change": 1.07
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.19,
-      "Hall_rise": 1.0,
+      "s": 0.278,
+      "g_D": 3.2,
+      "Hall_rise": 1.01,
       "measured": 1.09,
-      "g_change": 1.2
+      "g_change": 1.19
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.78,
+      "s": 0.38,
+      "g_D": 2.79,
       "Hall_rise": 1.04,
       "measured": 1.08,
-      "g_change": 1.12
+      "g_change": 1.11
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 531.0,
-    "rms_R": 0.0574,
-    "rms_Hall": 0.0753,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 524.0,
+    "rms_R": 0.057,
+    "rms_Hall": 0.0749,
     "gases": {
      "D": {
-      "s": 0.28,
+      "s": 0.286,
       "g_D": 1.75,
       "Hall_rise": 1.02,
       "measured": 1.33,
-      "g_change": 1.07
+      "g_change": 1.06
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.58,
       "Hall_rise": 1.0,
       "measured": 1.0,
       "g_change": 1.21
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.02,
-      "Hall_rise": 1.07,
+      "s": 0.438,
+      "g_D": 3.03,
+      "Hall_rise": 1.08,
       "measured": 1.14,
       "g_change": 1.07
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.67,
+      "s": 0.412,
+      "g_D": 2.68,
       "Hall_rise": 1.06,
       "measured": 1.04,
-      "g_change": 1.08
+      "g_change": 1.07
      },
      "P3": {
-      "s": 0.274,
-      "g_D": 3.19,
-      "Hall_rise": 1.0,
+      "s": 0.278,
+      "g_D": 3.2,
+      "Hall_rise": 1.01,
       "measured": 1.09,
-      "g_change": 1.2
+      "g_change": 1.19
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.78,
+      "s": 0.38,
+      "g_D": 2.79,
       "Hall_rise": 1.04,
       "measured": 1.08,
-      "g_change": 1.12
+      "g_change": 1.11
      }
     }
    },
@@ -10092,47 +13628,47 @@
     }
    },
    "thick q<kF; D, AlN below": {
-    "chi2": 771.0,
-    "rms_R": 0.0773,
-    "rms_Hall": 0.0804,
+    "chi2": 774.0,
+    "rms_R": 0.0774,
+    "rms_Hall": 0.0805,
     "gases": {
      "D": {
-      "s": 0.325,
+      "s": 0.323,
       "g_D": 1.8,
       "Hall_rise": 1.02,
       "measured": 1.33,
       "g_change": 1.11
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.57,
       "Hall_rise": 0.998,
       "measured": 1.0,
       "g_change": 1.27
      },
      "P1": {
-      "s": 0.274,
-      "g_D": 3.02,
+      "s": 0.272,
+      "g_D": 3.01,
       "Hall_rise": 1.02,
       "measured": 1.14,
       "g_change": 1.21
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.65,
       "Hall_rise": 1.02,
       "measured": 1.04,
       "g_change": 1.2
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.16,
       "Hall_rise": 0.999,
       "measured": 1.09,
       "g_change": 1.26
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.76,
       "Hall_rise": 1.01,
       "measured": 1.08,
@@ -10141,47 +13677,47 @@
     }
    },
    "thick q<kF; D, AlN on top": {
-    "chi2": 815.0,
-    "rms_R": 0.0791,
-    "rms_Hall": 0.0831,
+    "chi2": 817.0,
+    "rms_R": 0.0792,
+    "rms_Hall": 0.0832,
     "gases": {
      "D": {
-      "s": 0.206,
+      "s": 0.205,
       "g_D": 1.73,
       "Hall_rise": 1.01,
       "measured": 1.33,
       "g_change": 1.14
      },
      "E": {
-      "s": 0.178,
+      "s": 0.177,
       "g_D": 2.57,
       "Hall_rise": 0.998,
       "measured": 1.0,
       "g_change": 1.27
      },
      "P1": {
-      "s": 0.274,
-      "g_D": 3.02,
+      "s": 0.272,
+      "g_D": 3.01,
       "Hall_rise": 1.02,
       "measured": 1.14,
       "g_change": 1.21
      },
      "P2": {
-      "s": 0.26,
+      "s": 0.258,
       "g_D": 2.65,
       "Hall_rise": 1.02,
       "measured": 1.04,
       "g_change": 1.2
      },
      "P3": {
-      "s": 0.162,
+      "s": 0.161,
       "g_D": 3.16,
       "Hall_rise": 0.999,
       "measured": 1.09,
       "g_change": 1.26
      },
      "P4": {
-      "s": 0.24,
+      "s": 0.239,
       "g_D": 2.76,
       "Hall_rise": 1.01,
       "measured": 1.08,
@@ -10190,9 +13726,205 @@
     }
    },
    "thick q<2kF; D, AlN below": {
-    "chi2": 570.0,
-    "rms_R": 0.0667,
-    "rms_Hall": 0.0688,
+    "chi2": 468.0,
+    "rms_R": 0.0585,
+    "rms_Hall": 0.065,
+    "gases": {
+     "D": {
+      "s": 0.558,
+      "g_D": 1.97,
+      "Hall_rise": 1.08,
+      "measured": 1.33,
+      "g_change": 1.01
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.64,
+      "Hall_rise": 0.998,
+      "measured": 1.0,
+      "g_change": 1.25
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.24,
+      "Hall_rise": 1.13,
+      "measured": 1.14,
+      "g_change": 1.05
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.85,
+      "Hall_rise": 1.11,
+      "measured": 1.04,
+      "g_change": 1.06
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.36,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 1.22
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.97,
+      "Hall_rise": 1.07,
+      "measured": 1.08,
+      "g_change": 1.11
+     }
+    }
+   },
+   "thick q<2kF; D, AlN on top": {
+    "chi2": 607.0,
+    "rms_R": 0.0646,
+    "rms_Hall": 0.0767,
+    "gases": {
+     "D": {
+      "s": 0.339,
+      "g_D": 1.81,
+      "Hall_rise": 1.02,
+      "measured": 1.33,
+      "g_change": 1.11
+     },
+     "E": {
+      "s": 0.276,
+      "g_D": 2.64,
+      "Hall_rise": 0.998,
+      "measured": 1.0,
+      "g_change": 1.25
+     },
+     "P1": {
+      "s": 0.546,
+      "g_D": 3.24,
+      "Hall_rise": 1.13,
+      "measured": 1.14,
+      "g_change": 1.05
+     },
+     "P2": {
+      "s": 0.513,
+      "g_D": 2.85,
+      "Hall_rise": 1.11,
+      "measured": 1.04,
+      "g_change": 1.06
+     },
+     "P3": {
+      "s": 0.354,
+      "g_D": 3.36,
+      "Hall_rise": 1.01,
+      "measured": 1.09,
+      "g_change": 1.22
+     },
+     "P4": {
+      "s": 0.473,
+      "g_D": 2.97,
+      "Hall_rise": 1.07,
+      "measured": 1.08,
+      "g_change": 1.11
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN below": {
+    "chi2": 791.0,
+    "rms_R": 0.0782,
+    "rms_Hall": 0.0814,
+    "gases": {
+     "D": {
+      "s": 0.308,
+      "g_D": 1.79,
+      "Hall_rise": 1.02,
+      "measured": 1.33,
+      "g_change": 1.12
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.57,
+      "Hall_rise": 0.998,
+      "measured": 1.0,
+      "g_change": 1.27
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.01,
+      "Hall_rise": 1.02,
+      "measured": 1.14,
+      "g_change": 1.22
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.64,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.21
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.16,
+      "Hall_rise": 0.999,
+      "measured": 1.09,
+      "g_change": 1.26
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.75,
+      "Hall_rise": 1.01,
+      "measured": 1.08,
+      "g_change": 1.23
+     }
+    }
+   },
+   "thick pair q<kF; D, AlN on top": {
+    "chi2": 829.0,
+    "rms_R": 0.0798,
+    "rms_Hall": 0.0837,
+    "gases": {
+     "D": {
+      "s": 0.198,
+      "g_D": 1.73,
+      "Hall_rise": 1.01,
+      "measured": 1.33,
+      "g_change": 1.14
+     },
+     "E": {
+      "s": 0.17,
+      "g_D": 2.57,
+      "Hall_rise": 0.998,
+      "measured": 1.0,
+      "g_change": 1.27
+     },
+     "P1": {
+      "s": 0.26,
+      "g_D": 3.01,
+      "Hall_rise": 1.02,
+      "measured": 1.14,
+      "g_change": 1.22
+     },
+     "P2": {
+      "s": 0.247,
+      "g_D": 2.64,
+      "Hall_rise": 1.02,
+      "measured": 1.04,
+      "g_change": 1.21
+     },
+     "P3": {
+      "s": 0.153,
+      "g_D": 3.16,
+      "Hall_rise": 0.999,
+      "measured": 1.09,
+      "g_change": 1.26
+     },
+     "P4": {
+      "s": 0.228,
+      "g_D": 2.75,
+      "Hall_rise": 1.01,
+      "measured": 1.08,
+      "g_change": 1.23
+     }
+    }
+   },
+   "thick pair q<2kF; D, AlN below": {
+    "chi2": 563.0,
+    "rms_R": 0.0661,
+    "rms_Hall": 0.0685,
     "gases": {
      "D": {
       "s": 0.464,
@@ -10202,85 +13934,85 @@
       "g_change": 1.06
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.61,
       "Hall_rise": 0.998,
       "measured": 1.0,
       "g_change": 1.26
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.13,
-      "Hall_rise": 1.07,
+      "s": 0.438,
+      "g_D": 3.15,
+      "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 1.13
+      "g_change": 1.12
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.76,
+      "s": 0.412,
+      "g_D": 2.77,
       "Hall_rise": 1.06,
       "measured": 1.04,
-      "g_change": 1.13
+      "g_change": 1.12
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.26,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.24
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.87,
+      "s": 0.38,
+      "g_D": 2.88,
       "Hall_rise": 1.04,
       "measured": 1.08,
       "g_change": 1.17
      }
     }
    },
-   "thick q<2kF; D, AlN on top": {
-    "chi2": 668.0,
-    "rms_R": 0.0708,
-    "rms_Hall": 0.0765,
+   "thick pair q<2kF; D, AlN on top": {
+    "chi2": 658.0,
+    "rms_R": 0.0701,
+    "rms_Hall": 0.0761,
     "gases": {
      "D": {
-      "s": 0.28,
-      "g_D": 1.77,
-      "Hall_rise": 1.01,
+      "s": 0.286,
+      "g_D": 1.78,
+      "Hall_rise": 1.02,
       "measured": 1.33,
       "g_change": 1.12
      },
      "E": {
-      "s": 0.236,
+      "s": 0.233,
       "g_D": 2.61,
       "Hall_rise": 0.998,
       "measured": 1.0,
       "g_change": 1.26
      },
      "P1": {
-      "s": 0.423,
-      "g_D": 3.13,
-      "Hall_rise": 1.07,
+      "s": 0.438,
+      "g_D": 3.15,
+      "Hall_rise": 1.08,
       "measured": 1.14,
-      "g_change": 1.13
+      "g_change": 1.12
      },
      "P2": {
-      "s": 0.399,
-      "g_D": 2.76,
+      "s": 0.412,
+      "g_D": 2.77,
       "Hall_rise": 1.06,
       "measured": 1.04,
-      "g_change": 1.13
+      "g_change": 1.12
      },
      "P3": {
-      "s": 0.274,
+      "s": 0.278,
       "g_D": 3.26,
       "Hall_rise": 1.0,
       "measured": 1.09,
       "g_change": 1.24
      },
      "P4": {
-      "s": 0.369,
-      "g_D": 2.87,
+      "s": 0.38,
+      "g_D": 2.88,
       "Hall_rise": 1.04,
       "measured": 1.08,
       "g_change": 1.17
@@ -10492,16 +14224,16 @@
   "thick q<kF; D, AlN below": {
    "D": {
     "g": [
-     0.887,
+     0.89,
      1.05
     ],
-    "Hall_rise": 1.074,
+    "Hall_rise": 1.073,
     "measured": 1.33
    },
    "E": {
     "g": [
-     1.75,
-     1.64
+     1.74,
+     1.63
     ],
     "Hall_rise": 1.008,
     "measured": 1.0
@@ -10511,12 +14243,12 @@
      1.79,
      1.81
     ],
-    "Hall_rise": 1.046,
+    "Hall_rise": 1.045,
     "measured": 1.14
    },
    "P2": {
     "g": [
-     1.55,
+     1.54,
      1.6
     ],
     "Hall_rise": 1.045,
@@ -10542,6 +14274,106 @@
   "thick q<2kF; D, AlN below": {
    "D": {
     "g": [
+     0.869,
+     1.07
+    ],
+    "Hall_rise": 1.186,
+    "measured": 1.33
+   },
+   "E": {
+    "g": [
+     1.77,
+     1.62
+    ],
+    "Hall_rise": 1.012,
+    "measured": 1.0
+   },
+   "P1": {
+    "g": [
+     1.75,
+     1.85
+    ],
+    "Hall_rise": 1.166,
+    "measured": 1.14
+   },
+   "P2": {
+    "g": [
+     1.52,
+     1.64
+    ],
+    "Hall_rise": 1.149,
+    "measured": 1.04
+   },
+   "P3": {
+    "g": [
+     2.18,
+     1.97
+    ],
+    "Hall_rise": 1.025,
+    "measured": 1.09
+   },
+   "P4": {
+    "g": [
+     1.65,
+     1.69
+    ],
+    "Hall_rise": 1.108,
+    "measured": 1.08
+   }
+  },
+  "thick pair q<kF; D, AlN below": {
+   "D": {
+    "g": [
+     0.866,
+     1.08
+    ],
+    "Hall_rise": 1.075,
+    "measured": 1.33
+   },
+   "E": {
+    "g": [
+     1.72,
+     1.67
+    ],
+    "Hall_rise": 1.009,
+    "measured": 1.0
+   },
+   "P1": {
+    "g": [
+     1.75,
+     1.84
+    ],
+    "Hall_rise": 1.043,
+    "measured": 1.14
+   },
+   "P2": {
+    "g": [
+     1.51,
+     1.63
+    ],
+    "Hall_rise": 1.043,
+    "measured": 1.04
+   },
+   "P3": {
+    "g": [
+     2.14,
+     2.01
+    ],
+    "Hall_rise": 1.006,
+    "measured": 1.09
+   },
+   "P4": {
+    "g": [
+     1.64,
+     1.7
+    ],
+    "Hall_rise": 1.031,
+    "measured": 1.08
+   }
+  },
+  "thick pair q<2kF; D, AlN below": {
+   "D": {
+    "g": [
      0.882,
      1.07
     ],
@@ -10561,15 +14393,15 @@
      1.76,
      1.83
     ],
-    "Hall_rise": 1.092,
+    "Hall_rise": 1.1,
     "measured": 1.14
    },
    "P2": {
     "g": [
-     1.53,
+     1.52,
      1.62
     ],
-    "Hall_rise": 1.085,
+    "Hall_rise": 1.092,
     "measured": 1.04
    },
    "P3": {
@@ -10577,7 +14409,7 @@
      2.16,
      1.99
     ],
-    "Hall_rise": 1.014,
+    "Hall_rise": 1.015,
     "measured": 1.09
    },
    "P4": {
@@ -10585,7 +14417,7 @@
      1.65,
      1.68
     ],
-    "Hall_rise": 1.061,
+    "Hall_rise": 1.066,
     "measured": 1.08
    }
   }

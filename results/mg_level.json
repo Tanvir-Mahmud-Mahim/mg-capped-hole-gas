@@ -1,0 +1,42 @@
+{
+ "B": {
+  "p, level 0.17 eV": 2712000000000.0,
+  "p, level by doping": 2867000000000.0,
+  "change %": 5.7,
+  "level in the cap (eV)": [
+   0.14,
+   0.184
+  ],
+  "measured": 2900000000000.0
+ },
+ "C": {
+  "p, level 0.17 eV": 4416000000000.0,
+  "p, level by doping": 4610000000000.0,
+  "change %": 4.4,
+  "level in the cap (eV)": [
+   0.135,
+   0.186
+  ],
+  "measured": 4700000000000.0
+ },
+ "D, AlN below": {
+  "p, level 0.17 eV": 9134000000000.0,
+  "p, level by doping": 9414000000000.0,
+  "change %": 3.1,
+  "level in the cap (eV)": [
+   0.12,
+   0.165
+  ],
+  "measured": 9600000000000.0
+ },
+ "E": {
+  "p, level 0.17 eV": 10290000000000.0,
+  "p, level by doping": 10440000000000.0,
+  "change %": 1.5,
+  "level in the cap (eV)": [
+   0.14,
+   0.169
+  ],
+  "measured": 12000000000000.0
+ }
+}

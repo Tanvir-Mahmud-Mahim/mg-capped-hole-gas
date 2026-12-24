@@ -1,0 +1,56 @@
+{
+ "B": {
+  "r_s": 11.42,
+  "reduction, exchange only": 0.168,
+  "reduction, whole energy, first order": 0.226,
+  "ratio": 1.346
+ },
+ "C": {
+  "r_s": 8.97,
+  "reduction, exchange only": 0.189,
+  "reduction, whole energy, first order": 0.255,
+  "ratio": 1.35
+ },
+ "D, AlN below": {
+  "r_s": 6.28,
+  "reduction, exchange only": 0.211,
+  "reduction, whole energy, first order": 0.286,
+  "ratio": 1.356
+ },
+ "D, AlN on top": {
+  "r_s": 6.28,
+  "reduction, exchange only": 0.197,
+  "reduction, whole energy, first order": 0.269,
+  "ratio": 1.363
+ },
+ "E": {
+  "r_s": 5.62,
+  "reduction, exchange only": 0.229,
+  "reduction, whole energy, first order": 0.31,
+  "ratio": 1.35
+ },
+ "P1": {
+  "r_s": 7.46,
+  "reduction, exchange only": 0.193,
+  "reduction, whole energy, first order": 0.262,
+  "ratio": 1.359
+ },
+ "P2": {
+  "r_s": 7.35,
+  "reduction, exchange only": 0.195,
+  "reduction, whole energy, first order": 0.265,
+  "ratio": 1.359
+ },
+ "P3": {
+  "r_s": 6.45,
+  "reduction, exchange only": 0.221,
+  "reduction, whole energy, first order": 0.298,
+  "ratio": 1.349
+ },
+ "P4": {
+  "r_s": 7.15,
+  "reduction, exchange only": 0.199,
+  "reduction, whole energy, first order": 0.27,
+  "ratio": 1.358
+ }
+}

@@ -15,10 +15,10 @@
   "B": {
    "term at 0.5, 1, 1.5, 2 k_F": {
     "as used": [
-     0.215,
-     0.43,
-     0.43,
-     0.43
+     0.129,
+     0.257,
+     0.406,
+     0.563
     ],
     "STLS": [
      0.206,
@@ -28,18 +28,20 @@
     ]
    },
    "Born rate over that used": {
-    "average repulsion only": 0.169,
+    "average repulsion only": 0.0809,
     "as used": 1.0,
-    "STLS with thickness": 1.71
+    "pair structure": 0.358,
+    "thin gas, constant beyond k_F": 0.477,
+    "STLS with thickness": 0.818
    }
   },
   "C": {
    "term at 0.5, 1, 1.5, 2 k_F": {
     "as used": [
-     0.208,
-     0.417,
-     0.417,
-     0.417
+     0.116,
+     0.232,
+     0.364,
+     0.51
     ],
     "STLS": [
      0.191,
@@ -49,18 +51,20 @@
     ]
    },
    "Born rate over that used": {
-    "average repulsion only": 0.18,
+    "average repulsion only": 0.136,
     "as used": 1.0,
-    "STLS with thickness": 1.23
+    "pair structure": 0.435,
+    "thin gas, constant beyond k_F": 0.752,
+    "STLS with thickness": 0.928
    }
   },
   "D, AlN below": {
    "term at 0.5, 1, 1.5, 2 k_F": {
     "as used": [
-     0.199,
-     0.398,
-     0.398,
-     0.398
+     0.0998,
+     0.206,
+     0.332,
+     0.469
     ],
     "STLS": [
      0.173,
@@ -70,18 +74,20 @@
     ]
    },
    "Born rate over that used": {
-    "average repulsion only": 0.223,
+    "average repulsion only": 0.218,
     "as used": 1.0,
-    "STLS with thickness": 0.934
+    "pair structure": 0.511,
+    "thin gas, constant beyond k_F": 0.977,
+    "STLS with thickness": 0.912
    }
   },
   "D, AlN on top": {
    "term at 0.5, 1, 1.5, 2 k_F": {
     "as used": [
-     0.199,
-     0.398,
-     0.398,
-     0.398
+     0.104,
+     0.215,
+     0.347,
+     0.49
     ],
     "STLS": [
      0.181,
@@ -91,18 +97,20 @@
     ]
    },
    "Born rate over that used": {
-    "average repulsion only": 0.239,
+    "average repulsion only": 0.2,
     "as used": 1.0,
-    "STLS with thickness": 1.07
+    "pair structure": 0.517,
+    "thin gas, constant beyond k_F": 0.838,
+    "STLS with thickness": 0.893
    }
   },
   "E": {
    "term at 0.5, 1, 1.5, 2 k_F": {
     "as used": [
-     0.196,
-     0.392,
-     0.392,
-     0.392
+     0.0921,
+     0.192,
+     0.312,
+     0.443
     ],
     "STLS": [
      0.162,
@@ -112,18 +120,20 @@
     ]
    },
    "Born rate over that used": {
-    "average repulsion only": 0.228,
+    "average repulsion only": 0.246,
     "as used": 1.0,
-    "STLS with thickness": 0.814
+    "pair structure": 0.514,
+    "thin gas, constant beyond k_F": 1.08,
+    "STLS with thickness": 0.879
    }
   },
   "P3": {
    "term at 0.5, 1, 1.5, 2 k_F": {
     "as used": [
-     0.199,
-     0.399,
-     0.399,
-     0.399
+     0.0974,
+     0.201,
+     0.322,
+     0.455
     ],
     "STLS": [
      0.169,
@@ -133,15 +143,19 @@
     ]
    },
    "Born rate over that used": {
-    "average repulsion only": 0.194,
+    "average repulsion only": 0.192,
     "as used": 1.0,
-    "STLS with thickness": 0.874
+    "pair structure": 0.47,
+    "thin gas, constant beyond k_F": 0.991,
+    "STLS with thickness": 0.866
    }
   }
  },
  "GaN/AlN, donors 1.6e19 in 3 nm": {
   "average repulsion only": 350.0,
-  "as used": 135.0,
+  "as used": 155.0,
+  "pair structure": 228.0,
+  "thin gas, constant beyond k_F": 135.0,
   "STLS with thickness": 170.0,
   "measured, 1/(1/mu_without - 1/mu_with)": [
    29.5,
@@ -176,28 +190,28 @@
    "sheets": 8,
    "g for N extra donors, damping 0.1, 0.3, 1 k_B T": {
     "0": [
-     6.48,
-     6.16,
-     5.89
+     9.26,
+     8.44,
+     7.31
     ],
     "1e+18": [
-     2.69,
-     2.86,
-     2.92
+     4.1,
+     4.0,
+     3.61
     ],
     "2e+18": [
-     1.58,
-     1.78,
-     1.89
+     2.23,
+     2.32,
+     2.21
     ],
     "4e+18": [
-     0.605,
-     0.786,
-     0.914
+     0.757,
+     0.923,
+     0.979
     ],
     "donors that close the gap, cm^-3": [
-     1.71e+18,
-     3.8e+18
+     2.22e+18,
+     4.2e+18
     ]
    }
   },
@@ -206,28 +220,28 @@
    "sheets": 8,
    "g for N extra donors, damping 0.1, 0.3, 1 k_B T": {
     "0": [
-     35.9,
-     43.7,
-     49.2
+     51.4,
+     60.9,
+     70.7
     ],
     "2e+18": [
-     10.9,
-     13.9,
-     15.2
+     13.2,
+     17.3,
+     18.7
     ],
     "4e+18": [
-     4.2,
-     5.57,
-     6.39
+     4.87,
+     6.58,
+     7.54
     ],
     "6e+18": [
-     2.85,
-     3.85,
-     4.53
+     3.44,
+     4.78,
+     5.51
     ],
     "donors that close the gap, cm^-3": [
-     2.83e+18,
-     8.74e+18
+     3.2e+18,
+     1.14e+19
     ]
    }
   },
@@ -236,28 +250,28 @@
    "sheets": 8,
    "g for N extra donors, damping 0.1, 0.3, 1 k_B T": {
     "0": [
-     7.19,
-     8.85,
-     9.73
+     8.54,
+     10.8,
+     12.1
     ],
     "2e+18": [
-     2.59,
-     3.61,
-     4.25
+     3.4,
+     4.49,
+     5.35
     ],
     "4e+18": [
-     1.62,
-     2.31,
-     2.83
+     2.05,
+     2.97,
+     3.55
     ],
     "6e+18": [
-     1.2,
-     1.68,
-     2.11
+     1.44,
+     2.15,
+     2.64
     ],
     "donors that close the gap, cm^-3": [
-     6.59e+17,
-     6.1e+18
+     1.25e+18,
+     8.74e+18
     ]
    }
   },
@@ -266,28 +280,28 @@
    "sheets": 8,
    "g for N extra donors, damping 0.1, 0.3, 1 k_B T": {
     "0": [
-     23.7,
-     28.2,
-     31.2
+     34.1,
+     39.4,
+     44.4
     ],
     "3e+18": [
-     4.07,
-     5.43,
-     6.32
+     4.46,
+     6.39,
+     7.32
     ],
     "6e+18": [
-     1.91,
-     2.81,
-     3.4
+     2.43,
+     3.35,
+     3.81
     ],
     "9e+18": [
-     0.858,
-     1.25,
-     1.57
+     0.875,
+     1.35,
+     1.73
     ],
     "donors that close the gap, cm^-3": [
-     3.67e+18,
-     7.88e+18
+     4.32e+18,
+     8.39e+18
     ]
    }
   }
