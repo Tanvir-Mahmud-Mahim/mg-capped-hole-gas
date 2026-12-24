@@ -736,3 +736,40 @@ def test_monte_carlo_fields_and_energies():
     assert np.allclose(eps[i], (1 + (S.v - 2 * np.pi * qu.E2 / np.where(i, S.q, 1) * f(np.where(i, S.q, 1))) * chi)[i], rtol=2e-2)
     t = json.load(open(os.path.join(HERE, "..", "results", "thickness.json")))
     assert all(1.3 < v["ratio"] < 1.4 for n, v in t.items() if n != "B")
+
+
+def test_missing_centres_and_width():
+    """the number of small centres at the quantum limit, and the width of the site energies against the weak-scattering limit; exact g of a sheet with weak site energies"""
+    import json
+    import numpy as np
+    import run_missing_count as mc
+    import run_together as tg
+    n = mc.count(1.0, (1.0, 1.0), (1e9, 1e9))
+    assert abs(n[0] - np.pi / 2) < 1e-6                                   # g = 1 needs pi/2 centres per hole
+    assert mc.count(1.0, (2.0, 3.0), (1.0, 2.5))[0] == 0
+    # 1/tau = 4 hbar/m per centre and unit area, g = 2 pi hbar p tau/m: the same g by another road
+    p, N = 0.047, 0.05
+    assert abs(2 * np.pi * p / (4 * N) - np.pi * p / 2 / N) < 1e-12
+    K = {"p": 0.09}
+    W = tg.width(K, 5.0, 0.7)
+    assert abs(2 * np.pi * tg.Q.HB2M * 0.09 / (W ** 2 / 12 * 0.49 / tg.Q.HB2M) - 5.0) < 1e-9
+    o = json.load(open(os.path.join(HERE, "..", "results", "missing_count.json")))
+    k = "missing small centres at the quantum limit (1e12 cm^-2)"
+    assert o["C"][k][0] > 3 and o["E"][k][0] > 2.4 and all(o[q][k][0] == 0 for q in ("P1", "P2", "P3", "P4"))
+    r = json.load(open(os.path.join(HERE, "..", "results", "together.json")))
+    assert all(0.7 < v < 1.05 for n in r for q in r[n]["g together over adding the rates"] for v in q)
+
+
+def test_known_centres_do_not_make_an_insulator():
+    """with the known centres only, few spins of B and C are unpaired and C stays a conductor at every damping; with the extra disorder unpaired spins hold the holes back"""
+    import json
+    s = json.load(open(os.path.join(HERE, "..", "results", "spin_sheets.json")))
+    for n in ("B W=22.5, thick", "B W=22.5, thick pair", "C W=23.4, thick", "C W=23.4, thick pair"):
+        assert s[n]["unpaired share"][1] < 0.3
+        assert all(v["g"][1] > 0.9 * v["g"][0] for v in s[n]["spins free"].values())
+    d = json.load(open(os.path.join(HERE, "..", "results", "phase_breaking.json")))
+    g = lambda k: d[k]["g (T, damping)"]  # noqa: E731
+    assert min(g("main, known, free")[1]) > 1.4
+    assert max(g("main, extra, free")[1]) < 0.3 and min(g("main, extra, free")[1]) < 0.06 and min(g("main, extra, equal")[1]) > 0.5
+    a, b = g("size, extra, 40 x 40 sites")[1], g("size, extra, 56 x 56 sites")[1]
+    assert all(1 < y / x < 1.4 for x, y in zip(a, b))
