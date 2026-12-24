@@ -1,0 +1,1448 @@
+{
+ "Hall": [
+  {
+   "well (meV)": 55,
+   "random site energies (meV)": 0,
+   "share of holes not captured": 1.0,
+   "g": [
+    6.011,
+    3.607
+   ],
+   "Hall density over true density": [
+    1.0,
+    1.0
+   ],
+   "error": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "well (meV)": 55,
+   "random site energies (meV)": 0,
+   "share of holes not captured": 0.779,
+   "g": [
+    4.384,
+    2.439
+   ],
+   "Hall density over true density": [
+    0.822,
+    0.814
+   ],
+   "error": [
+    0.003,
+    0.002
+   ]
+  },
+  {
+   "well (meV)": 55,
+   "random site energies (meV)": 0,
+   "share of holes not captured": 0.559,
+   "g": [
+    2.661,
+    1.566
+   ],
+   "Hall density over true density": [
+    0.635,
+    0.614
+   ],
+   "error": [
+    0.004,
+    0.002
+   ]
+  },
+  {
+   "well (meV)": 55,
+   "random site energies (meV)": 40,
+   "share of holes not captured": 1.0,
+   "g": [
+    0.997,
+    0.966
+   ],
+   "Hall density over true density": [
+    1.011,
+    0.979
+   ],
+   "error": [
+    0.049,
+    0.014
+   ]
+  },
+  {
+   "well (meV)": 55,
+   "random site energies (meV)": 40,
+   "share of holes not captured": 0.779,
+   "g": [
+    0.711,
+    0.722
+   ],
+   "Hall density over true density": [
+    0.828,
+    0.834
+   ],
+   "error": [
+    0.052,
+    0.017
+   ]
+  },
+  {
+   "well (meV)": 55,
+   "random site energies (meV)": 40,
+   "share of holes not captured": 0.559,
+   "g": [
+    0.468,
+    0.505
+   ],
+   "Hall density over true density": [
+    0.684,
+    0.668
+   ],
+   "error": [
+    0.03,
+    0.01
+   ]
+  },
+  {
+   "well (meV)": 55,
+   "random site energies (meV)": 70,
+   "share of holes not captured": 1.0,
+   "g": [
+    0.245,
+    0.339
+   ],
+   "Hall density over true density": [
+    0.961,
+    0.959
+   ],
+   "error": [
+    0.075,
+    0.037
+   ]
+  },
+  {
+   "well (meV)": 55,
+   "random site energies (meV)": 70,
+   "share of holes not captured": 0.779,
+   "g": [
+    0.213,
+    0.297
+   ],
+   "Hall density over true density": [
+    0.96,
+    0.921
+   ],
+   "error": [
+    0.128,
+    0.051
+   ]
+  },
+  {
+   "well (meV)": 55,
+   "random site energies (meV)": 70,
+   "share of holes not captured": 0.559,
+   "g": [
+    0.154,
+    0.228
+   ],
+   "Hall density over true density": [
+    0.871,
+    0.776
+   ],
+   "error": [
+    0.066,
+    0.034
+   ]
+  },
+  {
+   "well (meV)": 75,
+   "random site energies (meV)": 0,
+   "share of holes not captured": 1.0,
+   "g": [
+    6.011,
+    3.607
+   ],
+   "Hall density over true density": [
+    1.0,
+    1.0
+   ],
+   "error": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "well (meV)": 75,
+   "random site energies (meV)": 0,
+   "share of holes not captured": 0.779,
+   "g": [
+    4.491,
+    2.496
+   ],
+   "Hall density over true density": [
+    0.805,
+    0.8
+   ],
+   "error": [
+    0.001,
+    0.001
+   ]
+  },
+  {
+   "well (meV)": 75,
+   "random site energies (meV)": 0,
+   "share of holes not captured": 0.559,
+   "g": [
+    2.825,
+    1.624
+   ],
+   "Hall density over true density": [
+    0.603,
+    0.591
+   ],
+   "error": [
+    0.002,
+    0.001
+   ]
+  },
+  {
+   "well (meV)": 75,
+   "random site energies (meV)": 40,
+   "share of holes not captured": 1.0,
+   "g": [
+    0.997,
+    0.966
+   ],
+   "Hall density over true density": [
+    1.011,
+    0.979
+   ],
+   "error": [
+    0.049,
+    0.014
+   ]
+  },
+  {
+   "well (meV)": 75,
+   "random site energies (meV)": 40,
+   "share of holes not captured": 0.779,
+   "g": [
+    0.709,
+    0.715
+   ],
+   "Hall density over true density": [
+    0.769,
+    0.791
+   ],
+   "error": [
+    0.041,
+    0.014
+   ]
+  },
+  {
+   "well (meV)": 75,
+   "random site energies (meV)": 40,
+   "share of holes not captured": 0.559,
+   "g": [
+    0.458,
+    0.489
+   ],
+   "Hall density over true density": [
+    0.609,
+    0.596
+   ],
+   "error": [
+    0.014,
+    0.006
+   ]
+  },
+  {
+   "well (meV)": 75,
+   "random site energies (meV)": 70,
+   "share of holes not captured": 1.0,
+   "g": [
+    0.245,
+    0.339
+   ],
+   "Hall density over true density": [
+    0.961,
+    0.959
+   ],
+   "error": [
+    0.075,
+    0.037
+   ]
+  },
+  {
+   "well (meV)": 75,
+   "random site energies (meV)": 70,
+   "share of holes not captured": 0.779,
+   "g": [
+    0.183,
+    0.263
+   ],
+   "Hall density over true density": [
+    0.856,
+    0.84
+   ],
+   "error": [
+    0.089,
+    0.049
+   ]
+  },
+  {
+   "well (meV)": 75,
+   "random site energies (meV)": 70,
+   "share of holes not captured": 0.559,
+   "g": [
+    0.125,
+    0.187
+   ],
+   "Hall density over true density": [
+    0.659,
+    0.643
+   ],
+   "error": [
+    0.083,
+    0.023
+   ]
+  }
+ ],
+ "balance": {
+  "B, thin": {
+   "scale of exchange and correlation": 1.0,
+   "a=0.29, 20 K": {
+    "binding in the empty layer (meV)": 16.72,
+    "radius (nm)": 1.079,
+    "energy to push the gas away": -57.3,
+    "same, linear": -73.45,
+    "density left at the centre": 2.294e-05,
+    "mu, kinetic": 3.433,
+    "mu, exchange and correlation": -55.81,
+    "net binding (meV)": 21.64,
+    "mismatch": 0.004369
+   },
+   "a=0.29, 100 K": {
+    "binding in the empty layer (meV)": 16.72,
+    "radius (nm)": 1.079,
+    "energy to push the gas away": -47.96,
+    "same, linear": -54.33,
+    "density left at the centre": 0.000446,
+    "mu, kinetic": -5.502,
+    "mu, exchange and correlation": -55.81,
+    "net binding (meV)": 3.364,
+    "mismatch": 0.001999
+   },
+   "a=0.41, 20 K": {
+    "binding in the empty layer (meV)": 13.59,
+    "radius (nm)": 1.291,
+    "energy to push the gas away": -56.61,
+    "same, linear": -67.54,
+    "density left at the centre": 2.904e-05,
+    "mu, kinetic": 3.433,
+    "mu, exchange and correlation": -55.81,
+    "net binding (meV)": 17.83,
+    "mismatch": 0.009285
+   },
+   "a=0.41, 100 K": {
+    "binding in the empty layer (meV)": 13.59,
+    "radius (nm)": 1.291,
+    "energy to push the gas away": -47.19,
+    "same, linear": -50.95,
+    "density left at the centre": 0.0006812,
+    "mu, kinetic": -5.502,
+    "mu, exchange and correlation": -55.81,
+    "net binding (meV)": -0.5311,
+    "mismatch": 0.001844
+   }
+  },
+  "C, thin": {
+   "scale of exchange and correlation": 1.0,
+   "a=0.29, 20 K": {
+    "binding in the empty layer (meV)": 19.47,
+    "radius (nm)": 1.021,
+    "energy to push the gas away": -65.24,
+    "same, linear": -79.37,
+    "density left at the centre": 8.13e-05,
+    "mu, kinetic": 5.865,
+    "mu, exchange and correlation": -69.46,
+    "net binding (meV)": 21.12,
+    "mismatch": 0.001808
+   },
+   "a=0.29, 100 K": {
+    "binding in the empty layer (meV)": 19.47,
+    "radius (nm)": 1.021,
+    "energy to push the gas away": -56.72,
+    "same, linear": -64.47,
+    "density left at the centre": 0.0005636,
+    "mu, kinetic": -0.1031,
+    "mu, exchange and correlation": -69.46,
+    "net binding (meV)": 6.623,
+    "mismatch": 0.001774
+   },
+   "a=0.41, 20 K": {
+    "binding in the empty layer (meV)": 14.67,
+    "radius (nm)": 1.263,
+    "energy to push the gas away": -63.66,
+    "same, linear": -70.45,
+    "density left at the centre": 0.0001139,
+    "mu, kinetic": 5.865,
+    "mu, exchange and correlation": -69.46,
+    "net binding (meV)": 14.73,
+    "mismatch": 0.001795
+   },
+   "a=0.41, 100 K": {
+    "binding in the empty layer (meV)": 14.67,
+    "radius (nm)": 1.263,
+    "energy to push the gas away": -55.02,
+    "same, linear": -58.4,
+    "density left at the centre": 0.0009247,
+    "mu, kinetic": -0.1031,
+    "mu, exchange and correlation": -69.46,
+    "net binding (meV)": 0.1173,
+    "mismatch": 0.001884
+   }
+  },
+  "D, AlN below, thin": {
+   "scale of exchange and correlation": 1.0,
+   "a=0.29, 20 K": {
+    "binding in the empty layer (meV)": 27.28,
+    "radius (nm)": 0.9121,
+    "energy to push the gas away": -74.82,
+    "same, linear": -86.01,
+    "density left at the centre": 0.000833,
+    "mu, kinetic": 12.09,
+    "mu, exchange and correlation": -95.71,
+    "net binding (meV)": 18.48,
+    "mismatch": 0.003158
+   },
+   "a=0.29, 100 K": {
+    "binding in the empty layer (meV)": 27.28,
+    "radius (nm)": 0.9121,
+    "energy to push the gas away": -69.09,
+    "same, linear": -79.22,
+    "density left at the centre": 0.002017,
+    "mu, kinetic": 9.666,
+    "mu, exchange and correlation": -95.71,
+    "net binding (meV)": 10.32,
+    "mismatch": 0.001837
+   },
+   "a=0.41, 20 K": {
+    "binding in the empty layer (meV)": 17.43,
+    "radius (nm)": 1.206,
+    "energy to push the gas away": -69.68,
+    "same, linear": -71.39,
+    "density left at the centre": 0.001335,
+    "mu, kinetic": 12.09,
+    "mu, exchange and correlation": -95.71,
+    "net binding (meV)": 3.49,
+    "mismatch": 0.001909
+   },
+   "a=0.41, 100 K": {
+    "binding in the empty layer (meV)": 17.43,
+    "radius (nm)": 1.206,
+    "energy to push the gas away": -63.89,
+    "same, linear": -66.69,
+    "density left at the centre": 0.003522,
+    "mu, kinetic": 9.666,
+    "mu, exchange and correlation": -95.71,
+    "net binding (meV)": -4.721,
+    "mismatch": 0.001743
+   }
+  },
+  "E, thin": {
+   "scale of exchange and correlation": 1.0,
+   "a=0.29, 20 K": {
+    "binding in the empty layer (meV)": 24.84,
+    "radius (nm)": 0.9416,
+    "energy to push the gas away": -75.38,
+    "same, linear": -83.58,
+    "density left at the centre": 0.002358,
+    "mu, kinetic": 15.12,
+    "mu, exchange and correlation": -105.7,
+    "net binding (meV)": 9.606,
+    "mismatch": 0.001979
+   },
+   "a=0.29, 100 K": {
+    "binding in the empty layer (meV)": 24.84,
+    "radius (nm)": 0.9416,
+    "energy to push the gas away": -70.56,
+    "same, linear": -79.16,
+    "density left at the centre": 0.004024,
+    "mu, kinetic": 13.48,
+    "mu, exchange and correlation": -105.7,
+    "net binding (meV)": 3.146,
+    "mismatch": 0.001925
+   },
+   "a=0.41, 20 K": {
+    "binding in the empty layer (meV)": 16.6,
+    "radius (nm)": 1.222,
+    "energy to push the gas away": -68.88,
+    "same, linear": -69.23,
+    "density left at the centre": 0.003937,
+    "mu, kinetic": 15.12,
+    "mu, exchange and correlation": -105.7,
+    "net binding (meV)": -5.134,
+    "mismatch": 0.001811
+   },
+   "a=0.41, 100 K": {
+    "binding in the empty layer (meV)": 16.6,
+    "radius (nm)": 1.222,
+    "energy to push the gas away": -64.11,
+    "same, linear": -66.23,
+    "density left at the centre": 0.007772,
+    "mu, kinetic": 13.48,
+    "mu, exchange and correlation": -105.7,
+    "net binding (meV)": -11.54,
+    "mismatch": 0.001991
+   }
+  },
+  "P3, thin": {
+   "scale of exchange and correlation": 1.0,
+   "a=0.29, 20 K": {
+    "binding in the empty layer (meV)": 23.27,
+    "radius (nm)": 0.9641,
+    "energy to push the gas away": -73.08,
+    "same, linear": -82.67,
+    "density left at the centre": 0.0007401,
+    "mu, kinetic": 11.46,
+    "mu, exchange and correlation": -93.45,
+    "net binding (meV)": 14.36,
+    "mismatch": 0.001975
+   },
+   "a=0.29, 100 K": {
+    "binding in the empty layer (meV)": 23.27,
+    "radius (nm)": 0.9641,
+    "energy to push the gas away": -66.85,
+    "same, linear": -75.46,
+    "density left at the centre": 0.001733,
+    "mu, kinetic": 8.82,
+    "mu, exchange and correlation": -93.45,
+    "net binding (meV)": 5.487,
+    "mismatch": 0.001994
+   },
+   "a=0.41, 20 K": {
+    "binding in the empty layer (meV)": 15.83,
+    "radius (nm)": 1.24,
+    "energy to push the gas away": -68.57,
+    "same, linear": -69.69,
+    "density left at the centre": 0.001153,
+    "mu, kinetic": 11.46,
+    "mu, exchange and correlation": -93.45,
+    "net binding (meV)": 2.401,
+    "mismatch": 0.001746
+   },
+   "a=0.41, 100 K": {
+    "binding in the empty layer (meV)": 15.83,
+    "radius (nm)": 1.24,
+    "energy to push the gas away": -62.29,
+    "same, linear": -64.54,
+    "density left at the centre": 0.002957,
+    "mu, kinetic": 8.82,
+    "mu, exchange and correlation": -93.45,
+    "net binding (meV)": -6.519,
+    "mismatch": 0.001793
+   }
+  },
+  "B, thick": {
+   "scale of exchange and correlation": 0.8319053231097019,
+   "a=0.29, 20 K": {
+    "binding in the empty layer (meV)": 16.72,
+    "radius (nm)": 1.079,
+    "energy to push the gas away": -50.65,
+    "same, linear": -64.3,
+    "density left at the centre": 6.879e-05,
+    "mu, kinetic": 3.433,
+    "mu, exchange and correlation": -46.43,
+    "net binding (meV)": 24.38,
+    "mismatch": 0.001598
+   },
+   "a=0.29, 100 K": {
+    "binding in the empty layer (meV)": 16.72,
+    "radius (nm)": 1.079,
+    "energy to push the gas away": -43.54,
+    "same, linear": -49.8,
+    "density left at the centre": 0.0007224,
+    "mu, kinetic": -5.502,
+    "mu, exchange and correlation": -46.43,
+    "net binding (meV)": 8.334,
+    "mismatch": 0.001822
+   },
+   "a=0.41, 20 K": {
+    "binding in the empty layer (meV)": 13.59,
+    "radius (nm)": 1.291,
+    "energy to push the gas away": -49.91,
+    "same, linear": -59.28,
+    "density left at the centre": 8.95e-05,
+    "mu, kinetic": 3.433,
+    "mu, exchange and correlation": -46.43,
+    "net binding (meV)": 20.51,
+    "mismatch": 0.001606
+   },
+   "a=0.41, 100 K": {
+    "binding in the empty layer (meV)": 13.59,
+    "radius (nm)": 1.291,
+    "energy to push the gas away": -42.72,
+    "same, linear": -46.77,
+    "density left at the centre": 0.001104,
+    "mu, kinetic": -5.502,
+    "mu, exchange and correlation": -46.43,
+    "net binding (meV)": 4.384,
+    "mismatch": 0.001892
+   }
+  },
+  "C, thick": {
+   "scale of exchange and correlation": 0.8112094629970023,
+   "a=0.29, 20 K": {
+    "binding in the empty layer (meV)": 19.47,
+    "radius (nm)": 1.021,
+    "energy to push the gas away": -57.37,
+    "same, linear": -69.04,
+    "density left at the centre": 0.0003388,
+    "mu, kinetic": 5.865,
+    "mu, exchange and correlation": -56.35,
+    "net binding (meV)": 26.36,
+    "mismatch": 0.001925
+   },
+   "a=0.29, 100 K": {
+    "binding in the empty layer (meV)": 19.47,
+    "radius (nm)": 1.021,
+    "energy to push the gas away": -51.2,
+    "same, linear": -58.25,
+    "density left at the centre": 0.001177,
+    "mu, kinetic": -0.1031,
+    "mu, exchange and correlation": -56.35,
+    "net binding (meV)": 14.22,
+    "mismatch": 0.001913
+   },
+   "a=0.41, 20 K": {
+    "binding in the empty layer (meV)": 14.67,
+    "radius (nm)": 1.263,
+    "energy to push the gas away": -55.68,
+    "same, linear": -61.64,
+    "density left at the centre": 0.0004794,
+    "mu, kinetic": 5.865,
+    "mu, exchange and correlation": -56.35,
+    "net binding (meV)": 19.86,
+    "mismatch": 0.001987
+   },
+   "a=0.41, 100 K": {
+    "binding in the empty layer (meV)": 14.67,
+    "radius (nm)": 1.263,
+    "energy to push the gas away": -49.43,
+    "same, linear": -52.95,
+    "density left at the centre": 0.001959,
+    "mu, kinetic": -0.1031,
+    "mu, exchange and correlation": -56.35,
+    "net binding (meV)": 7.645,
+    "mismatch": 0.001775
+   }
+  },
+  "D, AlN below, thick": {
+   "scale of exchange and correlation": 0.7890969737201704,
+   "a=0.29, 20 K": {
+    "binding in the empty layer (meV)": 27.28,
+    "radius (nm)": 0.9121,
+    "energy to push the gas away": -67.09,
+    "same, linear": -75.92,
+    "density left at the centre": 0.003088,
+    "mu, kinetic": 12.09,
+    "mu, exchange and correlation": -75.53,
+    "net binding (meV)": 30.93,
+    "mismatch": 0.00191
+   },
+   "a=0.29, 100 K": {
+    "binding in the empty layer (meV)": 27.28,
+    "radius (nm)": 0.9121,
+    "energy to push the gas away": -62.88,
+    "same, linear": -71.11,
+    "density left at the centre": 0.005049,
+    "mu, kinetic": 9.666,
+    "mu, exchange and correlation": -75.53,
+    "net binding (meV)": 24.29,
+    "mismatch": 0.001728
+   },
+   "a=0.41, 20 K": {
+    "binding in the empty layer (meV)": 17.43,
+    "radius (nm)": 1.206,
+    "energy to push the gas away": -61.89,
+    "same, linear": -63.8,
+    "density left at the centre": 0.005395,
+    "mu, kinetic": 12.09,
+    "mu, exchange and correlation": -75.53,
+    "net binding (meV)": 15.88,
+    "mismatch": 0.001862
+   },
+   "a=0.41, 100 K": {
+    "binding in the empty layer (meV)": 17.43,
+    "radius (nm)": 1.206,
+    "energy to push the gas away": -57.69,
+    "same, linear": -60.45,
+    "density left at the centre": 0.009541,
+    "mu, kinetic": 9.666,
+    "mu, exchange and correlation": -75.53,
+    "net binding (meV)": 9.255,
+    "mismatch": 0.001931
+   }
+  },
+  "E, thick": {
+   "scale of exchange and correlation": 0.770606988313107,
+   "a=0.29, 20 K": {
+    "binding in the empty layer (meV)": 24.84,
+    "radius (nm)": 0.9416,
+    "energy to push the gas away": -67.48,
+    "same, linear": -73.72,
+    "density left at the centre": 0.007394,
+    "mu, kinetic": 15.12,
+    "mu, exchange and correlation": -81.48,
+    "net binding (meV)": 25.96,
+    "mismatch": 0.001919
+   },
+   "a=0.29, 100 K": {
+    "binding in the empty layer (meV)": 24.84,
+    "radius (nm)": 0.9416,
+    "energy to push the gas away": -63.99,
+    "same, linear": -70.69,
+    "density left at the centre": 0.01252,
+    "mu, kinetic": 13.48,
+    "mu, exchange and correlation": -81.48,
+    "net binding (meV)": 20.83,
+    "mismatch": 0.001879
+   },
+   "a=0.41, 20 K": {
+    "binding in the empty layer (meV)": 16.6,
+    "radius (nm)": 1.222,
+    "energy to push the gas away": -61.11,
+    "same, linear": -61.97,
+    "density left at the centre": 0.01349,
+    "mu, kinetic": 15.12,
+    "mu, exchange and correlation": -81.48,
+    "net binding (meV)": 11.35,
+    "mismatch": 0.001816
+   },
+   "a=0.41, 100 K": {
+    "binding in the empty layer (meV)": 16.6,
+    "radius (nm)": 1.222,
+    "energy to push the gas away": -57.78,
+    "same, linear": -59.89,
+    "density left at the centre": 0.02659,
+    "mu, kinetic": 13.48,
+    "mu, exchange and correlation": -81.48,
+    "net binding (meV)": 6.383,
+    "mismatch": 0.001935
+   }
+  },
+  "P3, thick": {
+   "scale of exchange and correlation": 0.7789748558235471,
+   "a=0.29, 20 K": {
+    "binding in the empty layer (meV)": 23.27,
+    "radius (nm)": 0.9641,
+    "energy to push the gas away": -64.59,
+    "same, linear": -72.14,
+    "density left at the centre": 0.002915,
+    "mu, kinetic": 11.46,
+    "mu, exchange and correlation": -72.8,
+    "net binding (meV)": 26.53,
+    "mismatch": 0.001868
+   },
+   "a=0.29, 100 K": {
+    "binding in the empty layer (meV)": 23.27,
+    "radius (nm)": 0.9641,
+    "energy to push the gas away": -60.19,
+    "same, linear": -67.2,
+    "density left at the centre": 0.005264,
+    "mu, kinetic": 8.82,
+    "mu, exchange and correlation": -72.8,
+    "net binding (meV)": 19.48,
+    "mismatch": 0.001886
+   },
+   "a=0.41, 20 K": {
+    "binding in the empty layer (meV)": 15.83,
+    "radius (nm)": 1.24,
+    "energy to push the gas away": -60.03,
+    "same, linear": -61.59,
+    "density left at the centre": 0.004894,
+    "mu, kinetic": 11.46,
+    "mu, exchange and correlation": -72.8,
+    "net binding (meV)": 14.52,
+    "mismatch": 0.001988
+   },
+   "a=0.41, 100 K": {
+    "binding in the empty layer (meV)": 15.83,
+    "radius (nm)": 1.24,
+    "energy to push the gas away": -55.65,
+    "same, linear": -58.04,
+    "density left at the centre": 0.009455,
+    "mu, kinetic": 8.82,
+    "mu, exchange and correlation": -72.8,
+    "net binding (meV)": 7.498,
+    "mismatch": 0.001823
+   }
+  }
+ },
+ "captured": {
+  "B, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.718,
+     0.302,
+     0.158,
+     0.097
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.335
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.699,
+     0.275,
+     0.138,
+     0.0877
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.349
+   }
+  },
+  "C, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.328,
+     0.173,
+     0.105,
+     0.0718
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.751
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.296,
+     0.14,
+     0.0826,
+     0.0598
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.767
+   }
+  },
+  "D, AlN below, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.153,
+     0.132,
+     0.104,
+     0.0912
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 0.946
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.0815,
+     0.0502,
+     0.0526,
+     0.0576
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 0.969
+   }
+  },
+  "E, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.0676,
+     0.0521,
+     0.0507,
+     0.055
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 0.982
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.00148,
+     0.0108,
+     0.0211,
+     0.0322
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 1.02
+   }
+  },
+  "P3, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.23,
+     0.16,
+     0.137,
+     0.13
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 0.892
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.0861,
+     0.0673,
+     0.0789,
+     0.0913
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 0.992
+   }
+  },
+  "B, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.84,
+     0.392,
+     0.223,
+     0.141
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.206
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.821,
+     0.372,
+     0.201,
+     0.129
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.224
+   }
+  },
+  "C, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.508,
+     0.268,
+     0.173,
+     0.119
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.595
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.464,
+     0.239,
+     0.147,
+     0.103
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.628
+   }
+  },
+  "D, AlN below, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.362,
+     0.278,
+     0.226,
+     0.184
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 0.825
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.275,
+     0.2,
+     0.158,
+     0.135
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 0.861
+   }
+  },
+  "E, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.209,
+     0.195,
+     0.167,
+     0.145
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 0.949
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.148,
+     0.116,
+     0.106,
+     0.102
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 0.952
+   }
+  },
+  "P3, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.472,
+     0.396,
+     0.323,
+     0.272
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 0.78
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.373,
+     0.284,
+     0.237,
+     0.213
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 0.822
+   }
+  }
+ },
+ "captured, net binding -10 meV": {
+  "B, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.28,
+     0.118,
+     0.0669,
+     0.0506
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.772
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.292,
+     0.0858,
+     0.055,
+     0.045
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.749
+   }
+  },
+  "C, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.141,
+     0.0682,
+     0.0453,
+     0.038
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.9
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.109,
+     0.0388,
+     0.0321,
+     0.0306
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.921
+   }
+  },
+  "D, AlN below, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.114,
+     0.0548,
+     0.0482,
+     0.0508
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 0.931
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.000941,
+     0.00963,
+     0.0192,
+     0.0295
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 1.02
+   }
+  },
+  "E, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.0155,
+     0.0142,
+     0.0203,
+     0.029
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 1.0
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     4.63e-06,
+     0.00168,
+     0.00713,
+     0.0159
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 1.01
+   }
+  },
+  "P3, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.0907,
+     0.0527,
+     0.0587,
+     0.0713
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 0.966
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.000812,
+     0.0126,
+     0.0289,
+     0.0472
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 1.03
+   }
+  },
+  "B, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.368,
+     0.18,
+     0.105,
+     0.0772
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.707
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.386,
+     0.143,
+     0.0885,
+     0.0691
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.674
+   }
+  },
+  "C, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.207,
+     0.13,
+     0.0873,
+     0.0679
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.869
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.197,
+     0.0937,
+     0.0665,
+     0.0562
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.86
+   }
+  },
+  "D, AlN below, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.168,
+     0.16,
+     0.134,
+     0.118
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 0.961
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.12,
+     0.0765,
+     0.075,
+     0.0782
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 0.951
+   }
+  },
+  "E, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.125,
+     0.0976,
+     0.0908,
+     0.0891
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 0.962
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.031,
+     0.0351,
+     0.0462,
+     0.0572
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 1.02
+   }
+  },
+  "P3, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.26,
+     0.206,
+     0.181,
+     0.171
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 0.904
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.137,
+     0.103,
+     0.113,
+     0.125
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 0.972
+   }
+  }
+ },
+ "captured, net binding +10 meV": {
+  "B, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.979,
+     0.548,
+     0.301,
+     0.171
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.03
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.975,
+     0.536,
+     0.281,
+     0.158
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.0342
+   }
+  },
+  "C, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.568,
+     0.329,
+     0.198,
+     0.125
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.539
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.56,
+     0.303,
+     0.173,
+     0.108
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.532
+   }
+  },
+  "D, AlN below, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.296,
+     0.233,
+     0.187,
+     0.15
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 0.866
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.235,
+     0.155,
+     0.121,
+     0.104
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 0.87
+   }
+  },
+  "E, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.147,
+     0.122,
+     0.106,
+     0.0963
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 0.954
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.0738,
+     0.052,
+     0.0558,
+     0.0615
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 0.981
+   }
+  },
+  "P3, thin": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.399,
+     0.33,
+     0.262,
+     0.217
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 0.814
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.327,
+     0.219,
+     0.18,
+     0.163
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 0.821
+   }
+  },
+  "B, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.992,
+     0.642,
+     0.385,
+     0.233
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.0129
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.99,
+     0.631,
+     0.366,
+     0.218
+    ],
+    "neutral Mg within reach / holes": 1.01,
+    "Hall density at 20 K over that at 100 K": 0.0154
+   }
+  },
+  "C, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.574,
+     0.434,
+     0.285,
+     0.188
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.595
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.574,
+     0.411,
+     0.261,
+     0.169
+    ],
+    "neutral Mg within reach / holes": 0.575,
+    "Hall density at 20 K over that at 100 K": 0.577
+   }
+  },
+  "D, AlN below, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.633,
+     0.443,
+     0.339,
+     0.265
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 0.556
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.523,
+     0.363,
+     0.272,
+     0.211
+    ],
+    "neutral Mg within reach / holes": 0.656,
+    "Hall density at 20 K over that at 100 K": 0.655
+   }
+  },
+  "E, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.484,
+     0.336,
+     0.265,
+     0.214
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 0.701
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.322,
+     0.246,
+     0.197,
+     0.164
+    ],
+    "neutral Mg within reach / holes": 0.553,
+    "Hall density at 20 K over that at 100 K": 0.844
+   }
+  },
+  "P3, thick": {
+   "a=0.29": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.906,
+     0.635,
+     0.494,
+     0.392
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 0.186
+   },
+   "a=0.41": {
+    "captured share at 20, 60, 100, 150 K": [
+     0.742,
+     0.529,
+     0.406,
+     0.327
+    ],
+    "neutral Mg within reach / holes": 1.32,
+    "Hall density at 20 K over that at 100 K": 0.435
+   }
+  }
+ }
+}
