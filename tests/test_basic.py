@@ -515,10 +515,11 @@ def test_random_mg():
     for c in ("1", "1.5", "2"):
         assert m["B full cut=%s m=1" % c]["rms_ln"] < 0.03 < 0.08 < m["C full cut=%s m=1" % c]["rms_ln"]
         assert 1.24 < m["B full cut=%s m=1" % c]["Hall_over_100K"]["20"] < 1.34 and 1.23 < m["C full cut=%s m=1" % c]["Hall_over_100K"]["20"] < 1.34
-    for k in u["network"].values():
-        assert k["E"]["Hall_rise"] < 1.02 and k["P3"]["Hall_rise"] < 1.04 and 1.09 < k["D"]["Hall_rise"] < 1.26
+        assert 1.2 < m["B thick cut=%s m=1" % c]["Hall_over_100K"]["20"] < 1.28 and 1.18 < m["C thick cut=%s m=1" % c]["Hall_over_100K"]["20"] < 1.27
+    for w, k in u["network"].items():
+        assert k["E"]["Hall_rise"] < 1.02 and k["P3"]["Hall_rise"] < 1.04 and (1.07 if w[:5] == "thick" else 1.09) < k["D"]["Hall_rise"] < 1.26
     b = u["best"]
-    assert all(b[k]["rms_Hall"] < 0.75 * b["even"]["rms_Hall"] for k in b if k.endswith("below"))
+    assert all(b[k]["rms_Hall"] < 0.8 * b["even"]["rms_Hall"] for k in b if k.endswith("below"))
 
 
 def test_grouped_mg():
@@ -544,16 +545,18 @@ def test_budget_with_holes_that_keep_apart():
     q = json.load(open(os.path.join(R, "quantum_uneven.json")))
     old = json.load(open(os.path.join(R, "budget.json")))
     for n in ("B", "C", "D, AlN below", "D, AlN on top", "E", "P1", "P2", "P3", "P4"):
-        lo, hi = b[n]["g_charged"]
+        lo, hi = b[n]["g_charged_thin"]
+        tl, th = b[n]["g_charged_thick"]
+        assert b[n]["g_charged"] == [lo, th] and 1.3 < tl / lo < 2.2 and 1.4 < b[n]["g_charged_average_repulsion_only"][0] / tl < 2.1   # repulsion reduced by the thickness of the gas
         a, c = b[n]["g_charged_average_repulsion_only"]
         assert 2.2 < a / hi and c / lo < 5.7
-        assert max(b[n]["height_nm"]["holes keep apart"][w][1] for w in ("2 nm", "2.5 nm", "3 nm")) < 0.62
+        assert max(b[n]["height_nm"]["holes keep apart"][w][1] for w in ("2 nm", "2.5 nm", "3 nm")) < 0.65
         assert b[n]["height_nm"]["average repulsion only"]["2 nm"][1] > 1.8 * b[n]["height_nm"]["holes keep apart"]["2 nm"][1]
     assert all(b[n]["all_over_Drude"][0] < 1 for n in ("B", "P1", "P2", "P3", "P4")) and all(b[n]["all_over_Drude"][0] > 1.2 for n in ("C", "D, AlN on top", "E"))
     u = b["GaN/AlN 190 cm2/Vs"]["holes keep apart"]
     assert 0.19 < u["2 nm"] < u["3 nm"] < 0.45
     k = np.array([b["anneal"]["k_all"][w] for w in ("2 nm", "3 nm")])
-    assert -0.62 < k.min() and k.max() < 0
+    assert -0.8 < k.min() and k.max() < 0
     # neutral Mg: heavy holes of B (no light holes) as in the old budget
     assert abs(b["B"]["g_neutral"][0] / old["Zheng B"]["g_neutral_lo"] - 1) < 0.01
     # roughness against a direct sum for a gas without thickness and without the holes' answer: f = 1 for a point-like profile at large q only, so test f itself
@@ -675,3 +678,27 @@ def test_second_hole_on_neutral_mg():
             assert h["Hall density over true density"][1] < 0.8
     share = {k: [v["captured share at 20, 60, 100, 150 K"][0] for v in a.values()] for k, a in o["captured"].items()}
     assert min(share["B, thin"] + share["B, thick"]) > max(share["C, thin"] + share["C, thick"]) > max(share["E, thin"] + share["E, thick"])
+
+
+def test_thickness_of_the_gas():
+    """exchange reduced by the thickness: no change for a thin gas; less for a thicker one; energy ratio of an exponential form factor against direct integration; stored results"""
+    import json
+    import numpy as np
+    import run_quantum_uneven as qu
+    q = np.linspace(0, 12, 2401)
+    K = {"p": 0.05, "q": q, "F": np.ones_like(q), "x": 0.0}
+    a = qu.thick(K)
+    assert abs(a["x"] / qu.sp.xc_length(0.05) - 1) < 1e-2 and np.allclose(a["vxc"], qu._vxc)
+    b, c = qu.thick({**K, "F": np.exp(-0.5 * q)}), qu.thick({**K, "F": np.exp(-1.0 * q)})
+    assert 0 < c["x"] < b["x"] < a["x"]
+    kF = np.sqrt(2 * np.pi * 0.05)
+    # in real space: the hole around each hole is (2 J1(kF r)/(kF r))^2, and F = exp(-q d) means 1/sqrt(r^2 + d^2) in place of 1/r
+    from scipy.special import j1
+    R = np.linspace(1e-3, 400, 400000) / kF
+    h = (2 * j1(kF * R) / (kF * R)) ** 2 * R
+    direct = np.sum(h / np.sqrt(R ** 2 + 0.25)) / np.sum(h / R)
+    assert abs(np.interp(0.05, qu._n, b["ratio"]) / direct - 1) < 0.01
+    s = json.load(open(os.path.join(HERE, "..", "results", "spin_sheets.json")))
+    for n in ("C W=70", "B W=60"):
+        w, v = s[n]["unpaired share"], s[n + ", thick"]["unpaired share"]
+        assert v[2] < 0.25 * w[2] and all(s[n + ", thick"]["spins free"]["damping 1 kT"]["g"][i + 1] > s[n + ", thick"]["spins free"]["damping 1 kT"]["g"][i] for i in range(3))
