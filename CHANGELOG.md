@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.51.0 (2026-12)
+
+Five new gases (T. Zhang et al., Fundam. Res. 5, 2901 (2025)), and the strength of the lattice vibrations corrected.
+
+- data/samples.json: 'Zhang T 2025', resistance, Hall density and mobility of five gases (X1 to X5) from 90 to 198 K, read from their Fig. 2. The three panels agree within 1 % (5 % for X1).
+- run_spacer_series.py (new). (1) The temperature of the lowest resistance falls steadily with g, from about 140 K at g = 0.37 to about 40 K at 1.6, and no minimum is seen above the crossover; X1 follows.
+  (2) Gases with 10 to 20 nm of undoped GaN below the doped cap (X4, X5, Shao, Pardon) reach only g = 0.5 to 2.5. Neutral Mg would have to number 3 to 7e19 cm^-3 in the gas, about as much as in the cap
+  or more, and the charged centres allow g = 16 or more. So the cap Mg is not the main missing cause. (3) The Hall density of X2 and X3 rises on cooling and is 1.4 to 1.8 times what the
+  stack can hold; with 10 or 15 nm of undoped GaN it does not rise.
+- CORRECTION, phonons.py (new): the resistance of acoustic phonons was bounded by the flat resistance of sample E (262 Ohm at 90 K). There interaction and interference hide it. Now the published strength
+  for undoped GaN/AlN (Chaudhuri et al. 2021), 5.6 times larger, not fitted. run_phonons.py (new): the six gases above g = 1 fit slightly better (2.4 instead of 2.6 %), F = -0.44; a fitted strength is
+  1.5 to 2 times the published one.
+- With it, B and C (run_mobility_edge.py, run_hall_patches.py, run_ion_maps.py): (kl)_c = 1.88 and 1.09; the spread of the density that B needs is 0.68 (was 0.88), inside the range of random Mg.
+- run_budget_xc.py, run_steps.py, run_flat_line_test.py, run_full_interaction.py, run_full_followups.py, run_bracket_checks.py, run_spin_limit.py, run_uneven_predicted.py: rerun. Not rerun
+  (older phonons, not quoted): run_uneven_all.py, run_microscopic_ext.py, run_followups.py, run_hall_followups.py, run_wang_check.py.
+- Figures: fig2(a) is new (lowest resistance), the map of all gases moved to figS9, lattice vibrations in fig3(a). Two new tests (41 in all).
+
 ## 1.50.0 (2026-12)
 
 What is missing in C, D and E, and one claim of 1.49.0 narrowed.
