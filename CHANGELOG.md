@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.59.0 (2026-12)
+
+GaN in the comparison of the temperature scales.
+
+- data/gan_undoped_rt.json (new): sheet resistance against temperature of three GaN/AlN hole gases without Mg at the interface (Chaudhuri et al., Science 365, 1454 (2019), Fig. 3(A), two samples; Chang et al., Nat. Electron. 9,
+  346 (2026), Fig. 1(d)).
+- run_turning.py: these gases have no turning point and reach 1.5 times their lowest resistance at 86, 88 and (far cleaner) 37 K. The Mg-capped gases turn at 72 K at half of the g where the turning point vanishes. So GaN now fits the
+  pattern with best samples that are different from the ones that turn. Of the 720 pairings of the six temperatures of each kind the true one fits best.
+- make_figures.py: Fig. 2(c) shows this comparison; the turning temperature in the gated samples moved to Fig. S1 (figS9). The Hall density of X2 to X5 (now figS12) is no longer printed.
+
 ## 1.58.0 (2026-12)
 
 What sets the scale of the turning temperature.
