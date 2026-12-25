@@ -917,6 +917,13 @@ def test_scale_of_the_turning_temperature():
     # the true pairing fits best
     a, b = np.log([w[n] for n in w]), np.log([y[n][1] for n in w])
     assert sum((np.array(p) - a).std() <= (b - a).std() + 1e-9 for p in itertools.permutations(b)) == 1
+    # the electrons of MoSe2 are an exception
+    e = s["best curves of MoSe2, 46 and 50 in g"]
+    assert abs(e["risen to 1.5 times (K)"]["electrons"] - 11.4) < 0.5 and abs(e["risen to 1.5 times (K)"]["holes"] - w["MoSe2, holes"]) < 0.3
+    assert e["electrons at half g_c turn at or above (K)"] == 19.3 and e["ratio, electrons, at least"] > 1.6
+    # no usual law of the cold rise lets the turning temperature be calculated better than to a factor of 2
+    c = t["turning temperature calculated from the warm rise of the best curve and the cold rise of a poorer one"]
+    assert len(c) == 4 and all(v["curves"] == 29 and 2 <= v["typical factor off (rms)"] < 2.8 and v["within a factor of 1.5"] <= 13 for v in c.values())
     g = s["GaN"]["gases without Mg at the interface: g, temperatures at which R has risen to 1.25, 1.5, 2 times"]
     assert abs(g["A"][2] - 86) < 3 and abs(g["B"][2] - 88) < 3 and abs(g["C2026"][2] - 37) < 3
     v = t["warm rise of the resistance"]
