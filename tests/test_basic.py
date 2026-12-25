@@ -886,6 +886,14 @@ def test_other_materials():
     # an activated form fitted to the cold readings turns too cold
     a = t["activated form, turning temperature"]
     assert 60 < a["B"]["D_K"] < 75 and 90 < a["C"]["D_K"] < 105
+    # MoSe2 (Kim et al. 2026): holes and electrons of one sample; g at the critical densities of the authors, from the density and mobility they give
+    m = t["electrons and holes of one MoSe2 sample"]
+    T = [v["T_K"] for v in m["holes"]]
+    assert len(T) == 14 and all(a >= b for a, b in zip(T, T[1:])) and T[0] == 12.5 and T[-1] == 2.15 and all(a["g"] < b["g"] for a, b in zip(m["holes"], m["holes"][1:]))
+    assert 1.8 < max(v["g"] for v in m["holes"] if v["limit"] is None) < 2.0 and min(v["g"] for v in m["electrons"] if v["limit"] == "coldest") > 4
+    assert abs(m["g at the critical density of the authors, holes, 2 K"] - 1.94) < 0.02 and abs(m["g at the critical density of the authors, electrons, 2 K"] - 2.06) < 0.02
+    r = t["repulsion"]
+    assert abs(r["rank correlation of the turning temperature with the density"]) < 0.2 and r["r_s"]["B"] > 2 * r["r_s"]["Wa"]
 
 
 def test_figures_do_not_clash():
