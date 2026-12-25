@@ -19,6 +19,8 @@ The data (spacer_series.json, 'lowest resistance') show that this temperature fa
    1.25, 1.5 or 2 times its lowest value, against the turning temperature at 0.3, 0.5 and 0.7 g_c, with g_c the g at which the turning point vanishes. For GaN the curves without a turning point are those of two GaN/AlN hole gases without Mg at the interface (Chaudhuri et al. 2019, data/gan_undoped_rt.json), other samples than the gases that turn.
 12. warm rise: rise of the resistance of the GaN gases above their turning point against the published strength of the lattice vibrations (phonons.py), and an upper bound for vibrations in the MoSe2 holes (parameters of
    Babbar and Das Sarma, arXiv:2610.29260: 3.5 eV, 4.1e5 cm/s, 9.7e-7 g/cm^2, without screening; mass 1.26 m0 of Kim et al.).
+   The electrons of MoSe2 are an exception: their best curve (46 in g) has risen 1.5 times by 11 K, but the curves at half g_c turn above 19 K, the warmest reading.
+13. combine: can the turning temperature be calculated from the warm rise of the best curve and the cold rise of a poorer one, fitted below 0.55 T* only? For four usual laws of the cold rise. It cannot (factor 2 or more off).
 usage: python3 scripts/run_turning.py -> results/turning.json (about 5 min)"""
 import json
 import os
@@ -241,6 +243,52 @@ def scale(low, m1):
             w = {n: warm(*ref[n], f) for n in ref}
             k = [n for n in ref if w[n]]
             o["%s, risen to %g times" % (rule, f)] = {"T_K": w, "rank correlation with the turning temperature at 0.3, 0.5, 0.7 g_c": [r3(spearmanr([w[n] for n in k], [tT[n][j] for n in k])[0]) for j in range(3)]}
+    # the electrons of MoSe2 as a seventh case: their curves at half g_c still improve at the warmest reading, so the turning temperature is a lower bound
+    m = d("mose2_kim2026.json")
+    best = {k: curve(*zip(*[(T, 1e-3 * q / R_) for T, R_ in list(m["best curves"][k].values())[0]])) for k in ("electrons", "holes")}
+    half = [c for c in m["electrons"].values() if 1e-3 * q / min(v[1] for v in c) <= 0.55 * np.sqrt(3.23 * 4.13) + 0.01]
+    w = {k: warm(*best[k], 1.5) for k in best}
+    lo = min(min(half, key=lambda c: abs(1e-3 * q / min(v[1] for v in c) - 0.5 * np.sqrt(3.23 * 4.13))), key=lambda v: v[1])[0]
+    o["best curves of MoSe2, 46 and 50 in g"] = {"g": {k: r3(best[k][1].max()) for k in best}, "risen to 1.5 times (K)": w, "electrons at half g_c turn at or above (K)": lo, "ratio, electrons, at least": r3(lo / w["electrons"])}
+    return o
+
+
+def combine():
+    """can the turning temperature be calculated: warm factor of the best curve times the cold rise of a poorer curve, fitted to its readings below 0.55 of its turning temperature only"""
+    from scipy.interpolate import PchipInterpolator
+    q = 25812.807
+    d = lambda n: json.load(open(os.path.join(HERE, "..", "data", n)))  # noqa: E731
+    b, z, w, u, pt = d("mos2_baugher2013.json"), d("zhang2026_fig3b_RT_digitized.json"), json.load(open(os.path.join(R, "wang_check.json")))["trace_20_100K"], d("gan_undoped_rt.json"), d("samples.json")["Patelli_SI_tables"]
+    S = {"MoSe2, holes": [curve([p[0] for p in c], [1e-3 * q / p[1] for p in c]) for c in d("mose2_kim2026.json")["holes"].values()],
+         "WSe2": [curve(*zip(*c)) for c in d("wse2_stanley2020.json")["curves"]], "ReS2": [curve(*zip(*c)) for c in d("res2_pradhan2015.json")["curves"].values()],
+         "MoS2, one layer": [curve([p[0] for p in c], [q / p[1] for p in c]) for c in b["one layer"].values()], "MoS2, two layers": [curve([p[0] for p in c], [q / p[1] for p in c]) for c in b["two layers"].values()],
+         "GaN": [curve([p[0] for p in c], [q / p[1] for p in c]) for c in (z["B"], z["C"], z["D"], pt["780C"], pt["900C"])] + [curve(w[0], [q / v for v in w[1]])]}
+    best = {n: max(S[n], key=lambda c: c[1].max()) for n in S}
+    best["GaN"] = curve([p[0] for p in u["B"]], [q / p[1] for p in u["B"]])
+    laws = {"power of T": (lambda T: np.log(T), None), "exp(E/T)": (lambda T: 1 / T, None), "ln T in g": (lambda T: np.log(T), "g"), "exp((E/T)^(1/3))": (lambda T: T ** (-1 / 3), None)}
+    o = {}
+    for law, (x, kind) in laws.items():
+        a = []
+        for n, cs in S.items():
+            T, g = best[n]
+            f = PchipInterpolator(np.log(T), np.maximum.accumulate(np.log(g.max() / g) * (np.arange(len(T)) >= g.argmax())))
+            h = lambda t: f(np.log(np.clip(t, T.min(), T.max())))  # noqa: E731, B023
+            for t, y in cs:
+                k = y > y.max() / 1.015
+                wa = n == "GaN" and len(t) == len(w[0])                                # Wa: scatter hides the turning point, middle of its range from "order" is used
+                To = 92.2 if wa else np.sqrt(t[k].min() * t[k].max())
+                if y.argmax() in (0, len(t) - 1) and not wa:
+                    continue
+                c = (t <= 0.55 * To) & (y > 0)                                    # a reading of 0 in ReS2 is below the resolution of the plot
+                if c.sum() < 3:
+                    continue
+                r = -np.log(y[c]) - h(t[c])
+                tt = np.geomspace(t.min(), min(T.max(), 3 * t.max()), 600)
+                p = np.polyfit(x(t[c]), np.exp(-r) if kind else r, 1)
+                v = np.polyval(p, x(tt))
+                a.append((n, round(float(y.max()), 2), To, tt[((-np.log(np.maximum(v, 1e-9)) if kind else v) + h(tt)).argmin()]))
+        l_ = np.log([v[3] / v[2] for v in a])
+        o[law] = {"curves": len(a), "median, calculated over measured": r3(np.exp(np.median(l_))), "typical factor off (rms)": r3(np.exp(np.sqrt((l_ ** 2).mean()))), "within a factor of 1.5": int((abs(l_) < np.log(1.5)).sum())}
     return o
 
 
@@ -265,5 +313,6 @@ if __name__ == "__main__":
     low = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"]
     o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low), "one sample with a gate (MoS2)": gate(), "two more one-layer MoS2 samples": samples(), "one WSe2 sample with a gate": wse2(), "one sample each of ReS2 and WS2 with a gate": more(), "activated form, turning temperature": activated(), "electrons and holes of one MoSe2 sample": mose2(), "repulsion": repulsion(low), "rise of the resistance down to a quarter of the turning temperature": steepness(low), "warm rise of the resistance": warm_rise()}
     o["scale of the turning temperature"] = scale(low, o["two more one-layer MoS2 samples"]["best temperature, range of g"]["M1"])
+    o["turning temperature calculated from the warm rise of the best curve and the cold rise of a poorer one"] = combine()
     json.dump(o, open(os.path.join(R, "turning.json"), "w"), indent=1)
     print(json.dumps(o, indent=0))

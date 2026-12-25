@@ -547,12 +547,17 @@ def scale(ax):
     t = load("turning.json")["scale of the turning temperature"]
     a, b, T = t["best curve, risen to 1.5 times"]["T_K"], t["first curve above g_c, risen to 1.5 times"]["T_K"], t["turning temperature at 0.3, 0.5, 0.7 g_c"]
     ax.plot([4, 500], [4, 500], color="0.6", lw=0.8, ls="--", gid="back")
-    for n, lab, col, x_, y_, ha in (("MoSe2, holes", "MoSe$_2$", "#D55E00", 14, 6.0, "left"), ("WSe2", "WSe$_2$", "#009E73", 37, 17, "left"), ("GaN", "GaN", "k", 70, 118, "right"),
+    for n, lab, col, x_, y_, ha in (("MoSe2, holes", "MoSe$_2$, holes", "#D55E00", 14, 6.0, "left"), ("WSe2", "WSe$_2$", "#009E73", 37, 17, "left"), ("GaN", "GaN", "k", 70, 118, "right"),
                                     ("MoS2, two layers", "MoS$_2$, 2 layers", "#56B4E9", 100, 32, "left"), ("ReS2", "ReS$_2$", "0.35", 200, 82, "left"), ("MoS2, one layer", "MoS$_2$, 1 layer", "#0072B2", 200, 290, "right")):
         ax.plot([a[n], b[n]], [T[n][1]] * 2, color=col, lw=0.9)
         ax.plot([a[n]] * 2, [T[n][2], T[n][0]], color=col, lw=0.9)
         ax.plot(a[n], T[n][1], "o", color=col, ms=3.0, mew=0)
         ax.text(x_, y_, lab, color=col, fontsize=8, ha=ha, va="center")
+    m = t["best curves of MoSe2, 46 and 50 in g"]                                                      # electrons, only a lower bound
+    x, y = m["risen to 1.5 times (K)"]["electrons"], m["electrons at half g_c turn at or above (K)"]
+    ax.annotate("", (x, 1.75 * y), (x, y), arrowprops=dict(arrowstyle="-|>", color="#D55E00", lw=0.9, mutation_scale=6, shrinkA=0, shrinkB=0))
+    ax.plot(x, y, "o", mfc="w", mec="#D55E00", mew=0.9, ms=3.2)
+    ax.text(4.8, 50, "MoSe$_2$,\nelectrons", color="#D55E00", fontsize=8, ha="left", va="center", linespacing=1.0)
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(4, 1000)
