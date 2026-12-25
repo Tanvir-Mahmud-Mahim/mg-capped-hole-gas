@@ -215,11 +215,11 @@ def device(ax, aspect=1.0):
 
 
 def fig1():
-    fig = plt.figure(figsize=(7.0, 2.75))
+    fig = plt.figure(figsize=(7.0, 2.62))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.95, 1.0], wspace=0.36, left=0.0, right=0.93, bottom=0.17, top=0.95)
     a = fig.add_subplot(gs[0])
     pos = a.get_position()
-    aspect = (pos.height * 2.75 / 10.35) / (pos.width * 7.0 / 10.55)    # x-units per y-unit for equal inches
+    aspect = (pos.height * 2.62 / 10.35) / (pos.width * 7.0 / 10.55)    # x-units per y-unit for equal inches
     counts = device(a, aspect)
     print("Fig. 1(a) symbol counts per 10 nm x 10 nm x 10 nm:", counts)
     a.text(0.0, 1.0, "(a)", transform=a.transAxes, fontsize=10, fontweight="bold", va="bottom")
