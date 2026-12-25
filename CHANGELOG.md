@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.62.0 (2026-12)
+
+Is the missing scattering tied to the Mg.
+
+- run_missing_count.py, new part: the missing scattering of the gases 10 to 20 nm from the doped cap (X4, X5, S, Pa), as a number of small centres at the quantum limit, is 4.5 to 10e12 cm^-2, about as much as in C, D and E (1.7 to 7.5e12).
+  All the scattering of two GaN/AlN gases without Mg at the interface (Chaudhuri et al. 2019) is 3.7 and 5.6e12.
+- README: rows that still held numbers from before 1.51.0 (fit without the published lattice vibrations) brought up to date. The papers had the right ones.
+- tests: every test now runs on its own as well.
+
 ## 1.61.0 (2026-12)
 
 The turning point against the usual rule for the crossover.
