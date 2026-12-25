@@ -551,5 +551,266 @@
    "limit": null,
    "g at the coldest point over the largest": 0.00053
   }
- ]
+ ],
+ "one sample each of ReS2 and WS2 with a gate": {
+  "ReS2": [
+   {
+    "g": 0.247,
+    "T_K": 350.0,
+    "within the reading error": [
+     350.0,
+     350.0
+    ],
+    "limit": "warmest"
+   },
+   {
+    "g": 0.349,
+    "T_K": 350.0,
+    "within the reading error": [
+     350.0,
+     350.0
+    ],
+    "limit": "warmest"
+   },
+   {
+    "g": 0.366,
+    "T_K": 350.0,
+    "within the reading error": [
+     350.0,
+     350.0
+    ],
+    "limit": "warmest"
+   },
+   {
+    "g": 0.504,
+    "T_K": 300.0,
+    "within the reading error": [
+     300.0,
+     300.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 0.652,
+    "T_K": 250.0,
+    "within the reading error": [
+     250.0,
+     250.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 0.84,
+    "T_K": 200.0,
+    "within the reading error": [
+     175.0,
+     200.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 1.09,
+    "T_K": 175.0,
+    "within the reading error": [
+     150.0,
+     175.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 1.37,
+    "T_K": 150.0,
+    "within the reading error": [
+     150.0,
+     150.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 1.66,
+    "T_K": 150.0,
+    "within the reading error": [
+     150.0,
+     150.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 2.36,
+    "T_K": 100.0,
+    "within the reading error": [
+     100.0,
+     100.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 3.21,
+    "T_K": 100.0,
+    "within the reading error": [
+     100.0,
+     100.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 3.64,
+    "T_K": 100.0,
+    "within the reading error": [
+     100.0,
+     100.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 4.05,
+    "T_K": 100.0,
+    "within the reading error": [
+     100.0,
+     100.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 4.53,
+    "T_K": 20.0,
+    "within the reading error": [
+     20.0,
+     20.0
+    ],
+    "limit": "coldest"
+   }
+  ],
+  "WS2": [
+   {
+    "g": 0.194,
+    "T_K": 248.0,
+    "within the reading error": [
+     227.0,
+     248.0
+    ],
+    "limit": "warmest"
+   },
+   {
+    "g": 0.227,
+    "T_K": 227.0,
+    "within the reading error": [
+     178.0,
+     248.0
+    ],
+    "limit": "warmest"
+   },
+   {
+    "g": 0.254,
+    "T_K": 153.0,
+    "within the reading error": [
+     147.0,
+     248.0
+    ],
+    "limit": "warmest"
+   },
+   {
+    "g": 0.302,
+    "T_K": 147.0,
+    "within the reading error": [
+     128.0,
+     202.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 0.348,
+    "T_K": 153.0,
+    "within the reading error": [
+     147.0,
+     159.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 0.395,
+    "T_K": 128.0,
+    "within the reading error": [
+     128.0,
+     159.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 0.441,
+    "T_K": 128.0,
+    "within the reading error": [
+     128.0,
+     159.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 0.508,
+    "T_K": 128.0,
+    "within the reading error": [
+     79.0,
+     153.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 0.559,
+    "T_K": 79.0,
+    "within the reading error": [
+     72.0,
+     153.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 0.665,
+    "T_K": 79.0,
+    "within the reading error": [
+     72.0,
+     79.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 0.742,
+    "T_K": 79.0,
+    "within the reading error": [
+     66.0,
+     85.0
+    ],
+    "limit": null
+   },
+   {
+    "g": 0.869,
+    "T_K": 54.0,
+    "within the reading error": [
+     54.0,
+     79.0
+    ],
+    "limit": "coldest"
+   },
+   {
+    "g": 0.971,
+    "T_K": 54.0,
+    "within the reading error": [
+     54.0,
+     79.0
+    ],
+    "limit": "coldest"
+   }
+  ]
+ },
+ "activated form, turning temperature": {
+  "B": {
+   "D_K": 67.7,
+   "readings": 3,
+   "up to (K)": 60
+  },
+  "C": {
+   "D_K": 96.7,
+   "readings": 5,
+   "up to (K)": 80
+  }
+ }
 }
