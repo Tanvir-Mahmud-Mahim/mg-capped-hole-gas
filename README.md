@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.60.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.61.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -233,6 +233,7 @@ profiles used by the transport scripts.
 | Does repulsion set the order in GaN; r_s and rank correlation of the turning temperature with the density | r_s 11.4 (B), 9.0 (C), 5.0 to 7.5 (others); correlation -0.15, no better than chance (0.69) | `run_turning.py` |
 | How steeply the resistance rises, from the turning temperature to a quarter of it | B 2.8, Wa 1.7 (nearly the same g, r_s 11.4 and 5.0); ReS2 7.2 (g = 0.84, about 3e12 cm^-2), WSe2 1.1 to 1.4 (g = 0.33 to 0.40, about 2e12): no clear link with repulsion | `run_turning.py` |
 | What sets the scale of the turning temperature: T_w, where the resistance of the best sample (no turning point) is 1.5 times its lowest value, against the turning temperature at half of the g where it vanishes | MoSe2 holes 8.8 and 8.3 K, WSe2 25 and 27, GaN 86 and 72 (T_w from GaN/AlN gases without Mg at the interface, Chaudhuri et al. 2019), two-layer MoS2 111 and 72, ReS2 165 and 112, one-layer MoS2 249 and 195; ratio 0.65 to 1.06; the best of all 720 pairings; other definitions, rank correlation 0.7 to 1; exception: the electrons of MoSe2, 11 K for the best curve but above 19 K for the curves at half g; the far cleaner GaN gas of Chang et al. 2026: T_w 37 K | `run_turning.py` |
+| The g at which the turning point vanishes over the usual rule for the crossover, k_F l = 1 or g = (spins x valleys)/2 (Das Sarma and Hwang 2014) | GaN 1.65 to 1.89 (2 bands), MoSe2 holes 1.9 to 2.3 (2), WSe2 0.48 to 0.61 (2), one-layer MoS2 0.66 to 0.72 (4), MoSe2 electrons 0.54 to 0.69 (12); mean 0.96, typical factor off 1.8; number of bands not known to us for the ReS2 and two-layer MoS2 samples | `run_turning.py` |
 | Turning temperature calculated from the warm rise of the best curve and the cold rise of a poorer one (fitted below 0.55 of its turning temperature), four usual laws of the cold rise, 29 curves | off by a typical factor of 2.0 to 2.6, 9 to 13 curves within 1.5; so it cannot be calculated this way yet | `run_turning.py` |
 | Warm rise of the resistance against the lattice vibrations | GaN: 0.8 to 1.6 times the published strength in B, E, P2 to P4, 2.4 in D and P1, 3 to 5 in X1, X4, X5; MoSe2 holes: 14 kOhm from 6 to 19 K, vibrations at most 0.8 kOhm | `run_turning.py` |
 | Activated form R = A T exp(D / T) (Babbar and Das Sarma, arXiv:2610.29260), lowest at T = D, fitted to the cold readings | B 68 K (measured 100 to 120), C 97 K (140 or more): too cold in both | `run_turning.py` |

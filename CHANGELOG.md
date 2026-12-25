@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.61.0 (2026-12)
+
+The turning point against the usual rule for the crossover.
+
+- run_turning.py, new part: the g at which the turning point vanishes divided by the rule k_F l = 1, which gives g = (spins x valleys)/2. GaN, WSe2, one-layer MoS2 and the holes and electrons of MoSe2 lie at 0.48 to 2.3 times the rule. So the
+  rule gives the size, not the exact value. Also the Fermi temperature (about 4 K) of the MoSe2 electrons that turn above 19 K, a possible reason why they are the exception of 1.60.0.
+
 ## 1.60.0 (2026-12)
 
 An exception to the scale of the turning temperature, and a test whether it can be calculated.
