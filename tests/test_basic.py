@@ -921,6 +921,10 @@ def test_scale_of_the_turning_temperature():
     e = s["best curves of MoSe2, 46 and 50 in g"]
     assert abs(e["risen to 1.5 times (K)"]["electrons"] - 11.4) < 0.5 and abs(e["risen to 1.5 times (K)"]["holes"] - w["MoSe2, holes"]) < 0.3
     assert e["electrons at half g_c turn at or above (K)"] == 19.3 and e["ratio, electrons, at least"] > 1.6
+    # the turning point vanishes within a factor of 2.4 of the rule k_F l = 1 once the bands are counted
+    b = t["the usual rule for the crossover and the number of bands"]
+    v = [x for n in ("GaN", "WSe2", "MoS2, one layer", "MoSe2, holes", "MoSe2, electrons") for x in b[n]["over the rule k_F l = 1"]]
+    assert min(v) > 0.47 and max(v) < 2.35 and b["GaN"]["over the rule k_F l = 1"] == [1.65, 1.89]
     # no usual law of the cold rise lets the turning temperature be calculated better than to a factor of 2
     c = t["turning temperature calculated from the warm rise of the best curve and the cold rise of a poorer one"]
     assert len(c) == 4 and all(v["curves"] == 29 and 2 <= v["typical factor off (rms)"] < 2.8 and v["within a factor of 1.5"] <= 13 for v in c.values())
