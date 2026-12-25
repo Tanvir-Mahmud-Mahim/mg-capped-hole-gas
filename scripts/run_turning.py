@@ -7,6 +7,9 @@ The data (spacer_series.json, 'lowest resistance') show that this temperature fa
 3. edge: holes below an energy edge do not move (run_mobility_edge.py), g_D set by the largest measured g, (kl)_c of B and of C, lattice vibrations with 1 and 2 times the published strength.
 4. gate: the same temperature in one sample whose number of carriers is set by a gate, electrons in MoS2 one and two layers thick, measured without the contacts (Baugher et al., Nano Lett. 13, 4212 (2013),
    data/mos2_baugher2013.json). 'limit' says that the resistance is lowest at the warmest or the coldest point.
+5. samples: two more one-layer MoS2 samples with a gate (Castillo Arvelo et al., Nanotechnology 34, 335202 (2023), data/mos2_castillo2023.json). Do samples of one material share one line? Difference between the
+   samples of the g at which the best temperature steps to the next measured one; and is the Fermi energy the scale (at the crossover of M1, against the GaN gases)?
+6. WSe2: holes in one gated sample of another material, measured with four contacts at 21 gate voltages (Stanley et al., arXiv:2012.02873, data/wse2_stanley2020.json).
 usage: python3 scripts/run_turning.py -> results/turning.json (about 5 min)"""
 import json
 import os
@@ -88,8 +91,28 @@ def gate():
     return out
 
 
+def samples():
+    d = json.load(open(os.path.join(HERE, "..", "data", "mos2_castillo2023.json")))
+    step = {n: {"%d to %d K" % (a[0], b[0]): r3((a[2] + b[1]) / 2) for a, b in zip(d[n], d[n][1:])} for n in ("M1", "M2")}
+    both = [k for k in step["M1"] if k in step["M2"]]
+    n, m, deg = d["printed"]["electron density at the crossing (cm^-2)"] * 1e-14, d["printed"]["effective mass"], d["printed"]["spin and valley"]
+    ef = 2 * np.pi * 76.1996 * n / (deg * m)                               # hbar^2/m0 = 76.2 meV nm^2
+    return {"g at which the best temperature steps": step, "largest difference between M1 and M2": r3(max(abs(step["M1"][k] - step["M2"][k]) for k in both)), "steps compared": both,
+            "best temperature, range of g": {n_: d[n_] for n_ in ("M1", "M2")}, "Fermi energy (meV)": {"M1 at the crossover, g = 1.4": r3(ef), **{k: r3(rm.EF[k]) for k in ("D", "P2", "P4", "P1")}}}
+
+
+def wse2():
+    rows = []
+    for c in json.load(open(os.path.join(HERE, "..", "data", "wse2_stanley2020.json")))["curves"]:
+        c = np.array(c)
+        i = int(c[:, 1].argmax())
+        near = c[c[:, 1] > c[i, 1] / 1.015, 0]
+        rows.append({"g": r3(c[i, 1]), "T_K": c[i, 0], "within 1.5 %": [near.min(), near.max()], "limit": "coldest" if i == 0 else None, "g at the coldest point over the largest": r3(c[0, 1] / c[i, 1])})
+    return rows
+
+
 if __name__ == "__main__":
     low = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"]
-    o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low), "one sample with a gate (MoS2)": gate()}
+    o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low), "one sample with a gate (MoS2)": gate(), "two more one-layer MoS2 samples": samples(), "one WSe2 sample with a gate": wse2()}
     json.dump(o, open(os.path.join(R, "turning.json"), "w"), indent=1)
     print(json.dumps(o, indent=0))

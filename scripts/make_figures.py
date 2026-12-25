@@ -337,7 +337,7 @@ def lowest_resistance(a):
 
 
 def fig2():
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 3.0), gridspec_kw={"wspace": 0.36, "width_ratios": [1.1, 1.0, 0.85]})
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 3.0), gridspec_kw={"wspace": 0.32, "width_ratios": [1.0, 0.95, 1.0]})
     b.axhspan(G_LO, G_HI, color="0.86", lw=0, zorder=0)
     b.axhline(1.0, color="0.45", lw=0.6, ls="--", zorder=0)
     lowest_resistance(a)
@@ -361,6 +361,15 @@ def fig2():
     b.set_ylabel("Conductance $g$")
     F.label(b, "(b)", x=-0.22)
 
+    # (c) the same temperature within one sample of other materials
+    materials(c)
+    F.label(c, "(c)", x=-0.2)
+    F.save(fig, "fig2", F.WIDE)
+
+
+def figS10():
+    """change of g on cooling of the six gases above g = 1 (numbers of Table S4); for the slides and the lesson page"""
+    fig, c = plt.subplots(figsize=(2.3, 3.0))
     # (c) change of g from 56 K (60 K for D and E) to the lowest temperature (results/flat_line_test.json)
     ft = load("flat_line_test.json")
     order = ["D", "P2", "E", "P4", "P1", "P3"]
@@ -377,8 +386,7 @@ def fig2():
     c.set_ylim(-68, 62)
     c.set_ylabel("Change of $g$ on cooling (%)", labelpad=0)
     c.legend(loc="upper left", frameon=False, fontsize=8, handletextpad=0.3, borderaxespad=0.2)
-    F.label(c, "(c)", x=-0.24)
-    F.save(fig, "fig2", F.WIDE)
+    F.save(fig, "figS10")
 
 
 # ---------------------------------------------------------------- Fig. 3
@@ -589,42 +597,60 @@ def figS7():
     F.save(fig, "figS7")
 
 
-def gate_test(a):
-    """temperature of the lowest resistance against g in two MoS2 samples with a gate (Baugher et al. 2013, results/turning.json); GaN gases in grey"""
-    low = load("spacer_series.json")["data"]["lowest resistance"]
+def materials(a):
+    """temperature of the lowest resistance against g: the GaN gases, and single samples of other materials whose g is changed with a gate (results/turning.json)"""
+    t, low = load("turning.json"), load("spacer_series.json")["data"]["lowest resistance"]
     for n in ("B", "C", "Wa", "X1", "D", "P2", "P4", "E", "P1", "P3"):
         v = low[n]
-        a.plot(v["g"], v["coldest point"] if v["still falling"] else np.mean(v["within 1.5 %"]), "o", color="0.72", ms=3.2)
-    a.text(0.21, 45, "GaN", fontsize=TXT, color="0.45")
-    for s_, col, mk in (("one layer", "#0072B2", "o"), ("two layers", "#D55E00", "s")):
-        x, y = [], []
-        for v in load("turning.json")["one sample with a gate (MoS2)"][s_].values():
+        a.plot(v["g"], v["coldest point"] if v["still falling"] else np.mean(v["within 1.5 %"]), "o", color=COL["I"], mfc="white", ms=3.6, mew=0.9, zorder=4)
+    up = dict(lolims=True, capsize=1.8, lw=0.8)
+    dn = dict(uplims=True, capsize=1.8, lw=0.8)
+
+    def series(rows, col, mk, line=True):
+        rows = [v for v in rows if v["g"] < 8]
+        x, y = [v["g"] for v in rows], []
+        for v in rows:
             lo, hi = v["within 1.5 %"]
-            if v["g"] > 8:
-                continue
-            m = {"warmest": lo, "coldest": hi}.get(v["limit"], np.sqrt(lo * hi))
-            kw = {"warmest": dict(yerr=[[0], [0.35 * m]], lolims=True), "coldest": dict(yerr=[[0.3 * m], [0]], uplims=True)}.get(v["limit"], dict(yerr=[[m - lo], [hi - m]]))
-            a.errorbar(v["g"], m, fmt=mk, color=col, ms=4, lw=0.9, capsize=1.8, **kw)
-            x.append(v["g"])
-            y.append(m)
-        a.plot(x, y, "-", color=col, lw=0.7)
-    a.text(0.13, 185, "one layer", fontsize=TXT, color="#0072B2", ha="left", va="center")
-    a.text(3.4, 62, "two\nlayers", fontsize=TXT, color="#D55E00", ha="left", va="center")
+            y.append({"warmest": lo, "coldest": hi}.get(v["limit"], np.sqrt(lo * hi)))
+        a.plot(x, y, "-" if line else "", color=col, lw=0.8)
+        a.plot(x, y, mk, color=col, ms=3.6)
+        ends = [i for i, v in enumerate(rows) if v["limit"] == "warmest"][-1:], [i for i, v in enumerate(rows) if v["limit"] == "coldest"][:1]
+        for i in ends[0]:
+            a.errorbar(x[i], y[i], yerr=0.35 * y[i], color=col, fmt="none", **up)
+        for i in ends[1]:
+            a.errorbar(x[i], y[i], yerr=0.3 * y[i], color=col, fmt="none", **dn)
+
+    g = t["one sample with a gate (MoS2)"]
+    blue, purple, green = "#0072B2", "#56B4E9", "#009E73"
+    series(sorted(g["one layer"].values(), key=lambda v: v["g"]), blue, "s", line=False)
+    series(sorted(g["two layers"].values(), key=lambda v: v["g"]), purple, "D")
+    for n, mk in (("M1", "^"), ("M2", "v")):
+        rows = [q for q in t["two more one-layer MoS2 samples"]["best temperature, range of g"][n] if q[0] > 60]
+        a.plot([(q[1] + q[2]) / 2 for q in rows], [q[0] for q in rows], mk, color=blue, ms=3.6)
+    m1 = {q[0]: q for q in t["two more one-layer MoS2 samples"]["best temperature, range of g"]["M1"]}
+    a.plot([0.43, 0.6, 0.75, 0.93, 1.15, m1[90][2], m1[20][1]], [300, 220, 180, 150, 120, 90, 20], "-", color=blue, lw=0.8)          # through M1 and M2
+    a.errorbar(m1[20][1], 20, yerr=6, color=blue, fmt="^", ms=3.6, **dn)
+    w = [v for v in t["one WSe2 sample with a gate"] if v["g"] < 1]
+    series(sorted(w, key=lambda v: v["g"]), green, "o")
+    a.text(0.085, 185, "MoS$_2$,\none layer", fontsize=8, color=blue, ha="left", va="center")
+    a.text(2.4, 190, "MoS$_2$,\ntwo layers", fontsize=8, color=purple, ha="left", va="center")
+    a.text(0.075, 26, "WSe$_2$", fontsize=8, color=green, ha="left", va="center")
+    a.text(2.5, 24, "GaN", fontsize=8, color=COL["I"], ha="left", va="center")
     a.set_xscale("log")
     a.set_yscale("log")
-    a.set_xlim(0.08, 11)
-    a.set_ylim(5, 600)
+    a.set_xlim(0.05, 11)
+    a.set_ylim(1, 600)
     a.set_xticks([0.1, 1, 10])
     a.set_xticklabels(["0.1", "1", "10"])
-    a.set_yticks([10, 100])
-    a.set_yticklabels(["10", "100"])
+    a.set_yticks([1, 10, 100])
+    a.set_yticklabels(["1", "10", "100"])
     a.set_xlabel("Largest conductance $g$")
-    a.set_ylabel("Temperature of\nlowest resistance (K)", labelpad=0)
+    a.set_ylabel("Temperature of lowest resistance (K)", labelpad=0)
 
 
 def figS9():
-    """(a) g against hole density for all gases; (b) Hall density of X2 to X5 (Zhang T. et al. 2025), with their undoped layers; (c) one sample with a gate."""
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.55), gridspec_kw={"wspace": 0.36, "width_ratios": [1.3, 1, 1]})
+    """(a) g against hole density for all gases; (b) Hall density of X2 to X5 (Zhang T. et al. 2025), with their undoped layers."""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(5.0, 2.4), gridspec_kw={"wspace": 0.28, "width_ratios": [1.3, 1]})
     density_map(a)
     x = json.load(open(os.path.join(F.ROOT, "data", "samples.json")))["Zhang T 2025"]
     for n, col, t in (("X2", "#D55E00", "0 nm"), ("X3", "#E69F00", "5 nm"), ("X4", "#0072B2", "10 nm"), ("X5", "#56B4E9", "15 nm")):
@@ -636,11 +662,9 @@ def figS9():
     b.set_ylim(0, 5.8)
     b.set_xlabel("Temperature (K)")
     b.set_ylabel(r"Hall density (10$^{13}$ cm$^{-2}$)", labelpad=2)
-    gate_test(c)
     F.label(a, "(a)", x=-0.2)
     F.label(b, "(b)", x=-0.2)
-    F.label(c, "(c)", x=-0.3)
-    F.save(fig, "figS9", F.WIDE)
+    F.save(fig, "figS9", 0.70 * F.WIDE)
 
 
 def figS8():
@@ -855,4 +879,5 @@ if __name__ == "__main__":
     figS7()
     figS8()
     figS9()
+    figS10()
     print("figures written to", F.FIG)
