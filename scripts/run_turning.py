@@ -16,7 +16,7 @@ The data (spacer_series.json, 'lowest resistance') show that this temperature fa
 10. steepness: how many times the resistance rises between the turning temperature T* (middle of the points within 1.5 % of the lowest resistance) and T*/4, in all samples measured cold enough. Does stronger repulsion
    (fewer carriers) go with a steeper rise at the same g, as in the pair B and Wa?
 11. scale: does the warm side set the scale of the turning temperature? For five gated samples: the temperature at which the resistance of a curve without a turning point (the best curve, or the first one above g_c) has risen to
-   1.25, 1.5 or 2 times its lowest value, against the turning temperature at 0.3, 0.5 and 0.7 g_c, with g_c the g at which the turning point vanishes. Bounds for GaN from P3 and X4.
+   1.25, 1.5 or 2 times its lowest value, against the turning temperature at 0.3, 0.5 and 0.7 g_c, with g_c the g at which the turning point vanishes. For GaN the curves without a turning point are those of two GaN/AlN hole gases without Mg at the interface (Chaudhuri et al. 2019, data/gan_undoped_rt.json), other samples than the gases that turn.
 12. warm rise: rise of the resistance of the GaN gases above their turning point against the published strength of the lattice vibrations (phonons.py), and an upper bound for vibrations in the MoSe2 holes (parameters of
    Babbar and Das Sarma, arXiv:2610.29260: 3.5 eV, 4.1e5 cm/s, 9.7e-7 g/cm^2, without screening; mass 1.26 m0 of Kim et al.).
 usage: python3 scripts/run_turning.py -> results/turning.json (about 5 min)"""
@@ -224,20 +224,23 @@ def scale(low, m1):
                     t.append((g[i], np.sqrt(k.min() * k.max())))
         t = np.array(sorted(t))
         return r3(np.exp(np.interp(np.log(f * np.sqrt(gc[0] * gc[1])), np.log(t[:, 0]), np.log(t[:, 1]))))
-    o = {"turning temperature at 0.3, 0.5, 0.7 g_c": {n: [turn(n, f) for f in (0.3, 0.5, 0.7)] for n in S}}
-    for rule, pick in (("best curve", max), ("first curve above g_c", min)):
-        ref = {n: pick([c for c in S[n][0] if c[1].max() >= 0.999 * S[n][1][1]], key=lambda c: c[1].max()) for n in S}
-        for f in (1.25, 1.5, 2.0):
-            w = {n: warm(*ref[n], f) for n in S}
-            k = [n for n in S if w[n]]
-            o["%s, risen to %g times" % (rule, f)] = {"T_K": w, "rank correlation with the turning temperature at 0.3, 0.5, 0.7 g_c": [r3(spearmanr([w[n] for n in k], [o["turning temperature at 0.3, 0.5, 0.7 g_c"][n][j] for n in k])[0]) for j in range(3)]}
-    s = d("samples.json")
+    s, u = d("samples.json"), d("gan_undoped_rt.json")
     p3 = np.array(s["Patelli_SI_tables"]["860C"])
-    x4 = np.array([v[:2] for v in s["Zhang T 2025"]["X4"]["T_R_p_mu"]])
     five = [(low[n]["g"], np.sqrt(np.prod(low[n]["within 1.5 %"]))) for n in ("B", "C", "D", "P2", "P4", "Wa", "X1")]
     c = np.polyfit(np.log([v[0] for v in five]), np.log([v[1] for v in five]), 1)
-    o["GaN"] = {"P3, R at 80 K over its lowest": r3(p3[-1, 1] / p3[:, 1].min()), "X4, 1.5 times its value at 90 K at (K)": r3(np.interp(1.5 * x4[0, 1], x4[:, 1], x4[:, 0])),
-                "turning temperature at 0.5 g_c, line through seven gases": r3(np.exp(np.polyval(c, np.log(0.5 * np.sqrt(1.65 * 1.89)))))}
+    o = {"GaN": {"P3, R at 80 K over its lowest": r3(p3[-1, 1] / p3[:, 1].min()),
+                "turning temperature at 0.3, 0.5, 0.7 g_c, line through seven gases": [r3(np.exp(np.polyval(c, np.log(f * np.sqrt(1.65 * 1.89))))) for f in (0.3, 0.5, 0.7)],
+                "gases without Mg at the interface: g, temperatures at which R has risen to 1.25, 1.5, 2 times": {n: [r3(q / min(v[1] for v in u[n]))] + [warm(*curve([v[0] for v in u[n]], [q / v[1] for v in u[n]]), f) for f in (1.25, 1.5, 2.0)] for n in ("A", "B", "C2026")}}}
+    tT = {n: [turn(n, f) for f in (0.3, 0.5, 0.7)] for n in S}
+    tT["GaN"] = o["GaN"]["turning temperature at 0.3, 0.5, 0.7 g_c, line through seven gases"]
+    o["turning temperature at 0.3, 0.5, 0.7 g_c"] = tT
+    for rule, pick in (("best curve", max), ("first curve above g_c", min)):
+        ref = {n: pick([c for c in S[n][0] if c[1].max() >= 0.999 * S[n][1][1]], key=lambda c: c[1].max()) for n in S}
+        ref["GaN"] = curve([v[0] for v in u["A" if pick is max else "B"]], [q / v[1] for v in u["A" if pick is max else "B"]])
+        for f in (1.25, 1.5, 2.0):
+            w = {n: warm(*ref[n], f) for n in ref}
+            k = [n for n in ref if w[n]]
+            o["%s, risen to %g times" % (rule, f)] = {"T_K": w, "rank correlation with the turning temperature at 0.3, 0.5, 0.7 g_c": [r3(spearmanr([w[n] for n in k], [tT[n][j] for n in k])[0]) for j in range(3)]}
     return o
 
 

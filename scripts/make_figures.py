@@ -305,8 +305,8 @@ def fig2():
     b.set_ylabel("Conductance $g$")
     F.label(b, "(b)", x=-0.22)
 
-    # (c) the same temperature within one sample of other materials
-    materials(c)
+    # (c) what sets the scale of this temperature
+    scale(c)
     F.label(c, "(c)", x=-0.2)
     F.save(fig, "fig2", F.WIDE)
 
@@ -542,6 +542,36 @@ def figS7():
     F.save(fig, "figS7")
 
 
+def scale(ax):
+    """temperature at which the poorer samples of a material turn against the temperature at which its best samples have warmed up (results/turning.json)"""
+    t = load("turning.json")["scale of the turning temperature"]
+    a, b, T = t["best curve, risen to 1.5 times"]["T_K"], t["first curve above g_c, risen to 1.5 times"]["T_K"], t["turning temperature at 0.3, 0.5, 0.7 g_c"]
+    ax.plot([4, 500], [4, 500], color="0.6", lw=0.8, ls="--", gid="back")
+    for n, lab, col, x_, y_, ha in (("MoSe2, holes", "MoSe$_2$", "#D55E00", 14, 6.0, "left"), ("WSe2", "WSe$_2$", "#009E73", 37, 17, "left"), ("GaN", "GaN", "k", 70, 118, "right"),
+                                    ("MoS2, two layers", "MoS$_2$, 2 layers", "#56B4E9", 100, 32, "left"), ("ReS2", "ReS$_2$", "0.35", 200, 82, "left"), ("MoS2, one layer", "MoS$_2$, 1 layer", "#0072B2", 200, 290, "right")):
+        ax.plot([a[n], b[n]], [T[n][1]] * 2, color=col, lw=0.9)
+        ax.plot([a[n]] * 2, [T[n][2], T[n][0]], color=col, lw=0.9)
+        ax.plot(a[n], T[n][1], "o", color=col, ms=3.0, mew=0)
+        ax.text(x_, y_, lab, color=col, fontsize=8, ha=ha, va="center")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(4, 1000)
+    ax.set_ylim(4, 500)
+    for x in (ax.xaxis, ax.yaxis):
+        x.set_major_locator(FixedLocator([10, 100]))
+        x.set_major_formatter(FixedFormatter(["10", "100"]))
+        x.set_minor_formatter(NullFormatter())
+    ax.set_xlabel("Best samples warm up (K)")
+    ax.set_ylabel("Poorer samples turn (K)", labelpad=0)
+
+
+def figS9():
+    """temperature of the lowest resistance against g in single samples of other materials"""
+    fig, a = plt.subplots(figsize=(3.0, 2.0))
+    materials(a)
+    F.save(fig, "figS9", 0.44 * F.WIDE)
+
+
 def materials(a):
     """temperature of the lowest resistance against g in single samples of other materials whose g is changed with a gate (results/turning.json)"""
     t = load("turning.json")
@@ -568,10 +598,10 @@ def materials(a):
     a.set_yticks([1, 10, 100])
     a.set_yticklabels(["1", "10", "100"])
     a.set_xlabel("Largest conductance $g$")
-    a.set_ylabel("Temperature of lowest resistance (K)", labelpad=0)
+    a.set_ylabel("Temperature of\nlowest resistance (K)", labelpad=0)
 
 
-def figS9():
+def figS12():
     """Hall density of X2 to X5 (Zhang T. et al. 2025), with the thickness of their undoped layers"""
     fig, b = plt.subplots(figsize=(3.0, 1.85))
     x = json.load(open(os.path.join(F.ROOT, "data", "samples.json")))["Zhang T 2025"]
@@ -584,7 +614,7 @@ def figS9():
     b.set_ylim(0, 5.9)
     b.set_xlabel("Temperature (K)")
     b.set_ylabel(r"Hall density (10$^{13}$ cm$^{-2}$)", labelpad=2)
-    F.save(fig, "figS9", 0.44 * F.WIDE)
+    F.save(fig, "figS12", 0.44 * F.WIDE)
 
 
 def figS8():
@@ -800,6 +830,7 @@ if __name__ == "__main__":
     figS8()
     figS9()
     figS10()
+    figS12()
     bad = {n: F.CLASHES[n] for n in ("fig1", "fig2", "fig3", "fig4", "figS4", "figS8", "figS9", "figS10")}
     json.dump(bad, open(os.path.join(R, "figure_clashes.json"), "w"), indent=1)
     print("clashes in the figures:", {n: v for n, v in bad.items() if v} or "none")
