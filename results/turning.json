@@ -812,5 +812,249 @@
    "readings": 5,
    "up to (K)": 80
   }
+ },
+ "electrons and holes of one MoSe2 sample": {
+  "holes": [
+   {
+    "g": 0.481,
+    "T_K": 12.5,
+    "within the reading error": [
+     11.5,
+     15.5
+    ],
+    "limit": null,
+    "density (1e12 cm^-2)": 1.24
+   },
+   {
+    "g": 0.55,
+    "T_K": 11.5,
+    "within the reading error": [
+     10.5,
+     13.5
+    ],
+    "limit": null,
+    "density (1e12 cm^-2)": 1.33
+   },
+   {
+    "g": 0.628,
+    "T_K": 10.5,
+    "within the reading error": [
+     9.75,
+     12.5
+    ],
+    "limit": null,
+    "density (1e12 cm^-2)": 1.41
+   },
+   {
+    "g": 0.718,
+    "T_K": 9.75,
+    "within the reading error": [
+     9.75,
+     11.5
+    ],
+    "limit": null,
+    "density (1e12 cm^-2)": 1.49
+   },
+   {
+    "g": 0.82,
+    "T_K": 9.25,
+    "within the reading error": [
+     8.75,
+     10.5
+    ],
+    "limit": null,
+    "density (1e12 cm^-2)": 1.58
+   },
+   {
+    "g": 0.952,
+    "T_K": 8.25,
+    "within the reading error": [
+     7.75,
+     9.25
+    ],
+    "limit": null,
+    "density (1e12 cm^-2)": 1.66
+   },
+   {
+    "g": 1.11,
+    "T_K": 7.75,
+    "within the reading error": [
+     7.25,
+     8.25
+    ],
+    "limit": null,
+    "density (1e12 cm^-2)": 1.74
+   },
+   {
+    "g": 1.28,
+    "T_K": 7.25,
+    "within the reading error": [
+     7.25,
+     7.75
+    ],
+    "limit": null,
+    "density (1e12 cm^-2)": 1.82
+   },
+   {
+    "g": 1.57,
+    "T_K": 6.25,
+    "within the reading error": [
+     6.25,
+     7.25
+    ],
+    "limit": null,
+    "density (1e12 cm^-2)": 1.91
+   },
+   {
+    "g": 1.88,
+    "T_K": 5.75,
+    "within the reading error": [
+     5.25,
+     6.75
+    ],
+    "limit": null,
+    "density (1e12 cm^-2)": 1.99
+   },
+   {
+    "g": 2.32,
+    "T_K": 2.15,
+    "within the reading error": [
+     2.15,
+     2.15
+    ],
+    "limit": "coldest",
+    "density (1e12 cm^-2)": 2.07
+   },
+   {
+    "g": 2.93,
+    "T_K": 2.15,
+    "within the reading error": [
+     2.15,
+     2.15
+    ],
+    "limit": "coldest",
+    "density (1e12 cm^-2)": 2.16
+   },
+   {
+    "g": 3.67,
+    "T_K": 2.15,
+    "within the reading error": [
+     2.15,
+     2.15
+    ],
+    "limit": "coldest",
+    "density (1e12 cm^-2)": 2.24
+   },
+   {
+    "g": 4.19,
+    "T_K": 2.15,
+    "within the reading error": [
+     2.15,
+     2.15
+    ],
+    "limit": "coldest",
+    "density (1e12 cm^-2)": 2.32
+   }
+  ],
+  "g at the critical density of the authors, holes, 2 K": 1.94,
+  "electrons": [
+   {
+    "g": 1.66,
+    "T_K": 19.3,
+    "within the reading error": [
+     19.3,
+     19.3
+    ],
+    "limit": "warmest",
+    "density (1e12 cm^-2)": 0.41
+   },
+   {
+    "g": 2.06,
+    "T_K": 19.3,
+    "within the reading error": [
+     19.3,
+     19.3
+    ],
+    "limit": "warmest",
+    "density (1e12 cm^-2)": 0.45
+   },
+   {
+    "g": 2.46,
+    "T_K": 19.3,
+    "within the reading error": [
+     18.5,
+     19.3
+    ],
+    "limit": "warmest",
+    "density (1e12 cm^-2)": 0.48
+   },
+   {
+    "g": 2.86,
+    "T_K": 19.3,
+    "within the reading error": [
+     16.5,
+     19.3
+    ],
+    "limit": "warmest",
+    "density (1e12 cm^-2)": 0.51
+   },
+   {
+    "g": 3.23,
+    "T_K": 14.5,
+    "within the reading error": [
+     12.5,
+     19.3
+    ],
+    "limit": "warmest",
+    "density (1e12 cm^-2)": 0.55
+   },
+   {
+    "g": 4.13,
+    "T_K": 2.15,
+    "within the reading error": [
+     2.15,
+     2.15
+    ],
+    "limit": "coldest",
+    "density (1e12 cm^-2)": 0.58
+   },
+   {
+    "g": 5.0,
+    "T_K": 2.15,
+    "within the reading error": [
+     2.15,
+     2.15
+    ],
+    "limit": "coldest",
+    "density (1e12 cm^-2)": 0.61
+   },
+   {
+    "g": 5.81,
+    "T_K": 2.15,
+    "within the reading error": [
+     2.15,
+     2.15
+    ],
+    "limit": "coldest",
+    "density (1e12 cm^-2)": 0.65
+   }
+  ],
+  "g at the critical density of the authors, electrons, 2 K": 2.06
+ },
+ "repulsion": {
+  "r_s": {
+   "B": 11.4,
+   "C": 8.98,
+   "D": 6.29,
+   "E": 5.62,
+   "P1": 7.47,
+   "P2": 7.36,
+   "P3": 6.46,
+   "P4": 7.16,
+   "Wa": 5.03,
+   "X1": 6.53
+  },
+  "rank correlation of the turning temperature with the density": -0.146,
+  "chance of a random order this far from zero": 0.688
  }
 }
