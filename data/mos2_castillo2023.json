@@ -1,0 +1,79 @@
+{
+"source": "I. Castillo Arvelo, T. Sohier, M. Paillet et al., Nanotechnology 34, 335202 (2023) (free copy: HAL hal-04144576), Fig. 3: four-probe conductivity of one-layer MoS2 against gate voltage at 11 or 12 temperatures from 20 to 300 K, samples M1 and M2.",
+"reading": "The figure is an image (1600 x 715 pixels). At each gate voltage the uppermost curve is the temperature at which the sample conducts best; it is identified by its colour, column by column (3.5 columns per volt). Axes calibrated on the ticks. Reading error about 0.02 in g near g = 1. M1 below g = 0.42 is left out, because its 300 K curve starts there. In M1 from g = 1.31 to 1.43 the curves from 20 to 90 K cannot be told apart (the authors find one crossing from 20 to 120 K at 1.4 e^2/h); in M2 single columns above g = 0.97 are noisy, so only runs of five columns or more are kept.",
+"printed": {
+"M1 crossing 20 to 120 K": {
+"sigma_uS": 55,
+"g": 1.4,
+"V": 45
+},
+"electron density at the crossing (cm^-2)": 1700000000000.0,
+"effective mass": 0.45,
+"spin and valley": 4
+},
+"M1": [
+[
+300,
+0.424,
+0.445
+],
+[
+220,
+0.467,
+0.69
+],
+[
+180,
+0.704,
+0.82
+],
+[
+150,
+0.856,
+1.021
+],
+[
+120,
+1.043,
+1.294
+],
+[
+90,
+1.294,
+1.309
+],
+[
+20,
+1.431,
+3.885
+]
+],
+"M2": [
+[
+300,
+0.171,
+0.481
+],
+[
+220,
+0.496,
+0.61
+],
+[
+180,
+0.612,
+0.828
+],
+[
+150,
+0.831,
+0.966
+],
+[
+120,
+1.014,
+1.034
+]
+],
+"columns": "best temperature (K), smallest and largest g over which it is best"
+}
