@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.58.0 (2026-12)
+
+What sets the scale of the turning temperature.
+
+- run_turning.py, two new parts. (a) The best curves of five gated samples have no turning point. The temperature at which their resistance is 1.5 times its lowest value (9 to 249 K) gives the scale of the turning temperature
+  of the more resistive curves: 0.65 to 1.07 times it at half of the g where the turning point vanishes, in the same order for every definition tried or nearly so. (b) The warm rise of the resistance in GaN against the published
+  strength of the lattice vibrations, and an upper bound for vibrations in the MoSe2 holes, where they are about 18 times too weak.
+- Corrected: the Letter said that lattice vibrations raise the resistance of every warm gas. That does not hold for MoSe2.
+- make_figures.py: Fig. 1 slightly lower.
+
 ## 1.57.0 (2026-12)
 
 Does repulsion make the resistance rise more steeply.
