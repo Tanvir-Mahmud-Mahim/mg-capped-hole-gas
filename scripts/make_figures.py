@@ -223,37 +223,35 @@ def fig1():
     counts = device(a, aspect)
     print("Fig. 1(a) symbol counts per 10 nm x 10 nm x 10 nm:", counts)
     a.text(0.0, 1.0, "(a)", transform=a.transAxes, fontsize=10, fontweight="bold", va="bottom")
-    sub = gs[1].subgridspec(2, 1, hspace=0.12, height_ratios=[1.0, 1.0])
-    b, e = fig.add_subplot(sub[0]), fig.add_subplot(sub[1])
+    b = fig.add_subplot(gs[1])
     d = load("band_profile_E.json")
     z, ev, p, na, ion = (np.array(d[k]) for k in ("z_nm", "Ev_eV", "p_cm3", "Na_cm3", "Na_ion_cm3"))
     tb = d["t_bar"]
     m = (z > -tb - 5) & (z < 15)
-    for x in (b, e):
-        x.axvspan(-tb, 0, color=C_BAR, lw=0, gid="back")
-        x.axvspan(0, 15, color=C_CAP, lw=0, gid="back")
-        x.set_xlim(-tb - 5, 15)
+    b.axvspan(-tb, 0, color=C_BAR, lw=0, gid="back")
+    b.axvspan(0, 15, color=C_CAP, lw=0, gid="back")
     b.axhline(0, color="0.4", lw=0.6, ls="--", gid="back")
-    b.plot(z[m], ev[m], color="k", lw=1.0)
-    b.set_ylim(-1.95, 0.95)
-    b.set_yticks([-1, 0])
-    b.set_ylabel("Energy (eV)")
-    b.tick_params(labelbottom=False)
+    b.plot(z[m], ev[m], color="k", lw=1.1)
+    b.set_xlim(-tb - 5, 15)
+    b.set_ylim(-2.5, 0.85)
+    b.set_yticks([-2, -1, 0])
+    b.set_xlabel("Distance from the interface (nm)")
+    b.set_ylabel("Energy of the valence band (eV)")
     for x_, t in ((-tb - 2.5, "GaN"), (-tb / 2, "barrier"), (7.5, "cap")):
-        b.text(x_, 0.62, t, ha="center", va="center", fontsize=8)
-    b.text(7.5, -0.62, "valence band", ha="center", va="center", fontsize=8)
+        b.text(x_, 0.58, t, ha="center", va="center", fontsize=8)
+    e = b.twinx()
     e.fill_between(z[m], 0, p[m] / 1e19, color=C_HOLE, alpha=0.4, lw=0)
     e.plot(z[m], na[m] / 1e19, color=C_MG0, lw=1.0)
     e.plot(z[m], ion[m] / 1e19, color=C_MGM, lw=1.0, ls=(0, (2, 1.2)))
-    e.set_ylim(0, 10)
-    e.set_yticks([0, 5])
-    e.set_ylabel("Density\n($10^{19}$ cm$^{-3}$)")
-    e.set_xlabel("Distance from the interface (nm)")
-    e.text(2.6, 7.2, "holes", ha="left", va="center", fontsize=8, color=C_HOLE)
-    e.text(12.1, 4.2, "all Mg", ha="center", va="center", fontsize=8, color=C_MG0)
-    e.text(-tb / 2, 2.7, "charged Mg", ha="center", va="center", fontsize=8, color=C_MGM)
-    fig.align_ylabels([b, e])
-    F.label(b, "(b)", x=-0.27, y=1.03)
+    e.set_ylim(0, 14)
+    e.set_yticks([0, 5, 10])
+    e.set_ylabel(r"Density ($10^{19}$ cm$^{-3}$)")
+    b.tick_params(right=False)
+    b.text(8.2, -0.45, "valence band", ha="center", va="center", fontsize=8)
+    e.text(2.4, 6.2, "holes", ha="left", va="center", fontsize=8, color=C_HOLE)
+    e.text(11.8, 3.9, "all Mg", ha="center", va="center", fontsize=8, color=C_MG0)
+    e.text(-5.4, 2.1, "charged Mg", ha="center", va="center", fontsize=8, color=C_MGM)
+    F.label(b, "(b)", x=-0.2)
     F.save(fig, "fig1", F.WIDE)
 
 
@@ -314,7 +312,7 @@ def fig2():
 
 
 def figS10():
-    """change of g on cooling of the six gases above g = 1 (numbers of Table S4); for the slides and the lesson page"""
+    """change of g on cooling of the six gases above g = 1 (numbers of Table S5); for the slides and the lesson page"""
     fig, c = plt.subplots(figsize=(2.3, 3.0))
     # (c) change of g from 56 K (60 K for D and E) to the lowest temperature (results/flat_line_test.json)
     ft = load("flat_line_test.json")
@@ -553,12 +551,13 @@ def materials(a):
     ser = {"WSe$_2$": ([(v["g"], v["T_K"]) for v in t["one WSe2 sample with a gate"] if 0.05 < v["g"] < 0.65], "#009E73"),
            "WS$_2$": ([(v["g"], np.sqrt(np.prod(v["within the reading error"]))) for v in more["WS2"] if v["g"] < 0.9 and v["limit"] != "warmest"], "#CC79A7"),
            "MoS$_2$": (mo, "#0072B2"),
+           "MoSe$_2$": ([(v["g"], v["T_K"]) for v in t["electrons and holes of one MoSe2 sample"]["holes"] if v["g"] < 2.5], "#D55E00"),
            "ReS$_2$": ([(v["g"], v["T_K"]) for v in more["ReS2"] if v["limit"] != "warmest"], "0.35")}
     for x, col in ser.values():
         x = np.array(sorted(x))
         a.plot(x[:, 0], x[:, 1], "o-", color=col, ms=2.4, mew=0, lw=0.9)
         a.errorbar(x[-1, 0], x[-1, 1], yerr=0.28 * x[-1, 1], uplims=True, fmt="none", color=col, lw=0.9, capsize=1.8)
-    for (n, (_, col)), x_, y_ in zip(ser.items(), (0.055, 0.12, 1.6, 2.7), (30, 190, 26, 190)):
+    for (n, (_, col)), x_, y_ in zip(ser.items(), (0.055, 0.12, 1.6, 0.72, 2.7), (30, 190, 26, 3.6, 190)):
         a.text(x_, y_, n, fontsize=8, color=col, ha="left", va="center")
     a.set_xscale("log")
     a.set_yscale("log")

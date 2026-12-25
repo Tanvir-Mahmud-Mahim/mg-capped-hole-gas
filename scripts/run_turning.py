@@ -11,6 +11,8 @@ The data (spacer_series.json, 'lowest resistance') show that this temperature fa
    samples of the g at which the best temperature steps to the next measured one; and is the Fermi energy the scale (at the crossover of M1, against the GaN gases)?
 6. WSe2: holes in one gated sample of another material, measured with four contacts at 21 gate voltages (Stanley et al., arXiv:2012.02873, data/wse2_stanley2020.json).
 7. ReS2 and WS2: electrons in one gated sample each (Pradhan et al., Nano Lett. 15, 8377 (2015), data/res2_pradhan2015.json; Ovchinnikov et al., arXiv:1408.4906, data/ws2_ovchinnikov2014.json, 50 to 250 K only).
+8. MoSe2: electrons and holes in one gated two-layer sample, measured without contacts (Kim et al., arXiv:2610.09036, data/mose2_kim2026.json, 2 to 20 K), and g at the critical densities of the authors.
+9. repulsion: the ratio of repulsion to kinetic energy r_s of the ten GaN gases (mass 1.9 m0, permittivity 10.4) and the rank correlation of the turning temperature with the density.
 usage: python3 scripts/run_turning.py -> results/turning.json (about 5 min)"""
 import json
 import os
@@ -139,8 +141,28 @@ def activated():
     return o
 
 
+def mose2():
+    d = json.load(open(os.path.join(HERE, "..", "data", "mose2_kim2026.json")))
+    o = {}
+    for k in ("holes", "electrons"):
+        c = [[[T, 25.812807 / R] for T, R in v] for v in d[k].values()]
+        o[k] = [dict(v, **{"density (1e12 cm^-2)": float(n)}) for n, v in zip(d[k], curves(c, 1.01, 2.15, 19.3))]      # both rise with the density
+        n, mu = d["critical density of the authors (10^12 cm^-2)"][k], d["mobility there at 2 K (cm^2/Vs), their Sec. 6"][k]
+        o["g at the critical density of the authors, %s, 2 K" % k] = r3(n * 1e12 * mu * 1.602177e-19 * 25812.807)
+    return o
+
+
+def repulsion(low):
+    s = {"B": 2.9, "C": 4.7, "D": 9.6, "E": 12.0, "P1": 6.8, "P2": 7.0, "P3": 9.1, "P4": 7.4, "Wa": 15.0, "X1": 8.9}         # 1e12 cm^-2, Table S1
+    aB = 0.0529177 * 10.4 / 1.9
+    n = list(s)
+    T = [low[k]["coldest point"] if low[k]["still falling"] else np.mean(low[k]["within 1.5 %"]) for k in n]
+    q = spearmanr([s[k] for k in n], T)
+    return {"r_s": {k: r3(1 / np.sqrt(np.pi * s[k] * 1e-2) / aB) for k in n}, "rank correlation of the turning temperature with the density": r3(q[0]), "chance of a random order this far from zero": r3(q[1])}
+
+
 if __name__ == "__main__":
     low = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"]
-    o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low), "one sample with a gate (MoS2)": gate(), "two more one-layer MoS2 samples": samples(), "one WSe2 sample with a gate": wse2(), "one sample each of ReS2 and WS2 with a gate": more(), "activated form, turning temperature": activated()}
+    o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low), "one sample with a gate (MoS2)": gate(), "two more one-layer MoS2 samples": samples(), "one WSe2 sample with a gate": wse2(), "one sample each of ReS2 and WS2 with a gate": more(), "activated form, turning temperature": activated(), "electrons and holes of one MoSe2 sample": mose2(), "repulsion": repulsion(low)}
     json.dump(o, open(os.path.join(R, "turning.json"), "w"), indent=1)
     print(json.dumps(o, indent=0))
