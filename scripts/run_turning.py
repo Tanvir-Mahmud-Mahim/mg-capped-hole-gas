@@ -13,6 +13,8 @@ The data (spacer_series.json, 'lowest resistance') show that this temperature fa
 7. ReS2 and WS2: electrons in one gated sample each (Pradhan et al., Nano Lett. 15, 8377 (2015), data/res2_pradhan2015.json; Ovchinnikov et al., arXiv:1408.4906, data/ws2_ovchinnikov2014.json, 50 to 250 K only).
 8. MoSe2: electrons and holes in one gated two-layer sample, measured without contacts (Kim et al., arXiv:2610.09036, data/mose2_kim2026.json, 2 to 20 K), and g at the critical densities of the authors.
 9. repulsion: the ratio of repulsion to kinetic energy r_s of the ten GaN gases (mass 1.9 m0, permittivity 10.4) and the rank correlation of the turning temperature with the density.
+10. steepness: how many times the resistance rises between the turning temperature T* (middle of the points within 1.5 % of the lowest resistance) and T*/4, in all samples measured cold enough. Does stronger repulsion
+   (fewer carriers) go with a steeper rise at the same g, as in the pair B and Wa?
 usage: python3 scripts/run_turning.py -> results/turning.json (about 5 min)"""
 import json
 import os
@@ -161,8 +163,31 @@ def repulsion(low):
     return {"r_s": {k: r3(1 / np.sqrt(np.pi * s[k] * 1e-2) / aB) for k in n}, "rank correlation of the turning temperature with the density": r3(q[0]), "chance of a random order this far from zero": r3(q[1])}
 
 
+def steepness(low, f=4.0):
+    d = lambda n: json.load(open(os.path.join(HERE, "..", "data", n)))  # noqa: E731
+
+    def rise(T, g, t=None):
+        T, g = np.array(T, float), np.array(g, float)
+        T, g = T[np.argsort(T)], g[np.argsort(T)]
+        if t is None:
+            k = T[g > g.max() / 1.015]
+            t = np.sqrt(k.min() * k.max())
+            if k.max() >= 0.999 * T.max():
+                return None
+        if t / f < 0.97 * T.min() or g.min() <= 0:
+            return None
+        return {"g": r3(g.max()), "T*_K": r3(t), "rise": r3(g.max() / np.exp(np.interp(np.log(t / f), np.log(T), np.log(g))))}
+    q = 25812.807
+    b, w = np.array(d("zhang2026_fig3b_RT_digitized.json")["B"]), json.load(open(os.path.join(R, "wang_check.json")))["trace_20_100K"]
+    o = {"B": rise(b[:, 0], q / b[:, 1]), "Wa": rise(w[0], [q / v for v in w[1]], np.sqrt(np.prod(low["Wa"]["within 1.5 %"])))}         # Wa: our trace ends at 100 K, so its turning range is taken from spacer_series.json
+    o["MoSe2, holes"] = [v for v in (rise([p[0] for p in c], [1e-3 * q / p[1] for p in c]) for c in d("mose2_kim2026.json")["holes"].values()) if v]
+    o["ReS2"] = [v for v in (rise(*zip(*c)) for c in d("res2_pradhan2015.json")["curves"].values()) if v]
+    o["WSe2"] = [v for v in (rise(*zip(*c)) for c in d("wse2_stanley2020.json")["curves"]) if v]
+    return o
+
+
 if __name__ == "__main__":
     low = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"]
-    o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low), "one sample with a gate (MoS2)": gate(), "two more one-layer MoS2 samples": samples(), "one WSe2 sample with a gate": wse2(), "one sample each of ReS2 and WS2 with a gate": more(), "activated form, turning temperature": activated(), "electrons and holes of one MoSe2 sample": mose2(), "repulsion": repulsion(low)}
+    o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low), "one sample with a gate (MoS2)": gate(), "two more one-layer MoS2 samples": samples(), "one WSe2 sample with a gate": wse2(), "one sample each of ReS2 and WS2 with a gate": more(), "activated form, turning temperature": activated(), "electrons and holes of one MoSe2 sample": mose2(), "repulsion": repulsion(low), "rise of the resistance down to a quarter of the turning temperature": steepness(low)}
     json.dump(o, open(os.path.join(R, "turning.json"), "w"), indent=1)
     print(json.dumps(o, indent=0))
