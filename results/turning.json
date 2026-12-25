@@ -1469,6 +1469,71 @@
    "ratio, electrons, at least": 1.69
   }
  },
+ "the usual rule for the crossover and the number of bands": {
+  "GaN": {
+   "spins x valleys": 2,
+   "vanishes at g": [
+    1.65,
+    1.89
+   ],
+   "over the rule k_F l = 1": [
+    1.65,
+    1.89
+   ]
+  },
+  "WSe2": {
+   "spins x valleys": 2,
+   "vanishes at g": [
+    0.479,
+    0.606
+   ],
+   "over the rule k_F l = 1": [
+    0.479,
+    0.606
+   ]
+  },
+  "MoS2, one layer": {
+   "spins x valleys": 4,
+   "vanishes at g": [
+    1.31,
+    1.43
+   ],
+   "over the rule k_F l = 1": [
+    0.655,
+    0.715
+   ]
+  },
+  "MoSe2, holes": {
+   "spins x valleys": 2,
+   "vanishes at g": [
+    1.88,
+    2.32
+   ],
+   "over the rule k_F l = 1": [
+    1.88,
+    2.32
+   ]
+  },
+  "MoSe2, electrons": {
+   "spins x valleys": 12,
+   "vanishes at g": [
+    3.23,
+    4.13
+   ],
+   "over the rule k_F l = 1": [
+    0.538,
+    0.688
+   ]
+  },
+  "mean (geometric) over the rule, typical factor off": [
+   0.963,
+   1.77
+  ],
+  "MoSe2 electrons at half g_c, Fermi temperature (K), from 5 K at 0.53e12 cm^-2 (Kim et al.)": [
+   3.87,
+   4.25
+  ]
+ },
  "turning temperature calculated from the warm rise of the best curve and the cold rise of a poorer one": {
   "power of T": {
    "curves": 29,
