@@ -1455,6 +1455,44 @@
     0.9,
     0.7
    ]
+  },
+  "best curves of MoSe2, 46 and 50 in g": {
+   "g": {
+    "electrons": 46.4,
+    "holes": 49.8
+   },
+   "risen to 1.5 times (K)": {
+    "electrons": 11.4,
+    "holes": 8.84
+   },
+   "electrons at half g_c turn at or above (K)": 19.3,
+   "ratio, electrons, at least": 1.69
+  }
+ },
+ "turning temperature calculated from the warm rise of the best curve and the cold rise of a poorer one": {
+  "power of T": {
+   "curves": 29,
+   "median, calculated over measured": 1.47,
+   "typical factor off (rms)": 2.61,
+   "within a factor of 1.5": 9
+  },
+  "exp(E/T)": {
+   "curves": 29,
+   "median, calculated over measured": 0.622,
+   "typical factor off (rms)": 2.64,
+   "within a factor of 1.5": 13
+  },
+  "ln T in g": {
+   "curves": 29,
+   "median, calculated over measured": 0.541,
+   "typical factor off (rms)": 2.04,
+   "within a factor of 1.5": 12
+  },
+  "exp((E/T)^(1/3))": {
+   "curves": 29,
+   "median, calculated over measured": 0.964,
+   "typical factor off (rms)": 2.4,
+   "within a factor of 1.5": 12
   }
  }
 }
