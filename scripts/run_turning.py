@@ -21,6 +21,7 @@ The data (spacer_series.json, 'lowest resistance') show that this temperature fa
    Babbar and Das Sarma, arXiv:2610.29260: 3.5 eV, 4.1e5 cm/s, 9.7e-7 g/cm^2, without screening; mass 1.26 m0 of Kim et al.).
    The electrons of MoSe2 are an exception: their best curve (46 in g) has risen 1.5 times by 11 K, but the curves at half g_c turn above 19 K, the warmest reading.
 13. combine: can the turning temperature be calculated from the warm rise of the best curve and the cold rise of a poorer one, fitted below 0.55 T* only? For four usual laws of the cold rise. It cannot (factor 2 or more off).
+14. bands: the g at which the turning point vanishes against the usual rule k_F l = 1, which depends on the number of spins and valleys.
 usage: python3 scripts/run_turning.py -> results/turning.json (about 5 min)"""
 import json
 import os
@@ -253,6 +254,18 @@ def scale(low, m1):
     return o
 
 
+def bands():
+    """the usual rule for the crossover, k_F l = 1 (Das Sarma and Hwang, Phys. Rev. B 89, 235423 (2014), Eqs. 1 to 5), means g = (spins x valleys) / 2; the g at which the turning point vanishes, divided by this.
+    Counts: heavy holes in GaN 2; WSe2 2 (Stanley et al., supporting information, 12 layers); one-layer MoS2 4 (Castillo et al.); MoSe2 holes 2, electrons 12 (Kim et al.). Not known to us for the ReS2 and the two-layer MoS2 samples."""
+    c = {"GaN": (2, (1.65, 1.89)), "WSe2": (2, (0.479, 0.606)), "MoS2, one layer": (4, (1.31, 1.43)), "MoSe2, holes": (2, (1.88, 2.32)), "MoSe2, electrons": (12, (3.23, 4.13))}
+    o = {n: {"spins x valleys": k, "vanishes at g": list(g), "over the rule k_F l = 1": [r3(2 * v / k) for v in g]} for n, (k, g) in c.items()}
+    m = np.array([np.sqrt(np.prod(v["over the rule k_F l = 1"])) for v in o.values()])
+    o["mean (geometric) over the rule, typical factor off"] = [r3(np.exp(np.log(m).mean())), r3(np.exp(np.sqrt((np.log(m) ** 2).mean())))]
+    n = [n for n, q in json.load(open(os.path.join(HERE, "..", "data", "mose2_kim2026.json")))["electrons"].items() if 25.812807 / min(v[1] for v in q) < 2.1]
+    o["MoSe2 electrons at half g_c, Fermi temperature (K), from 5 K at 0.53e12 cm^-2 (Kim et al.)"] = [r3(5 * float(v) / 0.53) for v in n]
+    return o
+
+
 def combine():
     """can the turning temperature be calculated: warm factor of the best curve times the cold rise of a poorer curve, fitted to its readings below 0.55 of its turning temperature only"""
     from scipy.interpolate import PchipInterpolator
@@ -313,6 +326,7 @@ if __name__ == "__main__":
     low = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"]
     o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low), "one sample with a gate (MoS2)": gate(), "two more one-layer MoS2 samples": samples(), "one WSe2 sample with a gate": wse2(), "one sample each of ReS2 and WS2 with a gate": more(), "activated form, turning temperature": activated(), "electrons and holes of one MoSe2 sample": mose2(), "repulsion": repulsion(low), "rise of the resistance down to a quarter of the turning temperature": steepness(low), "warm rise of the resistance": warm_rise()}
     o["scale of the turning temperature"] = scale(low, o["two more one-layer MoS2 samples"]["best temperature, range of g"]["M1"])
+    o["the usual rule for the crossover and the number of bands"] = bands()
     o["turning temperature calculated from the warm rise of the best curve and the cold rise of a poorer one"] = combine()
     json.dump(o, open(os.path.join(R, "turning.json"), "w"), indent=1)
     print(json.dumps(o, indent=0))
