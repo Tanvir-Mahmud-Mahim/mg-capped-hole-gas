@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.54.0 (2026-12)
+
+The turning temperature in single gated samples of two materials.
+
+- data/mos2_castillo2023.json (new): best temperature against g in two more one-layer MoS2 samples (Castillo Arvelo et al., Nanotechnology 34, 335202 (2023), Fig. 3, the uppermost curve at each gate voltage).
+- data/wse2_stanley2020.json (new): four-terminal conductivity of WSe2 at 21 gate voltages (Stanley et al., arXiv:2012.02873, Fig. 4(b), read from the vector figure).
+- run_turning.py, two new parts. In one-layer MoS2 the best temperature steps from 300 K (g < 0.46) to 220, 180, 150, 120 K and the coldest point (g > 1.4); both samples step at the same g within 0.09, and the sample
+  of Baugher et al. agrees. In WSe2 it falls from 90 K (g = 0.09) to 5 K (0.48) and is the coldest point from 0.6 on. So the order is the same, but the scale and the g at which the turn vanishes differ from material to
+  material. The Fermi energy is not the scale. Pradhan et al., Nano Lett. 15, 8377 (2015), had noted a density-dependent temperature of highest conductivity in ReS2.
+- make_figures.py: Fig. 2(c) now shows the materials; the change of g on cooling moved to figS10 (slides), its numbers are in Table S4.
+
 ## 1.53.0 (2026-12)
 
 The turning temperature in one sample with a gate, and figures drawn at their printed size.
