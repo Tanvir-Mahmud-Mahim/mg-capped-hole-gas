@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.55.0 (2026-12)
+
+Figures without clashes, and the turning temperature in two more materials.
+
+- figstyle.py: `clashes()` checks every figure for text that touches other text, a symbol, a line, a coloured area, a tick or the frame, and for symbols cut by the frame. make_figures.py writes the result to
+  results/figure_clashes.json, and a test requires it to be empty for the figures of the paper and the slides.
+- make_figures.py: Fig. 1(b) has two panels (energy, densities) with direct labels in place of one panel with two axes and a legend; the symbols of Figs. 1(a), 2 and 4 no longer overlap; Fig. 2(c) shows WSe2, WS2, MoS2 and ReS2;
+  Fig. S1 shows only the Hall density of X2 to X5 (all g and densities are in Table S1); labels of Figs. S2 and S3 moved into free space.
+- data/res2_pradhan2015.json (new): conductivity of few-layer ReS2 at 14 gate voltages (Pradhan et al., Nano Lett. 15, 8377 (2015), Fig. 4(c), read from the vector figure).
+- data/ws2_ovchinnikov2014.json (new): conductivity of one-layer WS2 at the 13 highest gate voltages (Ovchinnikov et al., arXiv:1408.4906, Fig. 4(c), read from the image).
+- run_turning.py, two new parts. In ReS2 the best temperature falls from 350 K or more (g = 0.37) to 100 K (4.1) and the coldest point (4.5), in WS2 from about 150 K (0.3) to 80 K (0.7). The activated form of Babbar and
+  Das Sarma (arXiv:2610.29260) fitted to the cold readings of B and C turns at 68 and 97 K, too cold in both.
+
 ## 1.54.0 (2026-12)
 
 The turning temperature in single gated samples of two materials.
