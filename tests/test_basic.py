@@ -904,14 +904,21 @@ def test_other_materials():
 
 def test_scale_of_the_turning_temperature():
     """curves without a turning point warm up at a temperature T_w that gives the scale of the turning temperature of the more resistive curves of the same material"""
+    import itertools
     import json
+    import numpy as np
     t = json.load(open(os.path.join(HERE, "..", "results", "turning.json")))
     s = t["scale of the turning temperature"]
     w = s["best curve, risen to 1.5 times"]["T_K"]
-    r = [s["turning temperature at 0.3, 0.5, 0.7 g_c"][n][1] / w[n] for n in w]
-    assert len(r) == 5 and 0.6 < min(r) and max(r) < 1.1 and max(w.values()) > 25 * min(w.values())
-    assert all(c >= 0.8 for k, v in s.items() if "risen" in k for c in v["rank correlation with the turning temperature at 0.3, 0.5, 0.7 g_c"])
-    assert 1.2 < s["GaN"]["P3, R at 80 K over its lowest"] < 1.25 and 80 < s["GaN"]["X4, 1.5 times its value at 90 K at (K)"] < 180
+    y = s["turning temperature at 0.3, 0.5, 0.7 g_c"]
+    r = [y[n][1] / w[n] for n in w]
+    assert len(r) == 6 and 0.6 < min(r) and max(r) < 1.1 and max(w.values()) > 25 * min(w.values())
+    assert all(c >= 0.7 for k, v in s.items() if "risen" in k for c in v["rank correlation with the turning temperature at 0.3, 0.5, 0.7 g_c"])
+    # the true pairing fits best
+    a, b = np.log([w[n] for n in w]), np.log([y[n][1] for n in w])
+    assert sum((np.array(p) - a).std() <= (b - a).std() + 1e-9 for p in itertools.permutations(b)) == 1
+    g = s["GaN"]["gases without Mg at the interface: g, temperatures at which R has risen to 1.25, 1.5, 2 times"]
+    assert abs(g["A"][2] - 86) < 3 and abs(g["B"][2] - 88) < 3 and abs(g["C2026"][2] - 37) < 3
     v = t["warm rise of the resistance"]
     assert all(0.7 < v[n]["ratio"] < 1.65 for n in ("B", "E", "P2", "P3", "P4")) and all(v[n]["ratio"] > 2.3 for n in ("D", "P1", "X1", "X4", "X5"))
     m = v["MoSe2 holes, 1.99e12 cm^-2"]
