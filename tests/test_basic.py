@@ -5,6 +5,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
+sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
 
 from holegas import materials as M  # noqa: E402
 from holegas import transport as T  # noqa: E402
@@ -756,6 +757,9 @@ def test_missing_centres_and_width():
     o = json.load(open(os.path.join(HERE, "..", "results", "missing_count.json")))
     k = "missing small centres at the quantum limit (1e12 cm^-2)"
     assert o["C"][k][0] > 3 and o["E"][k][0] > 2.4 and all(o[q][k][0] == 0 for q in ("P1", "P2", "P3", "P4"))
+    q = o["near and far from Mg"]                                         # as much is missing 10 to 20 nm from the doped cap as among the Mg
+    a, b = [[np.mean(v) for v in q[n].values()] for n in ("among Mg", "10 to 20 nm from the doped cap")]
+    assert 3.9 < min(a) and max(a) < 6 and 4.8 < min(b) and max(b) < 10 and abs(q["no Mg at the interface, all scattering"]["G1"] - 3.68) < 0.1
     r = json.load(open(os.path.join(HERE, "..", "results", "together.json")))
     assert all(0.7 < v < 1.05 for n in r for q in r[n]["g together over adding the rates"] for v in q)
 
