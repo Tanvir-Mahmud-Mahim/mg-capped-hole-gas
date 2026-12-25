@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.57.0 (2026-12)
+
+Does repulsion make the resistance rise more steeply.
+
+- run_turning.py, new part: rise of the resistance from the turning temperature to a quarter of it in B, Wa, MoSe2, ReS2 and WSe2. In GaN the gas with fewer holes (B, against Wa at nearly the same g) rises more steeply, but
+  ReS2 and WSe2, with about 3 and 2e12 carriers per cm^2, rise 7.2 and 1.1 to 1.4 times. So there is no clear link with the repulsion between the carriers.
+
 ## 1.56.0 (2026-12)
 
 Holes and electrons in one MoSe2 sample, and a check of repulsion.

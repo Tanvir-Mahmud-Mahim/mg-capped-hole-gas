@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.56.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.57.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -231,6 +231,7 @@ profiles used by the transport scripts.
 | The same in few-layer ReS2 (Pradhan et al. 2015, 14 gate voltages) and one-layer WS2 (Ovchinnikov et al. 2014, 50 to 250 K, read from an image), contacts excluded | ReS2: 350 K or more up to g = 0.37, 300 (0.50), 250 (0.65), 200 (0.84), 175 (1.09), 150 (1.4 to 1.7), 100 (2.4 to 4.1), coldest point (20 K) at 4.5; WS2: about 150 K (0.3), 130 (0.4 to 0.5), 80 (0.56 to 0.74), below 80 from 0.87 on | `run_turning.py` |
 | The same for the holes and the electrons of one two-layer MoSe2 sample (Kim et al. 2026, no contacts, 2 to 20 K, read from an image) | holes: 12.5 K (0.48), 9.3 (0.82), 7.3 (1.3), 5.8 (1.9), coldest point from 2.3 on; electrons: 15 K or more up to 3.2, coldest point from 4.1 on; g at the authors' critical densities 1.9 (holes) and 2.1 (electrons) | `run_turning.py` |
 | Does repulsion set the order in GaN; r_s and rank correlation of the turning temperature with the density | r_s 11.4 (B), 9.0 (C), 5.0 to 7.5 (others); correlation -0.15, no better than chance (0.69) | `run_turning.py` |
+| How steeply the resistance rises, from the turning temperature to a quarter of it | B 2.8, Wa 1.7 (nearly the same g, r_s 11.4 and 5.0); ReS2 7.2 (g = 0.84, about 3e12 cm^-2), WSe2 1.1 to 1.4 (g = 0.33 to 0.40, about 2e12): no clear link with repulsion | `run_turning.py` |
 | Activated form R = A T exp(D / T) (Babbar and Das Sarma, arXiv:2610.29260), lowest at T = D, fitted to the cold readings | B 68 K (measured 100 to 120), C 97 K (140 or more): too cold in both | `run_turning.py` |
 | Rms height of steps (1.5 to 3 nm wide) that would close the gap of these gases | X5 0.13-0.25 (AlN at the holes), X4 1.3-1.9, S 0.47-2.6, Pa 3.4-5.3 nm | `run_spacer_series.py steps` |
 | Is that temperature given by theory? | rank correlation with g -0.96; interference and interaction: P2, P4 12-16 K, E 20-26 K, D none; energy edge: X1 150-330 K, Wa above 210 K. No | `run_turning.py` |
