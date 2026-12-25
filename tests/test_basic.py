@@ -894,6 +894,12 @@ def test_other_materials():
     assert abs(m["g at the critical density of the authors, holes, 2 K"] - 1.94) < 0.02 and abs(m["g at the critical density of the authors, electrons, 2 K"] - 2.06) < 0.02
     r = t["repulsion"]
     assert abs(r["rank correlation of the turning temperature with the density"]) < 0.2 and r["r_s"]["B"] > 2 * r["r_s"]["Wa"]
+    # how steeply the resistance rises below the turning point: B against Wa, and no simple link with the number of carriers in ReS2 and WSe2
+    r = t["rise of the resistance down to a quarter of the turning temperature"]
+    assert r["B"]["rise"] > 1.5 * r["Wa"]["rise"] and abs(r["B"]["g"] - r["Wa"]["g"]) < 0.07
+    a = [v["rise"] for v in r["ReS2"] if abs(v["g"] - 0.84) < 0.01]
+    b = [v["rise"] for v in r["WSe2"] if 0.32 < v["g"] < 0.41]
+    assert len(a) == 1 and a[0] > 7 and len(b) == 2 and max(b) < 1.4
 
 
 def test_figures_do_not_clash():
