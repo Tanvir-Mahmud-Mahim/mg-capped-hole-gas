@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.60.0 (2026-12)
+
+An exception to the scale of the turning temperature, and a test whether it can be calculated.
+
+- Corrected: 1.58.0 and 1.59.0 gave only a lower limit (above 19 K) for the temperature at which the best MoSe2 electron curve has 1.5 times its lowest resistance, because only the curves near the crossover had been read. The best curve of
+  Fig. 2(A) of Kim et al. (46 in g) gives 11 K, while the curves at half of the g where the turning point vanishes turn above 19 K. So six of seven cases follow the scale, and the electrons of MoSe2 do not.
+- data/mose2_kim2026.json: "best curves", the lowest curves of Fig. 2(A) and (D).
+- run_turning.py, new part: the turning temperature calculated from the warm rise of the best curve and the cold rise of a poorer one. Off by a typical factor of 2.0 to 2.6 for four usual laws of the cold rise.
+- make_figures.py: Fig. 2(c) shows the exception.
+
 ## 1.59.0 (2026-12)
 
 GaN in the comparison of the temperature scales.
