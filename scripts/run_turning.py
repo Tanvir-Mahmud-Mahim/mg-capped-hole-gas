@@ -10,6 +10,7 @@ The data (spacer_series.json, 'lowest resistance') show that this temperature fa
 5. samples: two more one-layer MoS2 samples with a gate (Castillo Arvelo et al., Nanotechnology 34, 335202 (2023), data/mos2_castillo2023.json). Do samples of one material share one line? Difference between the
    samples of the g at which the best temperature steps to the next measured one; and is the Fermi energy the scale (at the crossover of M1, against the GaN gases)?
 6. WSe2: holes in one gated sample of another material, measured with four contacts at 21 gate voltages (Stanley et al., arXiv:2012.02873, data/wse2_stanley2020.json).
+7. ReS2 and WS2: electrons in one gated sample each (Pradhan et al., Nano Lett. 15, 8377 (2015), data/res2_pradhan2015.json; Ovchinnikov et al., arXiv:1408.4906, data/ws2_ovchinnikov2014.json, 50 to 250 K only).
 usage: python3 scripts/run_turning.py -> results/turning.json (about 5 min)"""
 import json
 import os
@@ -111,8 +112,35 @@ def wse2():
     return rows
 
 
+def curves(cs, f, cold, warm):
+    """best temperature of curves [[T, g], ...]; f: how close to the largest g counts as equal; cold, warm: ends of the data"""
+    rows = []
+    for c in cs:
+        c = np.array(c, float)
+        i = int(c[:, 1].argmax())
+        near = c[c[:, 1] > c[i, 1] / f, 0]
+        rows.append({"g": r3(c[i, 1]), "T_K": c[i, 0], "within the reading error": [near.min(), near.max()], "limit": "coldest" if near.min() <= cold else "warmest" if near.max() >= warm else None})
+    return sorted(rows, key=lambda v: v["g"])
+
+
+def more():
+    a = json.load(open(os.path.join(HERE, "..", "data", "res2_pradhan2015.json")))["curves"]
+    b = json.load(open(os.path.join(HERE, "..", "data", "ws2_ovchinnikov2014.json")))["curves"]
+    return {"ReS2": curves(a.values(), 1.015, 20, 350), "WS2": curves(b, 1.025, 54, 248)}
+
+
+def activated():
+    """R = A T exp(D / T), used for insulators by Babbar and Das Sarma (arXiv:2610.29260), is lowest at T = D: D of B and C from the readings between 20 K and 0.62 times the turning temperature"""
+    z = json.load(open(os.path.join(HERE, "..", "data", "zhang2026_fig3b_RT_digitized.json")))
+    o = {}
+    for n, top in (("B", 60), ("C", 80)):
+        a = np.array([q for q in z[n] if 20 <= q[0] <= top])
+        o[n] = {"D_K": r3(np.polyfit(1 / a[:, 0], np.log(a[:, 1] / a[:, 0]), 1)[0]), "readings": len(a), "up to (K)": top}
+    return o
+
+
 if __name__ == "__main__":
     low = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"]
-    o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low), "one sample with a gate (MoS2)": gate(), "two more one-layer MoS2 samples": samples(), "one WSe2 sample with a gate": wse2()}
+    o = {"order": order(low), "measured (K)": {n: low[n]["within 1.5 %"] for n in COLD}, "interference and interaction": interference(), "energy edge": edge(low), "one sample with a gate (MoS2)": gate(), "two more one-layer MoS2 samples": samples(), "one WSe2 sample with a gate": wse2(), "one sample each of ReS2 and WS2 with a gate": more(), "activated form, turning temperature": activated()}
     json.dump(o, open(os.path.join(R, "turning.json"), "w"), indent=1)
     print(json.dumps(o, indent=0))
