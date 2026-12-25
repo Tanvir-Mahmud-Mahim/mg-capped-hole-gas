@@ -847,7 +847,7 @@ def test_figure_text_size():
     """text in the figures of the papers is at least 8 pt on paper (indices and powers aside); needs the figures (scripts/make_figures.py) and pymupdf"""
     import pytest
     pymupdf = pytest.importorskip("pymupdf")
-    for n, w in (("fig1", 510), ("fig2", 510), ("fig3", 510), ("fig4", 246), ("figS4", 510), ("figS8", 286), ("figS9", 357)):
+    for n, w in (("fig1", 510), ("fig2", 510), ("fig3", 510), ("fig4", 246), ("figS4", 510), ("figS8", 286), ("figS9", 224)):
         p = os.path.join(HERE, "..", "figures", n + ".pdf")
         if not os.path.exists(p):
             pytest.skip("figures not made")
@@ -876,3 +876,20 @@ def test_other_materials():
     T = [v["T_K"] for v in w]
     assert len(w) == 21 and all(a >= b for a, b in zip(T, T[1:])) and T[0] == 90 and T[-1] == 1.8
     assert 0.47 < max(v["g"] for v in w if v["limit"] is None) < 0.6 < min(v["g"] for v in w if v["limit"] == "coldest") + 0.01
+    # ReS2 (Pradhan et al. 2015) and WS2 (Ovchinnikov et al. 2014): the best temperature never rises with g beyond the reading error
+    o = t["one sample each of ReS2 and WS2 with a gate"]
+    assert [len(o["ReS2"]), len(o["WS2"])] == [14, 13]
+    T = [v["T_K"] for v in o["ReS2"]]
+    assert all(a >= b for a, b in zip(T, T[1:])) and T[0] == 350 and T[-1] == 20 and o["ReS2"][-1]["g"] < 4.6 and o["ReS2"][-2]["T_K"] == 100
+    e = [v["within the reading error"] for v in o["WS2"]]
+    assert all(b[0] <= a[1] and b[0] <= a[0] + 40 for a, b in zip(e, e[1:])) and max(e[-1]) < 80 and min(e[0]) > 200
+    # an activated form fitted to the cold readings turns too cold
+    a = t["activated form, turning temperature"]
+    assert 60 < a["B"]["D_K"] < 75 and 90 < a["C"]["D_K"] < 105
+
+
+def test_figures_do_not_clash():
+    """no text of the printed figures touches another text, a symbol, a line, a coloured area, a tick or the frame, and no symbol is cut (figstyle.clashes, written by make_figures.py)"""
+    import json
+    c = json.load(open(os.path.join(HERE, "..", "results", "figure_clashes.json")))
+    assert len(c) == 8 and not any(c.values())
