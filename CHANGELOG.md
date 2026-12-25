@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.56.0 (2026-12)
+
+Holes and electrons in one MoSe2 sample, and a check of repulsion.
+
+- data/mose2_kim2026.json (new): sheet resistance of one gated two-layer MoSe2 sample from 2 to 20 K, 14 hole and 8 electron densities, measured without contacts (Kim et al., arXiv:2610.09036, Fig. 2, read from the image).
+- run_turning.py, two new parts. For the holes the best temperature falls from 12.5 K (g = 0.48) to 5.8 K (1.9) and is the coldest point from 2.3 on; for the electrons of the same sample it is 15 K or more up to 3.2 and gone
+  at 4.1. In the ten GaN gases the best temperature does not follow the density (rank correlation -0.15), so the strength of the repulsion does not set the order.
+- make_figures.py: Fig. 1(b) is again one panel with two axes, with the labels next to the curves instead of a legend; Fig. 2(c) has MoSe2.
+- The WS2 data are published in ACS Nano 8, 8174 (2014).
+
 ## 1.55.0 (2026-12)
 
 Figures without clashes, and the turning temperature in two more materials.
