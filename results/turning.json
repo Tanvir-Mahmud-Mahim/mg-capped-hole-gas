@@ -241,5 +241,315 @@
     "rise to the coldest point": 1.0
    }
   }
- }
+ },
+ "two more one-layer MoS2 samples": {
+  "g at which the best temperature steps": {
+   "M1": {
+    "300 to 220 K": 0.456,
+    "220 to 180 K": 0.697,
+    "180 to 150 K": 0.838,
+    "150 to 120 K": 1.03,
+    "120 to 90 K": 1.29,
+    "90 to 20 K": 1.37
+   },
+   "M2": {
+    "300 to 220 K": 0.488,
+    "220 to 180 K": 0.611,
+    "180 to 150 K": 0.829,
+    "150 to 120 K": 0.99
+   }
+  },
+  "largest difference between M1 and M2": 0.086,
+  "steps compared": [
+   "300 to 220 K",
+   "220 to 180 K",
+   "180 to 150 K",
+   "150 to 120 K"
+  ],
+  "best temperature, range of g": {
+   "M1": [
+    [
+     300,
+     0.424,
+     0.445
+    ],
+    [
+     220,
+     0.467,
+     0.69
+    ],
+    [
+     180,
+     0.704,
+     0.82
+    ],
+    [
+     150,
+     0.856,
+     1.021
+    ],
+    [
+     120,
+     1.043,
+     1.294
+    ],
+    [
+     90,
+     1.294,
+     1.309
+    ],
+    [
+     20,
+     1.431,
+     3.885
+    ]
+   ],
+   "M2": [
+    [
+     300,
+     0.171,
+     0.481
+    ],
+    [
+     220,
+     0.496,
+     0.61
+    ],
+    [
+     180,
+     0.612,
+     0.828
+    ],
+    [
+     150,
+     0.831,
+     0.966
+    ],
+    [
+     120,
+     1.014,
+     1.034
+    ]
+   ]
+  },
+  "Fermi energy (meV)": {
+   "M1 at the crossover, g = 1.4": 4.52,
+   "D": 11.1,
+   "P2": 8.23,
+   "P4": 8.7,
+   "P1": 8.0
+  }
+ },
+ "one WSe2 sample with a gate": [
+  {
+   "g": 2.03,
+   "T_K": 1.8,
+   "within 1.5 %": [
+    1.8,
+    5.0
+   ],
+   "limit": "coldest",
+   "g at the coldest point over the largest": 1.0
+  },
+  {
+   "g": 1.67,
+   "T_K": 1.8,
+   "within 1.5 %": [
+    1.8,
+    1.8
+   ],
+   "limit": "coldest",
+   "g at the coldest point over the largest": 1.0
+  },
+  {
+   "g": 0.962,
+   "T_K": 1.8,
+   "within 1.5 %": [
+    1.8,
+    1.8
+   ],
+   "limit": "coldest",
+   "g at the coldest point over the largest": 1.0
+  },
+  {
+   "g": 0.727,
+   "T_K": 1.8,
+   "within 1.5 %": [
+    1.8,
+    1.8
+   ],
+   "limit": "coldest",
+   "g at the coldest point over the largest": 1.0
+  },
+  {
+   "g": 0.606,
+   "T_K": 1.8,
+   "within 1.5 %": [
+    1.8,
+    1.8
+   ],
+   "limit": "coldest",
+   "g at the coldest point over the largest": 1.0
+  },
+  {
+   "g": 0.479,
+   "T_K": 5.0,
+   "within 1.5 %": [
+    1.8,
+    5.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.99
+  },
+  {
+   "g": 0.399,
+   "T_K": 10.0,
+   "within 1.5 %": [
+    10.0,
+    10.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.859
+  },
+  {
+   "g": 0.327,
+   "T_K": 20.0,
+   "within 1.5 %": [
+    20.0,
+    20.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.695
+  },
+  {
+   "g": 0.249,
+   "T_K": 30.0,
+   "within 1.5 %": [
+    30.0,
+    30.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.443
+  },
+  {
+   "g": 0.216,
+   "T_K": 50.0,
+   "within 1.5 %": [
+    50.0,
+    50.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.127
+  },
+  {
+   "g": 0.199,
+   "T_K": 50.0,
+   "within 1.5 %": [
+    50.0,
+    50.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.106
+  },
+  {
+   "g": 0.193,
+   "T_K": 50.0,
+   "within 1.5 %": [
+    50.0,
+    70.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.0181
+  },
+  {
+   "g": 0.16,
+   "T_K": 70.0,
+   "within 1.5 %": [
+    70.0,
+    70.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.0253
+  },
+  {
+   "g": 0.16,
+   "T_K": 70.0,
+   "within 1.5 %": [
+    70.0,
+    70.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.0357
+  },
+  {
+   "g": 0.144,
+   "T_K": 70.0,
+   "within 1.5 %": [
+    70.0,
+    70.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.00577
+  },
+  {
+   "g": 0.112,
+   "T_K": 70.0,
+   "within 1.5 %": [
+    70.0,
+    90.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.00439
+  },
+  {
+   "g": 0.0856,
+   "T_K": 90.0,
+   "within 1.5 %": [
+    90.0,
+    90.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.00994
+  },
+  {
+   "g": 0.0731,
+   "T_K": 90.0,
+   "within 1.5 %": [
+    90.0,
+    90.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.00041
+  },
+  {
+   "g": 0.0566,
+   "T_K": 90.0,
+   "within 1.5 %": [
+    90.0,
+    90.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.00177
+  },
+  {
+   "g": 0.037,
+   "T_K": 90.0,
+   "within 1.5 %": [
+    90.0,
+    90.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.000541
+  },
+  {
+   "g": 0.0189,
+   "T_K": 90.0,
+   "within 1.5 %": [
+    90.0,
+    90.0
+   ],
+   "limit": null,
+   "g at the coldest point over the largest": 0.00053
+  }
+ ]
 }
