@@ -847,7 +847,7 @@ def test_figure_text_size():
     """text in the figures of the papers is at least 8 pt on paper (indices and powers aside); needs the figures (scripts/make_figures.py) and pymupdf"""
     import pytest
     pymupdf = pytest.importorskip("pymupdf")
-    for n, w in (("fig1", 510), ("fig2", 510), ("fig3", 510), ("fig4", 246), ("figS4", 510), ("figS8", 286), ("figS9", 510)):
+    for n, w in (("fig1", 510), ("fig2", 510), ("fig3", 510), ("fig4", 246), ("figS4", 510), ("figS8", 286), ("figS9", 357)):
         p = os.path.join(HERE, "..", "figures", n + ".pdf")
         if not os.path.exists(p):
             pytest.skip("figures not made")
@@ -855,3 +855,24 @@ def test_figure_text_size():
         k = w * 72 / 72.27 / page.rect.width
         size = [s["size"] * k for b in page.get_text("dict")["blocks"] for l in b.get("lines", []) for s in l["spans"] if s["text"].strip()]
         assert abs(k - 1) < 0.03 and all(v > 7.8 or 5.4 < v < 6.6 for v in size)
+
+
+def test_other_materials():
+    """single gated samples: two one-layer MoS2 samples share one line (Castillo Arvelo et al. 2023), and in WSe2 (Stanley et al. 2020) the best temperature never rises with g over 21 gate voltages"""
+    import json
+    t = json.load(open(os.path.join(HERE, "..", "results", "turning.json")))
+    s = t["two more one-layer MoS2 samples"]
+    assert len(s["steps compared"]) == 4 and s["largest difference between M1 and M2"] < 0.1
+    for v in s["best temperature, range of g"].values():
+        assert all(a[0] > b[0] and a[2] <= b[1] + 0.001 for a, b in zip(v, v[1:]))
+    # the first sample (Baugher et al.) on the same line
+    m1 = s["best temperature, range of g"]["M1"]
+    for v in t["one sample with a gate (MoS2)"]["one layer"].values():
+        q = [r[0] for r in m1 if r[1] - 0.02 <= v["g"] <= r[2] + 0.02]
+        assert not q or v["within 1.5 %"][0] - 15 <= max(q) <= v["within 1.5 %"][1] + 45 or v["limit"] == "coldest" and q == [20]
+    e = s["Fermi energy (meV)"]
+    assert e["M1 at the crossover, g = 1.4"] < 0.6 * min(e["P1"], e["P2"], e["P4"])
+    w = sorted(t["one WSe2 sample with a gate"], key=lambda v: v["g"])
+    T = [v["T_K"] for v in w]
+    assert len(w) == 21 and all(a >= b for a, b in zip(T, T[1:])) and T[0] == 90 and T[-1] == 1.8
+    assert 0.47 < max(v["g"] for v in w if v["limit"] is None) < 0.6 < min(v["g"] for v in w if v["limit"] == "coldest") + 0.01
