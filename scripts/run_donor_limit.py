@@ -8,7 +8,7 @@ constant: g of the charged centres (exact states, run_quantum_uneven.py scatter,
    by the factor BAR, so that the model holds about the measured density.
 limit: a donor takes a hole, and only more ionized Mg in the barrier can give it back. SIMS allows 30 % more barrier Mg. So at most that many extra donors (or half as many Mg between the lattice sites, which carry two charges) can sit
    in the last 10 nm. g of the charged centres and the total at this limit.
-   The charged Mg that goes with an extra donor is NOT next to the holes: within 10 nm of the interface almost all cap Mg stays neutral (part 'partners'). Versions 1.59.0 to 1.65.0 put it there, and so made extra donors scatter too much.
+   The charged Mg that goes with an extra donor is NOT next to the holes: within 10 nm of the interface almost all cap Mg stays neutral (part 'partners'). Versions 1.45.0 to 1.65.0 put it there, and so made extra donors scatter too much.
 maps: maps of B and C above single ions as in run_ion_maps.py (waves up to k_F and 2 k_F), with 10 % constant donors: spread of the density and Hall density on cooling.
 usage: python3 scripts/run_donor_limit.py -> results/donor_limit.json (about 1 h)"""
 import json
