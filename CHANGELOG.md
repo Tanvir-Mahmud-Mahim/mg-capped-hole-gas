@@ -4,7 +4,7 @@
 
 Extra donors near the holes: a mistake corrected, and an upper limit.
 
-- MISTAKE in run_extra_donors.py (options sheets and double, v1.59.0 to v1.65.0): the charged Mg that goes with each extra donor was placed next to the holes. The self-consistent solution has it in the barrier or more than 10 nm up in the cap.
+- MISTAKE in run_extra_donors.py (options sheets and double, v1.45.0 to v1.65.0): the charged Mg that goes with each extra donor was placed next to the holes. The self-consistent solution has it in the barrier or more than 10 nm up in the cap.
   Extra donors, and Mg between the lattice sites, therefore scatter less than stated there. The options, their results and the runs of run_spin_sheets.py that used them are removed.
 - run_donor_limit.py (new). (a) Donors that do not fall with the Mg near the holes, as measured in thick Mg-doped GaN (Quinones et al., J. Appl. Phys. 140, 125704 (2026)): B then agrees with experiment, C does not. (b) The most extra donors
   that the hole number allows within the 30 % error of SIMS: they can fill the gap in D (AlN below) at the edge, not in C, E or D (AlN on top). (c) The Hall rise of C grows a little, from 1.18 to 1.28 to 1.30 to 1.36 (measured 1.77).
