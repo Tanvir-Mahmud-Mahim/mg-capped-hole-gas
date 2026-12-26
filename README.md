@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.62.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.63.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -224,7 +224,9 @@ profiles used by the transport scripts.
 | g of C at 20 K when holes lose their phase at 0.05 k_B T instead of 0.3 to 1 | known centres 1.5 and 5.3; extra disorder 0.05 and 0.39 (paired spins 0.53 and 1.39); measured 0.03 | `run_phase_breaking.py` |
 | All known centres in one calculation, over adding their rates | 0.90 to 1.00 (B, C at 100 K; D, E, P3 at 20 K); 0.74 to 0.93 (B, C at 20 K) | `run_together.py` |
 | Fewest small centres (quantum limit) that fill the gap | 3.1 to 6.7 (C), 2.6 to 5.6 (E), 1.7 to 6.5 (D, AlN below), 4.2 to 7.5 (D, AlN on top) e12 cm^-2 | `run_missing_count.py` |
-| The same for gases 10 to 20 nm from the doped cap, and all the scattering of gases without Mg at the interface | X4 9.0 to 10.3, X5 4.5 to 5.3, S 4.8 to 5.7, Pa 4.9 to 7.4; G1 3.7, G2 5.6 (GaN/AlN, about 5e13 holes per cm^2), N-polar 1.4 e12 cm^-2 | `run_missing_count.py` |
+| The same for gases 10 to 20 nm from the doped cap, and all the scattering of gases without Mg at the interface | X4 9.0 to 10.3, X5 4.5 to 5.3, S 4.8 to 5.7, Pa 4.9 to 7.4; G1 3.7, G2 5.6 (GaN/AlN, about 5e13 holes per cm^2), N-polar 1.4, Chaudhuri et al. 2021 4.5 to 20, heavy holes of Chang et al. 2026 0.95 e12 cm^-2 | `run_missing_count.py` |
+| Si and O atoms that would fill the gap if they scatter as strongly as at the GaN/AlN interface of Chaudhuri et al. 2021 (about 4.8e12 cm^-2 there, 77 K mobility 19 against 54 and 48 cm^2/Vs; 2.5 to 2.7 centres at the limit per atom) | C 1.2 to 2.7, D 0.6 to 3.0, E 1.0 to 2.3, X4 3.4 to 4.1, X5 1.7 to 2.1, S 1.8 to 2.3, Pa 1.8 to 3.0 e12 cm^-2 | `run_missing_count.py` |
+| Could all charges scatter more than calculated, as those atoms do (5 to 7 times) | no: the Drude g of B allows at most 2.2 to 2.9 times, E would need 10 to 13 | `run_missing_count.py` |
 | Temperature of the lowest resistance against the largest g | C >= 140 K (0.37), X1 126 (0.63), B 100-120 (0.59), Wa 85-100 (0.65), D 60-80 (1.06), P2 32-48 (1.56), P4 24-48 (1.65), E 20-60 (1.69); P1 (1.89) and P3 (2.26) still fall at 16 and 24 K | `run_spacer_series.py data` |
 | Gases 10 to 20 nm from the doped cap: Drude g / g of charged centres alone / neutral Mg that Eq. (1) would need | X4 3.2-3.7 / > 1000 / 6-7e19; X5 2.4-2.8 / > 350 / 3-4e19; S 3.4-3.8 / 34-53 / 4e19; Pa 1.0-1.5 / 16-34 / 4-5e19 cm^-3 | `run_spacer_series.py charged` |
 | The same temperature within one gated MoS2 sample (Baugher et al. 2013, contacts excluded) | one layer: 300 K or more (g = 0.10, 0.28), 200-300 (0.65), 100-200 (1.16), 10 or less (2.3); two layers: 280 or more (0.32), 160-190 (1.14), 24-100 (3.0), coldest point from 6.8 on | `run_turning.py` |

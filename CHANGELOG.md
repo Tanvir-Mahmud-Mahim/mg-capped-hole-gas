@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.63.0 (2026-12)
+
+Extra Si and O atoms by a measured yardstick.
+
+- data/gan_no_mg.json (new): mobilities of GaN hole gases without Mg at the interface (Chaudhuri et al., arXiv:2106.15952; Chang et al. 2026; Yu et al. 2024), and the Si and O found by SIMS at one of these interfaces.
+- run_missing_count.py, new parts. (a) All the scattering of these gases, 0.95 to 20e12 cm^-2 centres at the quantum limit. (b) About 4.8e12 Si and O atoms per cm^2 lowered the mobility of one of them from about 50 to 19 cm^2/Vs. If such atoms
+  scatter as strongly in C, D, E, X4, X5, S and Pa, 0.6 to 4.1e12 would fill the gap. (c) Our theory gives 5 to 7 times less scattering by these atoms than measured. That cannot hold for all charges, since B allows at most 2.9 times more.
+
 ## 1.62.0 (2026-12)
 
 Is the missing scattering tied to the Mg.
