@@ -1,7 +1,57 @@
 {
  "about": "Wu et al., Appl. Phys. Lett. 125, 252103 (2024): two p-GaN/GaN/AlN/AlGaN stacks that differ only in the V/III ratio of the undoped GaN channel (3500 and 700). Hall mobility (cm^2/Vs) read from the vector-quality plot, Fig. 4(b), at 600 dpi, error about 2 %",
- "V/III 3500": {"2 K": 53.4, "10 K": 52.9},
- "V/III 700": {"2 K": 36.1, "10 K": 34.7},
+ "V/III 3500": {
+  "2 K": 53.4,
+  "10 K": 52.9
+ },
+ "V/III 700": {
+  "2 K": 36.1,
+  "10 K": 34.7
+ },
  "same in both, from the paper": "Mg by SIMS (about 3e18 cm^-3 where the doped cap meets the channel), surface roughness, hole density at low temperature; carbon differs slightly",
- "explanation of the authors": "Mg that spreads into the channel sits between the lattice sites as Mg2+ unless Ga vacancies take it up; an EPR signal of Mg on Ga sites is seen only in the sample with the high ratio"
+ "explanation of the authors": "Mg that spreads into the channel sits between the lattice sites as Mg2+ unless Ga vacancies take it up; an EPR signal of Mg on Ga sites is seen only in the sample with the high ratio",
+ "density and resistance": {
+  "about": "sheet hole density (1e12 cm^-2) read from Fig. 4(a), sheet resistance (kOhm) from Fig. 4(c), 600 dpi image, error about 5 %; densities below 100 K are 1/(e mobility resistance)",
+  "V/III 3500": {
+   "density": {
+    "100 K": 0.8,
+    "150 K": 1.68,
+    "200 K": 3.07
+   },
+   "resistance": {
+    "2 K": 677,
+    "10 K": 610,
+    "50 K": 359,
+    "100 K": 182
+   },
+   "mobility": {
+    "2 K": 53.4,
+    "10 K": 52.9,
+    "50 K": 48,
+    "100 K": 42.7
+   }
+  },
+  "V/III 700": {
+   "density": {
+    "100 K": 0.98,
+    "142 K": 1.48,
+    "183 K": 2.25
+   },
+   "resistance": {
+    "2 K": 715,
+    "10 K": 677,
+    "50 K": 415,
+    "86 K": 289,
+    "141 K": 181
+   },
+   "mobility": {
+    "2 K": 36.1,
+    "10 K": 34.7,
+    "50 K": 30.4,
+    "86 K": 27.6,
+    "141 K": 23.5
+   }
+  }
+ },
+ "roughness": "surface roughness and crystal quality similar in both samples (text)"
 }
