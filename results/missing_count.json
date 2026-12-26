@@ -294,5 +294,17 @@
     2.39
    ]
   }
+ },
+ "growth of the GaN channel alone, Wu et al. 2024 (1e12 cm^-2)": {
+  "2 K": {
+   "high ratio, all scattering": 7.11,
+   "low ratio": 10.5,
+   "difference": 3.41
+  },
+  "10 K": {
+   "high ratio, all scattering": 7.18,
+   "low ratio": 10.9,
+   "difference": 3.77
+  }
  }
 }

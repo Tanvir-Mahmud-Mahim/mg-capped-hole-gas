@@ -84,6 +84,10 @@
   "4": 0.664,
   "6": 0.494
  },
+ "with the fitted numbers of Dill et al. near 10 K (0.5e13 light and 3 to 4e13 heavy holes, mobility ratio 3.7 to 6.1; J. Appl. Phys. 137, 025702 (2025), erratum 139, 249901 (2026))": [
+  0.484,
+  0.701
+ ],
  "gas on bulk AlN": {
   "g": 25.6,
   "R has risen 1.25, 1.5, 2 times at (K)": [

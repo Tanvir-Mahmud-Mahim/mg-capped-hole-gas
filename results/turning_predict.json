@@ -1,0 +1,1681 @@
+{
+ "calculated": {
+  "columns": "largest g, coldest reading used (K), turning temperature measured, calculated (K)",
+  "MoSe2, holes": [
+   [
+    0.481,
+    3.25,
+    13.4,
+    27.1
+   ],
+   [
+    0.55,
+    2.75,
+    12.3,
+    11.6
+   ],
+   [
+    0.628,
+    2.15,
+    11.0,
+    9.26
+   ],
+   [
+    0.718,
+    2.15,
+    10.6,
+    9.26
+   ],
+   [
+    0.82,
+    2.15,
+    9.59,
+    9.17
+   ],
+   [
+    0.952,
+    2.15,
+    8.69,
+    8.29
+   ],
+   [
+    1.11,
+    2.15,
+    7.96,
+    7.97
+   ],
+   [
+    1.28,
+    2.15,
+    7.46,
+    7.81
+   ],
+   [
+    1.57,
+    2.15,
+    6.68,
+    7.58
+   ],
+   [
+    1.88,
+    2.15,
+    5.95,
+    6.93
+   ]
+  ],
+  "WSe2": [
+   [
+    0.399,
+    1.8,
+    10.0,
+    13.2
+   ],
+   [
+    0.327,
+    1.8,
+    20.0,
+    16.4
+   ],
+   [
+    0.249,
+    1.8,
+    30.0,
+    42.4
+   ],
+   [
+    0.216,
+    10.0,
+    50.0,
+    55.3
+   ],
+   [
+    0.199,
+    10.0,
+    50.0,
+    61.7
+   ],
+   [
+    0.193,
+    20.0,
+    59.2,
+    69.8
+   ],
+   [
+    0.16,
+    30.0,
+    70.0,
+    72.3
+   ],
+   [
+    0.16,
+    30.0,
+    70.0,
+    74.5
+   ]
+  ],
+  "ReS2": [
+   [
+    4.05,
+    20.0,
+    100.0,
+    96.1
+   ],
+   [
+    3.64,
+    20.0,
+    100.0,
+    103.0
+   ],
+   [
+    3.21,
+    20.0,
+    100.0,
+    107.0
+   ],
+   [
+    2.36,
+    20.0,
+    100.0,
+    119.0
+   ],
+   [
+    1.66,
+    20.0,
+    150.0,
+    130.0
+   ],
+   [
+    1.37,
+    20.0,
+    150.0,
+    134.0
+   ],
+   [
+    1.09,
+    50.0,
+    162.0,
+    150.0
+   ],
+   [
+    0.84,
+    50.0,
+    187.0,
+    153.0
+   ],
+   [
+    0.652,
+    100.0,
+    250.0,
+    158.0
+   ],
+   [
+    0.504,
+    100.0,
+    300.0,
+    186.0
+   ]
+  ],
+  "MoS2, two layers": [
+   [
+    0.315,
+    80.8,
+    289.0,
+    2670.0
+   ],
+   [
+    1.14,
+    3.0,
+    174.0,
+    72.1
+   ],
+   [
+    3.05,
+    3.0,
+    49.3,
+    32.4
+   ]
+  ],
+  "MoS2, one layer": [
+   [
+    0.648,
+    3.0,
+    245.0,
+    99.3
+   ],
+   [
+    1.16,
+    3.0,
+    141.0,
+    99.3
+   ],
+   [
+    2.32,
+    3.0,
+    5.48,
+    13.4
+   ]
+  ],
+  "GaN": [
+   [
+    0.589,
+    20.0,
+    110.0,
+    99.1
+   ],
+   [
+    1.06,
+    20.0,
+    69.3,
+    65.1
+   ],
+   [
+    1.56,
+    4.44,
+    39.2,
+    43.8
+   ]
+  ],
+  "score": {
+   "MoSe2, holes": {
+    "curves": 10,
+    "typical factor off (rms)": 1.28,
+    "half of them within a factor of": 1.1,
+    "within 25 %": 9
+   },
+   "WSe2": {
+    "curves": 8,
+    "typical factor off (rms)": 1.22,
+    "half of them within a factor of": 1.2,
+    "within 25 %": 6
+   },
+   "ReS2": {
+    "curves": 10,
+    "typical factor off (rms)": 1.27,
+    "half of them within a factor of": 1.14,
+    "within 25 %": 8
+   },
+   "MoS2, two layers": {
+    "curves": 3,
+    "typical factor off (rms)": 4.06,
+    "half of them within a factor of": 2.41,
+    "within 25 %": 0
+   },
+   "MoS2, one layer": {
+    "curves": 3,
+    "typical factor off (rms)": 2.14,
+    "half of them within a factor of": 2.45,
+    "within 25 %": 0
+   },
+   "GaN": {
+    "curves": 3,
+    "typical factor off (rms)": 1.1,
+    "half of them within a factor of": 1.11,
+    "within 25 %": 3
+   },
+   "all": {
+    "curves": 37,
+    "typical factor off (rms)": 1.64,
+    "half of them within a factor of": 1.15,
+    "within 25 %": 26
+   },
+   "MoSe2 holes, ReS2 and GaN": {
+    "curves": 23,
+    "typical factor off (rms)": 1.25,
+    "half of them within a factor of": 1.12,
+    "within 25 %": 20
+   }
+  }
+ },
+ "other settings, typical factor off": {
+  "below 0.5 T*, g above 0.03": {
+   "MoSe2, holes": 1.44,
+   "WSe2": 1.7,
+   "ReS2": 1.27,
+   "MoS2, two layers": 2.74,
+   "MoS2, one layer": 2.5,
+   "GaN": 1.16
+  },
+  "below 0.5 T*, g above 0.05": {
+   "MoSe2, holes": 1.31,
+   "WSe2": 1.31,
+   "ReS2": 1.27,
+   "MoS2, two layers": 2.53,
+   "MoS2, one layer": 2.14,
+   "GaN": 1.1
+  },
+  "below 0.5 T*, g above 0.1": {
+   "MoSe2, holes": 1.09,
+   "WSe2": 1.74,
+   "ReS2": 1.27,
+   "MoS2, two layers": 2.19,
+   "MoS2, one layer": 2.73,
+   "GaN": 1.12
+  },
+  "below 0.6 T*, g above 0.03": {
+   "MoSe2, holes": 1.24,
+   "WSe2": 3.02,
+   "ReS2": 1.26,
+   "MoS2, two layers": 3.51,
+   "MoS2, one layer": 2.5,
+   "GaN": 1.14
+  },
+  "below 0.6 T*, g above 0.05": {
+   "MoSe2, holes": 1.28,
+   "WSe2": 1.22,
+   "ReS2": 1.27,
+   "MoS2, two layers": 4.06,
+   "MoS2, one layer": 2.14,
+   "GaN": 1.1
+  },
+  "below 0.6 T*, g above 0.1": {
+   "MoSe2, holes": 1.09,
+   "WSe2": 3.46,
+   "ReS2": 1.26,
+   "MoS2, two layers": 4.88,
+   "MoS2, one layer": 2.73,
+   "GaN": 1.11
+  },
+  "below 0.7 T*, g above 0.03": {
+   "MoSe2, holes": 1.12,
+   "WSe2": 3.36,
+   "ReS2": 1.25,
+   "MoS2, two layers": 2.73,
+   "MoS2, one layer": 2.72,
+   "GaN": 1.16
+  },
+  "below 0.7 T*, g above 0.05": {
+   "MoSe2, holes": 1.26,
+   "WSe2": 1.23,
+   "ReS2": 1.25,
+   "MoS2, two layers": 2.52,
+   "MoS2, one layer": 2.2,
+   "GaN": 1.11
+  },
+  "below 0.7 T*, g above 0.1": {
+   "MoSe2, holes": 1.09,
+   "WSe2": 3.41,
+   "ReS2": 1.24,
+   "MoS2, two layers": 2.32,
+   "MoS2, one layer": 2.73,
+   "GaN": 1.12
+  },
+  "below 0.5 T*, g above 0.03, warm part of the best curve": {
+   "MoSe2, holes": 1.14,
+   "WSe2": 1.97,
+   "ReS2": 1.27,
+   "MoS2, two layers": 2.8,
+   "MoS2, one layer": 2.5,
+   "GaN": 1.59
+  },
+  "below 0.5 T*, g above 0.05, warm part of the best curve": {
+   "MoSe2, holes": 1.14,
+   "WSe2": 1.83,
+   "ReS2": 1.27,
+   "MoS2, two layers": 2.53,
+   "MoS2, one layer": 2.14,
+   "GaN": 1.47
+  },
+  "below 0.5 T*, g above 0.1, warm part of the best curve": {
+   "MoSe2, holes": 1.19,
+   "WSe2": 2.37,
+   "ReS2": 1.27,
+   "MoS2, two layers": 2.2,
+   "MoS2, one layer": 2.73,
+   "GaN": 1.5
+  },
+  "below 0.6 T*, g above 0.03, warm part of the best curve": {
+   "MoSe2, holes": 1.13,
+   "WSe2": 2.33,
+   "ReS2": 1.26,
+   "MoS2, two layers": 3.46,
+   "MoS2, one layer": 2.5,
+   "GaN": 1.51
+  },
+  "below 0.6 T*, g above 0.05, warm part of the best curve": {
+   "MoSe2, holes": 1.14,
+   "WSe2": 1.53,
+   "ReS2": 1.27,
+   "MoS2, two layers": 4.06,
+   "MoS2, one layer": 2.14,
+   "GaN": 1.46
+  },
+  "below 0.6 T*, g above 0.1, warm part of the best curve": {
+   "MoSe2, holes": 1.15,
+   "WSe2": 3.27,
+   "ReS2": 1.26,
+   "MoS2, two layers": 4.91,
+   "MoS2, one layer": 2.73,
+   "GaN": 1.47
+  },
+  "below 0.7 T*, g above 0.03, warm part of the best curve": {
+   "MoSe2, holes": 1.13,
+   "WSe2": 2.06,
+   "ReS2": 1.25,
+   "MoS2, two layers": 2.73,
+   "MoS2, one layer": 2.72,
+   "GaN": 1.51
+  },
+  "below 0.7 T*, g above 0.05, warm part of the best curve": {
+   "MoSe2, holes": 1.14,
+   "WSe2": 1.47,
+   "ReS2": 1.25,
+   "MoS2, two layers": 2.51,
+   "MoS2, one layer": 2.2,
+   "GaN": 1.47
+  },
+  "below 0.7 T*, g above 0.1, warm part of the best curve": {
+   "MoSe2, holes": 1.15,
+   "WSe2": Infinity,
+   "ReS2": 1.24,
+   "MoS2, two layers": 2.2,
+   "MoS2, one layer": 2.73,
+   "GaN": 1.48
+  }
+ },
+ "other forms of the slope": {
+  "a ln(1 + c/g)": {
+   "curves": 37,
+   "typical factor off (rms)": 1.64,
+   "half of them within a factor of": 1.15,
+   "within 25 %": 26
+  },
+  "k ln[(1 + g_c/g)/2]": {
+   "curves": 37,
+   "typical factor off (rms)": 1.75,
+   "half of them within a factor of": 1.2,
+   "within 25 %": 21
+  },
+  "A g^-n": {
+   "curves": 37,
+   "typical factor off (rms)": 1.62,
+   "half of them within a factor of": 1.18,
+   "within 25 %": 23
+  }
+ },
+ "warm part of another material, typical factor off": {
+  "MoSe2, holes": {
+   "MoSe2, holes": 1.28,
+   "WSe2": 5.3,
+   "ReS2": 8.46,
+   "MoS2, two layers": 8.22,
+   "MoS2, one layer": 8.46,
+   "GaN": 7.65
+  },
+  "WSe2": {
+   "MoSe2, holes": 7.22,
+   "WSe2": 1.22,
+   "ReS2": 2.58,
+   "MoS2, two layers": 2.28,
+   "MoS2, one layer": 5.45,
+   "GaN": 2.02
+  },
+  "ReS2": {
+   "MoSe2, holes": 1.72,
+   "WSe2": 2.44,
+   "ReS2": 1.27,
+   "MoS2, two layers": 1.25,
+   "MoS2, one layer": 5.97,
+   "GaN": 1.45
+  },
+  "MoS2, two layers": {
+   "MoSe2, holes": 5.87,
+   "WSe2": 4.5,
+   "ReS2": 1.99,
+   "MoS2, two layers": 4.06,
+   "MoS2, one layer": 4.12,
+   "GaN": 4.21
+  },
+  "MoS2, one layer": {
+   "MoSe2, holes": 12.7,
+   "WSe2": 3.02,
+   "ReS2": 4.16,
+   "MoS2, two layers": 3.5,
+   "MoS2, one layer": 2.14,
+   "GaN": 2.98
+  },
+  "GaN": {
+   "MoSe2, holes": 2.46,
+   "WSe2": 1.71,
+   "ReS2": 1.48,
+   "MoS2, two layers": 1.15,
+   "MoS2, one layer": 3.44,
+   "GaN": 1.1
+  }
+ },
+ "guess, mean of the other curves": {
+  "MoSe2, holes": 1.32,
+  "WSe2": 2.02,
+  "ReS2": 1.53,
+  "MoS2, two layers": 3.05,
+  "MoS2, one layer": 12.4,
+  "GaN": 1.69,
+  "all": {
+   "curves": 37,
+   "typical factor off (rms)": 2.46,
+   "half of them within a factor of": 1.55,
+   "within 25 %": 10
+  },
+  "MoSe2 holes, ReS2 and GaN": {
+   "curves": 23,
+   "typical factor off (rms)": 1.47,
+   "half of them within a factor of": 1.41,
+   "within 25 %": 10
+  }
+ },
+ "guess, line through the other curves": {
+  "MoSe2, holes": 1.02,
+  "WSe2": 1.43,
+  "ReS2": 1.13,
+  "MoS2, two layers": 2.41,
+  "MoS2, one layer": 7.93,
+  "GaN": 1.19,
+  "all": {
+   "curves": 37,
+   "typical factor off (rms)": 1.95,
+   "half of them within a factor of": 1.15,
+   "within 25 %": 24
+  },
+  "MoSe2 holes, ReS2 and GaN": {
+   "curves": 23,
+   "typical factor off (rms)": 1.11,
+   "half of them within a factor of": 1.03,
+   "within 25 %": 22
+  }
+ },
+ "B and C with the slope of other materials": {
+  "a ln(1 + c/g)": {
+   "numbers": {
+    "other GaN gases": [
+     1850.0,
+     -9.3
+    ],
+    "MoSe2, holes": [
+     0.658,
+     0.23
+    ],
+    "ReS2": [
+     1.57,
+     -1.53
+    ],
+    "WSe2": [
+     0.136,
+     3.43
+    ]
+   },
+   "gases": {
+    "B": {
+     "T_K": [
+      20.0,
+      40.0,
+      60.0,
+      80.0,
+      100.0,
+      120.0,
+      140.0
+     ],
+     "measured g": [
+      0.141,
+      0.334,
+      0.474,
+      0.552,
+      0.586,
+      0.589,
+      0.574
+     ],
+     "slope of other GaN gases": {
+      "g": [
+       0.337,
+       0.51,
+       0.578,
+       0.596,
+       0.586,
+       0.562,
+       0.536
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.935,
+       1.53
+      ],
+      "with g_c at both ends": [
+       0.928,
+       1.58
+      ]
+     },
+     "slope of MoSe2, holes": {
+      "g": [
+       0.0896,
+       0.28,
+       0.43,
+       0.529,
+       0.586,
+       0.613,
+       0.624
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.838,
+       1.09
+      ],
+      "with g_c at both ends": [
+       0.803,
+       1.1
+      ]
+     },
+     "slope of ReS2": {
+      "g": [
+       0.144,
+       0.372,
+       0.499,
+       0.563,
+       0.586,
+       0.585,
+       0.575
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.993,
+       1.11
+      ],
+      "with g_c at both ends": [
+       0.987,
+       1.17
+      ]
+     },
+     "slope of WSe2": {
+      "g": [
+       0.29,
+       0.438,
+       0.524,
+       0.569,
+       0.586,
+       0.585,
+       0.577
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.992,
+       1.31
+      ],
+      "with g_c at both ends": [
+       0.99,
+       1.32
+      ]
+     }
+    },
+    "C": {
+     "T_K": [
+      15.0,
+      20.0,
+      30.0,
+      40.0,
+      60.0,
+      80.0,
+      100.0,
+      120.0,
+      140.0
+     ],
+     "measured g": [
+      0.013,
+      0.0318,
+      0.0746,
+      0.139,
+      0.233,
+      0.298,
+      0.337,
+      0.36,
+      0.368
+     ],
+     "slope of other GaN gases": {
+      "g": [
+       0.0,
+       0.0,
+       0.109,
+       0.186,
+       0.276,
+       0.321,
+       0.337,
+       0.338,
+       0.333
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.905,
+       1.46
+      ],
+      "with g_c at both ends": [
+       0.895,
+       1.76
+      ]
+     },
+     "slope of MoSe2, holes": {
+      "g": [
+       0.00829,
+       0.0215,
+       0.062,
+       0.111,
+       0.208,
+       0.285,
+       0.337,
+       0.37,
+       0.391
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.799,
+       1.06
+      ],
+      "with g_c at both ends": [
+       0.761,
+       1.07
+      ]
+     },
+     "slope of ReS2": {
+      "g": [
+       0.00154,
+       0.0114,
+       0.06,
+       0.122,
+       0.228,
+       0.298,
+       0.337,
+       0.356,
+       0.364
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.805,
+       1.0
+      ],
+      "with g_c at both ends": [
+       0.684,
+       1.01
+      ]
+     },
+     "slope of WSe2": {
+      "g": [
+       0.116,
+       0.146,
+       0.195,
+       0.234,
+       0.29,
+       0.322,
+       0.337,
+       0.341,
+       0.34
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.924,
+       2.61
+      ],
+      "with g_c at both ends": [
+       0.921,
+       2.65
+      ]
+     }
+    },
+    "Wa": {
+     "T_K": [
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      60.0,
+      65.0,
+      70.0,
+      75.0,
+      80.0,
+      85.0,
+      90.0,
+      95.0,
+      100.0
+     ],
+     "measured g": [
+      0.348,
+      0.397,
+      0.451,
+      0.497,
+      0.539,
+      0.562,
+      0.585,
+      0.58,
+      0.616,
+      0.622,
+      0.632,
+      0.627,
+      0.632,
+      0.652,
+      0.642,
+      0.617,
+      0.655
+     ],
+     "slope of other GaN gases": {
+      "g": [
+       0.433,
+       0.492,
+       0.537,
+       0.573,
+       0.6,
+       0.622,
+       0.639,
+       0.651,
+       0.661,
+       0.668,
+       0.671,
+       0.673,
+       0.672,
+       0.669,
+       0.666,
+       0.661,
+       0.655
+      ],
+      "calculated over measured, 30 to 140 K": [
+       1.0,
+       1.19
+      ],
+      "with g_c at both ends": [
+       1.0,
+       1.24
+      ]
+     },
+     "slope of MoSe2, holes": {
+      "g": [
+       0.117,
+       0.174,
+       0.231,
+       0.284,
+       0.335,
+       0.381,
+       0.423,
+       0.462,
+       0.497,
+       0.528,
+       0.555,
+       0.579,
+       0.599,
+       0.617,
+       0.632,
+       0.645,
+       0.655
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.511,
+       1.04
+      ],
+      "with g_c at both ends": [
+       0.481,
+       1.05
+      ]
+     },
+     "slope of ReS2": {
+      "g": [
+       0.205,
+       0.281,
+       0.346,
+       0.402,
+       0.45,
+       0.49,
+       0.524,
+       0.553,
+       0.577,
+       0.598,
+       0.614,
+       0.627,
+       0.637,
+       0.645,
+       0.65,
+       0.653,
+       0.655
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.768,
+       1.06
+      ],
+      "with g_c at both ends": [
+       0.711,
+       1.06
+      ]
+     },
+     "slope of WSe2": {
+      "g": [
+       0.333,
+       0.383,
+       0.426,
+       0.463,
+       0.496,
+       0.525,
+       0.55,
+       0.571,
+       0.59,
+       0.606,
+       0.619,
+       0.63,
+       0.638,
+       0.645,
+       0.65,
+       0.653,
+       0.655
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.921,
+       1.06
+      ],
+      "with g_c at both ends": [
+       0.912,
+       1.06
+      ]
+     }
+    }
+   }
+  },
+  "k ln[(1 + g_c/g)/2]": {
+   "numbers": {
+    "other GaN gases": [
+     0.775
+    ],
+    "MoSe2, holes": [
+     1.08
+    ],
+    "ReS2": [
+     1.15
+    ],
+    "WSe2": [
+     0.554
+    ]
+   },
+   "gases": {
+    "B": {
+     "T_K": [
+      20.0,
+      40.0,
+      60.0,
+      80.0,
+      100.0,
+      120.0,
+      140.0
+     ],
+     "measured g": [
+      0.141,
+      0.334,
+      0.474,
+      0.552,
+      0.586,
+      0.589,
+      0.574
+     ],
+     "slope of other GaN gases": {
+      "g": [
+       0.324,
+       0.505,
+       0.577,
+       0.597,
+       0.586,
+       0.56,
+       0.532
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.928,
+       1.51
+      ],
+      "with g_c at both ends": [
+       0.918,
+       1.58
+      ]
+     },
+     "slope of MoSe2, holes": {
+      "g": [
+       0.159,
+       0.399,
+       0.523,
+       0.576,
+       0.586,
+       0.573,
+       0.553
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.964,
+       1.19
+      ],
+      "with g_c at both ends": [
+       0.95,
+       1.28
+      ]
+     },
+     "slope of ReS2": {
+      "g": [
+       0.128,
+       0.374,
+       0.51,
+       0.571,
+       0.586,
+       0.576,
+       0.557
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.972,
+       1.12
+      ],
+      "with g_c at both ends": [
+       0.957,
+       1.21
+      ]
+     },
+     "slope of WSe2": {
+      "g": [
+       0.463,
+       0.581,
+       0.616,
+       0.612,
+       0.586,
+       0.551,
+       0.517
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.901,
+       1.74
+      ],
+      "with g_c at both ends": [
+       0.894,
+       1.79
+      ]
+     }
+    },
+    "C": {
+     "T_K": [
+      15.0,
+      20.0,
+      30.0,
+      40.0,
+      60.0,
+      80.0,
+      100.0,
+      120.0,
+      140.0
+     ],
+     "measured g": [
+      0.013,
+      0.0318,
+      0.0746,
+      0.139,
+      0.233,
+      0.298,
+      0.337,
+      0.36,
+      0.368
+     ],
+     "slope of other GaN gases": {
+      "g": [
+       0.0369,
+       0.0693,
+       0.135,
+       0.192,
+       0.274,
+       0.318,
+       0.337,
+       0.34,
+       0.337
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.914,
+       1.81
+      ],
+      "with g_c at both ends": [
+       0.903,
+       1.97
+      ]
+     },
+     "slope of MoSe2, holes": {
+      "g": [
+       0.00302,
+       0.0136,
+       0.0583,
+       0.117,
+       0.224,
+       0.297,
+       0.337,
+       0.355,
+       0.361
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.781,
+       1.0
+      ],
+      "with g_c at both ends": [
+       0.674,
+       1.01
+      ]
+     },
+     "slope of ReS2": {
+      "g": [
+       0.00133,
+       0.00821,
+       0.0457,
+       0.102,
+       0.213,
+       0.292,
+       0.337,
+       0.358,
+       0.367
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.613,
+       1.0
+      ],
+      "with g_c at both ends": [
+       0.519,
+       1.01
+      ]
+     },
+     "slope of WSe2": {
+      "g": [
+       0.111,
+       0.15,
+       0.212,
+       0.257,
+       0.311,
+       0.334,
+       0.337,
+       0.33,
+       0.319
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.867,
+       2.85
+      ],
+      "with g_c at both ends": [
+       0.859,
+       2.99
+      ]
+     }
+    },
+    "Wa": {
+     "T_K": [
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      60.0,
+      65.0,
+      70.0,
+      75.0,
+      80.0,
+      85.0,
+      90.0,
+      95.0,
+      100.0
+     ],
+     "measured g": [
+      0.348,
+      0.397,
+      0.451,
+      0.497,
+      0.539,
+      0.562,
+      0.585,
+      0.58,
+      0.616,
+      0.622,
+      0.632,
+      0.627,
+      0.632,
+      0.652,
+      0.642,
+      0.617,
+      0.655
+     ],
+     "slope of other GaN gases": {
+      "g": [
+       0.429,
+       0.491,
+       0.539,
+       0.577,
+       0.606,
+       0.629,
+       0.646,
+       0.659,
+       0.668,
+       0.674,
+       0.677,
+       0.678,
+       0.676,
+       0.673,
+       0.668,
+       0.662,
+       0.655
+      ],
+      "calculated over measured, 30 to 140 K": [
+       1.0,
+       1.2
+      ],
+      "with g_c at both ends": [
+       1.0,
+       1.27
+      ]
+     },
+     "slope of MoSe2, holes": {
+      "g": [
+       0.243,
+       0.326,
+       0.395,
+       0.453,
+       0.5,
+       0.539,
+       0.57,
+       0.595,
+       0.616,
+       0.632,
+       0.643,
+       0.651,
+       0.656,
+       0.659,
+       0.659,
+       0.658,
+       0.655
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.876,
+       1.07
+      ],
+      "with g_c at both ends": [
+       0.785,
+       1.07
+      ]
+     },
+     "slope of ReS2": {
+      "g": [
+       0.205,
+       0.289,
+       0.362,
+       0.424,
+       0.475,
+       0.517,
+       0.552,
+       0.58,
+       0.603,
+       0.621,
+       0.635,
+       0.645,
+       0.652,
+       0.656,
+       0.657,
+       0.657,
+       0.655
+      ],
+      "calculated over measured, 30 to 140 K": [
+       0.803,
+       1.07
+      ],
+      "with g_c at both ends": [
+       0.711,
+       1.07
+      ]
+     },
+     "slope of WSe2": {
+      "g": [
+       0.572,
+       0.613,
+       0.643,
+       0.665,
+       0.681,
+       0.692,
+       0.699,
+       0.703,
+       0.705,
+       0.704,
+       0.701,
+       0.697,
+       0.69,
+       0.682,
+       0.674,
+       0.665,
+       0.655
+      ],
+      "calculated over measured, 30 to 140 K": [
+       1.0,
+       1.43
+      ],
+      "with g_c at both ends": [
+       1.0,
+       1.48
+      ]
+     }
+    }
+   }
+  },
+  "both forms and the whole range of g_c": {
+   "B": {
+    "T_K": [
+     20.0,
+     40.0,
+     60.0,
+     80.0,
+     100.0,
+     120.0,
+     140.0
+    ],
+    "measured g": [
+     0.141,
+     0.334,
+     0.474,
+     0.552,
+     0.586,
+     0.589,
+     0.574
+    ],
+    "MoSe2, holes": {
+     "lowest g": [
+      0.081,
+      0.268,
+      0.422,
+      0.525,
+      0.586,
+      0.568,
+      0.545
+     ],
+     "highest g": [
+      0.193,
+      0.428,
+      0.54,
+      0.583,
+      0.586,
+      0.616,
+      0.63
+     ],
+     "over measured, 30 to 140 K": [
+      0.803,
+      1.28
+     ]
+    },
+    "ReS2": {
+     "lowest g": [
+      0.101,
+      0.345,
+      0.487,
+      0.558,
+      0.586,
+      0.571,
+      0.549
+     ],
+     "highest g": [
+      0.168,
+      0.405,
+      0.528,
+      0.578,
+      0.586,
+      0.589,
+      0.581
+     ],
+     "over measured, 30 to 140 K": [
+      0.957,
+      1.21
+     ]
+    },
+    "WSe2": {
+     "lowest g": [
+      0.285,
+      0.434,
+      0.521,
+      0.568,
+      0.586,
+      0.548,
+      0.513
+     ],
+     "highest g": [
+      0.493,
+      0.599,
+      0.625,
+      0.615,
+      0.586,
+      0.585,
+      0.579
+     ],
+     "over measured, 30 to 140 K": [
+      0.894,
+      1.79
+     ]
+    }
+   },
+   "C": {
+    "T_K": [
+     15.0,
+     20.0,
+     30.0,
+     40.0,
+     60.0,
+     80.0,
+     100.0,
+     120.0,
+     140.0
+    ],
+    "measured g": [
+     0.013,
+     0.0318,
+     0.0746,
+     0.139,
+     0.233,
+     0.298,
+     0.337,
+     0.36,
+     0.368
+    ],
+    "MoSe2, holes": {
+     "lowest g": [
+      0.00206,
+      0.0105,
+      0.0503,
+      0.106,
+      0.203,
+      0.282,
+      0.337,
+      0.352,
+      0.355
+     ],
+     "highest g": [
+      0.00963,
+      0.0241,
+      0.0673,
+      0.128,
+      0.233,
+      0.301,
+      0.337,
+      0.372,
+      0.395
+     ],
+     "over measured, 30 to 140 K": [
+      0.674,
+      1.07
+     ]
+    },
+    "ReS2": {
+     "lowest g": [
+      0.000846,
+      0.00606,
+      0.0387,
+      0.0921,
+      0.204,
+      0.287,
+      0.337,
+      0.353,
+      0.359
+     ],
+     "highest g": [
+      0.00265,
+      0.0158,
+      0.0699,
+      0.133,
+      0.236,
+      0.302,
+      0.337,
+      0.362,
+      0.373
+     ],
+     "over measured, 30 to 140 K": [
+      0.519,
+      1.01
+     ]
+    },
+    "WSe2": {
+     "lowest g": [
+      0.0999,
+      0.139,
+      0.193,
+      0.232,
+      0.288,
+      0.322,
+      0.337,
+      0.328,
+      0.316
+     ],
+     "highest g": [
+      0.122,
+      0.162,
+      0.223,
+      0.266,
+      0.316,
+      0.336,
+      0.337,
+      0.342,
+      0.341
+     ],
+     "over measured, 30 to 140 K": [
+      0.859,
+      2.99
+     ]
+    }
+   },
+   "Wa": {
+    "T_K": [
+     20.0,
+     25.0,
+     30.0,
+     35.0,
+     40.0,
+     45.0,
+     50.0,
+     55.0,
+     60.0,
+     65.0,
+     70.0,
+     75.0,
+     80.0,
+     85.0,
+     90.0,
+     95.0,
+     100.0
+    ],
+    "measured g": [
+     0.348,
+     0.397,
+     0.451,
+     0.497,
+     0.539,
+     0.562,
+     0.585,
+     0.58,
+     0.616,
+     0.622,
+     0.632,
+     0.627,
+     0.632,
+     0.652,
+     0.642,
+     0.617,
+     0.655
+    ],
+    "MoSe2, holes": {
+     "lowest g": [
+      0.106,
+      0.161,
+      0.217,
+      0.27,
+      0.321,
+      0.368,
+      0.411,
+      0.451,
+      0.487,
+      0.519,
+      0.548,
+      0.573,
+      0.595,
+      0.613,
+      0.63,
+      0.644,
+      0.655
+     ],
+     "highest g": [
+      0.291,
+      0.373,
+      0.439,
+      0.492,
+      0.535,
+      0.569,
+      0.597,
+      0.618,
+      0.635,
+      0.647,
+      0.656,
+      0.662,
+      0.664,
+      0.664,
+      0.663,
+      0.66,
+      0.655
+     ],
+     "over measured, 30 to 140 K": [
+      0.481,
+      1.07
+     ]
+    },
+    "ReS2": {
+     "lowest g": [
+      0.165,
+      0.247,
+      0.321,
+      0.379,
+      0.429,
+      0.471,
+      0.508,
+      0.539,
+      0.565,
+      0.588,
+      0.606,
+      0.621,
+      0.632,
+      0.641,
+      0.648,
+      0.652,
+      0.655
+     ],
+     "highest g": [
+      0.252,
+      0.337,
+      0.407,
+      0.465,
+      0.512,
+      0.55,
+      0.58,
+      0.605,
+      0.624,
+      0.638,
+      0.649,
+      0.656,
+      0.66,
+      0.661,
+      0.661,
+      0.659,
+      0.655
+     ],
+     "over measured, 30 to 140 K": [
+      0.711,
+      1.07
+     ]
+    },
+    "WSe2": {
+     "lowest g": [
+      0.328,
+      0.377,
+      0.421,
+      0.459,
+      0.492,
+      0.521,
+      0.546,
+      0.568,
+      0.587,
+      0.603,
+      0.617,
+      0.628,
+      0.637,
+      0.644,
+      0.649,
+      0.653,
+      0.655
+     ],
+     "highest g": [
+      0.606,
+      0.642,
+      0.668,
+      0.687,
+      0.7,
+      0.708,
+      0.713,
+      0.715,
+      0.715,
+      0.712,
+      0.708,
+      0.702,
+      0.694,
+      0.685,
+      0.676,
+      0.666,
+      0.655
+     ],
+     "over measured, 30 to 140 K": [
+      0.912,
+      1.48
+     ]
+    }
+   }
+  }
+ }
+}
