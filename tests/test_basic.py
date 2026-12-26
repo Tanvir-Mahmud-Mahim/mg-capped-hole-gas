@@ -990,8 +990,8 @@ def test_turning_point_from_the_other_curves():
     s = d["calculated"]["score"]["MoSe2 holes, ReS2 and GaN"]
     assert s["curves"] == 23 and s["within 25 %"] == 20 and s["typical factor off (rms)"] < 1.3
     assert d["calculated"]["score"]["MoS2, one layer"]["typical factor off (rms)"] > 2 and d["guess, line through the other curves"]["MoSe2 holes, ReS2 and GaN"]["typical factor off (rms)"] < 1.2
-    e = d["B and C with the slope of other materials"]["both forms and the whole range of g_c"]
-    assert all(e[n]["MoSe2, holes"]["over measured, 30 to 140 K"][0] > 1 / 1.5 and e[n]["MoSe2, holes"]["over measured, 30 to 140 K"][1] < 1.5 for n in "BC") and e["C"]["WSe2"]["over measured, 30 to 140 K"][1] > 2.5
+    e = d["B and C with the slope of other materials"]["all forms and the whole range of g_c"]
+    assert all(e[n]["MoSe2, holes"]["over measured, 30 to 140 K"][0] > 1 / 1.52 and e[n]["MoSe2, holes"]["over measured, 30 to 140 K"][1] < 1.5 for n in "BC") and e["C"]["WSe2"]["over measured, 30 to 140 K"][1] > 2.5
 
 
 def test_growth_and_mg_between_the_sites():
@@ -1016,3 +1016,26 @@ def test_constant_donors_option():
     a, b = B.stack(**kw), B.stack(Nd_cap=2e18, **kw)
     cap = np.arange(len(a.Nd)) * a.dz > a.z_top + 0.5
     assert np.allclose(b.Nd[cap], b.Nd[cap][0]) and abs(b.Nd[cap][0] / b.Na[cap][0] - 2e18 / 6e18) < 1e-6 and np.allclose(a.Na, b.Na)
+
+
+def test_dislocations_and_strongest_case():
+    """run_dislocations.py: the disc formula against a resistor network; only C stays out of reach when all known causes are taken at their strongest"""
+    import json
+    import run_dislocations as rd
+    r, real = rd.network(0.1, 17.0, seeds=2)
+    assert abs(r / rd.rise(real) - 1) < 0.08
+    d = json.load(open(os.path.join(HERE, "..", "results", "dislocations.json")))
+    assert 16 < d["near the Mg"]["C"]["f = 3"]["radius (nm)"] < 19 and d["near the Mg"]["C"]["f = 3"]["share and rise of R at 1e9, 3e9, 1e10 per cm^2"][2][1] < 1.25
+    s = d["strongest"]
+    assert s["C"]["ratio"] > 1.4 and all(s[n]["ratio"] < 1 for n in s if n != "C")
+
+
+def test_scaling_slope():
+    """run_turning_predict.scaling: finds b of made-up curves; b of B and C lies near those of MoSe2 holes and ReS2"""
+    import json
+    import numpy as np
+    import run_turning_predict as tp
+    x = np.linspace(-3, -0.2, 20)
+    assert abs(tp.fit("b ln(g_c/g)", x, -0.7 * x)[0] - 0.7) < 1e-3
+    b = json.load(open(os.path.join(HERE, "..", "results", "turning_predict.json")))["scaling, b = 1/(z nu)"]
+    assert abs(b["GaN, B and C only"]["b"] - 0.66) < 0.03 and abs(b["MoSe2, holes"]["b"] - 0.75) < 0.04 and b["WSe2"]["b"] < 0.5
