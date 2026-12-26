@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.65.0 (2026-12)
+
+Three open points: the turning point, the steep rise of B and C, and the missing scattering.
+
+- run_turning_predict.py (new): the turning point of a curve calculated from the other curves of its material (slope on cooling as a function of g, warm rise) and one cold reading of its own. Within 25 % for 20 of 23 curves of GaN, MoSe2 holes and
+  ReS2; less safe in WSe2; fails in MoS2. A straight line through the other turning points does a little better, so this explains the turning point rather than predicts it best. The same slope of MoSe2 holes gives g of B and C from 140 to 30 K
+  within a factor of 1.5, that of ReS2 within 2, that of WSe2 up to 3 times too high. So the steep rise is not special to Mg-capped GaN.
+- run_extra_donors.py, new option double: Mg between the lattice sites as a donor with two charges (Miceli and Pasquarello 2016). To fill the gaps of C, D and E, at least 6 to 22 % of the Mg near the holes would have to sit there, and the calculated densities would fall by at least 11 to 33 %.
+- run_missing_count.py, data/gan_growth_wu2024.json (new): two stacks that differ only in how the GaN channel was grown (Wu et al. 2024) differ by 3.4 to 3.8e12 cm^-2 centres at the quantum limit, about what C, D and E miss.
+- run_hall_near_mg.py: Hall density with the fitted numbers of Dill et al. (J. Appl. Phys. 137, 025702 (2025), with its erratum), 0.48 to 0.70 of the true one near 10 K, against 0.47 in the gas on bulk AlN.
+- make_figures.py: figS9 has three panels.
+
 ## 1.64.0 (2026-12)
 
 The Hall density rises on cooling only where Mg is close to the holes.
