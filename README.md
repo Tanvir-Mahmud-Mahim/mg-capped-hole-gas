@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.63.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.64.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -119,6 +119,7 @@ python3 scripts/run_mg_in_aln.py          # sample D with and without its share 
 python3 scripts/run_small_bounds.py       # roughness bound at a GaN/AlN interface; spin-relaxation range
 python3 scripts/run_closure_vs_edge.py    # closure test against the Drude g of the mobility-edge picture (after run_mobility_edge.py, run_mg_in_aln.py)
 python3 scripts/run_scaling_theory.py     # one scaling law R = R_c exp(A T^(-1/(z nu))) fitted to all eight low-temperature curves
+python3 scripts/run_hall_near_mg.py       # Hall density on cooling with and without Mg close to the holes; GaN/AlN gas on bulk AlN (seconds)
 python3 scripts/run_microscopic.py        # microscopic model of the six gases above g = 1: interference + dephasing + interaction correction (about 8 min)
 python3 scripts/run_friedel_shape.py      # shape of the interaction correction at any T/T_F (thermal smearing of the density ripple, about 6 min)
 python3 scripts/run_microscopic_ext.py    # the model with four-loop interference, that shape and phonons; out-of-sample tests; B and C; scaling of model curves (about 15 min)
@@ -226,6 +227,8 @@ profiles used by the transport scripts.
 | Fewest small centres (quantum limit) that fill the gap | 3.1 to 6.7 (C), 2.6 to 5.6 (E), 1.7 to 6.5 (D, AlN below), 4.2 to 7.5 (D, AlN on top) e12 cm^-2 | `run_missing_count.py` |
 | The same for gases 10 to 20 nm from the doped cap, and all the scattering of gases without Mg at the interface | X4 9.0 to 10.3, X5 4.5 to 5.3, S 4.8 to 5.7, Pa 4.9 to 7.4; G1 3.7, G2 5.6 (GaN/AlN, about 5e13 holes per cm^2), N-polar 1.4, Chaudhuri et al. 2021 4.5 to 20, heavy holes of Chang et al. 2026 0.95 e12 cm^-2 | `run_missing_count.py` |
 | Si and O atoms that would fill the gap if they scatter as strongly as at the GaN/AlN interface of Chaudhuri et al. 2021 (about 4.8e12 cm^-2 there, 77 K mobility 19 against 54 and 48 cm^2/Vs; 2.5 to 2.7 centres at the limit per atom) | C 1.2 to 2.7, D 0.6 to 3.0, E 1.0 to 2.3, X4 3.4 to 4.1, X5 1.7 to 2.1, S 1.8 to 2.3, Pa 1.8 to 3.0 e12 cm^-2 | `run_missing_count.py` |
+| Hall density, cold end over warm end | Mg within 5 nm of the holes: B 1.40, C 1.77, D 1.58, E 1.00, P1 1.14, P2 1.04, P3 1.09, P4 1.08, X2 1.36, X3 1.18; 10 nm or more away or no Mg: X4 0.91, X5 0.85, GaN/AlN on bulk AlN (Z. Zhang et al. 2021) 0.47, S, Pa and Chaudhuri et al. 2021 level. So it rises in 9 of 10 and in none | `run_hall_near_mg.py` |
+| GaN/AlN gas on bulk AlN (Z. Zhang et al. 2021), g = 26 | 1.5 times its lowest resistance at 71 K (the Mg-capped gases turn at 72 K at half of the g where the turning point vanishes); all scattering at 10 K 1.3 to 1.6e12 cm^-2 with fewer than 1e4 dislocations per cm^2, against 2.0e12 with 1e9 to 1e10 | `run_hall_near_mg.py` |
 | Could all charges scatter more than calculated, as those atoms do (5 to 7 times) | no: the Drude g of B allows at most 2.2 to 2.9 times, E would need 10 to 13 | `run_missing_count.py` |
 | Temperature of the lowest resistance against the largest g | C >= 140 K (0.37), X1 126 (0.63), B 100-120 (0.59), Wa 85-100 (0.65), D 60-80 (1.06), P2 32-48 (1.56), P4 24-48 (1.65), E 20-60 (1.69); P1 (1.89) and P3 (2.26) still fall at 16 and 24 K | `run_spacer_series.py data` |
 | Gases 10 to 20 nm from the doped cap: Drude g / g of charged centres alone / neutral Mg that Eq. (1) would need | X4 3.2-3.7 / > 1000 / 6-7e19; X5 2.4-2.8 / > 350 / 3-4e19; S 3.4-3.8 / 34-53 / 4e19; Pa 1.0-1.5 / 16-34 / 4-5e19 cm^-3 | `run_spacer_series.py charged` |

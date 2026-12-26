@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.64.0 (2026-12)
+
+The Hall density rises on cooling only where Mg is close to the holes.
+
+- data/gan_aln_zhang2021.json (new): Hall density and mobility against temperature of a GaN/AlN hole gas without Mg on bulk AlN (Z. Zhang et al., Appl. Phys. Lett. 119, 162104 (2021), Fig. 4 and 5).
+- run_hall_near_mg.py (new): the Hall density rises on cooling in 9 of the 10 gases with Mg within 5 nm of the holes (level in E) and in none of those without. The new gas has 1.5 times its lowest resistance at 71 K, close to the 72 K at
+  which the Mg-capped gases turn, and shows that dislocations add at most 0.7e12 cm^-2 centres at the quantum limit.
+- make_figures.py: Fig. 2(c), the GaN bar now covers three gases without Mg.
+
 ## 1.63.0 (2026-12)
 
 Extra Si and O atoms by a measured yardstick.
