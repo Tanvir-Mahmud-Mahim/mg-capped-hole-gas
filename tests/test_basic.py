@@ -1039,3 +1039,53 @@ def test_scaling_slope():
     assert abs(tp.fit("b ln(g_c/g)", x, -0.7 * x)[0] - 0.7) < 1e-3
     b = json.load(open(os.path.join(HERE, "..", "results", "turning_predict.json")))["scaling, b = 1/(z nu)"]
     assert abs(b["GaN, B and C only"]["b"] - 0.66) < 0.03 and abs(b["MoSe2, holes"]["b"] - 0.75) < 0.04 and b["WSe2"]["b"] < 0.5
+
+
+def test_growth_adds_neutral_defects():
+    """run_neutral_test.py: readings agree with each other; poorer samples scatter more without fewer holes; charges near the holes take them"""
+    import json
+    import run_neutral_test as nt
+    d, p = json.load(open(nt.OUT)), nt.pairs()
+    assert all(abs(a / b - 1) < 0.05 for a, b in p["check of 1/(e mu R) against Fig. 4(a)"].values())
+    for k, v in p.items():
+        if k.startswith(("Wu", "Chaudhuri")):
+            assert v == d["pairs"][k] and v["poorer over better"] > 1 and v["scattering, poorer over better"] > 1.4
+    v = p["Wu, 100 K"]
+    assert v["extra centres in the poorer one (1e12 cm^-2)"] > 4 * v["holes, better and poorer sample (1e12 cm^-2)"][0]
+    s = d["strength"]
+    need = v["extra centres in the poorer one (1e12 cm^-2)"] / max(s["thin, charge 1"]["centres at the limit per defect"])
+    assert need > 1.5 * v["holes, better and poorer sample (1e12 cm^-2)"][0] and max(s["C, charge 1"]["centres at the limit per defect"]) < 1.4
+    assert all(r["holes lost per charge, spread over %g nm" % h] > 0.85 for r in d["taken"].values() for h in (1, 5))
+
+
+def test_al_mixing():
+    """run_al_mixing.py: number of scatterers against the textbook alloy rate, and hardly any holes lost"""
+    import json
+    import numpy as np
+    import run_al_mixing as am
+    q, hb, m0 = 1.602176634e-19, 1.054571817e-34, 9.1093837015e-31
+    m, I = 1.87 * m0, 0.02
+    rate = m * (0.7 * q) ** 2 * am.OMEGA * 1e-27 * I * 1e9 / hb ** 3                    # 1/tau = m U^2 Omega int x(1-x) w^2 dz / hbar^3
+    assert abs(am.centres(I, 1.87, 0.7) * 1e16 * 4 * hb / m / rate - 1) < 0.01
+    d = json.load(open(os.path.join(HERE, "..", "results", "al_mixing.json")))
+    for n in ("C", "D, AlN below", "D, AlN on top", "E", "X4", "X5", "S"):
+        assert 0.97 < d[n]["tail 1 nm"]["holes over abrupt"] < 1.05 and d[n]["tail 1 nm"]["converged"]
+    assert d["C"]["tail 1 nm"]["share of the gap"][1] < 0.5 < 1 < d["E"]["tail 1 nm"]["share of the gap"][1]
+    s = json.load(open(os.path.join(HERE, "..", "results", "dislocations.json")))["strongest"]["C"]
+    assert 1.0 < s["ratio, with Al spread over 1 nm"] < 1.15
+
+
+def test_warm_share_and_uneven_barrier():
+    """run_warm_share.py: half or more of the resistance of X4 and X5 at 90 K is thermal; X4 misses more than point defects would give; an uneven barrier needs far more Al variation than measured"""
+    import json
+    import run_warm_share as ws
+    f = {n: ws.fits(n) for n in ("X4", "X5")}
+    assert all(0.45 < v["thermal share at 90 K"] < 0.75 for n in f for v in f[n].values()) and max(v["worst misfit (%)"] for v in f["X4"].values()) < 1.3
+    d = json.load(open(os.path.join(HERE, "..", "results", "warm_share.json")))
+    a, b = (d["left"][n]["missing small centres (1e12 cm^-2)"] for n in ("X4", "X5"))
+    assert a[0] / b[1] > 1.6
+    al = json.load(open(os.path.join(HERE, "..", "results", "al_mixing.json")))
+    k = "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8"
+    assert 2.9 < al["X4"]["tail 1 nm"][k][2] / al["X5"]["tail 1 nm"][k][2] < 4.1 and al["GaN on AlN"]["tail 0.2 nm"][k][0] > 1.0
+    u = json.load(open(os.path.join(HERE, "..", "results", "uneven_barrier.json")))
+    assert min(v["holes keep apart"]["rms dx that fills the gap"][0] for n in ("C", "D, AlN below", "E") for v in u[n].values() if isinstance(v, dict)) > 0.05
