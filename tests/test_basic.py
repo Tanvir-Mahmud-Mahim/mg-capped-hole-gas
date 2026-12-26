@@ -998,6 +998,21 @@ def test_growth_and_mg_between_the_sites():
     import json
     m = json.load(open(os.path.join(HERE, "..", "results", "missing_count.json")))["growth of the GaN channel alone, Wu et al. 2024 (1e12 cm^-2)"]
     assert abs(m["2 K"]["difference"] - 3.4) < 0.2 and 7 < m["2 K"]["high ratio, all scattering"] < 7.3
-    d = json.load(open(os.path.join(HERE, "..", "results", "extra_donors.json")))["double donors (Mg between the lattice sites)"]
-    # two charges per donor need fewer donors than one charge, but take away about as many holes
-    assert abs(d["C"]["share of the measured Mg"][0] - 0.2) < 0.02 and d["C"]["density without and with them (at most a third of the Mg), cm^-2"][1] < 0.7 * d["C"]["density without and with them (at most a third of the Mg), cm^-2"][0]
+    d = json.load(open(os.path.join(HERE, "..", "results", "donor_limit.json")))
+    # donors that stay constant with depth: B agrees with the Drude g, C does not; at the limit set by the hole number only D with its AlN below reaches it
+    c, m = d["constant donors"], d["limit"]
+    assert c["B, 0.07"]["over the Drude g"][0] < 1 < c["B, 0.07"]["over the Drude g"][1] and c["C, 0.1"]["over the Drude g"][0] > 1.4
+    assert m["D, AlN below, charge 1"]["over the Drude g"][0] < 1 and min(m[k]["over the Drude g"][0] for k in ("C, charge 1", "E, charge 1", "D, AlN on top, charge 1")) > 1.1
+    # the charged Mg that goes with the donors is not near the holes
+    p = d["partners"]["C, 0.1, ionized Mg and donors (1e12 cm^-2) from, to (nm)"]
+    assert p["0-6"][0] < 0.05 * p["0-6"][1]
+
+
+def test_constant_donors_option():
+    """build.stack with Nd_cap: the same donor density everywhere in the cap, and nothing else changes"""
+    import numpy as np
+    from holegas import build as B
+    kw = dict(x_bar=0.2, t_bar=15.0, t_p=60.0, Na_p=3e19, Na_bar=3e18, t_pint=10.0, Na_pint=6e18, T=150.0)
+    a, b = B.stack(**kw), B.stack(Nd_cap=2e18, **kw)
+    cap = np.arange(len(a.Nd)) * a.dz > a.z_top + 0.5
+    assert np.allclose(b.Nd[cap], b.Nd[cap][0]) and abs(b.Nd[cap][0] / b.Na[cap][0] - 2e18 / 6e18) < 1e-6 and np.allclose(a.Na, b.Na)
