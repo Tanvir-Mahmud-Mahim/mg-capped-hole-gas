@@ -6,7 +6,7 @@ radius: a line with f charges per c pushes the holes away until the Mg around it
 share: the part of the gas that rho lines per area can empty, rho pi R^2. For X4, X5, S and Pa the line crosses t nm of undoped GaN without Mg, and the holes must hide its charge themselves: share rho f t / (c p).
 rise: the holes travel only 2 to 3 nm between collisions, less than R, so an emptied disc acts as an insulating hole in a conducting sheet: resistance times (1 + share) / (1 - share). Checked with a resistor network (discs at random places).
 strongest: g of all known centres when each is taken at its strongest: most extra donors that the hole number allows (donor_limit.json), neutral Mg and alloy disorder at the upper end (budget_xc.json), steps of 0.25 nm rms, the largest
-height reported for such interfaces, with the lateral size (1.5 to 3 nm) that scatters most (steps.json), and 1e10 dislocations per cm^2 with three charges per step; against the largest Drude g of the data.
+height reported for such interfaces, with the lateral size (1.5 to 3 nm) that scatters most (steps.json), and 1e10 dislocations per cm^2 with three charges per step; against the largest Drude g of the data. "with Al spread over 1 nm": the same with the Al tail that atom probe finds (al_mixing.json, U = 0.8 eV).
 usage: python3 scripts/run_dislocations.py -> results/dislocations.json (seconds)"""
 import json
 import os
@@ -46,6 +46,7 @@ def network(share, R_nm, a=3.0, L=128, seeds=4):
 
 def main():
     bud, lim, st = (json.load(open(os.path.join(R, n))) for n in ("budget_xc.json", "donor_limit.json", "steps.json"))
+    al = json.load(open(os.path.join(R, "al_mixing.json")))
     out = {"near the Mg": {}, "far from the Mg": {}, "network check": {}, "strongest": {}}
     for n, mg in MG.items():
         d = bud[n]["g_Drude"]
@@ -62,6 +63,9 @@ def main():
         w = {"charged centres and donors": min(g), "neutral Mg": b["g_neutral"][0], "alloy": b["g_alloy"][0] or np.inf, "steps": gs}
         t = 1 / sum(1 / v for v in w.values()) / rise(1e-4 * np.pi * radius(3.0, MG[n]) ** 2)
         out["strongest"][n] = {**{k: r3(v) if np.isfinite(v) else None for k, v in w.items()}, "all, with 1e10 dislocations": r3(t), "largest Drude g": max(b["g_Drude"]), "ratio": r3(t / max(b["g_Drude"]))}
+        if n in al:
+            t2 = 1 / (1 / t + rise(1e-4 * np.pi * radius(3.0, MG[n]) ** 2) * 2 * al[n]["tail 1 nm"]["centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8"][2] / (np.pi * P[n] * 1e-12))
+            out["strongest"][n].update({"all, with Al spread over 1 nm": r3(t2), "ratio, with Al spread over 1 nm": r3(t2 / max(b["g_Drude"]))})
     json.dump(out, open(os.path.join(R, "dislocations.json"), "w"), indent=1)
     print(json.dumps(out, indent=0))
 

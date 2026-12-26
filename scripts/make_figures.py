@@ -335,7 +335,7 @@ def figS10():
 
 # ---------------------------------------------------------------- Fig. 3
 def fig3():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.8), gridspec_kw={"width_ratios": [1.45, 1.0], "wspace": 0.22})
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.8), gridspec_kw={"width_ratios": [1.5, 0.95, 0.95], "wspace": 0.36})
     # (a) what makes up the measured resistance: middle of the ranges in results/budget_xc.json (run_budget_xc.py); D, mean of both AlN placements.
     X = load("budget_xc.json")
     names = [(["P4"], "P4"), (["P3"], "P3"), (["P2"], "P2"), (["P1"], "P1"), (["E"], "E"), (["D, AlN below", "D, AlN on top"], "D"), (["C"], "C"), (["B"], "B")]
@@ -345,8 +345,8 @@ def fig3():
                      + [X[k]["share of lattice vibrations"], 1 - X[k]["share of lattice vibrations"] - np.mean([X[k]["g_measured"] / v for v in X[k]["g_Drude"]])] for k in keys], 0) * 100
         w = w * min(1, 100 / w.sum())
         x = 0
-        for w_, c in zip(w, cols):
-            a.barh(i, w_, 0.66, left=x, color=c, lw=0)
+        for w_, co in zip(w, cols):
+            a.barh(i, w_, 0.66, left=x, color=co, lw=0)
             x += w_
         if x < 99.5:
             a.barh(i, 100 - x, 0.66, left=x, color="0.95", ec="0.55", lw=0.4, hatch="////")
@@ -354,12 +354,12 @@ def fig3():
     a.set_yticklabels([lab for _, lab in names])
     a.tick_params(axis="y", length=0)
     a.set_xlim(0, 100)
-    a.set_ylim(-0.55, 9.6)
+    a.set_ylim(-0.55, 10.4)
     a.set_xlabel("Share of the measured resistance (%)")
-    h = [Patch(color=c, label=t) for c, t in zip(cols, ("neutral Mg", "charged Mg and donors", "random Al and Ga", "lattice vibrations", "quantum effects"))]
+    h = [Patch(color=co, label=t) for co, t in zip(cols, ("neutral Mg", "charged Mg and donors", "random Al and Ga", "lattice vibrations", "quantum effects"))]
     h.append(Patch(fc="0.95", ec="0.55", lw=0.4, hatch="////", label="not explained"))
-    a.legend(handles=h, loc="upper left", frameon=False, fontsize=8, ncol=3, columnspacing=0.8, handlelength=1.2, borderaxespad=0.3, labelspacing=0.3)
-    F.label(a, "(a)", x=-0.08)
+    a.legend(handles=h, loc="upper left", frameon=False, fontsize=8, ncol=2, columnspacing=0.6, handlelength=1.1, borderaxespad=0.3, labelspacing=0.3)
+    F.label(a, "(a)", x=-0.1)
 
     # (b) how strongly one neutral Mg scatters a heavy hole, against its height, sample E
     d = load("neutral_sigma_E.json")
@@ -372,17 +372,38 @@ def fig3():
     b.fill_between(z0, lo, hi, color="k", alpha=0.35, lw=0)
     b.plot(z0, 0.5 * (lo + hi), color="k", lw=0.9, label="one neutral Mg")
     b.axhline(1.0, color="#D55E00", lw=0.8)
-    b.text(5.75, 1.045, "most that is possible", fontsize=8, color="#D55E00", ha="right", va="bottom")
+    b.text(5.8, 1.03, "most possible", fontsize=8, color="#D55E00", ha="right", va="bottom")
     b.axvline(0, color="0.5", lw=0.5)
-    b.text(-0.2, 1.52, "barrier", fontsize=8, color="0.3", ha="right", va="center")
-    b.text(0.2, 1.52, "cap", fontsize=8, color="0.3", ha="left", va="center")
+    b.text(-0.25, 1.2, "barrier", fontsize=8, color="0.3", ha="right", va="center")
+    b.text(0.25, 1.2, "cap", fontsize=8, color="0.3", ha="left", va="center")
     b.set_xlim(-4, 6)
     b.set_xticks([-2, 0, 2, 4, 6])
     b.set_ylim(0, 1.6)
     b.set_xlabel("Height above the interface (nm)")
     b.set_ylabel("Scattering by one neutral Mg")
     b.legend(loc="upper right", frameon=False, fontsize=8, handlelength=1.4, borderaxespad=0.3)
-    F.label(b, "(b)", x=-0.2)
+    F.label(b, "(b)", x=-0.26)
+
+    # (c) pairs of samples that differ in growth: the poorer one over the better one, results/neutral_test.json (run_neutral_test.py)
+    t = load("neutral_test.json")["pairs"]
+    w, ch = t["Wu, 100 K"], [t["Chaudhuri, A21 and " + n] for n in ("B21", "C21")]
+    key, ex = "holes, better and poorer sample (1e12 cm^-2)", "extra centres in the poorer one (1e12 cm^-2)"
+    if_charged = lambda v: max(0, 1 - v[ex] / v[key][0])  # noqa: E731
+    rows = [("scattering", "#999999", w["scattering, poorer over better"], np.mean([v["scattering, poorer over better"] for v in ch])),
+            ("holes, measured", C_HOLE, w["poorer over better"], np.mean([v["poorer over better"] for v in ch])),
+            ("holes, if charged", "w", if_charged(w), np.mean([if_charged(v) for v in ch]))]
+    for i, (lab, co, *v) in enumerate(rows):
+        c.bar(np.arange(2) + (i - 1) * 0.27, v, 0.24, color=co, ec="0.35" if co == "w" else co, lw=0.8, hatch="////" if co == "w" else None, label=lab)
+    c.text(0.27, 0.04, "0", fontsize=8, ha="center", va="bottom")
+    c.axhline(1, color="k", lw=0.6, ls=(0, (4, 3)))
+    c.set_xticks([0, 1])
+    c.set_xticklabels(["Undoped GaN\nunder a Mg cap", "GaN on AlN,\nno Mg"])
+    c.tick_params(axis="x", length=0)
+    c.set_xlim(-0.5, 1.5)
+    c.set_ylim(0, 4.6)
+    c.set_ylabel("Poorer sample over better one", labelpad=2)
+    c.legend(loc="upper left", frameon=False, fontsize=8, handlelength=1.2, borderaxespad=0.3, labelspacing=0.3)
+    F.label(c, "(c)", x=-0.22)
     F.save(fig, "fig3", F.WIDE)
 
 
