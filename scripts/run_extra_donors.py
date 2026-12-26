@@ -1,19 +1,14 @@
-"""Could extra donors near the interface supply the missing resistance of C, D and E? And three checks of how well the holes hide a charge.
+"""How well do the holes hide a charge? Two checks.
 
-sheets: g of the charged centres (exact states, run_quantum_uneven.py scatter) with N extra donors per cm^3 in the last 10 nm of the cap, each with one more ionized
-   Mg, both at random places; the N that closes the gap between the known centres and the Drude g (budget_xc.json).
-density: the calculated hole density with these donors (150 K, version (4) of the Supplement).
 theory: the part 'holes keep apart' from the self-consistent theory of Singwi, Tosi, Land and Sjolander (STLS) for a gas of the calculated thickness, against the
    form used here (run_ion_spread.thick_field, two ways) and the older one (thin gas, slope up to k_F, constant beyond); Born rate of the charged centres with both.
 GaN/AlN: gases without and with impurity-blocking layers (Chaudhuri et al., arXiv:2106.15952): 5.48e13 and 4.86e13 cm^-2, 19.1 and 54.2 cm^2/Vs at 77 K; Si and O
    at the interface 1.6e19 against 1e18 cm^-3, peak about 3 nm wide. Mobility that these donors alone would allow, in the three ways, and the measured difference.
-double: the same for Mg between the lattice sites, a donor with two charges (Miceli and Pasquarello, Phys. Rev. B 93, 165207 (2016)), each with two more ionized Mg: the N that closes the gap (its smallest and largest value; a value above the last N is only extrapolated), its share of the Mg measured in the last 10 nm of
-   the cap, and the calculated hole density with it. Each such Mg needs two ionized ones, so the share cannot exceed one third, which is the last N.
-usage: python3 scripts/run_extra_donors.py [sheets] [double] -> results/extra_donors.json (about 3 min; with sheets or double about 30 min each)"""
+Extra donors near the holes of B to E: run_donor_limit.py.
+usage: python3 scripts/run_extra_donors.py -> results/extra_donors.json (about 3 min)"""
 import json
 import os
 import sys
-from multiprocessing import Pool
 
 import numpy as np
 
@@ -25,28 +20,6 @@ from run_steps import B, E2, H2, PI, TH, r3, sp, waves  # noqa: E402
 
 R = os.path.join(HERE, "..", "results")
 OUT = os.path.join(R, "extra_donors.json")
-
-
-def with_donors(lab, N, charge=1):
-    K, (name, below) = Q.kernel(lab), Q.GASES[lab]
-    zg, wg, zz, _, _ = sp.charges(name, below, K["p"])
-    for a in range(5):
-        i = (zz > 2 * a) & (zz <= 2 * a + 2)
-        E = np.array([np.mean([wg @ np.exp(-k * np.abs(z0 - zg)) for z0 in zz[i][::4]]) for k in K["q"]])
-        for sign, n in ((charge, N), (-1, charge * N)):
-            K["slabs"].append((sign, n * 1e-21 * 2.0, E, None))
-    return Q.thick(K)
-
-
-def density(name, below, N):
-    s = sp.SAMP[name]
-    kw = dict(x_bar=s["x"], t_bar=s["t_bar"], t_p=s["t_p"], Na_p=s["Na_p"], T=150.0, t_buf=250.0, Na_bar=s["nMg_bar"] / (s["t_bar"] * 1e-7), t_pint=10.0, Na_pint=s["N_Mg_interface"])
-    if s.get("x_il"):
-        kw.update(x_interlayer=s["x_il"], t_interlayer=s["t_il"], interlayer_below=below)
-    S = B.stack(**kw)
-    i = (S.z > S.z_top) & (S.z < S.z_top + 10)
-    S.Nd[i] = S.Nd[i] + N * 1e6
-    return B.sheets(S, S.solve(tol=1e-5, max_outer=400, hook=B.field_lowered_levels(S)))["p2DHG"]
 
 
 def stls(rs, F, kmax=8.0, n=160):
@@ -85,19 +58,8 @@ def born(q, f, zg, wg, zz, n, p, m):
     return 2 * PI * H2 / m * p / (m / H2 * np.mean((1 - np.cos(TH)) * (v ** 2 @ n)))
 
 
-def closing(b, row, Ns):
-    """smallest and largest N (over the three dampings) that closes the gap; a straight line in 1/g beyond the last point"""
-    need = [max(1 / max(b["g_Drude"]) - 1 / b["g_all"][0], 0), max(1 / min(b["g_Drude"]) - 1 / b["g_all"][1], 0)]
-    N3 = []
-    for i in range(3):
-        y = np.array([1 / row["%g" % N][i] for N in Ns]) - 1 / row["%g" % Ns[0]][i]
-        N3.append([np.interp(v, y, Ns) if v < y[-1] else Ns[-1] + (v - y[-1]) * (Ns[-1] - Ns[-2]) / (y[-1] - y[-2]) for v in need])
-    return [r3(min(v[0] for v in N3)), r3(max(v[1] for v in N3))]
-
-
 def main():
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    bud = json.load(open(os.path.join(R, "budget_xc.json")))
     # check of the STLS code: the free gas has S(q) = (2/pi)[asin(q/2) + (q/2) sqrt(1 - q^2/4)]
     k, _, S = stls(1e-4, lambda y: 1 + 0 * y)
     y = np.array([0.5, 1.0, 1.5])
@@ -120,41 +82,7 @@ def main():
     out["GaN/AlN, donors 1.6e19 in 3 nm"] = {**{k: r3(born(q, v, z[c], w, zz, np.full(len(zz), 1.6e-3), 0.548, 1.9) * 2.41799 / 0.548) for k, v in f.items()},
                                             "measured, 1/(1/mu_without - 1/mu_with)": [r3(1 / (1 / 19.1 - 1 / v)) for v in (54.2, 48.0)]}
     print(out["GaN/AlN, donors 1.6e19 in 3 nm"], flush=True)
-    out["density_cm2"] = {lab: {"%g" % N: r3(density(name, below, N)) for N in (0, 2e18, 4e18)} for lab, name, below in st.GASES[1:5]}
-    print(out["density_cm2"], flush=True)
     json.dump(out, open(OUT, "w"), indent=1)
-    if "sheets" in sys.argv:
-        ns = 8
-        out["sheets"] = {}
-        for lab, T, Ns in (("C", 100.0, (0, 1e18, 2e18, 4e18)), ("E", 20.0, (0, 2e18, 4e18, 6e18)), ("D, AlN below", 20.0, (0, 2e18, 4e18, 6e18)), ("D, AlN on top", 20.0, (0, 3e18, 6e18, 9e18))):
-            row = {}
-            for N in Ns:
-                K = with_donors(lab, N)
-                with Pool(2) as pool:
-                    a = np.array(pool.map(Q.scatter_job, [(K, T, s, True) for s in range(ns)], chunksize=1))
-                m, cl = a[:, 0].mean(0), a[:, 1].mean(0)
-                g = 1 / (1 / m - 1 / cl)
-                row["%g" % N] = [r3(v) for v in g]
-                print(lab, N, row["%g" % N], flush=True)
-            row["donors that close the gap, cm^-3"] = closing(bud[lab], row, Ns)
-            out["sheets"][lab] = {"T_K": T, "sheets": ns, "g for N extra donors, damping 0.1, 0.3, 1 k_B T": row}
-            print(lab, row["donors that close the gap, cm^-3"], flush=True)
-            json.dump(out, open(OUT, "w"), indent=1)
-
-    if "double" in sys.argv:
-        out["double donors (Mg between the lattice sites)"] = o = {}
-        for lab, T, Ns in (("C", 100.0, (0, 0.5e18, 1e18, 1.5e18, 2e18)), ("E", 20.0, (0, 1e18, 2e18, 3e18, 4e18)), ("D, AlN below", 20.0, (0, 0.7e18, 1.4e18, 2.8e18, 14e18 / 3)), ("D, AlN on top", 20.0, (0, 1e18, 2e18, 3e18, 14e18 / 3))):
-            row = {}
-            for N in Ns:
-                K = with_donors(lab, N, 2)
-                with Pool(2) as pool:
-                    a = np.array(pool.map(Q.scatter_job, [(K, T, s, True) for s in range(8)], chunksize=1))
-                row["%g" % N] = [r3(v) for v in 1 / (1 / a[:, 0].mean(0) - 1 / a[:, 1].mean(0))]
-            c, (name, below) = closing(bud[lab], row, Ns), Q.GASES[lab]
-            o[lab] = {"g for N double donors, damping 0.1, 0.3, 1 k_B T": row, "double donors that close the gap, cm^-3": c, "share of the measured Mg": [r3(v / sp.SAMP[name]["N_Mg_interface"]) for v in c],
-                      "density without and with them (at most a third of the Mg), cm^-2": [r3(density(name, below, 2 * v)) for v in (0, c[0], min(c[1], sp.SAMP[name]["N_Mg_interface"] / 3))]}
-            print(lab, o[lab], flush=True)
-            json.dump(out, open(OUT, "w"), indent=1)
 
 
 if __name__ == "__main__":

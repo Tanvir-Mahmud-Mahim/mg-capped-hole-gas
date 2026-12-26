@@ -574,7 +574,7 @@ def scale(ax):
 def figS9():
     """(a) temperature of the lowest resistance against g in single samples of other materials; (b) B and C with the cooling slope of other materials; (c) turning temperatures calculated from the other curves
     ((b), (c): results/turning_predict.json)"""
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 1.9), gridspec_kw=dict(wspace=0.42))
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 1.8), gridspec_kw=dict(wspace=0.42))
     materials(a)
     a.set_title("(a)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     t = load("turning_predict.json")
