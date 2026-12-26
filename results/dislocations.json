@@ -442,7 +442,9 @@
    "steps": 328.0,
    "all, with 1e10 dislocations": 1.96,
    "largest Drude g": 1.34,
-   "ratio": 1.46
+   "ratio": 1.46,
+   "all, with Al spread over 1 nm": 1.43,
+   "ratio, with Al spread over 1 nm": 1.07
   },
   "D, AlN below": {
    "charged centres and donors": 3.74,
@@ -451,7 +453,9 @@
    "steps": 13.8,
    "all, with 1e10 dislocations": 1.66,
    "largest Drude g": 2.18,
-   "ratio": 0.76
+   "ratio": 0.76,
+   "all, with Al spread over 1 nm": 1.25,
+   "ratio, with Al spread over 1 nm": 0.574
   },
   "D, AlN on top": {
    "charged centres and donors": 9.55,
@@ -460,7 +464,9 @@
    "steps": 1.73,
    "all, with 1e10 dislocations": 1.11,
    "largest Drude g": 2.18,
-   "ratio": 0.507
+   "ratio": 0.507,
+   "all, with Al spread over 1 nm": 0.839,
+   "ratio, with Al spread over 1 nm": 0.385
   },
   "E": {
    "charged centres and donors": 8.66,
@@ -469,7 +475,9 @@
    "steps": 13.4,
    "all, with 1e10 dislocations": 2.45,
    "largest Drude g": 2.95,
-   "ratio": 0.83
+   "ratio": 0.83,
+   "all, with Al spread over 1 nm": 1.73,
+   "ratio, with Al spread over 1 nm": 0.586
   }
  }
 }

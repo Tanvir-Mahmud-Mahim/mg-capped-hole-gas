@@ -1,0 +1,224 @@
+{
+ "fits": {
+  "X3": {
+   "114 K": {
+    "f": 2.92,
+    "mobility without the warm part": 13.9,
+    "thermal share at 90 K": 0.124,
+    "worst misfit (%)": 0.506
+   },
+   "126 K": {
+    "f": 2.92,
+    "mobility without the warm part": 13.9,
+    "thermal share at 90 K": 0.124,
+    "worst misfit (%)": 0.507
+   },
+   "138 K": {
+    "f": 2.79,
+    "mobility without the warm part": 13.8,
+    "thermal share at 90 K": 0.118,
+    "worst misfit (%)": 0.508
+   },
+   "150 K": {
+    "f": 2.7,
+    "mobility without the warm part": 13.7,
+    "thermal share at 90 K": 0.114,
+    "worst misfit (%)": 0.484
+   },
+   "174 K": {
+    "f": 2.62,
+    "mobility without the warm part": 13.6,
+    "thermal share at 90 K": 0.111,
+    "worst misfit (%)": 0.603
+   }
+  },
+  "X4": {
+   "114 K": {
+    "f": 5.18,
+    "mobility without the warm part": 53.1,
+    "thermal share at 90 K": 0.469,
+    "worst misfit (%)": 0.0255
+   },
+   "126 K": {
+    "f": 5.14,
+    "mobility without the warm part": 52.7,
+    "thermal share at 90 K": 0.465,
+    "worst misfit (%)": 0.0853
+   },
+   "138 K": {
+    "f": 5.26,
+    "mobility without the warm part": 54.0,
+    "thermal share at 90 K": 0.476,
+    "worst misfit (%)": 0.352
+   },
+   "150 K": {
+    "f": 5.37,
+    "mobility without the warm part": 55.2,
+    "thermal share at 90 K": 0.485,
+    "worst misfit (%)": 0.575
+   },
+   "174 K": {
+    "f": 5.65,
+    "mobility without the warm part": 59.1,
+    "thermal share at 90 K": 0.511,
+    "worst misfit (%)": 1.17
+   }
+  },
+  "X5": {
+   "114 K": {
+    "f": 4.13,
+    "mobility without the warm part": 105.0,
+    "thermal share at 90 K": 0.526,
+    "worst misfit (%)": 0.442
+   },
+   "126 K": {
+    "f": 4.52,
+    "mobility without the warm part": 119.0,
+    "thermal share at 90 K": 0.575,
+    "worst misfit (%)": 0.726
+   },
+   "138 K": {
+    "f": 4.84,
+    "mobility without the warm part": 134.0,
+    "thermal share at 90 K": 0.616,
+    "worst misfit (%)": 1.33
+   },
+   "150 K": {
+    "f": 5.17,
+    "mobility without the warm part": 156.0,
+    "thermal share at 90 K": 0.659,
+    "worst misfit (%)": 2.17
+   },
+   "174 K": {
+    "f": 5.84,
+    "mobility without the warm part": 235.0,
+    "thermal share at 90 K": 0.744,
+    "worst misfit (%)": 4.45
+   }
+  }
+ },
+ "undoped GaN/AlN, f from 77 and 20 K": {
+  "B21": 2.55,
+  "C21": 2.0
+ },
+ "left": {
+  "X4": {
+   "thermal share of R": [
+    0.465,
+    0.511
+   ],
+   "Drude g": [
+    5.1,
+    5.97
+   ],
+   "missing small centres (1e12 cm^-2)": [
+    5.5,
+    6.45
+   ],
+   "with the published vibrations": [
+    9.01,
+    10.3
+   ],
+   "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
+    3.81,
+    4.46
+   ],
+   "share filled by Al spread over 1 nm": [
+    0.391,
+    1.4
+   ]
+  },
+  "X5": {
+   "thermal share of R": [
+    0.526,
+    0.744
+   ],
+   "Drude g": [
+    3.99,
+    7.39
+   ],
+   "missing small centres (1e12 cm^-2)": [
+    1.69,
+    3.16
+   ],
+   "with the published vibrations": [
+    4.45,
+    5.28
+   ],
+   "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
+    1.19,
+    2.2
+   ],
+   "share filled by Al spread over 1 nm": [
+    0.2,
+    1.48
+   ]
+  },
+  "S": {
+   "thermal share of R": [
+    0.112,
+    0.654
+   ],
+   "Drude g": [
+    3.36,
+    8.27
+   ],
+   "missing small centres (1e12 cm^-2)": [
+    1.86,
+    5.7
+   ],
+   "with the published vibrations": [
+    4.76,
+    5.69
+   ],
+   "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
+    1.7,
+    4.19
+   ],
+   "share filled by Al spread over 1 nm": [
+    0.19,
+    1.95
+   ]
+  },
+  "Pa": {
+   "thermal share of R": [
+    0.0452,
+    0.264
+   ],
+   "Drude g": [
+    1.03,
+    1.62
+   ],
+   "missing small centres (1e12 cm^-2)": [
+    4.34,
+    7.39
+   ],
+   "with the published vibrations": [
+    4.85,
+    7.39
+   ],
+   "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
+    3.33,
+    5.26
+   ]
+  }
+ },
+ "c": {
+  "share of vibrations, published and with the largest f": [
+   0.066,
+   0.385
+  ],
+  "Drude g": [
+   1.11,
+   1.55
+  ],
+  "missing small centres (1e12 cm^-2)": [
+   2.41,
+   5.2
+  ],
+  "share filled by Al spread over 1 nm": [
+   0.0509,
+   0.477
+  ]
+ }
+}

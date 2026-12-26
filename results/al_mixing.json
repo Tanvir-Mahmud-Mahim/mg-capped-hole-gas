@@ -1,0 +1,602 @@
+{
+ "C": {
+  "holes, abrupt (1e12 cm^-2)": 4.42,
+  "alloy rate left if hidden": 0.411,
+  "gap (1e12 cm^-2)": [
+   3.14,
+   6.71
+  ],
+  "tail 0.5 nm": {
+   "holes over abrupt": 0.995,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.134,
+    0.325,
+    0.578
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0132,
+   "share of the gap": [
+    0.0199,
+    0.184
+   ]
+  },
+  "tail 1 nm": {
+   "holes over abrupt": 0.985,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.265,
+    0.644,
+    1.15
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0224,
+   "share of the gap": [
+    0.0395,
+    0.365
+   ]
+  },
+  "tail 2 nm": {
+   "holes over abrupt": 0.965,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.364,
+    0.885,
+    1.57
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0329,
+   "share of the gap": [
+    0.0542,
+    0.501
+   ]
+  },
+  "0.25 of the Al over 3 nm": {
+   "holes over abrupt": 0.948,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.299,
+    0.728,
+    1.29
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0362,
+   "share of the gap": [
+    0.0446,
+    0.412
+   ]
+  },
+  "0.33 of the Al over 3 nm": {
+   "holes over abrupt": 0.943,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.239,
+    0.582,
+    1.04
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0391,
+   "share of the gap": [
+    0.0357,
+    0.33
+   ]
+  }
+ },
+ "D, AlN below": {
+  "holes, abrupt (1e12 cm^-2)": 9.13,
+  "alloy rate left if hidden": 0.49,
+  "gap (1e12 cm^-2)": [
+   1.74,
+   6.53
+  ],
+  "tail 0.5 nm": {
+   "holes over abrupt": 0.996,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.422,
+    0.862,
+    1.53
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0243,
+   "share of the gap": [
+    0.0647,
+    0.88
+   ]
+  },
+  "tail 1 nm": {
+   "holes over abrupt": 0.988,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.749,
+    1.53,
+    2.72
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0407,
+   "share of the gap": [
+    0.115,
+    1.56
+   ]
+  },
+  "tail 2 nm": {
+   "holes over abrupt": 0.974,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.94,
+    1.92,
+    3.41
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.06,
+   "share of the gap": [
+    0.144,
+    1.96
+   ]
+  },
+  "0.25 of the Al over 3 nm": {
+   "holes over abrupt": 0.944,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.821,
+    1.67,
+    2.98
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0521,
+   "share of the gap": [
+    0.126,
+    1.71
+   ]
+  },
+  "0.33 of the Al over 3 nm": {
+   "holes over abrupt": 0.936,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.707,
+    1.44,
+    2.56
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0615,
+   "share of the gap": [
+    0.108,
+    1.47
+   ]
+  }
+ },
+ "D, AlN on top": {
+  "holes, abrupt (1e12 cm^-2)": 9.61,
+  "alloy rate left if hidden": 0.473,
+  "gap (1e12 cm^-2)": [
+   4.24,
+   7.48
+  ],
+  "tail 0.5 nm": {
+   "holes over abrupt": 1.02,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.582,
+    1.23,
+    2.19
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0266,
+   "share of the gap": [
+    0.0779,
+    0.516
+   ]
+  },
+  "tail 1 nm": {
+   "holes over abrupt": 1.04,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    1.06,
+    2.25,
+    4.0
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0454,
+   "share of the gap": [
+    0.142,
+    0.943
+   ]
+  },
+  "tail 2 nm": {
+   "holes over abrupt": 1.09,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    1.36,
+    2.87,
+    5.11
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0663,
+   "share of the gap": [
+    0.182,
+    1.2
+   ]
+  },
+  "0.25 of the Al over 3 nm": {
+   "holes over abrupt": 0.988,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.378,
+    0.8,
+    1.42
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0336,
+   "share of the gap": [
+    0.0506,
+    0.335
+   ]
+  },
+  "0.33 of the Al over 3 nm": {
+   "holes over abrupt": 1.23,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.296,
+    0.625,
+    1.11
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0323,
+   "share of the gap": [
+    0.0395,
+    0.262
+   ]
+  }
+ },
+ "E": {
+  "holes, abrupt (1e12 cm^-2)": 10.3,
+  "alloy rate left if hidden": 0.533,
+  "gap (1e12 cm^-2)": [
+   2.55,
+   5.6
+  ],
+  "tail 0.5 nm": {
+   "holes over abrupt": 0.997,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.5,
+    0.939,
+    1.67
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0262,
+   "share of the gap": [
+    0.0893,
+    0.654
+   ]
+  },
+  "tail 1 nm": {
+   "holes over abrupt": 0.989,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.87,
+    1.63,
+    2.9
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0436,
+   "share of the gap": [
+    0.155,
+    1.14
+   ]
+  },
+  "tail 2 nm": {
+   "holes over abrupt": 0.976,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    1.07,
+    2.0,
+    3.55
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.064,
+   "share of the gap": [
+    0.19,
+    1.39
+   ]
+  },
+  "0.25 of the Al over 3 nm": {
+   "holes over abrupt": 0.959,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.942,
+    1.77,
+    3.14
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0526,
+   "share of the gap": [
+    0.168,
+    1.23
+   ]
+  },
+  "0.33 of the Al over 3 nm": {
+   "holes over abrupt": 0.954,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.844,
+    1.58,
+    2.82
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0628,
+   "share of the gap": [
+    0.151,
+    1.1
+   ]
+  }
+ },
+ "X4": {
+  "holes, abrupt (1e12 cm^-2)": 20.7,
+  "alloy rate left if hidden": 0.581,
+  "gap (1e12 cm^-2)": [
+   9.01,
+   10.3
+  ],
+  "tail 0.5 nm": {
+   "holes over abrupt": 1.03,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    1.55,
+    2.67,
+    4.74
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0473,
+   "share of the gap": [
+    0.15,
+    0.526
+   ]
+  },
+  "tail 1 nm": {
+   "holes over abrupt": 1.04,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    2.52,
+    4.34,
+    7.72
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0798,
+   "share of the gap": [
+    0.245,
+    0.857
+   ]
+  },
+  "tail 2 nm": {
+   "holes over abrupt": 1.06,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    2.87,
+    4.94,
+    8.78
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.118,
+   "share of the gap": [
+    0.279,
+    0.974
+   ]
+  },
+  "0.25 of the Al over 3 nm": {
+   "holes over abrupt": 0.974,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    1.14,
+    1.96,
+    3.49
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.114,
+   "share of the gap": [
+    0.111,
+    0.387
+   ]
+  },
+  "0.33 of the Al over 3 nm": {
+   "holes over abrupt": 0.979,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.771,
+    1.33,
+    2.36
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.075,
+   "share of the gap": [
+    0.0749,
+    0.262
+   ]
+  }
+ },
+ "X5": {
+  "holes, abrupt (1e12 cm^-2)": 8.03,
+  "alloy rate left if hidden": 0.452,
+  "gap (1e12 cm^-2)": [
+   4.45,
+   5.28
+  ],
+  "tail 0.5 nm": {
+   "holes over abrupt": 0.998,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.341,
+    0.755,
+    1.34
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0193,
+   "share of the gap": [
+    0.0646,
+    0.302
+   ]
+  },
+  "tail 1 nm": {
+   "holes over abrupt": 0.994,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.634,
+    1.4,
+    2.49
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0323,
+   "share of the gap": [
+    0.12,
+    0.56
+   ]
+  },
+  "tail 2 nm": {
+   "holes over abrupt": 0.988,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.773,
+    1.71,
+    3.04
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0429,
+   "share of the gap": [
+    0.146,
+    0.683
+   ]
+  },
+  "0.25 of the Al over 3 nm": {
+   "holes over abrupt": 0.986,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.184,
+    0.406,
+    0.722
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0223,
+   "share of the gap": [
+    0.0348,
+    0.162
+   ]
+  },
+  "0.33 of the Al over 3 nm": {
+   "holes over abrupt": 0.985,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.0992,
+    0.219,
+    0.39
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0177,
+   "share of the gap": [
+    0.0188,
+    0.0877
+   ]
+  }
+ },
+ "S": {
+  "holes, abrupt (1e12 cm^-2)": 12.9,
+  "alloy rate left if hidden": 0.53,
+  "gap (1e12 cm^-2)": [
+   4.76,
+   5.69
+  ],
+  "tail 0.5 nm": {
+   "holes over abrupt": 0.999,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.631,
+    1.19,
+    2.12
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0292,
+   "share of the gap": [
+    0.111,
+    0.444
+   ]
+  },
+  "tail 1 nm": {
+   "holes over abrupt": 0.997,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    1.08,
+    2.04,
+    3.63
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0487,
+   "share of the gap": [
+    0.19,
+    0.763
+   ]
+  },
+  "tail 2 nm": {
+   "holes over abrupt": 0.994,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    1.29,
+    2.44,
+    4.34
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0712,
+   "share of the gap": [
+    0.227,
+    0.912
+   ]
+  },
+  "0.25 of the Al over 3 nm": {
+   "holes over abrupt": 0.991,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    1.1,
+    2.07,
+    3.68
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0656,
+   "share of the gap": [
+    0.193,
+    0.774
+   ]
+  },
+  "0.33 of the Al over 3 nm": {
+   "holes over abrupt": 0.991,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    0.907,
+    1.71,
+    3.04
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0754,
+   "share of the gap": [
+    0.159,
+    0.639
+   ]
+  }
+ },
+ "GaN on AlN": {
+  "holes, abrupt (1e12 cm^-2)": 51.0,
+  "alloy rate left if hidden": 0.5,
+  "tail 0.2 nm": {
+   "holes over abrupt": 0.998,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    1.96,
+    3.93,
+    6.98
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0555
+  },
+  "tail 0.35 nm": {
+   "holes over abrupt": 0.996,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    3.53,
+    7.06,
+    12.5
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.0919
+  },
+  "tail 0.5 nm": {
+   "holes over abrupt": 0.994,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    4.7,
+    9.4,
+    16.7
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.124
+  },
+  "tail 1 nm": {
+   "holes over abrupt": 0.985,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    6.41,
+    12.8,
+    22.8
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.203
+  },
+  "tail 2 nm": {
+   "holes over abrupt": 0.97,
+   "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8": [
+    6.13,
+    12.3,
+    21.8
+   ],
+   "converged": true,
+   "Al fraction where the holes are, mean": 0.295
+  }
+ }
+}
