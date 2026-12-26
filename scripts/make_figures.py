@@ -549,7 +549,8 @@ def scale(ax):
     ax.plot([4, 500], [4, 500], color="0.6", lw=0.8, ls="--", gid="back")
     for n, lab, col, x_, y_, ha in (("MoSe2, holes", "MoSe$_2$, holes", "#D55E00", 14, 6.0, "left"), ("WSe2", "WSe$_2$", "#009E73", 37, 17, "left"), ("GaN", "GaN", "k", 70, 118, "right"),
                                     ("MoS2, two layers", "MoS$_2$, 2 layers", "#56B4E9", 100, 32, "left"), ("ReS2", "ReS$_2$", "0.35", 200, 82, "left"), ("MoS2, one layer", "MoS$_2$, 1 layer", "#0072B2", 200, 290, "right")):
-        ax.plot([a[n], b[n]], [T[n][1]] * 2, color=col, lw=0.9)
+        lo = load("hall_near_mg.json")["gas on bulk AlN"]["R has risen 1.25, 1.5, 2 times at (K)"][1] if n == "GaN" else a[n]     # third GaN gas without Mg
+        ax.plot([lo, max(a[n], b[n])], [T[n][1]] * 2, color=col, lw=0.9)
         ax.plot([a[n]] * 2, [T[n][2], T[n][0]], color=col, lw=0.9)
         ax.plot(a[n], T[n][1], "o", color=col, ms=3.0, mew=0)
         ax.text(x_, y_, lab, color=col, fontsize=8, ha=ha, va="center")
