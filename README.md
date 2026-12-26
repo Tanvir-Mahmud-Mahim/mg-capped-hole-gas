@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.65.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.66.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -157,7 +157,8 @@ python3 scripts/run_steps.py corrugated   # steps at the interface with the fixe
 python3 scripts/run_spin_limit.py          # spins of the neutral Mg that flip those of the holes, fitted to all data from 4 K up; where the best gases should stop improving (about 40 min; then with 'alone', 10 min)
 python3 scripts/run_aplus_gas.py          # second hole on a neutral Mg inside the gas: energy, share of caught holes (about 1 h); then with 'hall', Hall density with caught holes (45 min)
 python3 scripts/run_spin_sheets.py C 70 8  # (also B 60 8 and P3 73 6; used in the papers: 6 sheets with '100,40,20,12 0 thick' and '.. thick pair') holes that repel each other above random Mg, spin-up and spin-down settled separately: conductance and Hall density (about 1 h)
-python3 scripts/run_extra_donors.py sheets double # extra donors, also Mg between the lattice sites (two charges) near the interface; the 'holes keep apart' term from STLS theory; test on published GaN/AlN gases (about 40 min)
+python3 scripts/run_extra_donors.py            # the 'holes keep apart' term from STLS theory; test on published GaN/AlN gases (about 3 min)
+python3 scripts/run_donor_limit.py             # donors that do not fall with the Mg near the holes, and the most donors that the measured hole number allows (about 1 h)
 python3 scripts/run_thickness.py          # how much the thickness of the gas reduces exchange and correlation (about 5 min)
 python3 scripts/run_together.py 8 thick     # (and '8 pair', and '8 thick B,C 100') all known centres at once against adding their rates (about 40 min)
 python3 scripts/run_phase_breaking.py main 4 # (and 'main 4 pair', 'size 4') conductance of C against the rate of phase loss (about 40 min each)
@@ -250,9 +251,10 @@ profiles used by the transport scripts.
 | Is that temperature given by theory? | rank correlation with g -0.96; interference and interaction: P2, P4 12-16 K, E 20-26 K, D none; energy edge: X1 150-330 K, Wa above 210 K. No | `run_turning.py` |
 | Most holes the stacks of X1, X2, X3 can hold with the Mg of the cap everywhere in the barrier, against the Hall density at 90 K | 5.4e12, 2.9e13, 3.0e13 against 8.9e12, 5.2e13, 4.3e13 | `run_spacer_series.py density` |
 | Lattice vibrations with the published strength: resistance; share of the lowest resistance | 1.3 kOhm (P1, 56 K), 1.5 kOhm (E, 90 K), 4.5 kOhm (B, 100 K); B 10, C 7, D 4, E 3, P2 and P4 5, P1 and P3 1-2 % | `phonons.py`, `run_budget_xc.py` |
-| C with 3e18 cm^-3 extra donors, both spins settled separately | g 0.40 to 0.78 at 100 K, 0.47 to 1.3 at 20 K (measured 0.34, 0.03); Hall density +0 to +22 % (measured +77 %) | `run_spin_sheets.py .. donors=3e18` |
-| Extra donors in the last 10 nm of the cap that would close the gap | 2.2 to 4.2 (C), 3.2 to 11 (E), 1.3 to 8.7 (D, AlN below), 4.3 to 8.4 (D, AlN on top) e18 cm^-3; the calculated density then falls by 31 to 53, 17 to 46, 8 to 41 and 24 to 40 % | `run_extra_donors.py` |
-| The same with Mg between the lattice sites, a donor with two charges | low end of the gap with 1.2 (C), 2.1 (E), 0.90 (D, AlN below) and 3.0 (D, AlN on top) e18 cm^-3, or 20, 18, 6 and 22 % of the Mg measured in the last 10 nm of the cap; the calculated density then falls by 33, 22, 11 and 31 %; at most one third is possible, which leaves the high end of the gap open in C | `run_extra_donors.py double` |
+| Donors constant with depth, 5, 7 and 10 % of the Mg in the main part of the cap: hole density over measured | B 0.71, 0.57, 0.40; C 0.76, 0.67, 0.54; D 0.86, 0.80, 0.73 (AlN below), 0.91, 0.85, 0.77 (on top); E 0.82, 0.79, 0.75; in B and C 22 % more barrier Mg restores it at 5 % | `run_donor_limit.py` |
+| All known centres with such donors, over the Drude g | B 0.82 to 1.5 (5 %), 0.73 to 1.4 (7 %): agrees; C 2.0 to 4.0 (5 %), 1.5 to 3.2 (10 %) | `run_donor_limit.py` |
+| Most extra donors near the holes that the hole number allows (30 % more barrier Mg), and all known centres with them over the Drude g | C 1.6e18: 1.8 to 3.8; E 3.9e18: 1.1 to 2.5; D 3.3e18: 0.95 to 2.5 (AlN below), 1.8 to 3.6 (on top); half as many donors with two charges (Mg between the lattice sites) do no better. Replaces the numbers of v1.59.0 to v1.65.0, which put the charged Mg that goes with each donor next to the holes | `run_donor_limit.py` |
+| Hall density at 20 K over 100 K on maps above random ions with 10 % constant donors | B 1.29 to 1.33 (measured 1.40), C 1.30 to 1.36 (1.77) | `run_donor_limit.py` |
 | Two stacks that differ only in how the GaN channel was grown (Wu et al. 2024), mobility 53 and 36 cm^2/Vs at 2 K | all scattering 7.1 and 10.5e12 cm^-2 centres at the quantum limit, difference 3.4e12 (3.8e12 at 10 K), about what C, D and E miss | `run_missing_count.py` |
 | Checks of how well the holes hide a charge | STLS theory with the thickness of the gas: charged centres 0.8 to 1.2 times as strong (1.7 in B); donors at a GaN/AlN interface (Chaudhuri et al. 2021): mobility 135 calculated, 350 with the average repulsion alone, about 30 measured | `run_extra_donors.py` |
 | Self-consistent quantum density against the linear response | rms spread within 15 % (all gases; waves up to 2 k_F) | `run_quantum_uneven.py density` |
