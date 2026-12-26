@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.67.0 (2026-12)
+
+Dislocations with their measured charge, and the cooling slope against scaling theory.
+
+- run_dislocations.py (new). Dislocations in thick p-GaN hold 1.1 to 2.8 positive charges per lattice step (Kamiyama et al., J. Appl. Phys. 139, 075706 (2026)). The older estimate assumed one and used weak-scattering theory, which fails for
+  such charges. Each line can empty a disc of at most 7 to 17 nm, so even 1e10 lines per cm^2 raise the resistance by at most about 20 % (B, C) or 10 % (D, E). With all known causes at their strongest together D and E can be explained, C cannot.
+- run_turning_predict.py: the slope of g on cooling as b ln(g_c/g), the form that scaling theory expects (Dobrosavljevic et al., Phys. Rev. Lett. 79, 455 (1997)): b = 0.66 in B and C, 0.75 in MoSe2 holes, 0.84 in ReS2. With the b of MoSe2 holes B
+  follows within 10 % from 140 to 30 K, C within a factor of 1.5.
+
 ## 1.66.0 (2026-12)
 
 Extra donors near the holes: a mistake corrected, and an upper limit.

@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.66.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.67.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -158,6 +158,7 @@ python3 scripts/run_spin_limit.py          # spins of the neutral Mg that flip t
 python3 scripts/run_aplus_gas.py          # second hole on a neutral Mg inside the gas: energy, share of caught holes (about 1 h); then with 'hall', Hall density with caught holes (45 min)
 python3 scripts/run_spin_sheets.py C 70 8  # (also B 60 8 and P3 73 6; used in the papers: 6 sheets with '100,40,20,12 0 thick' and '.. thick pair') holes that repel each other above random Mg, spin-up and spin-down settled separately: conductance and Hall density (about 1 h)
 python3 scripts/run_extra_donors.py            # the 'holes keep apart' term from STLS theory; test on published GaN/AlN gases (about 3 min)
+python3 scripts/run_dislocations.py            # charged dislocations; all known causes taken at their strongest (seconds)
 python3 scripts/run_donor_limit.py             # donors that do not fall with the Mg near the holes, and the most donors that the measured hole number allows (about 1 h)
 python3 scripts/run_thickness.py          # how much the thickness of the gas reduces exchange and correlation (about 5 min)
 python3 scripts/run_together.py 8 thick     # (and '8 pair', and '8 thick B,C 100') all known centres at once against adding their rates (about 40 min)
@@ -244,7 +245,10 @@ profiles used by the transport scripts.
 | The g at which the turning point vanishes over the usual rule for the crossover, k_F l = 1 or g = (spins x valleys)/2 (Das Sarma and Hwang 2014) | GaN 1.65 to 1.89 (2 bands), MoSe2 holes 1.9 to 2.3 (2), WSe2 0.48 to 0.61 (2), one-layer MoS2 0.66 to 0.72 (4), MoSe2 electrons 0.54 to 0.69 (12); mean 0.96, typical factor off 1.8; number of bands not known to us for the ReS2 and two-layer MoS2 samples | `run_turning.py` |
 | Turning temperature calculated from the warm rise of the best curve and the cold rise of a poorer one (fitted below 0.55 of its turning temperature), four usual laws of the cold rise, 29 curves | off by a typical factor of 2.0 to 2.6, 9 to 13 curves within 1.5; so it cannot be calculated this way | `run_turning.py` |
 | Turning temperature from the other curves of the same material (slope on cooling as a function of g, warm rise of the first curve that does not turn) and one cold reading of the curve itself | typical factor off 1.28 (MoSe2 holes, 10 curves), 1.27 (ReS2, 10), 1.22 (WSe2, 8, up to more than 3 with other settings), 1.10 (GaN: B, D, P2), 2.1 and 4.1 (MoS2); within 25 % for 20 of 23 curves of GaN, MoSe2 holes and ReS2. A straight line through the other turning points does better there (1.11 against 1.25) | `run_turning_predict.py` |
-| B and C with the slope on cooling of other materials as a function of g over the g where the turning point vanishes, from 100 K, over the measured g between 140 and 30 K | MoSe2 holes 0.80 to 1.28 (B), 0.67 to 1.07 (C); ReS2 0.96 to 1.21, 0.52 to 1.01; WSe2 0.89 to 1.8, 0.86 to 3.0 | `run_turning_predict.py` |
+| Slope of g on cooling below the crossover, b ln(g_c/g) as the scaling theory of Dobrosavljevic et al. 1997 expects, b = 1/(z nu) | B and C 0.66, all GaN gases 0.63, MoSe2 holes 0.75, ReS2 0.84, WSe2 0.32, MoS2 0.30 (one layer) and 0.40 (two); Si MOSFETs 0.83 (Kravchenko et al. 2026), 1.25 to 1.6 in older work | `run_turning_predict.py` |
+| B and C with the slope of other materials, from 100 K, over the measured g between 140 and 30 K | MoSe2 holes 0.94 to 1.09 (B) and 0.67 to 1.03 (C) with the scaling law; with three forms 0.80 to 1.28 and 0.67 to 1.07; ReS2 0.79 to 1.21, 0.40 to 1.07; WSe2 0.89 to 1.8, 0.86 to 3.0 | `run_turning_predict.py` |
+| Dislocations with 3 positive charges per lattice step (Kamiyama et al. 2026 find 1.1 to 2.8 in thick p-GaN), 1e10 per cm^2 | empty at most 10 % (B, C) or 5 % (D, E) of the gas, resistance up by about 20 or 10 %; X4 6, S 9, X5 24, Pa 60 %. The older numbers (g above 7 in B, above 27 elsewhere) assumed one charge and weak scattering | `run_dislocations.py` |
+| All known causes at their strongest together, over the largest Drude g | B 0.61, D 0.76 (AlN below) and 0.51 (on top), E 0.83, C 1.5 | `run_dislocations.py` |
 | Warm rise of the resistance against the lattice vibrations | GaN: 0.8 to 1.6 times the published strength in B, E, P2 to P4, 2.4 in D and P1, 3 to 5 in X1, X4, X5; MoSe2 holes: 14 kOhm from 6 to 19 K, vibrations at most 0.8 kOhm | `run_turning.py` |
 | Activated form R = A T exp(D / T) (Babbar and Das Sarma, arXiv:2610.29260), lowest at T = D, fitted to the cold readings | B 68 K (measured 100 to 120), C 97 K (140 or more): too cold in both | `run_turning.py` |
 | Rms height of steps (1.5 to 3 nm wide) that would close the gap of these gases | X5 0.13-0.25 (AlN at the holes), X4 1.3-1.9, S 0.47-2.6, Pa 3.4-5.3 nm | `run_spacer_series.py steps` |
