@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.68.0 (2026-12)
+
+What poor growth adds scatters strongly but takes no holes, and Al mixed into the GaN fits.
+
+- run_neutral_test.py (new). Two published pairs of samples that differ in growth (Wu et al. 2024; Chaudhuri et al. 2021): the poorer one scatters 1.6 to 2.8 times more but holds 1.05 to 1.2 times as many holes. In the density model every positive
+  charge near the holes takes 0.87 to 1.0 of a hole, also with Mg spread through the undoped layer. So the added defects are probably mostly neutral. Also: scattering of single charges (0.8 to 1.3 small centres in C and S, 3.5 in a gas of 1e12 cm^-2, so the first pair would need 1.5e12 charges, twice its holes) and of N vacancies (three charges), and an estimate for a N vacancy
+  bound to three Mg, whose electric field reaches 7 to 41 % of the quantum limit.
+- run_al_mixing.py (new). Al that spreads over 1 nm into the GaN next to the holes, as atom probe finds: the number of holes changes by -2 to +4 %, and the added alloy scattering is 4 to 37 % (C), 12 to 156 % (D), 16 to 114 % (E), 39 to 140 % (X4),
+  20 to 148 % (X5) and 19 to 195 % (S) of what is missing. In GaN on AlN without Mg the same spread would add more than the best gases have in all, so there it must be below about 0.2 nm. The wide ranges come from the alloy potential and from how much of it the holes hide.
+- run_warm_share.py (new). CORRECTION: in X4 and X5, measured from 90 K up only, 47 to 51 and 53 to 74 % of the resistance at 90 K grows with temperature, 4 to 6 times more than the published lattice vibrations taken out before. The scattering that is
+  missing there falls from 9 to 10 to 5.5 to 6.5 (X4) and from 4.5 to 5.3 to 1.7 to 3.2e12 cm^-2 (X5).
+- run_uneven_barrier.py (new). Uneven Al in the barrier makes the fixed charge uneven. To fill the gap the Al fraction would have to vary by 0.05 rms or more; atom probe found 0.011 (Ahmadi et al., J. Appl. Phys. 116, 133702 (2014)).
+- run_dislocations.py: all known causes at their strongest, now also with this Al. C then comes within 7 % of the largest Drude g.
+- data/gan_growth_wu2024.json: hole densities and sheet resistances of both samples added.
+- make_figures.py: Fig. 3 has a third panel, the two pairs.
+
 ## 1.67.0 (2026-12)
 
 Dislocations with their measured charge, and the cooling slope against scaling theory.
