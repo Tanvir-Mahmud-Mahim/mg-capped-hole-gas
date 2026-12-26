@@ -950,6 +950,19 @@ def test_scale_of_the_turning_temperature():
     assert m["vibrations at most (ohm)"] < 0.07 * m["measured (ohm)"]
 
 
+def test_hall_density_rises_only_near_mg():
+    import json
+    import run_hall_near_mg as rh
+    o = json.load(open(os.path.join(HERE, "..", "results", "hall_near_mg.json")))
+    a, b = o["near, Hall density cold over warm [T cold, T warm, ratio]"], o["far or no Mg"]
+    assert len(a) == 10 and sum(v[2] > 1.03 for v in a.values()) == 9 and abs(a["E"][2] - 1) < 0.02
+    assert all(v[2] < 0.95 for v in b.values())
+    # one kind of hole gives the true density, and more mobile light holes always too little
+    assert rh.hall(0.115, 1.0) == 1.0 and all(rh.hall(0.115, r) < 1 for r in (1.5, 3, 6)) and abs(rh.hall(0.115, 5) - 0.567) < 0.01
+    g = o["gas on bulk AlN"]
+    assert abs(g["R has risen 1.25, 1.5, 2 times at (K)"][1] - 71.4) < 2 and abs(g["g"] - 25.6) < 0.3
+
+
 def test_figures_do_not_clash():
     """no text of the printed figures touches another text, a symbol, a line, a coloured area, a tick or the frame, and no symbol is cut (figstyle.clashes, written by make_figures.py)"""
     import json
