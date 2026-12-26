@@ -1,0 +1,111 @@
+{
+ "source": "Z. Zhang et al., Polarization-induced 2D hole gases in pseudomorphic undoped GaN/AlN heterostructures on single-crystal AlN substrates, Appl. Phys. Lett. 119, 162104 (2021) (accepted manuscript, OSTI 1831095), Fig. 4 and 5",
+ "reading": "Fig. 4(a), (b): centres of the plotted symbols at 400 dpi (one pixel is 0.006e13 cm^-2, 0.4 cm^2/Vs), axes calibrated on the frame. Checks: 2.2e13 cm^-2 at 10 K, 4.7e13 at 290 K and more than 280 cm^2/Vs at 10 K are printed. Fig. 5: centres of the symbols.",
+ "T_K": [
+  10,
+  30,
+  50,
+  70,
+  90,
+  110,
+  130,
+  150,
+  170,
+  190,
+  210,
+  230,
+  250,
+  270,
+  290
+ ],
+ "Hall density (1e13 cm^-2)": [
+  2.19,
+  2.44,
+  2.69,
+  2.96,
+  3.19,
+  3.39,
+  3.54,
+  3.7,
+  3.86,
+  4.0,
+  4.15,
+  4.29,
+  4.42,
+  4.59,
+  4.7
+ ],
+ "Hall mobility (cm^2/Vs)": [
+  283,
+  230,
+  180,
+  141,
+  115,
+  95.5,
+  81.0,
+  69.3,
+  59.8,
+  51.8,
+  45.5,
+  39.9,
+  35.4,
+  31.6,
+  28.0
+ ],
+ "Fig. 5, 10 K, (Hall density 1e13, mobility)": {
+  "bulk AlN, fewer than 1e4 dislocations per cm^2": [
+   [
+    2.18,
+    284
+   ],
+   [
+    1.99,
+    254
+   ],
+   [
+    2.9,
+    241
+   ]
+  ],
+  "AlN on sapphire, 1e9 to 1e10 (Chaudhuri et al. 2019)": [
+   [
+    2.79,
+    187
+   ]
+  ]
+ },
+ "Fig. 5, AlN on sapphire, 77 K and 300 K (Hall density 1e13, mobility)": {
+  "77 K": [
+   [
+    2.74,
+    48
+   ],
+   [
+    3.14,
+    41
+   ],
+   [
+    3.41,
+    106
+   ],
+   [
+    5.03,
+    26
+   ]
+  ],
+  "300 K": [
+   [
+    4.68,
+    11
+   ],
+   [
+    5.24,
+    10
+   ],
+   [
+    5.35,
+    9
+   ]
+  ]
+ }
+}
