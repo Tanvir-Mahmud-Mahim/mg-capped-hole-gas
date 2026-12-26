@@ -578,7 +578,7 @@ def figS9():
     materials(a)
     a.set_title("(a)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     t = load("turning_predict.json")
-    env = t["B and C with the slope of other materials"]["both forms and the whole range of g_c"]
+    env = t["B and C with the slope of other materials"]["all forms and the whole range of g_c"]
     for n, (x_, y_) in {"B": (128, 0.76), "C": (128, 0.24)}.items():
         T = np.array(env[n]["T_K"])
         for m, col, z in (("WSe2", "#009E73", 1), ("MoSe2, holes", "#D55E00", 2)):

@@ -7,6 +7,9 @@ cold part: with the warm part taken out, u = ln g + h(T), the slope b = d u / d 
 turning point: start at the coldest reading of the left-out curve, follow du = b d ln T upwards and find the highest g = exp(u - h). Only this one reading of the curve is used.
 checks: other cut-offs of the cold readings and of g; the warm part of another material; two guesses without any curve shape (mean of the turning temperatures of the other curves; straight line in log T against log g through them);
    three other forms of b, one of them, b = k ln[(1 + g_c/g)/2], with one number k per material.
+scaling: the scaling theory of a two-dimensional metal-insulator transition (Dobrosavljevic et al., Phys. Rev. Lett. 79, 455 (1997)) expects d ln g / d ln L = ln(g/g_c)/nu near g_c, and a logarithm of g again far below it. With
+   L ~ T^(-1/z) the slope is b ln(g_c/g), b = 1/(z nu), one number per material. b for each material from its readings below half of the turning temperature and g > 0.02; error: curves drawn again at random and g_c anywhere in its range.
+   For comparison, b = 0.83 in Si MOSFETs, and 1.25 to 1.6 in older work on Si and p-SiGe (Kravchenko, Pudalov, Shashkin, arXiv:2611.08677, Fig. 7 and Sec. 3.4).
 B and C: the same slope as a function of g/g_c, fitted to MoSe2 holes, ReS2, WSe2 or the other GaN gases, carried over to B and C. Start at their reading at 100 K, with the warm part of GaN.
 It is not a theory: both pieces come from measured curves.
 usage: python3 scripts/run_turning_predict.py -> results/turning_predict.json (about 1 min)"""
@@ -75,7 +78,7 @@ def slopes(cs, h, gmin=0.05, frac=0.6):
 
 
 FORMS = {"a ln(1 + c/g)": (lambda p, u: p[0] * np.log1p(np.exp(p[1] - u)), 2), "k ln[(1 + g_c/g)/2]": (lambda p, u: np.maximum(p[0] * (np.log1p(np.exp(-u)) - np.log(2)), 0), 1),
-         "A g^-n": (lambda p, u: np.exp(p[0] - p[1] * u), 2)}
+         "b ln(g_c/g)": (lambda p, u: np.maximum(-p[0] * u, 0), 1), "A g^-n": (lambda p, u: np.exp(p[0] - p[1] * u), 2)}
 
 
 def fit(form, x, y):
@@ -136,7 +139,7 @@ def follow(T, g, p, f, gc, h, start):
 def b_and_c(S):
     o, cs = {"raw": {}}, S["GaN"]
     hG = warm(cs, gm("GaN"))
-    for form in ("a ln(1 + c/g)", "k ln[(1 + g_c/g)/2]"):
+    for form in ("a ln(1 + c/g)", "k ln[(1 + g_c/g)/2]", "b ln(g_c/g)"):
         laws = {}
         s = slopes(cs, hG, 0.02)
         s = s[~np.isin(s[:, 0], [0, 1])]
@@ -156,7 +159,7 @@ def b_and_c(S):
                 row["slope of " + m] = {"g": [r3(v) for v in e[0]], "calculated over measured, 30 to 140 K": [r3(min(x)), r3(max(x))], "with g_c at both ends": [r3(min(v[i] / g[i] for v in e for i in w)), r3(max(v[i] / g[i] for v in e for i in w))]}
             o[form]["gases"][n] = row
     env = {}
-    for n in ("B", "C", "Wa"):                                                # all together: both forms, g_c at its middle and both ends
+    for n in ("B", "C", "Wa"):                                                # all together: the three forms, g_c at its middle and both ends
         T, g = cs[GAN.index(n)]
         w = (T >= 30) & (T <= 140)
         env[n] = {"T_K": [r3(v) for v in T], "measured g": [r3(v) for v in g]}
@@ -164,7 +167,23 @@ def b_and_c(S):
             e = np.array([follow(T, g, o["raw"][f][m], FORMS[f][0], gc, hG, 100.0) for f in o["raw"] for gc in (gm("GaN"),) + GC["GaN"]])
             env[n][m] = {"lowest g": [r3(v) for v in e.min(0)], "highest g": [r3(v) for v in e.max(0)], "over measured, 30 to 140 K": [r3((e.min(0) / g)[w].min()), r3((e.max(0) / g)[w].max())]}
     del o["raw"]
-    o["both forms and the whole range of g_c"] = env
+    o["all forms and the whole range of g_c"] = env
+    return o
+
+
+def scaling(S):
+    rng, o = np.random.default_rng(1), {}
+    one = lambda x, y: float(fit("b ln(g_c/g)", x, y)[0])  # noqa: E731
+    for n in S:
+        s = slopes(S[n], warm(S[n], gm(n)), 0.02, 0.5)
+        for lab, sel in ((n, None),) + ((("GaN, B and C only", (0, 1)), ("GaN without B and C", tuple(range(2, 9)))) if n == "GaN" else ()):
+            q = s if sel is None else s[np.isin(s[:, 0], sel)]
+            js, bs = np.unique(q[:, 0]), []
+            for _ in range(300):
+                k = np.concatenate([np.where(q[:, 0] == j)[0] for j in rng.choice(js, len(js))])
+                bs.append(one(q[k, 1] - np.log(rng.uniform(*GC[n])), q[k, 2]))
+            b = one(q[:, 1] - np.log(gm(n)), q[:, 2])
+            o[lab] = {"b": r3(b), "68 %": [r3(v) for v in np.percentile(bs, [16, 84])], "slopes": len(q), "curves": len(js), "rms difference": r3(np.sqrt(np.mean((np.maximum(-b * (q[:, 1] - np.log(gm(n))), 0) - q[:, 2]) ** 2)))}
     return o
 
 
@@ -183,6 +202,7 @@ def main():
         g_ = {n: guess(S[n], {v[0] for v in pr[n]}, line) for n in S}
         out[k] = {**{n: score(v)["typical factor off (rms)"] for n, v in g_.items() if v}, "all": score(all_(g_)), "MoSe2 holes, ReS2 and GaN": score(sum((g_[n] for n in three), []))}
     out["calculated"]["score"]["MoSe2 holes, ReS2 and GaN"] = score(sum((pr[n] for n in three), []))
+    out["scaling, b = 1/(z nu)"] = scaling(S)
     out["B and C with the slope of other materials"] = b_and_c(S)
     json.dump(out, open(os.path.join(R, "turning_predict.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
