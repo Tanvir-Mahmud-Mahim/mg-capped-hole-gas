@@ -760,6 +760,16 @@ def test_missing_centres_and_width():
     q = o["near and far from Mg"]                                         # as much is missing 10 to 20 nm from the doped cap as among the Mg
     a, b = [[np.mean(v) for v in q[n].values()] for n in ("among Mg", "10 to 20 nm from the doped cap")]
     assert 3.9 < min(a) and max(a) < 6 and 4.8 < min(b) and max(b) < 10 and abs(q["no Mg at the interface, all scattering"]["G1"] - 3.68) < 0.1
+    z = o["Si and O that would fill the gap, if they scatter as at the GaN/AlN interface"]
+    assert abs(z["atoms there (1e12 cm^-2)"] - 4.8) < 0.01 and all(2.4 < v < 2.8 for v in z["centres at the limit per atom"])
+    c = o["charges, scattering over calculated"]                          # B allows less than half of the factor seen at the GaN/AlN interface
+    assert all(u < 0.5 * w for u, w in zip(c["largest factor the Drude g allows"]["B"], c["at the GaN/AlN interface"]))
+    v = [x for q_ in z["needed (1e12 cm^-2)"].values() for x in q_]
+    assert len(v) == 16 and 0.6 < min(v) and max(v) < 4.2
+    # N = e / (4 hbar mu) against g = pi p / (2 N) with g = h p mu / e
+    p_, mu = 5e16, 0.002
+    N_ = 1.602177e-19 / (4 * 1.0545718e-34 * mu)
+    assert abs(np.pi * p_ / 2 / N_ / (6.62607e-34 * p_ * mu / 1.602177e-19) - 1) < 1e-4
     r = json.load(open(os.path.join(HERE, "..", "results", "together.json")))
     assert all(0.7 < v < 1.05 for n in r for q in r[n]["g together over adding the rates"] for v in q)
 
