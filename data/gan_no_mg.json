@@ -1,0 +1,45 @@
+{
+ "about": "GaN hole gases without Mg at the interface. mobility in cm^2/Vs, density in cm^-2",
+ "gases": {
+  "A21": {
+   "mobility": 19.1,
+   "T_K": 77,
+   "p": 54800000000000.0,
+   "note": "GaN/AlN, no impurity-blocking layers; Si 6e18 and O 1e19 cm^-3 at the interface (SIMS peaks), Si peak about 3 nm wide; Chaudhuri et al., arXiv:2106.15952, Table I and text"
+  },
+  "B21": {
+   "mobility": 85,
+   "T_K": 20,
+   "p": 48600000000000.0,
+   "mobility 77 K": 54.2,
+   "note": "the same with 8 impurity-blocking layers; Si 5e17 cm^-3, no O peak"
+  },
+  "C21": {
+   "mobility": 64,
+   "T_K": 20,
+   "p": 52400000000000.0,
+   "mobility 77 K": 48,
+   "note": "the same nucleation as A21, with 5 impurity-blocking layers; no Si and O peaks"
+  },
+  "heavy holes of Chang et al.": {
+   "mobility": 400,
+   "T_K": 3,
+   "p": null,
+   "note": "GaN/AlN, about 400 for the heavy holes; Nat. Electron. 9, 346 (2026), arXiv:2501.16213"
+  },
+  "N": {
+   "mobility": 273,
+   "T_K": 10,
+   "p": 7500000000000.0,
+   "note": "N-polar AlGaN/GaN, 26 nm barrier; Yu et al., Appl. Phys. Lett. 125, 232101 (2024)"
+  }
+ },
+ "Si and O at the interface of A21": {
+  "peak (cm^-3)": 1.6e+19,
+  "width (nm)": 3,
+  "SIMS detection limit (cm^-3)": [
+   1e+17,
+   2e+17
+  ]
+ }
+}
