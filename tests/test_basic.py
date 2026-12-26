@@ -861,7 +861,7 @@ def test_figure_text_size():
     """text in the figures of the papers is at least 8 pt on paper (indices and powers aside); needs the figures (scripts/make_figures.py) and pymupdf"""
     import pytest
     pymupdf = pytest.importorskip("pymupdf")
-    for n, w in (("fig1", 510), ("fig2", 510), ("fig3", 510), ("fig4", 246), ("figS4", 510), ("figS8", 286), ("figS9", 224)):
+    for n, w in (("fig1", 510), ("fig2", 510), ("fig3", 510), ("fig4", 246), ("figS4", 510), ("figS8", 286), ("figS9", 510)):
         p = os.path.join(HERE, "..", "figures", n + ".pdf")
         if not os.path.exists(p):
             pytest.skip("figures not made")
@@ -968,3 +968,36 @@ def test_figures_do_not_clash():
     import json
     c = json.load(open(os.path.join(HERE, "..", "results", "figure_clashes.json")))
     assert len(c) == 8 and not any(c.values())
+
+
+def test_turning_point_from_the_other_curves():
+    """the code finds the turning point of made-up curves that follow its two assumptions exactly; the published curves; and B and C with the slope of MoSe2 holes"""
+    import json
+    import numpy as np
+    import run_turning_predict as tp
+    T, cs = np.geomspace(1.0, 200.0, 60), []
+    for g0 in (0.1, 0.2, 0.4, 0.7, 1.1, 60.0):                                  # slope 1.2 ln(1 + 1.5/g), warm loss (T/60)^2
+        u, y = np.log(g0), []
+        for a in range(len(T)):
+            if a:
+                for _ in range(50):
+                    u += np.log(T[a] / T[a - 1]) / 50 * 1.2 * np.log1p(1.5 * np.exp(-u))
+            y.append(u - (T[a] / 60) ** 2)
+        cs.append((T, np.exp(np.array(y)) if g0 < 50 else 60 * np.exp(-(T / 60) ** 2)))
+    o = tp.predict(cs, 50.0)
+    assert len(o) >= 4 and all(abs(np.log(v[3] / v[2])) < 0.08 for v in o)
+    d = json.load(open(os.path.join(HERE, "..", "results", "turning_predict.json")))
+    s = d["calculated"]["score"]["MoSe2 holes, ReS2 and GaN"]
+    assert s["curves"] == 23 and s["within 25 %"] == 20 and s["typical factor off (rms)"] < 1.3
+    assert d["calculated"]["score"]["MoS2, one layer"]["typical factor off (rms)"] > 2 and d["guess, line through the other curves"]["MoSe2 holes, ReS2 and GaN"]["typical factor off (rms)"] < 1.2
+    e = d["B and C with the slope of other materials"]["both forms and the whole range of g_c"]
+    assert all(e[n]["MoSe2, holes"]["over measured, 30 to 140 K"][0] > 1 / 1.5 and e[n]["MoSe2, holes"]["over measured, 30 to 140 K"][1] < 1.5 for n in "BC") and e["C"]["WSe2"]["over measured, 30 to 140 K"][1] > 2.5
+
+
+def test_growth_and_mg_between_the_sites():
+    import json
+    m = json.load(open(os.path.join(HERE, "..", "results", "missing_count.json")))["growth of the GaN channel alone, Wu et al. 2024 (1e12 cm^-2)"]
+    assert abs(m["2 K"]["difference"] - 3.4) < 0.2 and 7 < m["2 K"]["high ratio, all scattering"] < 7.3
+    d = json.load(open(os.path.join(HERE, "..", "results", "extra_donors.json")))["double donors (Mg between the lattice sites)"]
+    # two charges per donor need fewer donors than one charge, but take away about as many holes
+    assert abs(d["C"]["share of the measured Mg"][0] - 0.2) < 0.02 and d["C"]["density without and with them (at most a third of the Mg), cm^-2"][1] < 0.7 * d["C"]["density without and with them (at most a third of the Mg), cm^-2"][0]
