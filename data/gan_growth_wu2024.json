@@ -1,0 +1,7 @@
+{
+ "about": "Wu et al., Appl. Phys. Lett. 125, 252103 (2024): two p-GaN/GaN/AlN/AlGaN stacks that differ only in the V/III ratio of the undoped GaN channel (3500 and 700). Hall mobility (cm^2/Vs) read from the vector-quality plot, Fig. 4(b), at 600 dpi, error about 2 %",
+ "V/III 3500": {"2 K": 53.4, "10 K": 52.9},
+ "V/III 700": {"2 K": 36.1, "10 K": 34.7},
+ "same in both, from the paper": "Mg by SIMS (about 3e18 cm^-3 where the doped cap meets the channel), surface roughness, hole density at low temperature; carbon differs slightly",
+ "explanation of the authors": "Mg that spreads into the channel sits between the lattice sites as Mg2+ unless Ga vacancies take it up; an EPR signal of Mg on Ga sites is seen only in the sample with the high ratio"
+}
