@@ -10,6 +10,7 @@ Extra Si and O by a measured yardstick: at the GaN/AlN interface of Chaudhuri et
 A mobility mu means N = e / (4 hbar mu) centres at the quantum limit, whatever the mass. So each such atom counts as about 2.6 centres, and the missing part of a gas as so many atoms, if they scatter as strongly there.
 Our theory gives 5 to 8 times less scattering by those atoms than measured. If the known charges of all gases scattered so much more than calculated, B would conduct worse than it does: 'charges, largest factor' is the most that the
 Drude g allows, for each way to treat the thickness (weakest neutral Mg, no alloy disorder, largest g of the charges).
+Growth: the low-temperature mobilities of two stacks that differ only in how the undoped GaN channel was grown, with the same Mg in SIMS (Wu et al. 2024, data/gan_growth_wu2024.json), as a difference in such centres.
 usage: python3 scripts/run_missing_count.py -> results/missing_count.json"""
 import json
 import os
@@ -56,4 +57,7 @@ if __name__ == "__main__":
     mean = float(np.mean(x["measured, 1/(1/mu_without - 1/mu_with)"]))
     out["charges, scattering over calculated"] = {"at the GaN/AlN interface": [r3(x["as used"] / mean), r3(x["pair structure"] / mean)], "largest factor the Drude g allows": f, "smallest factor that fills the gap": g}
     print(out["charges, scattering over calculated"])
+    w = json.load(open(os.path.join(R, "..", "data", "gan_growth_wu2024.json")))
+    out["growth of the GaN channel alone, Wu et al. 2024 (1e12 cm^-2)"] = {T: {"high ratio, all scattering": r3(lim(w["V/III 3500"][T])), "low ratio": r3(lim(w["V/III 700"][T])), "difference": r3(lim(w["V/III 700"][T]) - lim(w["V/III 3500"][T]))} for T in ("2 K", "10 K")}
+    print(out["growth of the GaN channel alone, Wu et al. 2024 (1e12 cm^-2)"])
     json.dump(out, open(os.path.join(R, "missing_count.json"), "w"), indent=1)

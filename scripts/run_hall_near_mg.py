@@ -45,6 +45,7 @@ if __name__ == "__main__":
     f5 = z["Fig. 5, 10 K, (Hall density 1e13, mobility)"]
     o = {"near, Hall density cold over warm [T cold, T warm, ratio]": near, "far or no Mg": far, "level, stated in words, far or no Mg": ["S", "Pa", "GaN/AlN of Chaudhuri et al. 2021"],
          "Hall over true density for 11.5 % light holes": {str(r): r3(hall(0.115, r)) for r in (1, 2, 4, 6)},
+         "with the fitted numbers of Dill et al. near 10 K (0.5e13 light and 3 to 4e13 heavy holes, mobility ratio 3.7 to 6.1; J. Appl. Phys. 137, 025702 (2025), erratum 139, 249901 (2026))": [r3(f(hall(0.5 / (0.5 + h_), r) for h_ in (3, 4) for r in (3.7, 6.1))) for f in (min, max)],
          "gas on bulk AlN": {"g": r3(25812.807 / rho.min()), "R has risen 1.25, 1.5, 2 times at (K)": [r3(np.exp(np.interp(np.log(f), np.log(rho / rho[0]), np.log(T)))) for f in (1.25, 1.5, 2)],
                              "all scattering at 10 K (1e12 cm^-2)": {k: [lim(v[1]) for v in q] for k, q in f5.items()}}}
     json.dump(o, open(os.path.join(R, "hall_near_mg.json"), "w"), indent=1)

@@ -7,7 +7,9 @@ theory: the part 'holes keep apart' from the self-consistent theory of Singwi, T
    form used here (run_ion_spread.thick_field, two ways) and the older one (thin gas, slope up to k_F, constant beyond); Born rate of the charged centres with both.
 GaN/AlN: gases without and with impurity-blocking layers (Chaudhuri et al., arXiv:2106.15952): 5.48e13 and 4.86e13 cm^-2, 19.1 and 54.2 cm^2/Vs at 77 K; Si and O
    at the interface 1.6e19 against 1e18 cm^-3, peak about 3 nm wide. Mobility that these donors alone would allow, in the three ways, and the measured difference.
-usage: python3 scripts/run_extra_donors.py [sheets] -> results/extra_donors.json (about 3 min; with sheets about 30 min)"""
+double: the same for Mg between the lattice sites, a donor with two charges (Miceli and Pasquarello, Phys. Rev. B 93, 165207 (2016)), each with two more ionized Mg: the N that closes the gap (its smallest and largest value; a value above the last N is only extrapolated), its share of the Mg measured in the last 10 nm of
+   the cap, and the calculated hole density with it. Each such Mg needs two ionized ones, so the share cannot exceed one third, which is the last N.
+usage: python3 scripts/run_extra_donors.py [sheets] [double] -> results/extra_donors.json (about 3 min; with sheets or double about 30 min each)"""
 import json
 import os
 import sys
@@ -25,14 +27,14 @@ R = os.path.join(HERE, "..", "results")
 OUT = os.path.join(R, "extra_donors.json")
 
 
-def with_donors(lab, N):
+def with_donors(lab, N, charge=1):
     K, (name, below) = Q.kernel(lab), Q.GASES[lab]
     zg, wg, zz, _, _ = sp.charges(name, below, K["p"])
     for a in range(5):
         i = (zz > 2 * a) & (zz <= 2 * a + 2)
         E = np.array([np.mean([wg @ np.exp(-k * np.abs(z0 - zg)) for z0 in zz[i][::4]]) for k in K["q"]])
-        for sign in (1, -1):
-            K["slabs"].append((sign, N * 1e-21 * 2.0, E, None))
+        for sign, n in ((charge, N), (-1, charge * N)):
+            K["slabs"].append((sign, n * 1e-21 * 2.0, E, None))
     return Q.thick(K)
 
 
@@ -137,6 +139,21 @@ def main():
             row["donors that close the gap, cm^-3"] = closing(bud[lab], row, Ns)
             out["sheets"][lab] = {"T_K": T, "sheets": ns, "g for N extra donors, damping 0.1, 0.3, 1 k_B T": row}
             print(lab, row["donors that close the gap, cm^-3"], flush=True)
+            json.dump(out, open(OUT, "w"), indent=1)
+
+    if "double" in sys.argv:
+        out["double donors (Mg between the lattice sites)"] = o = {}
+        for lab, T, Ns in (("C", 100.0, (0, 0.5e18, 1e18, 1.5e18, 2e18)), ("E", 20.0, (0, 1e18, 2e18, 3e18, 4e18)), ("D, AlN below", 20.0, (0, 0.7e18, 1.4e18, 2.8e18, 14e18 / 3)), ("D, AlN on top", 20.0, (0, 1e18, 2e18, 3e18, 14e18 / 3))):
+            row = {}
+            for N in Ns:
+                K = with_donors(lab, N, 2)
+                with Pool(2) as pool:
+                    a = np.array(pool.map(Q.scatter_job, [(K, T, s, True) for s in range(8)], chunksize=1))
+                row["%g" % N] = [r3(v) for v in 1 / (1 / a[:, 0].mean(0) - 1 / a[:, 1].mean(0))]
+            c, (name, below) = closing(bud[lab], row, Ns), Q.GASES[lab]
+            o[lab] = {"g for N double donors, damping 0.1, 0.3, 1 k_B T": row, "double donors that close the gap, cm^-3": c, "share of the measured Mg": [r3(v / sp.SAMP[name]["N_Mg_interface"]) for v in c],
+                      "density without and with them (at most a third of the Mg), cm^-2": [r3(density(name, below, 2 * v)) for v in (0, c[0], min(c[1], sp.SAMP[name]["N_Mg_interface"] / 3))]}
+            print(lab, o[lab], flush=True)
             json.dump(out, open(OUT, "w"), indent=1)
 
 

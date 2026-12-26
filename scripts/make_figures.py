@@ -572,10 +572,49 @@ def scale(ax):
 
 
 def figS9():
-    """temperature of the lowest resistance against g in single samples of other materials"""
-    fig, a = plt.subplots(figsize=(3.0, 2.0))
+    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) B and C with the cooling slope of other materials; (c) turning temperatures calculated from the other curves
+    ((b), (c): results/turning_predict.json)"""
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 1.9), gridspec_kw=dict(wspace=0.42))
     materials(a)
-    F.save(fig, "figS9", 0.44 * F.WIDE)
+    a.set_title("(a)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
+    t = load("turning_predict.json")
+    env = t["B and C with the slope of other materials"]["both forms and the whole range of g_c"]
+    for n, (x_, y_) in {"B": (128, 0.76), "C": (128, 0.24)}.items():
+        T = np.array(env[n]["T_K"])
+        for m, col, z in (("WSe2", "#009E73", 1), ("MoSe2, holes", "#D55E00", 2)):
+            b.fill_between(T, env[n][m]["lowest g"], env[n][m]["highest g"], color=col, alpha=0.35, lw=0, zorder=z, gid="back")
+        b.plot(T, env[n]["measured g"], "o" if n == "B" else "s", color="k", ms=3.2, mew=0, zorder=4)
+        b.text(x_, y_, n, fontsize=9, ha="center", va="center")
+    b.text(72, 0.026, "slope of WSe$_2$", color="#009E73", fontsize=8, ha="left", va="center")
+    b.text(72, 0.013, "of MoSe$_2$ holes", color="#D55E00", fontsize=8, ha="left", va="center")
+    b.set_yscale("log")
+    b.set_xlim(10, 148)
+    b.set_ylim(0.006, 1.2)
+    b.set_xticks([50, 100])
+    b.set_yticks([0.01, 0.1, 1])
+    b.set_yticklabels(["0.01", "0.1", "1"])
+    b.set_xlabel("Temperature (K)")
+    b.set_ylabel("Conductance $g$", labelpad=0)
+    b.set_title("(b)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
+    c.plot([3, 500], [3, 500], color="0.6", lw=0.8, ls="--", gid="back")
+    for (n, col, mk, f), (lab, x_, y_) in zip((("MoSe2, holes", "#D55E00", "o", 1), ("WSe2", "#009E73", "^", 1), ("ReS2", "0.35", "D", 1), ("GaN", "k", "s", 1), ("MoS2, one layer", "#0072B2", "v", 0), ("MoS2, two layers", "#0072B2", "v", 0)),
+                                              (("MoSe$_2$, holes", 3.8, 42), ("WSe$_2$", 24, 13), ("ReS$_2$", 105, 270), ("GaN", 60, 25), ("MoS$_2$", 190, 40), (None, 0, 0))):
+        v = np.array(t["calculated"][n])
+        c.plot(v[:, 2], np.minimum(v[:, 3], 480), mk, color=col, ms=3.0, mfc=col if f else "w", mew=0 if f else 0.8, zorder=5 if n == "GaN" else 3)
+        if lab:
+            c.text(x_, y_, lab, color=col, fontsize=8, ha="left", va="center")
+    c.set_xscale("log")
+    c.set_yscale("log")
+    c.set_xlim(3, 700)
+    c.set_ylim(3, 700)
+    for x in (c.xaxis, c.yaxis):
+        x.set_major_locator(FixedLocator([10, 100]))
+        x.set_major_formatter(FixedFormatter(["10", "100"]))
+        x.set_minor_formatter(NullFormatter())
+    c.set_xlabel("Turning point, measured (K)")
+    c.set_ylabel("Calculated (K)", labelpad=0)
+    c.set_title("(c)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
+    F.save(fig, "figS9", F.WIDE)
 
 
 def materials(a):
@@ -593,7 +632,7 @@ def materials(a):
         x = np.array(sorted(x))
         a.plot(x[:, 0], x[:, 1], "o-", color=col, ms=2.4, mew=0, lw=0.9)
         a.errorbar(x[-1, 0], x[-1, 1], yerr=0.28 * x[-1, 1], uplims=True, fmt="none", color=col, lw=0.9, capsize=1.8)
-    for (n, (_, col)), x_, y_ in zip(ser.items(), (0.055, 0.12, 1.6, 0.72, 2.7), (30, 190, 26, 3.6, 190)):
+    for (n, (_, col)), x_, y_ in zip(ser.items(), (0.055, 0.12, 1.75, 0.66, 2.7), (30, 190, 26, 3.2, 190)):
         a.text(x_, y_, n, fontsize=8, color=col, ha="left", va="center")
     a.set_xscale("log")
     a.set_yscale("log")
