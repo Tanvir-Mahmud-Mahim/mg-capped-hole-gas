@@ -1089,3 +1089,52 @@ def test_warm_share_and_uneven_barrier():
     assert 2.9 < al["X4"]["tail 1 nm"][k][2] / al["X5"]["tail 1 nm"][k][2] < 4.1 and al["GaN on AlN"]["tail 0.2 nm"][k][0] > 1.0
     u = json.load(open(os.path.join(HERE, "..", "results", "uneven_barrier.json")))
     assert min(v["holes keep apart"]["rms dx that fills the gap"][0] for n in ("C", "D, AlN below", "E") for v in u[n].values() if isinstance(v, dict)) > 0.05
+
+
+def test_measured_al_profile():
+    """run_measured_al.py: barrier at its nominal Al, sharp on the side of the channel, spread on the side of the holes for every blur; X4 and X5 get about what is missing"""
+    import json
+    import numpy as np
+    import run_measured_al as ma
+    f = ma.fit_all()
+    assert abs(f["Al fraction of the barrier"] - 0.15) < 0.01
+    for k, v in f.items():
+        if k.startswith("blur"):
+            assert 2.0 < v["tail towards the holes, 10 to 90 % (nm)"] < 2.8 and v["tail towards the channel below, 10 to 90 % (nm)"] < 0.7
+    # a made-up sharp profile must not give a tail
+    p, xb = [0.6, 4.1, 0.3, 0.6, 20.5, 0.7, 0.05, 0.05], 0.15
+    z = np.arange(0, 33, 0.1)
+    y = np.interp(z, ma.U, ma.blur(ma.shape(p, xb), 0.45))
+    e = np.interp(23.0, z, y)
+    assert e < 0.03 < 0.2 < np.interp(23.0, *ma.read())
+    d = json.load(open(ma.OUT))["scatter"]
+    for n in ("X4", "X5"):
+        v = d[n + ", blur 0.45 nm"]
+        lo, hi = v["missing (1e12 cm^-2)"]
+        assert lo < v["centres (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.7, 0.8"][2] < hi and abs(v["holes over measured"] - 1) < 0.04
+
+
+def test_exchange_stops_the_holes():
+    """run_exchange.py: a small sheet runs and agrees with itself; stored curves follow B and C within a factor of two, exchange is needed, and the best gases keep conducting"""
+    import json
+    import numpy as np
+    import run_exchange as rx
+    r = np.array(rx.sheet(("C", 130.0, 3, 0.5, (100.0, 40.0), 12)))
+    assert r[0, 2] < 0.2 and r[1, 1] < r[0, 1] and r[1, 4] > r[0, 4]
+    d = json.load(open(rx.OUT))
+    k = "g, damping 0.3 and 1 k_B T"
+    z = json.load(open(os.path.join(HERE, "..", "data", "zhang2026_fig3b_RT_digitized.json")))
+    for n, key in (("B", "B, W = 50 meV"), ("C", "C, W = 130 meV")):
+        m = {t: 25812.807 / v for t, v in z[n]}
+        q = np.array([np.array(g) / np.interp(t, sorted(m), [m[a] for a in sorted(m)]) for t, g in zip(d["map"][key]["T_K"], d["map"][key][k])])
+        assert 0.49 < q.min() and q.max() < 2.05
+    assert min(d["weak"]["C, W = 150 meV, A = 0"][k][-1]) > max(d["weak"]["C, W = 150 meV, A = 0"][k][0])
+    e = d["map"]["E, W = 145 meV"]
+    assert e[k][-1][0] > e[k][1][0] and e["unpaired"][-1] < 0.05
+
+
+def test_al_sims_limit():
+    """run_measured_al.sims: longest Al tail that SIMS allows in B, C and D"""
+    import run_measured_al as ma
+    s = ma.sims()
+    assert all(1.9 < s[n]["longest tail towards the holes: length, 10 to 90 % (nm)"][1] < 2.5 for n in "BCD")
