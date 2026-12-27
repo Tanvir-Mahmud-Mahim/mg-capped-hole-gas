@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.73.0 (2026-12)
+
+One law for the resistance that heat adds, and a correction of 1.72.0.
+
+- CORRECTION: run_heat_part.py (1.72.0) used the theory of interference and interaction up to 104 K. It holds only for T well below the Fermi energy, here below about 30 to 50 K. The factors of 4 to 6 for D, E and P1 to P4 and the calculated turning points of D and E are withdrawn.
+- run_heat_law.py (new): R = R0 (1 + c T^2) + lattice vibrations of the published strength, with one c = 2.0e-5 per K^2, fits twelve gases of five studies with and without Mg within 2.5 % from 90 to 205 K (vibrations alone 9.5 %). It holds for four gases that were not used (E within 2 %,
+  Shao A and B within 8 %, Pardon at 300 K within 2 %; data/warm_gases_digitized.json). Continued into the cold it shows extra resistance below the crossover only: P4 and E 14 to 24 %, P2 30 %, D 50 %, against 0 in P1 and in GaN/AlN and 5 to 13 % in P3. Why it holds is not known.
+- run_budget_xc.py, run_warm_share.py, run_measured_al.py, run_al_room.py and what follows from them: heat by this law. The known centres now suffice for B as well. X4 and X5 miss more than before (7.9 to 9.0 and 3.9 to 4.7e12 cm^-2), of which Al gives 0.75 and 0.58 in the middle of its range.
+- make_figures.py: Fig. 2(c) shows the extra resistance in the cold, figS9(b) what sets the scale of the turning point (was Fig. 2(c)), figS9(c) the law.
+- One new test (65 in all).
+
 ## 1.72.0 (2026-12)
 
 Heat, an exact solution of small sheets, and three open points taken further.
