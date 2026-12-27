@@ -361,28 +361,27 @@ def fig3():
     a.legend(handles=h, loc="upper left", frameon=False, fontsize=8, ncol=2, columnspacing=0.6, handlelength=1.1, borderaxespad=0.3, labelspacing=0.3)
     F.label(a, "(a)", x=-0.1)
 
-    # (b) how strongly one neutral Mg scatters a heavy hole, against its height, sample E
-    d = load("neutral_sigma_E.json")
-    z0 = np.array(d["z0_nm"])
-    zp = np.array(d["profile_z_nm"])
-    ps = np.array(d["psi2_per_nm"])
-    b.fill_between(zp, 0, ps / ps.max(), color=C_HOLE, alpha=0.18, lw=0, label="where the holes sit")
-    lo = np.minimum(d["hydrogenic 0.29 nm"]["average"], d["from E_A 0.41 nm"]["average"])
-    hi = np.maximum(d["hydrogenic 0.29 nm"]["average"], d["from E_A 0.41 nm"]["average"])
-    b.fill_between(z0, lo, hi, color="k", alpha=0.35, lw=0)
-    b.plot(z0, 0.5 * (lo + hi), color="k", lw=0.9, label="one neutral Mg")
-    b.axhline(1.0, color="#D55E00", lw=0.8)
-    b.text(5.8, 1.03, "most possible", fontsize=8, color="#D55E00", ha="right", va="bottom")
-    b.axvline(0, color="0.5", lw=0.5)
-    b.text(-0.25, 1.2, "barrier", fontsize=8, color="0.3", ha="right", va="center")
-    b.text(0.25, 1.2, "cap", fontsize=8, color="0.3", ha="left", va="center")
-    b.set_xlim(-4, 6)
-    b.set_xticks([-2, 0, 2, 4, 6])
-    b.set_ylim(0, 1.6)
-    b.set_xlabel("Height above the interface (nm)")
-    b.set_ylabel("Scattering by one neutral Mg")
-    b.legend(loc="upper right", frameon=False, fontsize=8, handlelength=1.4, borderaxespad=0.3)
-    F.label(b, "(b)", x=-0.26)
+    # (b) the measured Al profile of a sister sample of X4 and X5 (data/al_profile_zhangt2025.json) and where the holes of X4 sit in it (results/measured_al.json, run_measured_al.py)
+    m = load("measured_al.json")
+    d = json.load(open(os.path.join(F.ROOT, "data", "al_profile_zhangt2025.json")))
+    top = m["fit"]["blur 0.45 nm"]["parameters"][4] + 1.5
+    h, al = np.array(d["position_nm"]) - top, 100 * np.array(d["Al_fraction"])
+    z, _, w = (np.array(v) for v in m["scatter"]["X4, blur 0.45 nm"]["profile: height, Al fraction, holes per nm"])
+    b.fill_between(z, 0, w / w.max() * 34, color=C_HOLE, alpha=0.25, lw=0)
+    k = (h > -24) & (h < 13)
+    b.plot(h[k], np.clip(al[k], 0, None), color="k", lw=1.0)
+    b.set_xlim(-24, 13)
+    b.set_xticks([-20, -10, 0])
+    b.set_ylim(0, 86)
+    b.set_xlabel("Height above the AlN (nm)")
+    b.set_ylabel("Measured Al (%)", labelpad=2)
+    b.text(-21.8, 56, "sharp", fontsize=8, color="0.25")
+    b.plot([-19.4, -18.4], [54, 22], color="0.45", lw=0.6)
+    b.text(11.8, 71, "spread out", fontsize=8, color="0.25", ha="right")
+    b.plot([5.2, 1.2], [68, 39], color="0.45", lw=0.6)
+    b.text(3.8, 27, "holes", fontsize=8, color=C_HOLE, ha="left", va="center")
+    b.text(-9.5, 22, "barrier", fontsize=8, color="0.3", ha="center", va="bottom")
+    F.label(b, "(b)", x=-0.24)
 
     # (c) pairs of samples that differ in growth: the poorer one over the better one, results/neutral_test.json (run_neutral_test.py)
     t = load("neutral_test.json")["pairs"]
@@ -405,6 +404,34 @@ def fig3():
     c.legend(loc="upper left", frameon=False, fontsize=8, handlelength=1.2, borderaxespad=0.3, labelspacing=0.3)
     F.label(c, "(c)", x=-0.22)
     F.save(fig, "fig3", F.WIDE)
+
+
+def fig_neutral():
+    """how strongly one neutral Mg scatters (Fig. 3(b) up to version 1.68.0), for the lesson"""
+    fig, b = plt.subplots(figsize=(3.3, 2.8))
+    # (b) how strongly one neutral Mg scatters a heavy hole, against its height, sample E
+    d = load("neutral_sigma_E.json")
+    z0 = np.array(d["z0_nm"])
+    zp = np.array(d["profile_z_nm"])
+    ps = np.array(d["psi2_per_nm"])
+    b.fill_between(zp, 0, ps / ps.max(), color=C_HOLE, alpha=0.18, lw=0, label="where the holes sit")
+    lo = np.minimum(d["hydrogenic 0.29 nm"]["average"], d["from E_A 0.41 nm"]["average"])
+    hi = np.maximum(d["hydrogenic 0.29 nm"]["average"], d["from E_A 0.41 nm"]["average"])
+    b.fill_between(z0, lo, hi, color="k", alpha=0.35, lw=0)
+    b.plot(z0, 0.5 * (lo + hi), color="k", lw=0.9, label="one neutral Mg")
+    b.axhline(1.0, color="#D55E00", lw=0.8)
+    b.text(5.8, 1.03, "most possible", fontsize=8, color="#D55E00", ha="right", va="bottom")
+    b.axvline(0, color="0.5", lw=0.5)
+    b.text(-0.25, 1.2, "barrier", fontsize=8, color="0.3", ha="right", va="center")
+    b.text(0.25, 1.2, "cap", fontsize=8, color="0.3", ha="left", va="center")
+    b.set_xlim(-4, 6)
+    b.set_xticks([-2, 0, 2, 4, 6])
+    b.set_ylim(0, 1.6)
+    b.set_xlabel("Height above the interface (nm)")
+    b.set_ylabel("Scattering by one neutral Mg")
+    b.legend(loc="upper right", frameon=False, fontsize=8, handlelength=1.4, borderaxespad=0.3)
+
+    F.save(fig, "figS13", 3.3)
 
 
 # ---------------------------------------------------------------- SM figures
@@ -853,6 +880,10 @@ def figS4():
         bb.plot(T[T >= 30], y[T >= 30], "-", color="0.25", lw=0.8)
         bb.plot(T[T <= 30], y[T <= 30], ls=(0, (2, 1.5)), color="0.25", lw=0.8)
         bb.text(120, arr[-1, 1] / 1e3 * {"B": 0.72, "C": 1.38}[lab], lab, fontsize=TXT + 0.4, va="center", ha="center")
+    ex = load("exchange.json")["map"]
+    for k in ("B, W = 50 meV", "C, W = 130 meV"):                               # with exchange (run_exchange.py), both dampings
+        y = H_E2 / 1e3 / np.array(ex[k]["g, damping 0.3 and 1 k_B T"])
+        bb.fill_between(ex[k]["T_K"], y.min(1) * 0.97, y.max(1) * 1.03, color="#56B4E9", alpha=0.45, lw=0, zorder=0).set_gid("back")
     bb.set_yscale("log")
     bb.set_xlim(0, 135)
     bb.set_ylim(20, 3500)
@@ -884,6 +915,7 @@ if __name__ == "__main__":
     fig1()
     fig2()
     fig3()
+    fig_neutral()
     fig4()
     plt.rcParams.update(SM_FONT)
     figS1()
