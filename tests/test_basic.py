@@ -1305,3 +1305,21 @@ def test_uneven_disorder_and_six_holes():
     assert abs(a / b - 1) < 0.01
     s = json.load(open(os.path.join(R, "six_holes.json")))
     assert all(q["g"][0] > 0.6 * q["g"][-1] for q in s.values()) and any("6 holes" in k for k in s)
+
+
+def test_heat_and_disorder_without_density():
+    """run_heat_origin.py rates: with the density taken out, dirtier gases still gain more scattering on warming; three samples of one laboratory show it directly; clean gases gain more than the law; the extra resistance in the cold does not need one c"""
+    import json
+    import numpy as np
+    import run_heat_origin as ho
+    r = ho.rates()
+    s = r["slope, without the cleanest and X2, X3"]
+    assert 0.6 < s["slope"] < 1.05 and s["slope"] - 2 * s["error"] > 0.4 and r["slope, only gases with a Mg-doped cap"]["slope"] > 2.5 * r["slope, only gases with a Mg-doped cap"]["error"]
+    for v in r["one lab"].values():
+        assert v["300 K"] > 1.4 * v["300 K, if heat added the same scattering"] and v["77 K"] > 2.3
+    # by hand: resistance ratio of samples A and B at 300 K from the table
+    assert abs(r["one lab"]["resistance of A over B"]["300 K"] - (14.8 * 4.86) / (5.11 * 5.48)) < 0.01
+    assert min(r["clean gases, mobility at 300 K by the law over measured"].values()) > 2
+    c = {n: v["measured over law, coldest"] for n, v in r["cold, with the c of each gas alone"].items()}
+    assert max(c[n] for n in ("G1", "G2", "G3", "P1", "P3")) < 1.05 < 1.1 < min(c[n] for n in ("P4", "P2", "E, warm part of Ng et al."))
+    assert np.all(np.array(list(r["cold mobility, mobility of the scattering that heat adds at 100 K (cm^2/Vs)"].values())) > 0)
