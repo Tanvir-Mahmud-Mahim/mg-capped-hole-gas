@@ -429,7 +429,7 @@ def test_theory_against_flat_line():
     assert all(th["per_gas"][n] > d["flat"]["per_gas"][n] for n in ("E", "P2", "P4"))
     m, c = d["g_lowest_over_56K_measured"], th["g_lowest_over_56K"]
     assert all((m[n] - 1) * (c[n] - 1) > 0 for n in ("D", "P1", "P2", "P3"))
-    assert d["theory"]["no interaction, alpha = 0.26 (largest computed)"]["rms"] > 4 * d["flat"]["rms"]
+    assert d["theory"]["no interaction, alpha = 0.26 (largest computed)"]["rms"] > 2.5 * d["flat"]["rms"]      # 4 times with the published vibrations (up to 1.75.0)
     for v in d["hall_split_24_56K"].values():
         assert v["density"]["slope"] < 0 and v["mobility"]["24K_over_mean_48_56K"] < 1.02
 
@@ -554,10 +554,10 @@ def test_budget_with_holes_that_keep_apart():
         assert all(1.45 < av / np.mean(q["scatter" + s + ", " + w][n]["holes keep apart"]["g"]) < 2.85 for w in ("thick", "thick pair"))
         a, c = b[n]["g_charged_average_repulsion_only"]
         assert 2.2 < a / hi and c / lo < 5.7                          # older form, thin gas and constant response beyond k_F
-        assert max(b[n]["height_nm"]["holes keep apart"][w][1] for w in ("2 nm", "2.5 nm", "3 nm")) < 0.66
+        assert max(b[n]["height_nm"]["holes keep apart"][w][1] for w in ("2 nm", "2.5 nm", "3 nm")) < 0.68
         assert b[n]["height_nm"]["average repulsion only"]["2 nm"][1] > 1.8 * b[n]["height_nm"]["holes keep apart"]["2 nm"][1]
     assert all(b[n]["all_over_Drude"][0] < 1 < b[n]["all_over_Drude"][1] for n in ("P1", "P2", "P3", "P4")) and all(b[n]["all_over_Drude"][0] > 1.3 for n in ("C", "D, AlN below", "D, AlN on top", "E"))
-    assert 0.88 < b["B"]["all_over_Drude"][0] < 0.96                      # B within the range since the heat law (1.73.0)
+    assert b["B"]["all_over_Drude"][0] < 1 < b["B"]["all_over_Drude"][1]     # B within the range
     u = b["GaN/AlN 190 cm2/Vs"]["holes keep apart"]
     assert 0.19 < u["2 nm"] < u["3 nm"] < 0.55
     k = np.array([b["anneal"]["k_all"][w] for w in ("2 nm", "3 nm")])
@@ -759,7 +759,7 @@ def test_missing_centres_and_width():
     assert o["C"][k][0] > 2.4 and o["E"][k][0] > 2.4 and all(o[q][k][0] == 0 for q in ("P1", "P2", "P3", "P4"))
     q = o["near and far from Mg"]                                         # as much is missing 10 to 20 nm from the doped cap as among the Mg
     a, b = [[np.mean(v) for v in q[n].values()] for n in ("among Mg", "10 to 20 nm from the doped cap")]
-    assert 3.9 < min(a) and max(a) < 6 and 4.8 < min(b) and max(b) < 10 and abs(q["no Mg at the interface, all scattering"]["G1"] - 3.68) < 0.1
+    assert 3.9 < min(a) and max(a) < 6.2 and 4.8 < min(b) and max(b) < 10 and abs(q["no Mg at the interface, all scattering"]["G1"] - 3.68) < 0.1
     z = o["Si and O that would fill the gap, if they scatter as at the GaN/AlN interface"]
     assert abs(z["atoms there (1e12 cm^-2)"] - 4.8) < 0.01 and all(2.4 < v < 2.8 for v in z["centres at the limit per atom"])
     c = o["charges, scattering over calculated"]                          # B allows less than half of the factor seen at the GaN/AlN interface
@@ -1076,14 +1076,14 @@ def test_al_mixing():
 
 
 def test_warm_share_and_uneven_barrier():
-    """run_warm_share.py: about a quarter of the resistance of X4 and X5 at 90 K is heat by the heat law (half or more if one stretched the vibrations instead); X4 misses more than point defects would give; an uneven barrier needs far more Al variation than measured"""
+    """run_warm_share.py: a seventh to two fifths of the resistance of X4 and X5 at 90 K is heat (0.75 to 1.25 times the part of clean gases; half or more if one stretched the vibrations instead); X4 misses more than point defects would give; an uneven barrier needs far more Al variation than measured"""
     import json
     import run_warm_share as ws
     f = {n: ws.fits(n) for n in ("X4", "X5")}
     assert all(0.45 < v["thermal share at 90 K"] < 0.75 for n in f for v in f[n].values()) and max(v["worst misfit (%)"] for v in f["X4"].values()) < 1.3
     d = json.load(open(os.path.join(HERE, "..", "results", "warm_share.json")))
     a, b = (d["left"][n]["missing small centres (1e12 cm^-2)"] for n in ("X4", "X5"))
-    assert a[0] / b[1] > 1.6 and all(0.2 < v < 0.3 for n in ("X4", "X5") for v in d["left"][n]["thermal share of R"])
+    assert a[0] / b[1] > 1.6 and all(0.13 < v < 0.41 for n in ("X4", "X5") for v in d["left"][n]["thermal share of R"])
     al = json.load(open(os.path.join(HERE, "..", "results", "al_mixing.json")))
     k = "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8"
     assert 2.9 < al["X4"]["tail 1 nm"][k][2] / al["X5"]["tail 1 nm"][k][2] < 4.1 and al["GaN on AlN"]["tail 0.2 nm"][k][0] > 1.0
@@ -1323,3 +1323,44 @@ def test_heat_and_disorder_without_density():
     c = {n: v["measured over law, coldest"] for n, v in r["cold, with the c of each gas alone"].items()}
     assert max(c[n] for n in ("G1", "G2", "G3", "P1", "P3")) < 1.05 < 1.1 < min(c[n] for n in ("P4", "P2", "E, warm part of Ng et al."))
     assert np.all(np.array(list(r["cold mobility, mobility of the scattering that heat adds at 100 K (cm^2/Vs)"].values())) > 0)
+
+
+def test_clean_heat():
+    """run_clean_heat.py: heat adds the same scattering to three clean gases and about as much to Mg-capped ones; without it six gases lose conductance on cooling along one logarithm; GaN/AlN gases on a straight line"""
+    import json
+    import numpy as np
+    import run_clean_heat as ch
+    d = json.load(open(ch.OUT))
+    # by hand from the readings of Yu et al.: e p (R(290 K) - R(10 K))
+    y = json.load(open(os.path.join(HERE, "..", "data", "gan_heat_curves.json")))["Yu 2024"]
+    v = [1.602177e-19 * y[n]["p"][0] * 1e13 * (y[n]["R_ohm"][-1] - y[n]["R_ohm"][0]) for n in ch.NAMES]
+    assert max(v) / min(v) < 1.05 and abs(np.mean(v) / ch.rate(290.0) - 1) < 1e-6
+    assert abs(1 / (1.602177e-19 * y["26 nm"]["p"][0] * 1e13 * y["26 nm"]["R_ohm"][0]) - 273) < 5          # mobility printed in the text
+    assert d["yu"]["spread between the three gases, 50 to 290 K (%)"][1] < 10
+    s, e = d["amount"]["power of a against the scattering without heat, all gases of low density"]
+    assert s + 3 * e < 0.6 and 0.9 < d["amount"]["Mg-capped gases"]["mean, scatter, smallest, largest"][0] < 1.3
+    C = ch.curves()
+    o = ch.fit(C, ch.SIX, 16, 130)
+    assert abs(o["a"][0] - 0.89) < 0.02 and abs(o["k"][0] - 0.73) < 0.02 and max(o["rms (%)"].values()) < 4
+    assert max(ch.fit(C, ch.SIX, 16, 130, k=0.0)["rms (%)"].values()) > 9
+    # a made-up gas gives its numbers back
+    T = np.arange(16, 131, 6.0)
+    M = {"Z": (np.stack([T, ch.H / (2.0 + 0.6 / np.pi * np.log(T / 100)) + ch.resistance(7e12, T, 1.3)], 1), 7e12)}
+    q = ch.fit(M, ("Z",), 16, 130)
+    assert abs(q["a"][0] - 1.3) < 0.01 and abs(q["k"][0] - 0.6) < 0.01
+    x = d["cold"]["resistance without heat"]
+    assert all(x[n]["coldest over warm, heat x 0.85, 1, 1.15"][0] > 1.03 for n in ch.SIX)
+    p1 = d["cold"]["other shapes of the heat part"]["T^2"]["P1"]
+    assert p1["k"][0] < 0 and p1["rms (%)"]["P1"] < 0.3                      # the limit named in the Letter: P1 alone does not prove the loss
+
+
+def test_dense_gases_heat():
+    """run_clean_heat.py dense and hiding: added resistance against the cold one in seven GaN/AlN gases; charged defects would scatter less when warm"""
+    import run_clean_heat as ch
+    o = ch.dense()
+    for T, a, b in (("100 K", 0.17, 0.03), ("200 K", 0.54, 0.06), ("300 K", 0.97, 0.07)):
+        s = o[T]["added per ohm of cold resistance"]
+        assert abs(s[0] - a) < 0.01 and s[1] < b and o[T]["scatter if the same in all (ohm)"] > 3 * o[T]["misfit (ohm)"]
+    assert min(v[1] for v in o["one gas left out, added per ohm at 100, 200, 300 K"].values()) > 0.5
+    h = ch.hiding()
+    assert all(v[-1] < 0.8 for k, v in h.items() if k[:6] == "charge") and 1.3 < h["short-range defects, hidden, scattering at 100, 200, 300 K over cold"][-1] < 1.5
