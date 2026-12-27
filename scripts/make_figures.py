@@ -740,6 +740,8 @@ def materials(a):
         x = np.array(sorted(x))
         a.plot(x[:, 0], x[:, 1], "o-", color=col, ms=2.4, mew=0, lw=0.9)
         a.errorbar(x[-1, 0], x[-1, 1], yerr=0.28 * x[-1, 1], uplims=True, fmt="none", color=col, lw=0.9, capsize=1.8)
+    q = np.array([[v["largest g"], v["calculated (K)"]] for v in load("clean_heat.json")["mose2"]["holes"].values()])
+    a.plot(q[:, 0], q[:, 1], "o", mfc="none", mec="0.2", mew=0.7, ms=3.2, zorder=4)
     for (n, (_, col)), x_, y_ in zip(ser.items(), (0.055, 0.12, 1.75, 0.66, 2.7), (30, 190, 26, 3.2, 190)):
         a.text(x_, y_, n, fontsize=8, color=col, ha="left", va="center")
     a.set_xscale("log")
