@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.70.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.71.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -162,7 +162,8 @@ python3 scripts/run_neutral_test.py            # is the scatterer that growth ad
 python3 scripts/run_al_mixing.py               # Al mixed into the GaN next to the holes (about 20 min)
 python3 scripts/run_warm_share.py              # gases far from the Mg: thermal share of the resistance, what is left for defects (seconds)
 python3 scripts/run_measured_al.py             # the Al profile measured in X2, and the scattering it causes in X2 to X5 (about 15 min)
-python3 scripts/run_exchange.py                # what stops the holes: disorder and repulsion with exchange (about 3 h)
+python3 scripts/run_exchange.py                # older version of the next script, exchange too weak on small sheets (about 3 h)
+python3 scripts/run_screened_exchange.py "C:130:stopped:0.5:24:6"   # what may stop the holes: both states with calculated exchange; jobs as in results/screened_exchange.json, "energies" for the energies (about 3 h in all)
 python3 scripts/run_uneven_barrier.py          # uneven Al in the barrier (about 2 min)
 python3 scripts/run_dislocations.py            # charged dislocations; all known causes taken at their strongest (seconds)
 python3 scripts/run_donor_limit.py             # donors that do not fall with the Mg near the holes, and the most donors that the measured hole number allows (about 1 h)
@@ -258,7 +259,8 @@ profiles used by the transport scripts.
 | Two pairs of samples that differ in growth: scattering, and number of holes, poorer over better | 1.6 and 1.2 (Wu et al., 100 K); 2.5 to 2.8 and 1.05 to 1.13 (Chaudhuri et al., 77 K). Charged defects would have taken the holes, so the added ones are probably mostly neutral | `run_neutral_test.py` |
 | Al spread over 1 nm into the GaN (atom probe), share of the missing scattering | C 4 to 37 %, D 12 to 156 %, E 16 to 114 %, X4 39 to 140 %, X5 20 to 148 %, S 19 to 195 %; holes -2 to +4 % | `run_al_mixing.py`, `run_warm_share.py` |
 | Al signal of SIMS in B, C, D: longest possible Al tail towards the holes (10 to 90 %) | 2.1, 2.4 and 2.2 nm | `run_measured_al.py sims` |
-| Disorder and repulsion with part of the full exchange (one strength A for B and C, one disorder width each), g calculated over measured, 100 to 20 K | 15 holes, A = 0.5: C 0.5 to 2.0, B 0.8 to 1.6; 26 holes, A = 0.45: 0.6 to 1.8, 0.5 to 1.6; 41 holes, A = 0.4: 0.7 to 1.7, 0.5 to 1.4 (A = 0.35: 1.1 to 2.5, 0.7 to 2.2). A falls with the size and has not settled. With 15 holes D is within 33 % down to 40 K, 0.4 to 0.7 at 20 K. Without exchange g grows on cooling | `run_exchange.py` |
+| Disorder and repulsion with exchange, its strength calculated from the response of the states (static screened exchange), one disorder width per gas, sheets of 26 holes, 20 K | two states: many holes stuck, g = 0.029-0.057 (C, measured 0.032), 0.15-0.19 (B, 0.14), 0.51-0.53 +- 0.45 (D, 0.87), 1.3-1.4 +- 0.8 (E, 1.68), unpaired 75, 51, 52, 38 %; all holes moving, 0.7 (C, B), 1.6-1.9 (D), 2.0-2.8 (E). At 100 K 1.7 (C) and 2.8 (B) times too small. An energy estimate favors the moving state by 4 to 7 (C) and 1 to 6 (B) meV per hole, its error in an even gas is 25 to 30. E with 145 instead of 185 meV is not stuck | `run_screened_exchange.py` |
+| The same with one fitted strength (0.3 of the full exchange at every distance, repulsion of an endless plane) | B and C within a factor of two from 100 to 20 K on sheets of 15, 26 and 41 holes, no size dependence beyond 30 %; but D and E stop too, 5 to 14 times too small at 20 K. Without exchange g grows on cooling. The earlier version with the repulsion of the repeating sheet (`run_exchange.py`) needed 0.5, 0.45, 0.4 because of its size error | `run_screened_exchange.py` |
 | Al measured across X2 (T. Zhang et al. 2025): spread on the side of the holes, and its scattering in X4 and X5 against what is missing (1e12 cm^-2) | 2.2 to 2.6 nm (10 to 90 %), the other side sharp; X4 2.7 to 8.3 (6.3 at U = 0.7 eV) against 5.5 to 6.5, X5 0.8 to 3.3 (2.5) against 1.7 to 3.2 | `run_measured_al.py` |
 | The same Al in X2 itself, with the neutral Mg of its cap, and in X3, against all scattering that is needed at the calculated density (1e12 cm^-2) | X2 7.2 to 17 (13.1 at U = 0.7 eV) against 10 to 12.5; X3 2.9 to 8.9 (6.8) against 9.1 to 10.6. Weaker test: the Hall densities (52 and 43) are over twice the calculated ones (19 and 20) | `run_measured_al.py sisters` |
 | Share of the resistance of X4 and X5 at 90 K that grows with temperature | 47 to 51 % and 53 to 74 %, 4 to 6 times the published vibrations; missing small centres then 5.5 to 6.5 and 1.7 to 3.2e12 cm^-2 | `run_warm_share.py` |

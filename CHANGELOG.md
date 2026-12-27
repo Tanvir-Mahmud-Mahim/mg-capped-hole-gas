@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.71.0 (2026-12)
+
+What may stop the holes, now with a calculated instead of a fitted strength of the exchange.
+
+- CORRECTION: run_exchange.py used the repulsion of the repeating sheet also for the exchange. That leaves out a part that falls only as one over the size, which is why the fitted strength drifted (0.5, 0.45, 0.4). With the repulsion of an endless plane one strength (0.3)
+  follows B and C within a factor of two from 100 to 20 K on 15, 26 and 41 holes. But it would stop D and E too (5 to 14 times too small at 20 K), which was hidden before. So a fitted strength is no longer the main result.
+- run_screened_exchange.py (new): moving holes weaken the repulsion between others, W = (1 + v chi)^-1 v with the response of the calculated states (static screened exchange with Coulomb hole). Cold sheets then have two states. In the one with many stuck holes g of
+  C, B, D and E at 20 and 40 K is within a factor of two of the data, with no fitted strength (one disorder width per gas). Limits: g at 100 K 1.7 (C) and 2.8 (B) times too small; an energy estimate (random phase approximation) favors the moving state, by less than its
+  known error; E depends strongly on its disorder width; errors of 0.45 (D) and 0.8 (E) on four sheets.
+- make_figures.py: figS4(c) shows the four gases at 20 K against both states; the two effects for E are now figS15 (lesson).
+- One new test (61 in all).
+
 ## 1.70.0 (2026-12)
 
 The two newest results of 1.69.0 tested harder.
