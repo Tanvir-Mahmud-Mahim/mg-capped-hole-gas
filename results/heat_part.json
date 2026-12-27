@@ -1,0 +1,317 @@
+{
+ "control": {
+  "clean GaN/AlN (Chang et al.)": {
+   "from, to (K)": [
+    60,
+    104
+   ],
+   "measured over published rise": 0.944,
+   "cold": [
+    4.0,
+    210.0
+   ]
+  },
+  "G3": {
+   "from, to (K)": [
+    60,
+    104
+   ],
+   "measured over published rise": 1.27,
+   "cold": [
+    10.0,
+    1010.0
+   ]
+  },
+  "G1": {
+   "from, to (K)": [
+    60,
+    104
+   ],
+   "measured over published rise": 1.47,
+   "cold": [
+    10.0,
+    1210.0
+   ]
+  },
+  "G2": {
+   "from, to (K)": [
+    60,
+    104
+   ],
+   "measured over published rise": 2.1,
+   "cold": [
+    20.0,
+    1840.0
+   ]
+  },
+  "X4": {
+   "from, to (K)": [
+    90,
+    160
+   ],
+   "measured over published rise": 4.3,
+   "cold": [
+    90.0,
+    10500.0
+   ]
+  },
+  "X5": {
+   "from, to (K)": [
+    90,
+    160
+   ],
+   "measured over published rise": 4.12,
+   "cold": [
+    90.0,
+    15700.0
+   ]
+  }
+ },
+ "P1 to P4, g from p mu over g from R": {
+  "P1": {
+   "24 K": 1.0,
+   "32 K": 1.0,
+   "40 K": 1.0,
+   "48 K": 1.0,
+   "56 K": 1.0,
+   "64 K": 1.0,
+   "72 K": 1.0,
+   "80 K": 1.0
+  },
+  "P2": {
+   "8 K": 1.0,
+   "16 K": 1.0,
+   "24 K": 1.0,
+   "32 K": 1.0,
+   "40 K": 1.0,
+   "48 K": 1.0,
+   "56 K": 1.0,
+   "64 K": 1.0,
+   "72 K": 1.0,
+   "80 K": 1.0
+  },
+  "P3": {
+   "24 K": 0.929,
+   "32 K": 0.949,
+   "40 K": 0.986,
+   "48 K": 0.996,
+   "56 K": 0.994,
+   "64 K": 0.99,
+   "72 K": 0.983,
+   "80 K": 0.978
+  },
+  "P4": {
+   "24 K": 1.0,
+   "32 K": 1.0,
+   "40 K": 1.0,
+   "48 K": 1.0,
+   "56 K": 1.0,
+   "64 K": 1.0,
+   "72 K": 1.0,
+   "80 K": 1.0
+  }
+ },
+ "edge": {
+  "B": {
+   "published strength": {
+    "strength": 1.0,
+    "(kl)_c": 1.75,
+    "rms (%)": 2.2,
+    "lowest resistance at (K)": 150.0
+   },
+   "strength free": {
+    "strength": 1.68,
+    "(kl)_c": 2.09,
+    "rms (%)": 1.21,
+    "lowest resistance at (K)": 128.0
+   },
+   "measured, lowest resistance at (K)": 120.0
+  },
+  "C": {
+   "published strength": {
+    "strength": 1.0,
+    "(kl)_c": 1.07,
+    "rms (%)": 1.17,
+    "lowest resistance at (K)": 248.0
+   },
+   "strength free": {
+    "strength": 1.59,
+    "(kl)_c": 1.12,
+    "rms (%)": 0.92,
+    "lowest resistance at (K)": 210.0
+   },
+   "measured, lowest resistance at (K)": 140.0
+  },
+  "X1": {
+   "published strength": {
+    "strength": 1.0,
+    "(kl)_c": 0.433,
+    "rms (%)": 2.9,
+    "lowest resistance at (K)": 20.0
+   },
+   "strength free": {
+    "strength": 5.46,
+    "(kl)_c": 2.72,
+    "rms (%)": 0.411,
+    "lowest resistance at (K)": 120.0
+   },
+   "measured, lowest resistance at (K)": 126.0
+  },
+  "Wa": {
+   "published strength": {
+    "strength": 1.0,
+    "(kl)_c": 0.981,
+    "rms (%)": 4.71,
+    "lowest resistance at (K)": 270.0
+   },
+   "strength free": {
+    "strength": 5.32,
+    "(kl)_c": 1.23,
+    "rms (%)": 1.88,
+    "lowest resistance at (K)": 106.0
+   },
+   "measured, lowest resistance at (K)": 100.0
+  }
+ },
+ "alpha at the largest calculated value": {
+  "F": -0.362,
+  "alpha (meV nm)": 0.26,
+  "rms": 0.0381,
+  "g_D": {
+   "D": 2.19,
+   "E": 2.98,
+   "P1": 3.21,
+   "P2": 2.84,
+   "P3": 3.41,
+   "P4": 2.98
+  },
+  "strength of the vibrations": {
+   "D": 6.27,
+   "E": 4.08,
+   "P1": 5.36,
+   "P2": 4.49,
+   "P3": 4.1,
+   "P4": 5.04
+  },
+  "change of g on cooling": {
+   "D": {
+    "calculated (%)": -18.5,
+    "measured (%)": -17.9
+   },
+   "E": {
+    "calculated (%)": 4.62,
+    "measured (%)": -1.04
+   },
+   "P1": {
+    "calculated (%)": 24.3,
+    "measured (%)": 14.2
+   },
+   "P2": {
+    "calculated (%)": -14.1,
+    "measured (%)": -3.39
+   },
+   "P3": {
+    "calculated (%)": 13.8,
+    "measured (%)": 8.57
+   },
+   "P4": {
+    "calculated (%)": 11.9,
+    "measured (%)": 0.432
+   }
+  }
+ },
+ "alpha at the smallest calculated value": {
+  "F": -0.369,
+  "alpha (meV nm)": 0.05,
+  "rms": 0.0421,
+  "g_D": {
+   "D": 2.21,
+   "E": 3.0,
+   "P1": 3.25,
+   "P2": 2.88,
+   "P3": 3.44,
+   "P4": 3.02
+  },
+  "strength of the vibrations": {
+   "D": 6.25,
+   "E": 4.0,
+   "P1": 5.38,
+   "P2": 4.48,
+   "P3": 4.07,
+   "P4": 5.04
+  },
+  "change of g on cooling": {
+   "D": {
+    "calculated (%)": -17.7,
+    "measured (%)": -17.9
+   },
+   "E": {
+    "calculated (%)": 4.91,
+    "measured (%)": -1.04
+   },
+   "P1": {
+    "calculated (%)": 25.5,
+    "measured (%)": 14.2
+   },
+   "P2": {
+    "calculated (%)": -15.4,
+    "measured (%)": -3.39
+   },
+   "P3": {
+    "calculated (%)": 14.3,
+    "measured (%)": 8.57
+   },
+   "P4": {
+    "calculated (%)": 12.9,
+    "measured (%)": 0.432
+   }
+  }
+ },
+ "alpha free": {
+  "F": -0.218,
+  "alpha (meV nm)": 2.94,
+  "rms": 0.0145,
+  "g_D": {
+   "D": 1.66,
+   "E": 2.34,
+   "P1": 2.36,
+   "P2": 2.05,
+   "P3": 2.62,
+   "P4": 2.21
+  },
+  "strength of the vibrations": {
+   "D": 6.72,
+   "E": 4.61,
+   "P1": 5.12,
+   "P2": 4.47,
+   "P3": 4.26,
+   "P4": 4.96
+  },
+  "change of g on cooling": {
+   "D": {
+    "calculated (%)": -17.7,
+    "measured (%)": -17.9
+   },
+   "E": {
+    "calculated (%)": 4.18,
+    "measured (%)": -1.04
+   },
+   "P1": {
+    "calculated (%)": 14.0,
+    "measured (%)": 14.2
+   },
+   "P2": {
+    "calculated (%)": -8.16,
+    "measured (%)": -3.39
+   },
+   "P3": {
+    "calculated (%)": 8.78,
+    "measured (%)": 8.57
+   },
+   "P4": {
+    "calculated (%)": 5.12,
+    "measured (%)": 0.432
+   }
+  }
+ }
+}

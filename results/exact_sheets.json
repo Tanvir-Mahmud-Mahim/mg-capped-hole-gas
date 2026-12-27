@@ -1,0 +1,310 @@
+{
+ "C:93:6:12": {
+  "exact": {
+   "20 K": {
+    "g": 0.157,
+    "error": 0.0159,
+    "unpaired share": 0.868,
+    "error of it": 0.0648
+   },
+   "100 K": {
+    "g": 0.127,
+    "error": 0.0112,
+    "unpaired share": 0.948,
+    "error of it": 0.0175
+   }
+  },
+  "moving": {
+   "20 K": {
+    "g": 0.588,
+    "error": 0.0521,
+    "unpaired share": 0.414,
+    "error of it": 0.0161
+   },
+   "100 K": {
+    "g": 0.165,
+    "error": 0.0116,
+    "unpaired share": 0.718,
+    "error of it": 0.0059
+   }
+  },
+  "stuck": {
+   "20 K": {
+    "g": 0.291,
+    "error": 0.0613,
+    "unpaired share": 0.603,
+    "error of it": 0.101
+   },
+   "100 K": {
+    "g": 0.162,
+    "error": 0.0114,
+    "unpaired share": 0.717,
+    "error of it": 0.00598
+   }
+  }
+ },
+ "B:25:6:12": {
+  "exact": {
+   "20 K": {
+    "g": 0.547,
+    "error": 0.0674,
+    "unpaired share": 0.964,
+    "error of it": 0.0517
+   },
+   "100 K": {
+    "g": 0.182,
+    "error": 0.00681,
+    "unpaired share": 0.991,
+    "error of it": 0.00713
+   }
+  },
+  "moving": {
+   "20 K": {
+    "g": 0.773,
+    "error": 0.07,
+    "unpaired share": 0.478,
+    "error of it": 0.0106
+   },
+   "100 K": {
+    "g": 0.19,
+    "error": 0.00799,
+    "unpaired share": 0.794,
+    "error of it": 0.00652
+   }
+  },
+  "stuck": {
+   "20 K": {
+    "g": 0.662,
+    "error": 0.0811,
+    "unpaired share": 0.479,
+    "error of it": 0.0475
+   },
+   "100 K": {
+    "g": 0.179,
+    "error": 0.0073,
+    "unpaired share": 0.794,
+    "error of it": 0.00653
+   }
+  }
+ },
+ "C:-1:6:1": {
+  "exact": {
+   "20 K": {
+    "g": 8.9,
+    "error": 0.0,
+    "unpaired share": 0.73,
+    "error of it": 0.0
+   },
+   "100 K": {
+    "g": 0.775,
+    "error": 0.0,
+    "unpaired share": 0.981,
+    "error of it": 0.0
+   }
+  },
+  "moving": {
+   "20 K": {
+    "g": 12.8,
+    "error": 0.0,
+    "unpaired share": 0.385,
+    "error of it": 0.0
+   },
+   "100 K": {
+    "g": 0.907,
+    "error": 0.0,
+    "unpaired share": 0.746,
+    "error of it": 0.0
+   }
+  },
+  "stuck": {
+   "20 K": {
+    "g": null,
+    "error": null,
+    "unpaired share": null,
+    "error of it": null
+   },
+   "100 K": {
+    "g": null,
+    "error": null,
+    "unpaired share": null,
+    "error of it": null
+   }
+  }
+ },
+ "B:-1:6:1": {
+  "exact": {
+   "20 K": {
+    "g": 4.21,
+    "error": 0.0,
+    "unpaired share": 0.945,
+    "error of it": 0.0
+   },
+   "100 K": {
+    "g": 0.32,
+    "error": 0.0,
+    "unpaired share": 0.984,
+    "error of it": 0.0
+   }
+  },
+  "moving": {
+   "20 K": {
+    "g": 5.22,
+    "error": 0.0,
+    "unpaired share": 0.44,
+    "error of it": 0.0
+   },
+   "100 K": {
+    "g": 0.41,
+    "error": 0.0,
+    "unpaired share": 0.82,
+    "error of it": 0.0
+   }
+  },
+  "stuck": {
+   "20 K": {
+    "g": null,
+    "error": null,
+    "unpaired share": null,
+    "error of it": null
+   },
+   "100 K": {
+    "g": null,
+    "error": null,
+    "unpaired share": null,
+    "error of it": null
+   }
+  }
+ },
+ "D, AlN below:155:6:12": {
+  "exact": {
+   "20 K": {
+    "g": 0.379,
+    "error": 0.0964,
+    "unpaired share": 0.653,
+    "error of it": 0.0655
+   },
+   "100 K": {
+    "g": 0.228,
+    "error": 0.0215,
+    "unpaired share": 0.889,
+    "error of it": 0.0399
+   }
+  },
+  "moving": {
+   "20 K": {
+    "g": 1.46,
+    "error": 0.314,
+    "unpaired share": 0.225,
+    "error of it": 0.023
+   },
+   "100 K": {
+    "g": 0.373,
+    "error": 0.0218,
+    "unpaired share": 0.563,
+    "error of it": 0.0105
+   }
+  },
+  "stuck": {
+   "20 K": {
+    "g": 0.235,
+    "error": 0.0218,
+    "unpaired share": 0.24,
+    "error of it": 0.116
+   },
+   "100 K": {
+    "g": 0.366,
+    "error": 0.0213,
+    "unpaired share": 0.568,
+    "error of it": 0.0107
+   }
+  }
+ },
+ "E:180:6:12": {
+  "exact": {
+   "20 K": {
+    "g": 0.373,
+    "error": 0.0542,
+    "unpaired share": 0.58,
+    "error of it": 0.084
+   },
+   "100 K": {
+    "g": 0.304,
+    "error": 0.0282,
+    "unpaired share": 0.917,
+    "error of it": 0.0712
+   }
+  },
+  "moving": {
+   "20 K": {
+    "g": 1.86,
+    "error": 0.416,
+    "unpaired share": 0.183,
+    "error of it": 0.0217
+   },
+   "100 K": {
+    "g": 0.518,
+    "error": 0.0329,
+    "unpaired share": 0.512,
+    "error of it": 0.0109
+   }
+  },
+  "stuck": {
+   "20 K": {
+    "g": 0.333,
+    "error": 0.0754,
+    "unpaired share": 0.0258,
+    "error of it": 0.0149
+   },
+   "100 K": {
+    "g": 0.515,
+    "error": 0.033,
+    "unpaired share": 0.512,
+    "error of it": 0.0109
+   }
+  }
+ },
+ "C:93:7:6": {
+  "exact": {
+   "20 K": {
+    "g": 0.301,
+    "error": 0.0272,
+    "unpaired share": 0.725,
+    "error of it": 0.0754
+   },
+   "100 K": {
+    "g": 0.204,
+    "error": 0.0221,
+    "unpaired share": 0.967,
+    "error of it": 0.0248
+   }
+  },
+  "moving": {
+   "20 K": {
+    "g": 1.02,
+    "error": 0.0842,
+    "unpaired share": 0.421,
+    "error of it": 0.0187
+   },
+   "100 K": {
+    "g": 0.212,
+    "error": 0.0189,
+    "unpaired share": 0.735,
+    "error of it": 0.00874
+   }
+  },
+  "stuck": {
+   "20 K": {
+    "g": 0.644,
+    "error": 0.172,
+    "unpaired share": 0.295,
+    "error of it": 0.102
+   },
+   "100 K": {
+    "g": 0.206,
+    "error": 0.0177,
+    "unpaired share": 0.735,
+    "error of it": 0.00868
+   }
+  }
+ }
+}

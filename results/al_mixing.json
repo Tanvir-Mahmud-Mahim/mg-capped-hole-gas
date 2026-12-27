@@ -598,5 +598,44 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.295
   }
+ },
+ "room in B and P1 (1e12 cm^-2)": {
+  "B": {
+   "tail 0.5 nm": [
+    0.0726,
+    0.229,
+    0.299
+   ],
+   "tail 1 nm": [
+    0.152,
+    0.479,
+    0.626
+   ],
+   "tail 2 nm": [
+    0.218,
+    0.688,
+    0.898
+   ],
+   "room": 2.03
+  },
+  "P1": {
+   "tail 0.5 nm": [
+    0.258,
+    0.81,
+    1.06
+   ],
+   "tail 1 nm": [
+    0.477,
+    1.49,
+    1.95
+   ],
+   "tail 2 nm": [
+    0.622,
+    1.95,
+    2.55
+   ],
+   "room": 1.46,
+   "room, g_D with its own heat part": 0.444
+  }
  }
 }
