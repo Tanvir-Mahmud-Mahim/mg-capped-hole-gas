@@ -1,0 +1,133 @@
+{
+ "about": "H. Zhang et al., Appl. Phys. Lett. 128, 202106 (2026), Fig. 2: Al signal of mass spectrometry (SIMS), read at 330 dpi. For each level (decades below the highest signal): depth (nm) where the signal rises on the side of the doped cap and where it falls on the side of the channel. Error about 0.3 nm",
+ "samples": {
+  "A": [
+   {
+    "decades below the top": 0.3,
+    "cap side": 96.28,
+    "channel side": 110.64
+   },
+   {
+    "decades below the top": 0.6,
+    "cap side": 93.62,
+    "channel side": 113.3
+   },
+   {
+    "decades below the top": 1.0,
+    "cap side": 90.96,
+    "channel side": 115.96
+   },
+   {
+    "decades below the top": 1.5,
+    "cap side": 88.83,
+    "channel side": 118.62
+   },
+   {
+    "decades below the top": 2.0,
+    "cap side": 87.23,
+    "channel side": 120.74
+   },
+   {
+    "decades below the top": 2.5,
+    "cap side": 86.17,
+    "channel side": 122.87
+   }
+  ],
+  "B": [
+   {
+    "decades below the top": 0.3,
+    "cap side": 34.24,
+    "channel side": 49.05
+   },
+   {
+    "decades below the top": 0.6,
+    "cap side": 32.82,
+    "channel side": 50.83
+   },
+   {
+    "decades below the top": 1.0,
+    "cap side": 31.52,
+    "channel side": 52.61
+   },
+   {
+    "decades below the top": 1.5,
+    "cap side": 30.45,
+    "channel side": 54.38
+   },
+   {
+    "decades below the top": 2.0,
+    "cap side": 29.5,
+    "channel side": 56.04
+   },
+   {
+    "decades below the top": 2.5,
+    "cap side": 28.55,
+    "channel side": 57.23
+   }
+  ],
+  "C": [
+   {
+    "decades below the top": 0.3,
+    "cap side": 41.02,
+    "channel side": 54.49
+   },
+   {
+    "decades below the top": 0.6,
+    "cap side": 38.62,
+    "channel side": 56.74
+   },
+   {
+    "decades below the top": 1.0,
+    "cap side": 37.13,
+    "channel side": 58.53
+   },
+   {
+    "decades below the top": 1.5,
+    "cap side": 35.63,
+    "channel side": 60.93
+   },
+   {
+    "decades below the top": 2.0,
+    "cap side": 34.73,
+    "channel side": 62.72
+   },
+   {
+    "decades below the top": 2.5,
+    "cap side": 33.83,
+    "channel side": 65.42
+   }
+  ],
+  "D": [
+   {
+    "decades below the top": 0.3,
+    "cap side": 53.41,
+    "channel side": 62.01
+   },
+   {
+    "decades below the top": 0.6,
+    "cap side": 51.46,
+    "channel side": 63.8
+   },
+   {
+    "decades below the top": 1.0,
+    "cap side": 50.32,
+    "channel side": 65.42
+   },
+   {
+    "decades below the top": 1.5,
+    "cap side": 48.86,
+    "channel side": 67.37
+   },
+   {
+    "decades below the top": 2.0,
+    "cap side": 48.21,
+    "channel side": 68.67
+   },
+   {
+    "decades below the top": 2.5,
+    "cap side": 47.08,
+    "channel side": 70.45
+   }
+  ]
+ }
+}
