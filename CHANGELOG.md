@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.78.0 (2026-12)
+
+Bulk GaN as a yardstick, and ten gases one by one.
+
+- NEW DATA: data/gan_bulk_mobility.json, hole mobility of bulk GaN from 130 to 440 K (Horita et al. 2017, Fig. 3, vector figure). An older paper with the same title (2016) was retracted by its authors; its numbers are not used.
+- NEW: from 130 to 230 K the heat part of the clean thin gases is 1.8 to 2.0 times the scattering of bulk holes and grows alike (T^1.7).
+- NEW: heat a and loss k fitted for each of ten gases over all its readings. All show the loss; a = 1.0 and k = 0.86 on average. Their scatter (factor 1.64 in k/a) explains why the common rule of 1.77.0 misses single turning points (1.35 expected, 1.39 found).
+- Wa now has its readings above 100 K, from density and mobility (Wang et al. 2026, Fig. 4(h)). It needs twice the heat part.
+- CORRECTION: 1.76.0 and 1.77.0 said that B needs at most half of the heat part. That was with the loss of the other gases. With its own loss (k = 1.39) it needs 0.6.
+- Supplement: Fig. S1(b) shows the heat part of the clean gases and bulk GaN; the older panel is Table S4. Two new tests (75 in all).
+
 ## 1.77.0 (2026-12)
 
 The balance of heat and loss, tested on ten gases.
