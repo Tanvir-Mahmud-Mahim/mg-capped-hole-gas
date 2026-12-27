@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.76.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.77.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -277,6 +277,9 @@ profiles used by the transport scripts.
 | P1 to P4, D, E from 16 to 130 K with two numbers for all | heat 0.89 +- 0.03 of the clean gases, loss k ln(T)/pi with k = 0.73 +- 0.05, misfit 1.1 to 3.8 %; k = 0.88 +- 0.03 with the full heat part. P1 alone would also fit T^2 without a loss | `run_clean_heat.py cold` |
 | Seven GaN/AlN gases without Mg at the holes, about 5e13 cm^-2: added resistance against the cold one | 0.69 kOhm + 0.17 R0 (100 K), 1.95 + 0.54 R0 (200 K), 3.6 + 0.97 R0 (300 K) | `run_clean_heat.py dense` |
 | Scattering at 100, 200, 300 K over cold, calculated at 5e13 cm^-2 | charges at the interface 0.99, 0.89, 0.78; small neutral defects that the holes hide 1.12, 1.24, 1.40 | `run_clean_heat.py hiding` |
+| Turning points of ten gases from their largest g and density alone, one heat part and one loss for all (a = 1, k = 0.88), nothing fitted to single gases | C 149 K (measured 140 or more), X1 130 (126), D 80 (60 to 80), E 46 (20 to 60), P2 30 (32 to 48), P4 30 (24 to 48); misses: Wa 167 (85 to 100), B 66 (100 to 120), P1 28 (below 16); P3 27 (below 24) | `run_clean_heat.py turning` |
+| Measured turning point times g, eight gases | 52 to 80 K, mean 65 K, scatter 15 % | `run_clean_heat.py turning` |
+| Heat part against bulk GaN: measured hole mobility 86 and 31 cm^2/Vs at 200 and 300 K (Horita et al. 2017), first principles 168, 85, 44 at 100, 200, 300 K (Ponce et al. 2019), carried over to a layer as for acoustic vibrations | heat part 0.8 to 1.8 times these; the constants of the usual layer formula would give 201 and 110 in bulk at 200 and 300 K | `run_clean_heat.py bulk` |
 | Turning points from the energy edge with the clean heat part | X1 130 K (measured 126), Wa 130 (85 to 100), C 130 (140 or more), B 90, or 130 with a quarter of it (100 to 120) | `run_clean_heat.py edge` |
 | B and C, uneven density with the clean heat part (a quarter of it in B) | spread 0.66 and 1.03, misfit 1.5 %, Hall density at 20 K 1.42 (1.40) and 1.81 (1.77) | `run_clean_heat.py patches` |
 | Older heat law R = R0 (1 + c T^2) + published vibrations (1.73.0 to 1.75.0) | fits 12 gases within 2.5 % from 90 to 205 K, but misses the gases of Yu et al. by up to 12 % even when they are fitted too; superseded | `run_heat_law.py`, `run_heat_origin.py` |

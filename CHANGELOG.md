@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.77.0 (2026-12)
+
+The balance of heat and loss, tested on ten gases.
+
+- NEW: run_clean_heat.py turning. From the largest g and the density of a gas alone, with one heat part and one logarithmic loss for all, the temperature of the lowest resistance comes out within 25 % for C, X1, D, E, P2 and P4 (C and X1 were not used to find the rule). It misses Wa (1.8 times too high),
+  B (0.6 times) and P1 (28 K, but it still improves at 16 K). Measured, the product with g is 52 to 80 K in all eight gases that turn.
+- NEW: run_clean_heat.py bulk. The heat part of the clean gases is 0.8 to 1.8 times what the mobility of holes in bulk GaN gives (Horita et al. 2017, Ponce et al. 2019). The usual formula for layers is too weak in bulk GaN too. So the strength of the heat part is no longer open.
+- Letter: new title, "Heat and neutral disorder at the metal-insulator crossover of hole gases in GaN". The earlier wording that the turning point vanishes at the crossover is replaced by what was measured.
+- Supplement: the comparison of B and C with scaling theory is left out (no result depends on it; code and tables stay here).
+- Figure fig2(a): open circles, calculated turning points. Two new tests (73 in all).
+
 ## 1.76.0 (2026-12)
 
 Heat, taken from clean gases instead of from a law.
