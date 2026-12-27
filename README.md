@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.71.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.72.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -163,6 +163,10 @@ python3 scripts/run_al_mixing.py               # Al mixed into the GaN next to t
 python3 scripts/run_warm_share.py              # gases far from the Mg: thermal share of the resistance, what is left for defects (seconds)
 python3 scripts/run_measured_al.py             # the Al profile measured in X2, and the scattering it causes in X2 to X5 (about 15 min)
 python3 scripts/run_exchange.py                # older version of the next script, exchange too weak on small sheets (about 3 h)
+python3 scripts/run_exact_sheets.py C:93:6:12 B:25:6:12 "D, AlN below:155:6:12" E:180:6:12 C:93:7:6 C:-1:6:1 B:-1:6:1   # which state is real: four holes solved exactly (about 1.5 h)
+python3 scripts/run_exchange_hall.py C:130:stopped:18:12   # Hall density of the stuck state (about 10 min)
+python3 scripts/run_heat_part.py              # how much resistance heat adds, with a control without Mg (about 10 min)
+python3 scripts/run_al_room.py                # how much Al B and P1 allow (about 5 min)
 python3 scripts/run_screened_exchange.py "C:130:stopped:0.5:24:6"   # what may stop the holes: both states with calculated exchange; jobs as in results/screened_exchange.json, "energies" for the energies (about 3 h in all)
 python3 scripts/run_uneven_barrier.py          # uneven Al in the barrier (about 2 min)
 python3 scripts/run_dislocations.py            # charged dislocations; all known causes taken at their strongest (seconds)
@@ -261,6 +265,12 @@ profiles used by the transport scripts.
 | Al signal of SIMS in B, C, D: longest possible Al tail towards the holes (10 to 90 %) | 2.1, 2.4 and 2.2 nm | `run_measured_al.py sims` |
 | Disorder and repulsion with exchange, its strength calculated from the response of the states (static screened exchange), one disorder width per gas, sheets of 26 holes, 20 K | two states: many holes stuck, g = 0.029-0.057 (C, measured 0.032), 0.15-0.19 (B, 0.14), 0.51-0.53 +- 0.45 (D, 0.87), 1.3-1.4 +- 0.8 (E, 1.68), unpaired 75, 51, 52, 38 %; all holes moving, 0.7 (C, B), 1.6-1.9 (D), 2.0-2.8 (E). At 100 K 1.7 (C) and 2.8 (B) times too small. An energy estimate favors the moving state by 4 to 7 (C) and 1 to 6 (B) meV per hole, its error in an even gas is 25 to 30. E with 145 instead of 185 meV is not stuck | `run_screened_exchange.py` |
 | The same with one fitted strength (0.3 of the full exchange at every distance, repulsion of an endless plane) | B and C within a factor of two from 100 to 20 K on sheets of 15, 26 and 41 holes, no size dependence beyond 30 %; but D and E stop too, 5 to 14 times too small at 20 K. Without exchange g grows on cooling. The earlier version with the repulsion of the repeating sheet (`run_exchange.py`) needed 0.5, 0.45, 0.4 because of its size error | `run_screened_exchange.py` |
+| The two states against the exact solution of sheets with four holes (6 x 6 sites, twelve sheets, damping k_B T), 20 K | exact g 0.157 (C), 0.547 (B), 0.379 (D), 0.373 (E); moving state 0.59, 0.77, 1.46, 1.86; stuck state 0.29, 0.66, 0.24, 0.33 (errors 10 to 25 %). C on 7 x 7 sites: 0.30, 1.02, 0.64. Unpaired share of the exact states 0.58 to 0.96, but 0.73 to 0.95 without disorder too, so it is no sign of stuck holes | `run_exact_sheets.py` |
+| Hall density of the stuck state of C, over the true one | 0.59 (100 K), 0.61 (60 K), 0.43 (40 K), 0.51 +- 0.18 (20 K), damping 0.3 k_B T: no rise. A clean sheet gives 1.00 | `run_exchange_hall.py` |
+| Resistance that heat adds, over that of the published lattice vibrations | without Mg 0.94, 1.27, 1.47, 2.10 (in the order of their cold resistance); Mg-capped D 6.3, E 4.1, P1 5.4, P2 4.5, P3 4.1, P4 5.0, X4 4.3, X5 4.1 (90 to 160 K), X1 5.5, Wa 5.3; B 1.7, C 1.6 | `run_heat_part.py` |
+| With this heat part: turning points; change of g on cooling (alpha 0.26 meV nm) | D 48 to 80 K (measured 60 to 80), E 20 to 36 (20 to 60), P1 12 to 16 (below 16), P3 12 to 20 (below 24), P2 16 to 28 (32 to 48), P4 16 to 20 (24 to 48), X1 120 (126), Wa 106 (85 to 100); D -18, P2 -14, E +5, P4 +12, P1 +24, P3 +14 % | `run_heat_part.py` |
+| P3 (860 C), change of g from 56 to 24 K | +16 % by the printed resistance, +9 % by the printed density times mobility; the other three tables agree with themselves within 0.1 % | `run_heat_part.py` |
+| Room for more Al scattering in B and P1 (1e12 cm^-2), against a 1 nm tail | B 2.0 against 0.15 to 0.63; P1 0.44 to 1.46 against 0.48 to 1.95 | `run_al_room.py` |
 | Al measured across X2 (T. Zhang et al. 2025): spread on the side of the holes, and its scattering in X4 and X5 against what is missing (1e12 cm^-2) | 2.2 to 2.6 nm (10 to 90 %), the other side sharp; X4 2.7 to 8.3 (6.3 at U = 0.7 eV) against 5.5 to 6.5, X5 0.8 to 3.3 (2.5) against 1.7 to 3.2 | `run_measured_al.py` |
 | The same Al in X2 itself, with the neutral Mg of its cap, and in X3, against all scattering that is needed at the calculated density (1e12 cm^-2) | X2 7.2 to 17 (13.1 at U = 0.7 eV) against 10 to 12.5; X3 2.9 to 8.9 (6.8) against 9.1 to 10.6. Weaker test: the Hall densities (52 and 43) are over twice the calculated ones (19 and 20) | `run_measured_al.py sisters` |
 | Share of the resistance of X4 and X5 at 90 K that grows with temperature | 47 to 51 % and 53 to 74 %, 4 to 6 times the published vibrations; missing small centres then 5.5 to 6.5 and 1.7 to 3.2e12 cm^-2 | `run_warm_share.py` |

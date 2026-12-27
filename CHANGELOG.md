@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.72.0 (2026-12)
+
+Heat, an exact solution of small sheets, and three open points taken further.
+
+- run_heat_part.py (new): when warm, ten Mg-capped gases from four groups gain resistance 4 to 6 times faster than lattice vibrations of the published strength allow. Gases without Mg give 0.9 to 2.1, in the order of their cold resistance. B and C give 1.7 and 1.6. With this
+  heat part the turning points of D, E, X1 and Wa come out right (P2 and P4 still too low), and P1 gains 24 % on cooling (5 % with the published strength, 14 % measured). The table of P3 disagrees with itself: 16 % by its resistance, 9 % by density times mobility.
+- run_exact_sheets.py (new): four holes on 6 x 6 and 7 x 7 sites solved exactly. The exact g at 20 K is 1.4 to 5 times below the moving state of run_screened_exchange.py. This speaks against that state but does not prove the stuck one. Checked against full diagonalization.
+- run_exchange_hall.py (new): the stuck state of C does not explain the rise of its Hall density.
+- run_al_room.py (new): B and P1 limit the Al next to the holes. One spread cannot fit both P1 and E.
+- make_figures.py: Fig. 3(a) uses the heat part of each gas; figS9(c) shows it for all gases (was: calculated turning points).
+- Three new tests (64 in all).
+
 ## 1.71.0 (2026-12)
 
 What may stop the holes, now with a calculated instead of a fitted strength of the exchange.
