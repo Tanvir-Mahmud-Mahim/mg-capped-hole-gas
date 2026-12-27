@@ -650,7 +650,7 @@ def scale(ax):
     a, b, T = t["best curve, risen to 1.5 times"]["T_K"], t["first curve above g_c, risen to 1.5 times"]["T_K"], t["turning temperature at 0.3, 0.5, 0.7 g_c"]
     ax.plot([4, 500], [4, 500], color="0.6", lw=0.8, ls="--", gid="back")
     for n, lab, col, x_, y_, ha in (("MoSe2, holes", "MoSe$_2$, holes", "#D55E00", 14, 6.0, "left"), ("WSe2", "WSe$_2$", "#009E73", 37, 17, "left"), ("GaN", "GaN", "k", 70, 118, "right"),
-                                    ("MoS2, two layers", "MoS$_2$, 2 layers", "#56B4E9", 100, 32, "left"), ("ReS2", "ReS$_2$", "0.35", 200, 82, "left"), ("MoS2, one layer", "MoS$_2$, 1 layer", "#0072B2", 200, 290, "right")):
+                                    ("MoS2, two layers", "MoS$_2$, 2 layers", "#56B4E9", 82, 32, "left"), ("ReS2", "ReS$_2$", "0.35", 200, 82, "left"), ("MoS2, one layer", "MoS$_2$, 1 layer", "#0072B2", 200, 290, "right")):
         lo = load("hall_near_mg.json")["gas on bulk AlN"]["R has risen 1.25, 1.5, 2 times at (K)"][1] if n == "GaN" else a[n]     # third GaN gas without Mg
         ax.plot([lo, max(a[n], b[n])], [T[n][1]] * 2, color=col, lw=0.9)
         ax.plot([a[n]] * 2, [T[n][2], T[n][0]], color=col, lw=0.9)
@@ -674,35 +674,28 @@ def scale(ax):
 
 
 def figS9():
-    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) what sets the scale of this temperature (Fig. 2(c) of versions up to 1.72.0); (c) the heat law (results/heat_law.json)"""
+    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) what sets the scale of this temperature (Fig. 2(c) of versions up to 1.72.0); (c) scattering added by heat against the cold mobility (results/heat_origin.json)"""
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 1.8), gridspec_kw=dict(wspace=0.42))
     materials(a)
     a.set_title("(a)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     scale(b)
     b.set_title("(b)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
-    # (c) all warm gases on the heat law: (R - vibrations) / R0 against T^2
-    import run_heat_law as hl
-    G, o = hl.gases(), load("heat_law.json")["fits"]
-    R0 = o["models, 12 gases, 90 to 205 K"]["c T^2 R0"]["R0 (kOhm)"]
-    for n in hl.FIT:
-        (d, p), col = G[n], "0.55" if n in ("G1", "G2", "G3", "Ch") else "#0072B2"
-        if n == "Ch":
-            continue
-        d = d[(d[:, 0] >= 85) & (d[:, 0] <= 205)]
-        c.plot(d[:, 0] ** 2 / 1e4, (d[:, 1] - hl.ph(p, d[:, 0])) / R0[n] / 1e3, "o", color=col, ms=2.4, mew=0)
-    w = json.load(open(os.path.join(F.ROOT, "data", "warm_gases_digitized.json")))
-    T, r = np.array(w["E, warm"]["T_K"], float), np.array(w["E, warm"]["R_ohm"], float) - hl.ph(1.2e13, w["E, warm"]["T_K"])
-    c.plot(T ** 2 / 1e4, r / (r[0] / (1 + 2e-5 * T[0] ** 2)), "o", mfc="w", mec="#D55E00", mew=0.8, ms=3.0)
-    x = np.linspace(0, 4.4, 9)
-    c.fill_between(x, 1 + 0.2 * x, 1 + 0.24 * x, color="k", alpha=0.18, lw=0, gid="back")
-    c.plot(x, 1 + 0.2 * x, "k-", lw=0.8)
-    c.text(0.2, 1.73, "Mg-capped", color="#0072B2", fontsize=8, ha="left", va="center")
-    c.text(0.2, 1.56, "no Mg", color="0.4", fontsize=8, ha="left", va="center")
-    c.text(4.3, 1.13, "E, not fitted", color="#D55E00", fontsize=8, ha="right", va="center")
-    c.set_xlim(0, 4.4)
-    c.set_ylim(1, 1.95)
-    c.set_xlabel("$T^2$ ($10^4$ K$^2$)")
-    c.set_ylabel("(Resistance $-$\nvibrations) / $R_0$", labelpad=1)
+    # (c) scattering that heat adds at 100 K against that of the cold gas, both as 1/mobility (results/heat_origin.json, run_heat_origin.py rates)
+    v = load("heat_origin.json")["rates"]["cold mobility, mobility of the scattering that heat adds at 100 K (cm^2/Vs)"]
+    x = np.array([0, 40.0])
+    c.fill_between(x, 0.20 * x, 0.24 * x, color="0.82", lw=0, gid="back")
+    for n, (m0, m1) in v.items():
+        col = "0.45" if n[0] in "GC" else "#0072B2"
+        c.plot(1e3 / m0, 1e3 / m1, "o", ms=3.4, mew=0.8, color=col, mfc="w" if n[:2] in ("E", "Sh", "Pa") else col)
+    c.text(1.5, 7.3, "Mg-capped", color="#0072B2", fontsize=8, ha="left", va="center")
+    c.text(1.5, 6.3, "no Mg", color="0.35", fontsize=8, ha="left", va="center")
+    c.text(38.5, 0.7, "band, heat law", color="0.4", fontsize=8, ha="right", va="center")
+    c.set_xlim(-2, 40)
+    c.set_ylim(-0.3, 8.2)
+    c.set_xticks([0, 10, 20, 30, 40])
+    c.set_yticks([0, 2, 4, 6, 8])
+    c.set_xlabel("Scattering when cold")
+    c.set_ylabel("Scattering that\nheat adds", labelpad=1)
     c.set_title("(c)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     F.save(fig, "figS9", F.WIDE)
 

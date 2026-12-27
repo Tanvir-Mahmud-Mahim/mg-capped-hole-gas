@@ -1,13 +1,17 @@
 """Where does the heat law of run_heat_law.py come from? What is known, and how much of it calculations give.
 
 gases: strength of the law in 16 gases one by one (12 fitted ones, E at 100 to 200 K, Shao A and B, Pardon): R0 and the extra resistance at 100 K beyond the published vibrations, then the powers m, n of extra = A R0^m p^n over the gases.
+rates: the same without the density, which enters both resistances: scattering added by heat at 100 K, 1/(e p extra), against that of the cold gas, 1/(e p R0). In proportion means a slope of 1, the same added scattering in all gases (usual rule) a slope of 0.
+one lab: three GaN/AlN samples of one laboratory with nearly the same density and different impurities at the interface (data/gan_warm_mobility.json): ratio of the resistances at 77 and 300 K, and what it would be if heat added the same scattering to each.
+clean: gases with cold mobilities of 179 to 273 cm^2/Vs (Yu et al. 2024) at room temperature against the law.
+own c: extra resistance in the cold as in run_heat_law.py (cold), with the strength c of each gas alone.
 metals: the same law in thin films of metals, Ptitsina et al., Phys. Rev. B 56, 10089 (1997), Table I: dR/R0 = B T^2.
 theory: interference of scattering at lattice vibrations and at defects for a layer of holes with a deformation potential, Sergeev, Reizer, Mitin, Phys. Rev. B 69, 075310 (2004), Eqs. (4.21) and (4.22), with the numbers of phonons.py and a_B = 0.29 nm.
    The theory needs vibrations that are long against the wavelength of the holes; at 100 K the usual wave number k_B T / hbar u is 1.6 per nm, larger than k_F in all but the densest gases.
 frozen: no such limit. At 100 and 150 K the vibrations are slow (quanta below k_B T), so the strained lattice is put on the sheets of run_quantum_uneven.py as a fixed random potential whose strength gives the published resistance, with random site energies as disorder, each alone
    and both together (exact states, Kubo formula, damping 0.3 and 1 k_B T). extra = R(both) - R(disorder) - R(vibrations) + R(neither), strain with both signs.
 smear: do warm holes scatter more at neutral Mg just because they are faster? Exact 2D rate against energy (run_neutral_2d.py), averaged over the holes at fixed density.
-usage: python3 scripts/run_heat_origin.py [gases theory smear frozen] -> results/heat_origin.json (about 15 min; set OMP_NUM_THREADS=1)"""
+usage: python3 scripts/run_heat_origin.py [gases rates theory smear frozen] -> results/heat_origin.json (about 15 min; set OMP_NUM_THREADS=1)"""
 import json
 import os
 import sys
@@ -56,6 +60,39 @@ def gases():
             f[l] = {"powers": [r3(v) for v in b[1:]], "errors": [r3(v) for v in np.sqrt(np.diag(np.linalg.inv(A.T @ A)) * s2)[1:]], "scatter": r3(np.sqrt(s2))}
         fits[lab] = f
     return {"each": out, "powers": fits}
+
+
+def rates():
+    import run_heat_law as hl
+    e = json.load(open(OUT))["gases"]["each"]
+    q = lambda v, k: 1e-3 / (E * v["p (cm^-2)"] * v[k])  # noqa: E731
+    o = {"cold mobility, mobility of the scattering that heat adds at 100 K (cm^2/Vs)": {n: [r3(q(v, "R0 (kOhm)")), r3(q(v, "extra at 100 K (kOhm)"))] for n, v in e.items()}}
+    rng = np.random.default_rng(1)
+    for lab, no in (("16 gases", ()), ("without the cleanest", ("Ch",)), ("without the cleanest and X2, X3", ("Ch", "X2", "X3")), ("only gases with a Mg-doped cap", ("Ch", "G1", "G2", "G3"))):
+        v = np.log([w for n, w in o["cold mobility, mobility of the scattering that heat adds at 100 K (cm^2/Vs)"].items() if n not in no])
+        x, y = v.T
+        b, a = np.polyfit(x, y, 1)
+        i = rng.integers(0, len(x), (4000, len(x)))
+        o["slope, " + lab] = {"gases": len(x), "slope": r3(b), "error": r3(np.sqrt(np.sum((y - a - b * x) ** 2) / (len(x) - 2) / np.sum((x - x.mean()) ** 2))), "5 to 95 % (gases drawn at random)": [r3(t) for t in np.percentile([np.polyfit(x[j], y[j], 1)[0] for j in i if np.ptp(x[j]) > 0.2], [5, 95])],
+                              "correlation": r3(np.corrcoef(x, y)[0, 1]), "scatter if in proportion, if the same in all": [r3(np.std(y - x, ddof=1)), r3(np.std(y, ddof=1))]}
+    d = hl.js("gan_warm_mobility.json")
+    a, o["one lab"] = d["one lab, one density, three interfaces"], {}
+    for n in "BC":
+        r = lambda T: a[n][T] * a[n]["p 300 K"] / a["A"][T] / a["A"]["p 300 K"]  # noqa: E731, B023
+        same = 1 / (1 / a["A"]["77 K"] + 1 / a[n]["300 K"] - 1 / a[n]["77 K"])
+        o["one lab"]["resistance of A over " + n] = {"77 K": r3(r("77 K")), "300 K": r3(r("300 K")), "300 K, if heat added the same scattering": r3(a[n]["300 K"] * a[n]["p 300 K"] / same / a["A"]["p 300 K"])}
+    o["clean gases, mobility at 300 K by the law over measured"] = {n: r3(1 / ((1 / v["10 K"]) * (1 + 2.0e-5 * 9e4) + E * 1e13 * phonons.resistance(1e13, 300.0)) / v["300 K"]) for n, v in d["clean gases of low density"].items() if isinstance(v, dict)}
+    G, c = hl.gases(), {}
+    for n in ("G1", "G2", "G3", "P3", "P1", "P4", "P2"):
+        g, p = G[n]
+        b = g[(g[:, 0] >= 80) & (g[:, 0] <= (128 if n[0] == "P" else 205))]
+        R0, k = np.linalg.lstsq(np.c_[np.ones(len(b)), b[:, 0] ** 2] / b[:, 1:2], 1 - hl.ph(p, b[:, 0]) / b[:, 1], rcond=None)[0]
+        c[n] = {"c (1e-5/K^2)": r3(1e5 * k / R0), "measured over law, coldest": r3(g[0, 1] / (R0 + k * g[0, 0] ** 2 + hl.ph(p, g[0, 0])[0]))}
+    b = np.array([hl.js("warm_gases_digitized.json")["E, warm"][k] for k in ("T_K", "R_ohm")], float).T
+    R0, k = np.linalg.lstsq(np.c_[np.ones(len(b)), b[:, 0] ** 2] / b[:, 1:2], 1 - hl.ph(1.2e13, b[:, 0]) / b[:, 1], rcond=None)[0]
+    c["E, warm part of Ng et al."] = {"c (1e-5/K^2)": r3(1e5 * k / R0), "measured over law, coldest": r3(G["E"][0][0, 1] / (R0 + k * G["E"][0][0, 0] ** 2 + hl.ph(1.2e13, G["E"][0][0, 0])[0]))}
+    o["cold, with the c of each gas alone"] = c
+    return o
 
 
 def theory():
@@ -125,7 +162,7 @@ def frozen(ns=6, L=40):
 
 if __name__ == "__main__":
     o = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for k in sys.argv[1:] or ("gases", "theory", "smear", "frozen"):
-        o[k] = {"gases": gases, "theory": theory, "smear": smear, "frozen": frozen}[k]()
+    for k in sys.argv[1:] or ("gases", "rates", "theory", "smear", "frozen"):
+        o[k] = {"gases": gases, "rates": rates, "theory": theory, "smear": smear, "frozen": frozen}[k]()
         json.dump(o, open(OUT, "w"), indent=1)
         print(k, json.dumps(o[k])[:6000], flush=True)
