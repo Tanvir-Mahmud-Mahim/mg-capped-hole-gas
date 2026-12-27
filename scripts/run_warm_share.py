@@ -1,10 +1,11 @@
 """How much of the resistance of the gases far from the Mg is due to their temperature, and what is then left for defects?
 
 X4 and X5 (T. Zhang et al. 2025) were measured from 198 down to 90 K only. run_spacer_series.py takes out lattice vibrations with the published strength (phonons.py), 9 and 13 % of the resistance at 90 K. But the data themselves rise faster on
-warming. fits: 1/mobility = 1/mu_0 + f (published vibrations), least squares from 90 K up to 114 ... 174 K, gives f and the thermal share at 90 K (X3 for comparison; X2 gets more mobile on warming and has no such rise). undoped: the same factor
+warming. law (since 1.73.0, used for everything below): R = R0 (1 + c T^2) + published vibrations with the one c of all gases (run_heat_law.py, 2.0 to 2.4e-5 per K^2; gases read down to 4 to 20 K follow it, while vibrations with a stronger strength
+miss them by 7 to 24 %), thermal share at 90 K. fits, the older way, for comparison: 1/mobility = 1/mu_0 + f (published vibrations), least squares from 90 K up to 114 ... 174 K, gives f and the thermal share at 90 K (X3 for comparison; X2 gets more mobile on warming and has no such rise). undoped: the same factor
 between 77 and 20 K for GaN/AlN without Mg (Chaudhuri et al. 2021). Whatever causes this rise, it is no defect that is there at low temperature.
-left: Drude g and small centres that are missing (as in run_spacer_series.charged) with the measured thermal share. S and Pa have no such curve; they get the range from f = 1 to the largest f of X4 and X5.
-c: the same for C at 100 K, where its Drude g is taken, if f were as large there. Its resistance falls on warming, so f cannot be read from C itself.
+left: Drude g and small centres that are missing (as in run_spacer_series.charged) with the measured thermal share. S and Pa have no such curve; they get the same law at 77 K.
+c: B and C, see run_heat_law.py (share).
 al: share of what is left that Al spread over 1 nm would fill (al_mixing.json).
 usage: python3 scripts/run_warm_share.py -> results/warm_share.json (seconds)"""
 import json
@@ -44,17 +45,22 @@ def left(p, Rm, share, known):
     return d, mc.count(p * 1e-12, d, known)
 
 
+def law(p, Rm, T, c):
+    """share of the measured resistance that heat adds, by the law of run_heat_law.py"""
+    v = phonons.resistance(p, T)
+    return 1 - (Rm - v) / (1 + c * T * T) / Rm
+
+
 def main():
-    old, al, bx = load("spacer_series.json")["charged"], load("al_mixing.json"), load("budget_xc.json")
+    old, al = load("spacer_series.json")["charged"], load("al_mixing.json")
     out = {"fits": {n: fits(n) for n in ("X3", "X4", "X5")}}
     q = lambda p: rate(p, 77) - rate(p, 20)  # noqa: E731
     out["undoped GaN/AlN, f from 77 and 20 K"] = {"B21": r3((1 / 54.2 - 1 / 85) / q(4.86e13)), "C21": r3((1 / 48 - 1 / 64) / q(5.24e13))}
-    fs = [v["f"] for n in ("X4", "X5") for v in out["fits"][n].values()]
     out["left"] = {}
     for n in S.NAMES:
         o, p = old[n], S.GASES[n][1]
         T, Rm = S.READ[n]
-        sh = [v["thermal share at 90 K"] for v in out["fits"][n].values()] if n in out["fits"] else [o["phonon share of R"], o["phonon share of R"] * max(fs)]
+        sh = [law(p, Rm, T, c) for c in (2.0e-5, 2.4e-5)]
         kn = [v for t in o["g of charged centres alone"].values() for v in t]
         kn = (min(kn), max(kn))
         a, b = left(p, Rm, min(sh), kn), left(p, Rm, max(sh), kn)
@@ -65,12 +71,7 @@ def main():
             c = al[n]["tail 1 nm"]["centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8"]
             row["share filled by Al spread over 1 nm"] = [r3(c[0] / N[1]), r3(c[2] / N[0])]
         out["left"][n] = row
-    b = bx["C"]
-    s, gm = b["share of lattice vibrations"], b["g_measured"]
-    big = [v + gm / (1 - s * max(fs)) - gm / (1 - s) for v in b["g_Drude"]]
-    N = mc.count(4.7, big, b["g_all"])
-    c = al["C"]["tail 1 nm"]["centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8"]
-    out["c"] = {"share of vibrations, published and with the largest f": [r3(s), r3(s * max(fs))], "Drude g": [r3(v) for v in big], "missing small centres (1e12 cm^-2)": [r3(v) for v in N], "share filled by Al spread over 1 nm": [r3(c[0] / N[1]), r3(c[2] / N[0])]}
+    out["law, thermal share at 90 K at the calculated density"] = {n: [r3(law(p, S.X[n]["T_R_p_mu"][0][1], 90, c)) for c in (2.0e-5, 2.4e-5)] for n, p in (("X2", 1.88e13), ("X3", 1.99e13))}
     json.dump(out, open(os.path.join(R, "warm_share.json"), "w"), indent=1)
     print(json.dumps(out, indent=0))
 

@@ -59,6 +59,14 @@ def main():
     out = json.load(open(old)) if os.path.exists(old) else {}                 # finished stacks are kept; delete the file to repeat them
     aln = dict(x_bar=1.0, t_bar=40.0, t_p=2.0, Na_p=1e14, Na_bar=1e14, t_pint=11.0, Na_pint=1e14)
     aln["t_p"] = 13.0
+    for n in gaps:                                                                     # stored profiles, the gaps as they are now
+        if n in out:
+            out[n]["gap (1e12 cm^-2)"] = gaps[n]
+            for v in out[n].values():
+                if isinstance(v, dict) and "share of the gap" in v:
+                    N = v["centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8"]
+                    v["share of the gap"] = [r3(N[0] / gaps[n][1]), r3(N[2] / gaps[n][0])]
+    json.dump(out, open(os.path.join(R, "al_mixing.json"), "w"), indent=1)
     for n in [k for k in (*gaps, "GaN on AlN") if k not in out]:
         kw = aln if n == "GaN on AlN" else far(n) if n in S.GASES else G.make(*NAMES[n], 0.0)
         m = MASS.get(n, 1.87)

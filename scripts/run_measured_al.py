@@ -6,7 +6,7 @@ fit: the profile as a barrier (x_b) with two thin AlN layers of the nominal thic
 scatter: X4 and X5 (and X2) solved again with this profile without the blur (fixed charge, band edges and holes together, 150 K, barrier Mg set to give the measured density), alloy scattering in centres at the quantum limit as in
    run_al_mixing.py, against the small centres that are missing (warm_share.json). Nothing is fitted to the transport data.
 sisters: the same for X2, where the profile was measured, and X3. Their Hall densities (5.2 and 4.3e13 cm^-2 at 90 K) are more than twice what the stack can hold, so the density is the calculated one with as much Mg in the barrier as in the cap.
-   Needed: all scattering at that density, pi p / (2 g_Drude), with g measured at 90 K, the thermal part (X3: results/warm_share.json; X2 gets less mobile on cooling, so none to the published vibrations) and the same estimate of the quantum effects.
+   Needed: all scattering at that density, pi p / (2 g_Drude), with g measured at 90 K, the thermal part by the heat law (results/warm_share.json) and the same estimate of the quantum effects.
    Given: Al (range as above) and, in X2, the neutral Mg of the cap among the holes, Eq. (1) of the Letter times 0.7 to 1.3.
 sims: the Al signal of mass spectrometry (SIMS) in B, C and D of H. Zhang et al. (Appl. Phys. Lett. 128, 202106 (2026), data/al_sims_zhang2026.json) rises exponentially on the side of the cap. The blur of the method can only make this rise
    slower, so its length is an upper limit for a tail of the Al there.
@@ -119,11 +119,10 @@ def scatter():
 
 
 def sisters():
-    import phonons
     import run_al_mixing as am
     import run_spacer_series as S
     fits, out = json.load(open(OUT))["fit"], {}
-    f3 = [v["thermal share at 90 K"] for v in json.load(open(os.path.join(R, "warm_share.json")))["fits"]["X3"].values()]
+    f3 = json.load(open(os.path.join(R, "warm_share.json")))["law, thermal share at 90 K at the calculated density"]
     for n in ("X2", "X3"):
         s, r, p = stack(n, fits["blur 0.45 nm"]["parameters"], fits["Al fraction of the barrier"], 4.1e19)
         w = r["p_quantum"] / (r["p_quantum"].sum() * s.dz)
@@ -132,7 +131,7 @@ def sisters():
         neutral = float((np.clip(s.Na - np.nan_to_num(r["Na_ionized"]), 0, None) * w).sum() * s.dz) * 1e-6
         mg = 1e-12 * neutral * 10 * 0.29e-7 / 2                                                                              # pi p / (2 g) with Eq. (1)
         Rm, hall = S.X[n]["T_R_p_mu"][0][1:3]
-        th = [min(f3), max(f3)] if n == "X3" else [0.0, phonons.resistance(p, 90.0) / Rm]
+        th = f3[n]
         g = [S.H_E2 / Rm / (1 - t) + q for t, q in zip(th, (0.51, 0.95))]
         need = [np.pi * p * 1e-12 / 2 / v for v in g[::-1]]
         out[n] = {"holes, calculated and Hall (1e12 cm^-2)": [r3(p / 1e12), r3(hall / 1e12)], "Al (1e12 cm^-2), low, U = 0.7 eV, high": [r3(v) for v in al], "neutral Mg": [r3(0.7 * mg), r3(mg), r3(1.3 * mg)],

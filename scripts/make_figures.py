@@ -305,10 +305,34 @@ def fig2():
     b.set_ylabel("Conductance $g$")
     F.label(b, "(b)", x=-0.22)
 
-    # (c) what sets the scale of this temperature
-    scale(c)
+    # (c) measured resistance over the heat law, whose R0 is taken from the warm part only (results/heat_law.json)
+    cold_excess(c)
     F.label(c, "(c)", x=-0.2)
     F.save(fig, "fig2", F.WIDE)
+
+
+def cold_excess(c):
+    """extra resistance at the coldest point over R0 (1 + c T^2) + vibrations, R0 from 80 K up (E: from 70 K), against the largest g. Bars: c = 2.0 to 2.4e-5 per K^2, for P3 both readings (results/heat_law.json, run_heat_law.py)"""
+    o, tr = load("heat_law.json")["cold"], {q: t for _, q, t in SAMPLES}
+    c.axhline(0, color="0.5", lw=0.8, ls="--", gid="back")
+    c.axvspan(G_LO, G_HI, color="0.86", lw=0, gid="back")
+    for n, x_, y_, ha in (("D", 1.17, 49, "left"), ("P2", 1.42, 31, "right"), ("P4", 1.50, 15.5, "right"), ("E", 1.86, 24, "left"), ("P1", 1.72, -5.5, "right"), ("P3", 2.5, 10, "left"), ("G1", 21.4, -10, "center"), ("G2", 12.3, -11, "right"), ("G3", 27, 7.5, "center")):
+        v = list(o[n]["measured over law, coldest"]) + (o["P3, density times mobility"]["measured over law, coldest"] if n == "P3" else [])
+        g, lo, hi, col = o[n]["largest g"], 100 * (min(v) - 1), 100 * (max(v) - 1), "0.4" if n[0] == "G" else COL[tr[n]]
+        c.plot([g, g], [lo, hi], "-", color=col, lw=1.1)
+        c.plot(g, (lo + hi) / 2, "o", color=col, ms=3.4, mew=0)
+        c.text(x_, y_, n, fontsize=8.5, color=col, ha=ha, va="center")
+    c.text(26, 17, "without Mg", fontsize=8, color="0.4", ha="right", va="center")
+    c.set_xscale("log")
+    c.set_xlim(0.85, 40)
+    c.set_ylim(-20, 60)
+    c.xaxis.set_major_locator(FixedLocator([1, 2, 5, 10, 20]))
+    c.xaxis.set_major_formatter(FixedFormatter(["1", "2", "5", "10", "20"]))
+    c.xaxis.set_minor_locator(FixedLocator([3, 4, 6, 7, 8, 9, 30]))
+    c.xaxis.set_minor_formatter(NullFormatter())
+    c.set_yticks([-20, 0, 20, 40, 60])
+    c.set_xlabel("Largest conductance $g$")
+    c.set_ylabel("Extra resistance when cold (%)", labelpad=0)
 
 
 def figS10():
@@ -340,11 +364,10 @@ def fig3():
     X = load("budget_xc.json")
     names = [(["P4"], "P4"), (["P3"], "P3"), (["P2"], "P2"), (["P1"], "P1"), (["E"], "E"), (["D, AlN below", "D, AlN on top"], "D"), (["C"], "C"), (["B"], "B")]
     cols = ["#009E73", "#CC79A7", "#E69F00", "#999999", "#56B4E9"]
-    # heat part with the strength of each gas, and the share of all collisions with the g_D that belongs to it (results/heat_part.json); B and C as in run_budget_xc.py
-    hp = load("heat_part.json")
-    own, st_ = hp["alpha at the largest calculated value"], hp["edge"]
-    heat = lambda k, n: X[k]["share of lattice vibrations"] * (st_[n]["strength free"]["strength"] if n in "BC" else own["strength of the vibrations"][n])  # noqa: E731
-    drude = lambda k, n: np.mean([X[k]["g_measured"] / v for v in X[k]["g_Drude"]]) if n in "BC" else X[k]["g_measured"] / own["g_D"][n]  # noqa: E731
+    # heat by the heat law at the temperature at which g is read, and the Drude g that belongs to it (results/heat_law.json, run_heat_law.py share)
+    hs = load("heat_law.json")["share"]
+    heat = lambda k, n: hs[n]["share of heat"]  # noqa: E731
+    drude = lambda k, n: np.mean([X[k]["g_measured"] / v for v in np.atleast_1d(hs[n]["Drude g"])])  # noqa: E731
     for i, (keys, lab) in enumerate(names):
         w = np.mean([[np.mean(X[k]["shares_of_measured_R"][q]) for q in ("neutral", "charged", "alloy")]
                      + [heat(k, lab), 1 - heat(k, lab) - drude(k, lab)] for k in keys], 0) * 100
@@ -651,50 +674,35 @@ def scale(ax):
 
 
 def figS9():
-    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) B and C with the cooling slope of other materials; (c) strength of the heat part; older: turning temperatures calculated from the other curves
-    ((b), (c): results/turning_predict.json)"""
+    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) what sets the scale of this temperature (Fig. 2(c) of versions up to 1.72.0); (c) the heat law (results/heat_law.json)"""
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 1.8), gridspec_kw=dict(wspace=0.42))
     materials(a)
     a.set_title("(a)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
-    t = load("turning_predict.json")
-    env = t["B and C with the slope of other materials"]["all forms and the whole range of g_c"]
-    for n, (x_, y_) in {"B": (128, 0.76), "C": (128, 0.24)}.items():
-        T = np.array(env[n]["T_K"])
-        for m, col, z in (("WSe2", "#009E73", 1), ("MoSe2, holes", "#D55E00", 2)):
-            b.fill_between(T, env[n][m]["lowest g"], env[n][m]["highest g"], color=col, alpha=0.35, lw=0, zorder=z, gid="back")
-        b.plot(T, env[n]["measured g"], "o" if n == "B" else "s", color="k", ms=3.2, mew=0, zorder=4)
-        b.text(x_, y_, n, fontsize=9, ha="center", va="center")
-    b.text(72, 0.026, "slope of WSe$_2$", color="#009E73", fontsize=8, ha="left", va="center")
-    b.text(72, 0.013, "of MoSe$_2$ holes", color="#D55E00", fontsize=8, ha="left", va="center")
-    b.set_yscale("log")
-    b.set_xlim(10, 148)
-    b.set_ylim(0.006, 1.2)
-    b.set_xticks([50, 100])
-    b.set_yticks([0.01, 0.1, 1])
-    b.set_yticklabels(["0.01", "0.1", "1"])
-    b.set_xlabel("Temperature (K)")
-    b.set_ylabel("Conductance $g$", labelpad=0)
+    scale(b)
     b.set_title("(b)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
-    # (c) strength of the heat part against the lowest resistance (results/heat_part.json)
-    o, low = load("heat_part.json"), {"P1": 13.7, "P2": 16.5, "P3": 11.4, "P4": 15.6, "D": 24.4, "E": 15.2, "X1": 40.8, "Wa": 39.4, "B": 43.8, "C": 70.0}
-    und = [(v["cold"][1] / 1e3, v["measured over published rise"]) for k, v in o["control"].items() if k[0] != "X"]
-    cap = [(low[n], v) for n, v in o["alpha at the largest calculated value"]["strength of the vibrations"].items()] + [(low[n], o["edge"][n]["strength free"]["strength"]) for n in ("X1", "Wa")]
-    cap += [(r, o["control"][n]["measured over published rise"]) for n, r in (("X4", 10.5), ("X5", 15.7))]
-    c.plot(*np.array(und).T, "o", color="0.45", ms=3.6, mew=0)
-    c.plot(*np.array(cap).T, "o", color="#0072B2", ms=3.6, mew=0)
-    c.plot([low[n] for n in "BC"], [o["edge"][n]["strength free"]["strength"] for n in "BC"], "o", mfc="w", mec="#0072B2", mew=0.9, ms=3.8)
-    c.axhline(1, color="0.6", lw=0.8, ls="--", gid="back")
-    c.text(0.16, 3.0, "without Mg", color="0.35", fontsize=8, ha="left", va="center")
-    c.text(0.45, 5.6, "Mg-capped", color="#0072B2", fontsize=8, ha="left", va="center")
-    c.text(75, 2.75, "B, C", color="#0072B2", fontsize=8, ha="center", va="center")
-    c.set_xscale("log")
-    c.set_xlim(0.12, 200)
-    c.set_ylim(0, 7)
-    c.xaxis.set_major_locator(FixedLocator([1, 10, 100]))
-    c.xaxis.set_major_formatter(FixedFormatter(["1", "10", "100"]))
-    c.xaxis.set_minor_formatter(NullFormatter())
-    c.set_xlabel(r"Lowest resistance (k$\Omega$)")
-    c.set_ylabel("Strength of\nthe heat part", labelpad=1)
+    # (c) all warm gases on the heat law: (R - vibrations) / R0 against T^2
+    import run_heat_law as hl
+    G, o = hl.gases(), load("heat_law.json")["fits"]
+    R0 = o["models, 12 gases, 90 to 205 K"]["c T^2 R0"]["R0 (kOhm)"]
+    for n in hl.FIT:
+        (d, p), col = G[n], "0.55" if n in ("G1", "G2", "G3", "Ch") else "#0072B2"
+        if n == "Ch":
+            continue
+        d = d[(d[:, 0] >= 85) & (d[:, 0] <= 205)]
+        c.plot(d[:, 0] ** 2 / 1e4, (d[:, 1] - hl.ph(p, d[:, 0])) / R0[n] / 1e3, "o", color=col, ms=2.4, mew=0)
+    w = json.load(open(os.path.join(F.ROOT, "data", "warm_gases_digitized.json")))
+    T, r = np.array(w["E, warm"]["T_K"], float), np.array(w["E, warm"]["R_ohm"], float) - hl.ph(1.2e13, w["E, warm"]["T_K"])
+    c.plot(T ** 2 / 1e4, r / (r[0] / (1 + 2e-5 * T[0] ** 2)), "o", mfc="w", mec="#D55E00", mew=0.8, ms=3.0)
+    x = np.linspace(0, 4.4, 9)
+    c.fill_between(x, 1 + 0.2 * x, 1 + 0.24 * x, color="k", alpha=0.18, lw=0, gid="back")
+    c.plot(x, 1 + 0.2 * x, "k-", lw=0.8)
+    c.text(0.2, 1.73, "Mg-capped", color="#0072B2", fontsize=8, ha="left", va="center")
+    c.text(0.2, 1.56, "no Mg", color="0.4", fontsize=8, ha="left", va="center")
+    c.text(4.3, 1.13, "E, not fitted", color="#D55E00", fontsize=8, ha="right", va="center")
+    c.set_xlim(0, 4.4)
+    c.set_ylim(1, 1.95)
+    c.set_xlabel("$T^2$ ($10^4$ K$^2$)")
+    c.set_ylabel("(Resistance $-$\nvibrations) / $R_0$", labelpad=1)
     c.set_title("(c)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     F.save(fig, "figS9", F.WIDE)
 

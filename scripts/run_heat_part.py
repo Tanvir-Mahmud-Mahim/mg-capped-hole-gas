@@ -1,4 +1,7 @@
-"""How much resistance does heat add in the Mg-capped gases, and what does this change?
+"""SUPERSEDED since 1.73.0 by run_heat_law.py. Part (own strength for D, E, P1 to P4) used the interference and interaction theory up to 104 K, where it does not hold (T must stay below about 30 to 50 K).
+Kept for the record and for the check of the printed table of P3.
+
+How much resistance does heat add in the Mg-capped gases, and what does this change?
 
 (1) P3. Patelli et al. print resistance, Hall mobility and density. 1/(e p mu) should give the resistance. It does within 0.1 % for P1, P2 and P4, but not for P3: from 56 to 24 K its g rises by 16 % by the resistance and by 9 % by p times mu.
 (2) warm rise. For each of the six gases above g = 1 the strength of the lattice vibrations (1 = published for undoped GaN/AlN, phonons.py) that gives its measured rise from 56 (P1 to P4) or 60 K (D, E) to 104 K, together with the theory of

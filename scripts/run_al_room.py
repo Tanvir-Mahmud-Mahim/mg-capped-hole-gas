@@ -1,7 +1,7 @@
 """How much spread Al do B and P1 allow? They are explained without it, so they limit it.
 
-Same calculation as run_al_mixing.py (tail of 0.5, 1 and 2 nm). For P1 the barrier Mg is set to give its density. Room: most centres at the quantum limit that fit beside the known ones (results/missing_count.json; for P1 also with the g_D that belongs to its own
-heat part, results/heat_part.json: pi p / (2 g_D) minus the known centres at their weakest).
+Same calculation as run_al_mixing.py (tail of 0.5, 1 and 2 nm). For P1 the barrier Mg is set to give its density. Room: most centres at the quantum limit that fit beside the known ones (results/missing_count.json; for P1 also with the g_D that belongs to the heat
+law, results/heat_law.json: pi p / (2 g_D) minus the known centres at their weakest).
 usage: python3 scripts/run_al_room.py -> prints, and adds the block "room in B and P1" to results/al_mixing.json (about 5 min)"""
 import json
 import os
@@ -29,8 +29,8 @@ if __name__ == "__main__":
             dI = G.solve(kw, w)["I"] - ref["I"]
             out[n]["tail %g nm" % w] = [am.r3(v) for v in (am.centres(dI, m, 0.6) * left, am.centres(dI, m, 0.7), am.centres(dI, m, 0.8))]
         out[n]["room"] = am.load("missing_count.json")[n]["missing small centres at the quantum limit (1e12 cm^-2)"][1]
-    g = am.load("heat_part.json")["alpha at the largest calculated value"]["g_D"]["P1"]
-    out["P1"]["room, g_D with its own heat part"] = am.r3(np.pi * 6.3 / 2 / g - np.pi * 6.3 / 2 / bx["P1"]["g_all"][1])
+    g = am.load("heat_law.json")["share"]["P1"]["Drude g"]
+    out["P1"]["room, g_D with the heat law"] = am.r3(np.pi * 6.3 / 2 / g - np.pi * 6.3 / 2 / bx["P1"]["g_all"][1])
     o["room in B and P1 (1e12 cm^-2)"] = out
     json.dump(o, open(f, "w"), indent=1)
     print(json.dumps(out, indent=1))
