@@ -1,0 +1,15 @@
+{
+ "about": "GaN hole gases with mobilities given in the text or tables of the papers at a low and at a high temperature. mobility in cm^2/Vs, density in cm^-2",
+ "one lab, one density, three interfaces": {
+  "ref": "Chaudhuri et al., J. Appl. Phys. 130, 025703 (2021), arXiv:2106.15952, Table I. A without, B and C with layers that keep impurities away from the interface. Text: three times lower sheet resistivity than A throughout the measured temperature range (300 to 20 K)",
+  "A": {"p 300 K": 5.48e13, "77 K": 19.1, "300 K": 5.11},
+  "B": {"p 300 K": 4.86e13, "20 K": 85, "77 K": 54.2, "300 K": 14.8},
+  "C": {"p 300 K": 5.24e13, "20 K": 64, "77 K": 48, "300 K": 10.1}
+ },
+ "clean gases of low density": {
+  "ref": "Yu et al., Appl. Phys. Lett. 125, 232101 (2024), text, N-polar AlGaN/GaN with 46, 26 and 16 nm of barrier. The authors note that a second path may lower the mobility measured at room temperature",
+  "46 nm": {"10 K": 228, "300 K": 14},
+  "26 nm": {"10 K": 273, "300 K": 15, "p 10 K": 7.5e12},
+  "16 nm": {"10 K": 179, "300 K": 17}
+ }
+}
