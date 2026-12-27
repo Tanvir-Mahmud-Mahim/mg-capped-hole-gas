@@ -6,8 +6,9 @@ The sheets of run_quantum_uneven.py (waves on a periodic lattice, ions at random
    exchange. A = 0 has no exchange. The local density treatment of run_spin_sheets.py has no exchange over distances.
 All states, the filling at temperature T and both density matrices are iterated until they agree, from warm to cold. g from the Kubo formula without field, damping 0.3 and 1 k_B T, its share taken out with a clean sheet.
 One A for all gases, one W for each curve. unpaired: sum over the sites of |up - down| over the number of holes.
-Known limits: A is fitted; Hartree-Fock on small lattices overstates how much interactions localize (Vojta, Epperlein, Schreiber, Phys. Rev. Lett. 81, 4212 (1998), arXiv:cond-mat/9806194); sheets of 18 x 18 sites hold 15 holes.
-usage: python3 scripts/run_exchange.py map|check|weak -> results/exchange.json (map about 1 h, check 20 min, weak 20 min)"""
+Known limits: A is fitted; Hartree-Fock on small lattices overstates how much interactions localize (Vojta, Epperlein, Schreiber, Phys. Rev. Lett. 81, 4212 (1998), arXiv:cond-mat/9806194); sheets of 18 x 18 sites hold 15 holes. size: a smaller A on sheets of 24 x 24 sites (26 holes), where
+the fall is steeper; big: 30 x 30 sites (41 holes).
+usage: python3 scripts/run_exchange.py map|check|weak|size|big -> results/exchange.json (map about 1 h, check 20 min, weak 20 min)"""
 import json
 import os
 import sys
@@ -100,6 +101,8 @@ def curve(name, W, A=A0, L=18, ns=6, Ts=TS, first=0):
 MAP = {"B": (25, 35, 50), "C": (55, 75, 100, 130), "D, AlN below": (130, 160, 200), "E": (145, 165, 185, 220)}
 RUNS = {"map": [(n, W, {}) for n, w in MAP.items() for W in w],
         "check": [("C", 130, dict(L=24, ns=4, first=40, Ts=(100.0, 60.0, 40.0, 20.0))), ("B", 50, dict(L=24, ns=4, first=40, Ts=(100.0, 60.0, 40.0, 20.0)))],
+        "size": [(n, W, dict(A=a, L=24, ns=6, first=40, Ts=(100.0, 60.0, 40.0, 20.0))) for a in (0.4, 0.45) for n, W in (("C", 130), ("B", 50))],
+        "big": [(n, W, dict(A=a, L=30, ns=4, first=60, Ts=(100.0, 60.0, 40.0, 20.0))) for a in (0.4, 0.35) for n, W in (("C", 130), ("B", 50))],
         "weak": [(n, W, dict(A=a, Ts=(100.0, 60.0, 40.0, 20.0))) for a, n, W in ((0.35, "C", 140), (0.35, "B", 65), (0.7, "C", 100), (0.0, "C", 150), (0.0, "B", 80))]}
 
 if __name__ == "__main__":

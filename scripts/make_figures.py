@@ -383,6 +383,33 @@ def fig3():
     b.text(-9.5, 22, "barrier", fontsize=8, color="0.3", ha="center", va="bottom")
     F.label(b, "(b)", x=-0.24)
 
+    # (c) the test: scattering that X2 to X5 need, and what the measured Al (in X2 also the neutral Mg) gives, results/measured_al.json
+    need, give = {}, {}
+    for n in ("X2", "X3"):
+        v = m["sisters"][n]
+        need[n], give[n] = v["all scattering that is needed"], v["together"]
+    for n in ("X4", "X5"):
+        v = m["scatter"][n + ", blur 0.45 nm"]
+        q = v["centres (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.7, 0.8"]
+        need[n], give[n] = v["missing (1e12 cm^-2)"], [q[0], q[2], q[3]]
+    for i, n in enumerate(need):
+        c.bar(i - 0.17, need[n][1] - need[n][0], 0.26, bottom=need[n][0], color="0.45", lw=0, label="needed" if i == 0 else None)
+        c.bar(i + 0.17, give[n][2] - give[n][0], 0.26, bottom=give[n][0], color="#56B4E9", alpha=0.55, lw=0, label="given by Al" if i == 0 else None)
+        c.plot([i + 0.04, i + 0.30], [give[n][1]] * 2, color="#0072B2", lw=1.6)
+    c.set_xticks(range(4))
+    c.set_xticklabels(list(need))
+    c.tick_params(axis="x", length=0)
+    c.set_xlim(-0.55, 3.55)
+    c.set_ylim(0, 24)
+    c.set_ylabel("Scattering, in small\ndefects ($10^{12}$ cm$^{-2}$)", labelpad=2)
+    c.legend(loc="upper right", frameon=False, fontsize=8, handlelength=1.2, borderaxespad=0.3, labelspacing=0.3)
+    F.label(c, "(c)", x=-0.22)
+    F.save(fig, "fig3", F.WIDE)
+
+
+def fig_pairs():
+    """two pairs of samples that differ in growth (Fig. 3(c) of versions 1.68.0 and 1.69.0), for the lesson"""
+    fig, c = plt.subplots(figsize=(3.0, 3.0))
     # (c) pairs of samples that differ in growth: the poorer one over the better one, results/neutral_test.json (run_neutral_test.py)
     t = load("neutral_test.json")["pairs"]
     w, ch = t["Wu, 100 K"], [t["Chaudhuri, A21 and " + n] for n in ("B21", "C21")]
@@ -402,8 +429,7 @@ def fig3():
     c.set_ylim(0, 4.6)
     c.set_ylabel("Poorer sample over better one", labelpad=2)
     c.legend(loc="upper left", frameon=False, fontsize=8, handlelength=1.2, borderaxespad=0.3, labelspacing=0.3)
-    F.label(c, "(c)", x=-0.22)
-    F.save(fig, "fig3", F.WIDE)
+    F.save(fig, "figS14", 3.0)
 
 
 def fig_neutral():
@@ -880,8 +906,8 @@ def figS4():
         bb.plot(T[T >= 30], y[T >= 30], "-", color="0.25", lw=0.8)
         bb.plot(T[T <= 30], y[T <= 30], ls=(0, (2, 1.5)), color="0.25", lw=0.8)
         bb.text(120, arr[-1, 1] / 1e3 * {"B": 0.72, "C": 1.38}[lab], lab, fontsize=TXT + 0.4, va="center", ha="center")
-    ex = load("exchange.json")["map"]
-    for k in ("B, W = 50 meV", "C, W = 130 meV"):                               # with exchange (run_exchange.py), both dampings
+    ex = load("exchange.json")["big"]
+    for k in ("B, W = 50 meV, A = 0.4, L = 30, ns = 4, first = 60", "C, W = 130 meV, A = 0.4, L = 30, ns = 4, first = 60"):  # with exchange (run_exchange.py big), both dampings
         y = H_E2 / 1e3 / np.array(ex[k]["g, damping 0.3 and 1 k_B T"])
         bb.fill_between(ex[k]["T_K"], y.min(1) * 0.97, y.max(1) * 1.03, color="#56B4E9", alpha=0.45, lw=0, zorder=0).set_gid("back")
     bb.set_yscale("log")
@@ -916,6 +942,7 @@ if __name__ == "__main__":
     fig2()
     fig3()
     fig_neutral()
+    fig_pairs()
     fig4()
     plt.rcParams.update(SM_FONT)
     figS1()
