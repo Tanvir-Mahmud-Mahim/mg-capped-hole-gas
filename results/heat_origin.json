@@ -1,0 +1,477 @@
+{
+ "gases": {
+  "each": {
+   "Ch": {
+    "p (cm^-2)": 40000000000000.0,
+    "R0 (kOhm)": 0.0976,
+    "extra at 100 K (kOhm)": 0.0802,
+    "c (1e-5/K^2)": 8.22
+   },
+   "G1": {
+    "p (cm^-2)": 50000000000000.0,
+    "R0 (kOhm)": 1.14,
+    "extra at 100 K (kOhm)": 0.311,
+    "c (1e-5/K^2)": 2.72
+   },
+   "G2": {
+    "p (cm^-2)": 50000000000000.0,
+    "R0 (kOhm)": 1.94,
+    "extra at 100 K (kOhm)": 0.502,
+    "c (1e-5/K^2)": 2.59
+   },
+   "G3": {
+    "p (cm^-2)": 47000000000000.0,
+    "R0 (kOhm)": 1.09,
+    "extra at 100 K (kOhm)": 0.178,
+    "c (1e-5/K^2)": 1.64
+   },
+   "P1": {
+    "p (cm^-2)": 6300000000000.0,
+    "R0 (kOhm)": 13.0,
+    "extra at 100 K (kOhm)": 3.57,
+    "c (1e-5/K^2)": 2.74
+   },
+   "P2": {
+    "p (cm^-2)": 6400000000000.0,
+    "R0 (kOhm)": 13.8,
+    "extra at 100 K (kOhm)": 2.37,
+    "c (1e-5/K^2)": 1.71
+   },
+   "P3": {
+    "p (cm^-2)": 8500000000000.0,
+    "R0 (kOhm)": 10.7,
+    "extra at 100 K (kOhm)": 1.87,
+    "c (1e-5/K^2)": 1.75
+   },
+   "P4": {
+    "p (cm^-2)": 6900000000000.0,
+    "R0 (kOhm)": 13.1,
+    "extra at 100 K (kOhm)": 2.87,
+    "c (1e-5/K^2)": 2.18
+   },
+   "X2": {
+    "p (cm^-2)": 19000000000000.0,
+    "R0 (kOhm)": 11.9,
+    "extra at 100 K (kOhm)": 1.27,
+    "c (1e-5/K^2)": 1.06
+   },
+   "X3": {
+    "p (cm^-2)": 20000000000000.0,
+    "R0 (kOhm)": 9.71,
+    "extra at 100 K (kOhm)": 1.47,
+    "c (1e-5/K^2)": 1.51
+   },
+   "X4": {
+    "p (cm^-2)": 21200000000000.0,
+    "R0 (kOhm)": 8.2,
+    "extra at 100 K (kOhm)": 1.72,
+    "c (1e-5/K^2)": 2.1
+   },
+   "X5": {
+    "p (cm^-2)": 8070000000000.0,
+    "R0 (kOhm)": 11.1,
+    "extra at 100 K (kOhm)": 3.07,
+    "c (1e-5/K^2)": 2.77
+   },
+   "E": {
+    "p (cm^-2)": 12000000000000.0,
+    "R0 (kOhm)": 12.5,
+    "extra at 100 K (kOhm)": 2.32,
+    "c (1e-5/K^2)": 1.86
+   },
+   "Shao A": {
+    "p (cm^-2)": 13800000000000.0,
+    "R0 (kOhm)": 8.29,
+    "extra at 100 K (kOhm)": 1.14,
+    "c (1e-5/K^2)": 1.38
+   },
+   "Shao B": {
+    "p (cm^-2)": 13800000000000.0,
+    "R0 (kOhm)": 3.97,
+    "extra at 100 K (kOhm)": 1.11,
+    "c (1e-5/K^2)": 2.78
+   },
+   "Pardon": {
+    "p (cm^-2)": 5000000000000.0,
+    "R0 (kOhm)": 44.6,
+    "extra at 100 K (kOhm)": 8.53,
+    "c (1e-5/K^2)": 1.91
+   }
+  },
+  "powers": {
+   "all 16": {
+    "gases": 16,
+    "scatter if proportional to R0": 0.455,
+    "R0^m": {
+     "powers": [
+      0.787
+     ],
+     "errors": [
+      0.0603
+     ],
+     "scatter": 0.342
+    },
+    "R0^m p^n": {
+     "powers": [
+      0.575,
+      -0.486
+     ],
+     "errors": [
+      0.0748,
+      0.138
+     ],
+     "scatter": 0.254
+    }
+   },
+   "without X2, X3 (density unclear) and Ch (vibrations dominate)": {
+    "gases": 13,
+    "scatter if proportional to R0": 0.237,
+    "R0^m": {
+     "powers": [
+      0.955
+     ],
+     "errors": [
+      0.0644
+     ],
+     "scatter": 0.243
+    },
+    "R0^m p^n": {
+     "powers": [
+      0.835,
+      -0.169
+     ],
+     "errors": [
+      0.179,
+      0.234
+     ],
+     "scatter": 0.248
+    }
+   },
+   "gases with a Mg-doped cap": {
+    "gases": 12,
+    "scatter if proportional to R0": 0.296,
+    "R0^m": {
+     "powers": [
+      0.918
+     ],
+     "errors": [
+      0.169
+     ],
+     "scatter": 0.307
+    },
+    "R0^m p^n": {
+     "powers": [
+      0.633,
+      -0.498
+     ],
+     "errors": [
+      0.169,
+      0.185
+     ],
+     "scatter": 0.24
+    }
+   }
+  }
+ },
+ "theory": {
+  "temperature between the two forms (K)": 419.0,
+  "usual wave number of vibrations at 100 K (1/nm)": 1.64,
+  "metals, B (1e-6/K^2)": {
+   "Al": 1.1,
+   "Be": 0.3,
+   "NbC": 1.5,
+   "Nb": 15.0,
+   "Au": 2.7
+  },
+  "Ch": {
+   "k_F (1/nm)": 1.59,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.0124,
+    0.0185,
+    0.822
+   ],
+   "at most, share of measured": 0.0224
+  },
+  "G1": {
+   "k_F (1/nm)": 1.77,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.00994,
+    0.0148,
+    0.272
+   ],
+   "at most, share of measured": 0.0543
+  },
+  "G2": {
+   "k_F (1/nm)": 1.77,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.00994,
+    0.0148,
+    0.259
+   ],
+   "at most, share of measured": 0.057
+  },
+  "G3": {
+   "k_F (1/nm)": 1.72,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.0106,
+    0.0157,
+    0.164
+   ],
+   "at most, share of measured": 0.0957
+  },
+  "P1": {
+   "k_F (1/nm)": 0.629,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.0789,
+    0.117,
+    0.274
+   ],
+   "at most, share of measured": 0.428
+  },
+  "P2": {
+   "k_F (1/nm)": 0.634,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.0776,
+    0.115,
+    0.171
+   ],
+   "at most, share of measured": 0.674
+  },
+  "P3": {
+   "k_F (1/nm)": 0.731,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.0584,
+    0.0868,
+    0.175
+   ],
+   "at most, share of measured": 0.496
+  },
+  "P4": {
+   "k_F (1/nm)": 0.658,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.072,
+    0.107,
+    0.218
+   ],
+   "at most, share of measured": 0.491
+  },
+  "X2": {
+   "k_F (1/nm)": 1.09,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.0261,
+    0.0388,
+    0.106
+   ],
+   "at most, share of measured": 0.366
+  },
+  "X3": {
+   "k_F (1/nm)": 1.12,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.0248,
+    0.0369,
+    0.151
+   ],
+   "at most, share of measured": 0.244
+  },
+  "X4": {
+   "k_F (1/nm)": 1.15,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.0234,
+    0.0348,
+    0.21
+   ],
+   "at most, share of measured": 0.166
+  },
+  "X5": {
+   "k_F (1/nm)": 0.712,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.0616,
+    0.0915,
+    0.277
+   ],
+   "at most, share of measured": 0.33
+  },
+  "E": {
+   "k_F (1/nm)": 0.868,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.0414,
+    0.0615,
+    0.186
+   ],
+   "at most, share of measured": 0.331
+  },
+  "Shao A": {
+   "k_F (1/nm)": 0.931,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.036,
+    0.0535,
+    0.138
+   ],
+   "at most, share of measured": 0.388
+  },
+  "Shao B": {
+   "k_F (1/nm)": 0.931,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.036,
+    0.0535,
+    0.278
+   ],
+   "at most, share of measured": 0.192
+  },
+  "Pardon": {
+   "k_F (1/nm)": 0.56,
+   "extra over R0 at 100 K, Eq. (4.21), prefactor of (4.22), measured": [
+    0.0994,
+    0.148,
+    0.191
+   ],
+   "at most, share of measured": 0.773
+  }
+ },
+ "smear": {
+  "a = 0.29 nm, p = 6.3e+12": {
+   "R at 100, 150, 200 K over 20 K": [
+    1.02,
+    1.03,
+    1.04
+   ]
+  },
+  "a = 0.29 nm, p = 1.2e+13": {
+   "R at 100, 150, 200 K over 20 K": [
+    0.995,
+    0.998,
+    1.0
+   ]
+  },
+  "a = 0.41 nm, p = 6.3e+12": {
+   "R at 100, 150, 200 K over 20 K": [
+    1.02,
+    1.04,
+    1.05
+   ]
+  },
+  "a = 0.41 nm, p = 1.2e+13": {
+   "R at 100, 150, 200 K over 20 K": [
+    1.02,
+    1.03,
+    1.04
+   ]
+  }
+ },
+ "frozen": {
+  "P1, g_D = 2.6, 100 K": {
+   "g of the disorder alone, damping 0.3 and 1 k_B T": [
+    2.13,
+    2.31
+   ],
+   "g of the published vibrations": 10.3,
+   "extra over R0": [
+    0.0956,
+    0.0715
+   ],
+   "error": [
+    0.0136,
+    0.00957
+   ],
+   "heat law, 2.0 to 2.4e-5 T^2": [
+    0.2,
+    0.24
+   ]
+  },
+  "P1, g_D = 2.6, 150 K": {
+   "g of the disorder alone, damping 0.3 and 1 k_B T": [
+    2.0,
+    2.13
+   ],
+   "g of the published vibrations": 6.7,
+   "extra over R0": [
+    0.12,
+    0.0917
+   ],
+   "error": [
+    0.0145,
+    0.012
+   ],
+   "heat law, 2.0 to 2.4e-5 T^2": [
+    0.45,
+    0.54
+   ]
+  },
+  "E, g_D = 2.8, 100 K": {
+   "g of the disorder alone, damping 0.3 and 1 k_B T": [
+    2.34,
+    2.6
+   ],
+   "g of the published vibrations": 15.5,
+   "extra over R0": [
+    0.0726,
+    0.0525
+   ],
+   "error": [
+    0.0126,
+    0.00929
+   ],
+   "heat law, 2.0 to 2.4e-5 T^2": [
+    0.2,
+    0.24
+   ]
+  },
+  "E, g_D = 2.8, 150 K": {
+   "g of the disorder alone, damping 0.3 and 1 k_B T": [
+    2.33,
+    2.54
+   ],
+   "g of the published vibrations": 9.92,
+   "extra over R0": [
+    0.106,
+    0.0776
+   ],
+   "error": [
+    0.0155,
+    0.0112
+   ],
+   "heat law, 2.0 to 2.4e-5 T^2": [
+    0.45,
+    0.54
+   ]
+  },
+  "P1, g_D = 5, 100 K": {
+   "g of the disorder alone, damping 0.3 and 1 k_B T": [
+    4.2,
+    4.45
+   ],
+   "g of the published vibrations": 10.3,
+   "extra over R0": [
+    0.0821,
+    0.0651
+   ],
+   "error": [
+    0.0131,
+    0.0113
+   ],
+   "heat law, 2.0 to 2.4e-5 T^2": [
+    0.2,
+    0.24
+   ]
+  },
+  "P1, g_D = 5, 150 K": {
+   "g of the disorder alone, damping 0.3 and 1 k_B T": [
+    3.89,
+    4.08
+   ],
+   "g of the published vibrations": 6.7,
+   "extra over R0": [
+    0.107,
+    0.0883
+   ],
+   "error": [
+    0.0166,
+    0.0154
+   ],
+   "heat law, 2.0 to 2.4e-5 T^2": [
+    0.45,
+    0.54
+   ]
+  }
+ }
+}

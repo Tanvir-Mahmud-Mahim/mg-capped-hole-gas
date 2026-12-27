@@ -1,0 +1,82 @@
+{
+ "C, spread of the density 0.45, correlation 0": {
+  "g_D, (kl)_c, spread of the scattering": [
+   0.641,
+   1.38,
+   0.0183
+  ],
+  "rms (%)": 8.99,
+  "Hall density at 20 K over 100 K": 1.34,
+  "measured": 1.77
+ },
+ "C, spread of the density 0.6, correlation 0": {
+  "g_D, (kl)_c, spread of the scattering": [
+   0.678,
+   1.44,
+   0.0183
+  ],
+  "rms (%)": 6.33,
+  "Hall density at 20 K over 100 K": 1.47,
+  "measured": 1.77
+ },
+ "C, spread of the density 0.6, correlation -0.7": {
+  "g_D, (kl)_c, spread of the scattering": [
+   0.677,
+   1.42,
+   0.112
+  ],
+  "rms (%)": 5.62,
+  "Hall density at 20 K over 100 K": 1.46,
+  "measured": 1.77
+ },
+ "C, spread of the density 0.6, correlation 0.7": {
+  "g_D, (kl)_c, spread of the scattering": [
+   0.677,
+   1.44,
+   0.0183
+  ],
+  "rms (%)": 6.61,
+  "Hall density at 20 K over 100 K": 1.46,
+  "measured": 1.77
+ },
+ "B, spread of the density 0.45, correlation 0": {
+  "g_D, (kl)_c, spread of the scattering": [
+   1.08,
+   2.59,
+   0.0183
+  ],
+  "rms (%)": 3.46,
+  "Hall density at 20 K over 100 K": 1.24,
+  "measured": 1.4
+ },
+ "B, spread of the density 0.6, correlation 0": {
+  "g_D, (kl)_c, spread of the scattering": [
+   1.15,
+   2.72,
+   0.0183
+  ],
+  "rms (%)": 2.35,
+  "Hall density at 20 K over 100 K": 1.35,
+  "measured": 1.4
+ },
+ "B, spread of the density 0.6, correlation -0.7": {
+  "g_D, (kl)_c, spread of the scattering": [
+   1.12,
+   2.57,
+   0.237
+  ],
+  "rms (%)": 1.74,
+  "Hall density at 20 K over 100 K": 1.36,
+  "measured": 1.4
+ },
+ "B, spread of the density 0.6, correlation 0.7": {
+  "g_D, (kl)_c, spread of the scattering": [
+   1.15,
+   2.72,
+   0.0183
+  ],
+  "rms (%)": 2.51,
+  "Hall density at 20 K over 100 K": 1.33,
+  "measured": 1.4
+ }
+}
