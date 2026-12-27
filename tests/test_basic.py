@@ -1156,3 +1156,40 @@ def test_measured_al_in_x2_and_x3():
     assert a[0] < b[0] and a[2] > b[1]
     a, b = m["X3"]["together"], m["X3"]["all scattering that is needed"]
     assert 0.8 * b[0] < a[2] < b[0] and 0.6 < a[1] / b[1] < a[1] / b[0] < 0.8
+
+
+def test_exchange_in_an_endless_plane_and_its_calculated_strength():
+    """run_screened_exchange.py: repulsion of an endless plane whatever the sheet; response of the states against a small change of the potential; stored results do not depend on the size"""
+    import json
+    import numpy as np
+    import run_exchange as X
+    import run_quantum_uneven as Q
+    import run_screened_exchange as s
+    from scipy.linalg import eigh
+    K = Q.kernel("B")
+    a = 0.53 / K["kF"]
+    v1, v2 = s.plane_v(K, 8, a), s.plane_v(K, 16, a)
+    assert np.abs(v1[:4, :4] - v2[:4, :4]).max() < 0.05
+    assert abs(v2[7, 0] * 7 * a / Q.E2 - 1) < 0.03                                                                       # e^2/(eps r) far away
+    # response: density change of a 5 x 5 sheet at fixed chemical potential
+    H = np.random.default_rng(1).normal(size=(25, 25))
+    H, kT, mu, d = (H + H.T) * 10, 5.0, -20.0, 1e-3 * np.random.default_rng(2).normal(size=25)
+
+    def dens(H):
+        E, U = eigh(H)
+        return 2 * (U ** 2) @ (1 / (1 + np.exp((E - mu) / kT)))
+    e = eigh(H)
+    assert np.allclose((dens(H - np.diag(d)) - dens(H + np.diag(d))) / 2, s.response([e, e], mu, kT) @ d, rtol=1e-4, atol=1e-9)
+    o = json.load(open(os.path.join(HERE, "..", "results", "screened_exchange.json")))
+    for n in ("C:130", "B:50"):
+        p, q = (np.array(o["%s:fixed:0.3:%d:6" % (n, L)]["g, damping 0.3 and 1 k_B T"]) for L in (18, 24))
+        assert np.all(np.abs(np.log(p / q)) < 0.3)
+    # stuck state with the calculated strength at 20 K: right order of the four gases, within a factor of three; the moving state is far off for C and B; one fitted strength stops D as well
+    k = "g, damping 0.3 and 1 k_B T"
+    at20 = lambda key: np.array(o[key][k][o[key]["T_K"].index(20.0)])  # noqa: E731
+    meas = {"C:130": 0.0318, "B:50": 0.141, "D, AlN below:160": 0.868, "E:185": 1.68}
+    stuck = [at20(n + ":stopped:0.5:18:6").mean() for n in meas]
+    assert np.all(np.diff(stuck) > 0) and max(abs(np.log(a / b)) for a, b in zip(stuck, meas.values())) < np.log(3)
+    assert at20("C:130:screened:0:24:4").min() > 20 * 0.0318 and at20("B:50:screened:0:24:4").min() > 5 * 0.141
+    assert at20("D, AlN below:160:fixed:0.3:18:6:all").max() < 0.868 / 5
+    assert min(o["energies, C"]["stopped minus conducting (meV per hole)"]) > 0                                          # the estimate favors the moving state
