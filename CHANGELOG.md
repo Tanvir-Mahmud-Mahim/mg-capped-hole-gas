@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.76.0 (2026-12)
+
+Heat, taken from clean gases instead of from a law.
+
+- NEW DATA: data/gan_heat_curves.json, resistance and Hall density from 10 to 290 K of three clean N-polar gases (Yu et al. 2024, Fig. 3) and of three GaN/AlN gases (Chaudhuri et al. 2021, Fig. 3).
+- CORRECTION: the heat law R0 (1 + c T^2) + published vibrations of 1.73.0 to 1.75.0 does not hold in the gases of Yu et al. (misfit up to 12 %). In gases of low density heat adds the same scattering to all, whatever the disorder: the three clean gases agree within 9 %,
+  and 14 Mg-capped gases need 1.1 times as much on average (scatter 0.4; B at most half).
+- NEW: run_clean_heat.py. Without this heat part P1 to P4, D and E all lose conductance on cooling, along one logarithm k ln(T)/pi with k = 0.73 to 0.88. So the direction on cooling is a balance of heat and this loss. For P1 and P3 it rests on the heat part of the clean gases.
+  The same kind of loss in metallic-looking GaAs holes: Simmons et al., Phys. Rev. Lett. 84, 2489 (2000).
+- In seven dense GaN/AlN gases heat adds a common part and a part in proportion to the cold resistance (0.17, 0.54 and 0.97 of it at 100, 200 and 300 K). Charged defects would scatter less when warm.
+- Everything that used the law was calculated again: run_flat_line_test.py, run_budget_xc.py, run_missing_count.py, run_warm_share.py, run_al_mixing.py, run_measured_al.py, run_al_room.py, run_steps.py, run_donor_limit.py (ratios), run_dislocations.py, run_uneven_disorder.py.
+  F = -0.41 (was -0.44); C, D, E fall 1.4 to 5.7 times short (was 1.3 to 4.8).
+- Figures: fig2(c) shows g without heat, figS9(c) the amount of heat that each gas needs. Two new tests (71 in all).
+
 ## 1.75.0 (2026-12)
 
 The heat law tested more strictly.
