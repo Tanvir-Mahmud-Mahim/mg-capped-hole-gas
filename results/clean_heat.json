@@ -221,6 +221,19 @@
    ],
    "scattering without heat (1e-3 V s/cm^2)": 52.5
   },
+  "Wa": {
+   "a (k = 0, 0.73, 0.88)": [
+    0.746,
+    1.85,
+    2.01
+   ],
+   "rms (%)": [
+    1.96,
+    2.01,
+    2.25
+   ],
+   "scattering without heat (1e-3 V s/cm^2)": 82.2
+  },
   "X2": {
    "a (k = 0, 0.73, 0.88)": [
     1.04,
@@ -356,21 +369,21 @@
    "scattering without heat (1e-3 V s/cm^2)": 5.62
   },
   "Mg-capped gases": {
-   "number": 14,
+   "number": 15,
    "mean, scatter, smallest, largest": [
-    1.09,
-    0.375,
+    1.14,
+    0.411,
     0.664,
     2.06
    ],
    "scattering without heat, smallest, largest": [
     9.64,
-    52.5
+    82.2
    ]
   },
   "power of a against the scattering without heat, all gases of low density": [
-   0.14,
-   0.0895
+   0.186,
+   0.0799
   ]
  },
  "cold": {
@@ -733,6 +746,170 @@
      "P3, printed resistance": 2.12
     }
    }
+  },
+  "ten gases one by one, a and k free": {
+   "P1": {
+    "from, to (K)": [
+     16,
+     130
+    ],
+    "a": [
+     0.976,
+     0.0254
+    ],
+    "k": [
+     0.456,
+     0.0705
+    ],
+    "rms (%)": 0.68
+   },
+   "P2": {
+    "from, to (K)": [
+     16,
+     130
+    ],
+    "a": [
+     0.76,
+     0.0317
+    ],
+    "k": [
+     0.767,
+     0.0708
+    ],
+    "rms (%)": 0.933
+   },
+   "P3": {
+    "from, to (K)": [
+     16,
+     130
+    ],
+    "a": [
+     0.815,
+     0.0827
+    ],
+    "k": [
+     0.643,
+     0.258
+    ],
+    "rms (%)": 1.54
+   },
+   "P4": {
+    "from, to (K)": [
+     16,
+     130
+    ],
+    "a": [
+     1.02,
+     0.0232
+    ],
+    "k": [
+     1.24,
+     0.0776
+    ],
+    "rms (%)": 0.558
+   },
+   "D": {
+    "from, to (K)": [
+     20,
+     150
+    ],
+    "a": [
+     1.13,
+     0.0972
+    ],
+    "k": [
+     0.855,
+     0.0795
+    ],
+    "rms (%)": 1.14
+   },
+   "E": {
+    "from, to (K)": [
+     20,
+     100
+    ],
+    "a": [
+     0.574,
+     0.11
+    ],
+    "k": [
+     0.384,
+     0.107
+    ],
+    "rms (%)": 0.691
+   },
+   "X1": {
+    "from, to (K)": [
+     90,
+     200
+    ],
+    "a": [
+     1.24,
+     0.0233
+    ],
+    "k": [
+     1.23,
+     0.0435
+    ],
+    "rms (%)": 0.22
+   },
+   "Wa": {
+    "from, to (K)": [
+     20,
+     216
+    ],
+    "a": [
+     2.12,
+     0.116
+    ],
+    "k": [
+     0.856,
+     0.0308
+    ],
+    "rms (%)": 2.37
+   },
+   "B": {
+    "from, to (K)": [
+     40,
+     150
+    ],
+    "a": [
+     0.596,
+     0.014
+    ],
+    "k": [
+     1.39,
+     0.0217
+    ],
+    "rms (%)": 0.309
+   },
+   "C": {
+    "from, to (K)": [
+     40,
+     150
+    ],
+    "a": [
+     0.838,
+     0.0753
+    ],
+    "k": [
+     0.811,
+     0.0192
+    ],
+    "rms (%)": 0.679
+   },
+   "a, mean and scatter": [
+    1.01,
+    0.446
+   ],
+   "k, mean and scatter": [
+    0.863,
+    0.335
+   ],
+   "scatter factor of k/a, and of the turning point that follows (power 0.6)": [
+    1.64,
+    1.35
+   ]
   },
   "other shapes of the heat part": {
    "T^1.5": {
@@ -1138,11 +1315,11 @@
    "Wa": {
     "coldest (K)": 20.0,
     "coldest over warm, heat x 0.85, 1, 1.15": [
-     1.94,
-     1.96,
-     1.97
+     1.95,
+     1.97,
+     1.99
     ],
-    "warm part, 75 to 130 K, spread (%)": 2.68
+    "warm part, 75 to 130 K, spread (%)": 2.91
    },
    "X1": {
     "coldest (K)": 90.0,
@@ -2706,6 +2883,45 @@
     "in a layer of 5e13 cm^-2": 38.3,
     "common part of the dense gases over it": 0.748
    }
+  },
+  "measured bulk mobility, full curve": {
+   "T (K)": [
+    130.0,
+    150.0,
+    170.0,
+    190.0,
+    210.0,
+    230.0,
+    250.0,
+    270.0,
+    290.0
+   ],
+   "clean heat part over 1/mobility of bulk GaN": [
+    1.88,
+    2.03,
+    2.02,
+    2.0,
+    1.92,
+    1.79,
+    1.63,
+    1.46,
+    1.31
+   ],
+   "power of T, 130 to 230 K, heat part and bulk": [
+    1.66,
+    1.74
+   ],
+   "over the bulk value carried over to a layer": [
+    1.37,
+    1.58,
+    1.67,
+    1.74,
+    1.75,
+    1.71,
+    1.62,
+    1.5,
+    1.4
+   ]
   },
   "constants of phonons.py, bulk mobility at 100, 200, 300 K (cm^2/Vs)": [
    569.0,
