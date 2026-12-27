@@ -60,7 +60,8 @@ def matched(lab):
 def lowest():
     """temperature of the lowest resistance (range that the points allow) and g there"""
     rt = json.load(open(os.path.join(HERE, "..", "data", "zhang2026_fig3b_RT_digitized.json")))
-    pt, w = SAMP["Patelli_SI_tables"], SAMP["Wang 2026"]["RT_20_100K_every_5K"]
+    pt = SAMP["Patelli_SI_tables"]
+    w = SAMP["Wang 2026"]["RT_20_100K_every_5K"] + [[v[0], 1 / (phonons.E * v[1] * v[2])] for v in SAMP["Wang 2026"]["Hall_T_p_mu"] if v[0] > 105]      # above 100 K from density and mobility, their Fig. 4(h)
     cur = {**{n: rt[n] for n in "BCDE"}, "P1": pt["pristine"], "P2": pt["780C"], "P3": pt["860C"], "P4": pt["900C"], "Wa": w, **{n: [v[:2] for v in X[n]["T_R_p_mu"]] for n in ("X1", "X2", "X3", "X4", "X5")}}
     out = {}
     for n, c in cur.items():

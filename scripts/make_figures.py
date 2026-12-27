@@ -678,11 +678,11 @@ def scale(ax):
 
 
 def figS9():
-    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) what sets the scale of this temperature (Fig. 2(c) of versions up to 1.72.0); (c) heat part of each gas over that of the clean gases (results/clean_heat.json)"""
+    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) scattering that heat adds to three clean gases and to holes in bulk GaN (data/gan_heat_curves.json, gan_bulk_mobility.json); (c) heat part of each gas over that of the clean gases (results/clean_heat.json)"""
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 1.8), gridspec_kw=dict(wspace=0.42))
     materials(a)
     a.set_title("(a)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
-    scale(b)
+    heat_part(b)
     b.set_title("(b)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     # (c) heat part of each gas over that of the clean gases, against the scattering without heat (results/clean_heat.json, amount and dense)
     d = load("clean_heat.json")
@@ -695,7 +695,7 @@ def figS9():
     c.text(3.1, 2.12, "clean gases", color="0.35", fontsize=8, ha="left", va="center")
     c.text(3.1, 1.72, "Mg-capped", color="#0072B2", fontsize=8, ha="left", va="center")
     c.set_xscale("log")
-    c.set_xlim(2.7, 80)
+    c.set_xlim(2.7, 110)
     c.set_ylim(0, 2.4)
     c.xaxis.set_major_locator(FixedLocator([3, 10, 30]))
     c.xaxis.set_major_formatter(FixedFormatter(["3", "10", "30"]))
@@ -705,6 +705,24 @@ def figS9():
     c.set_ylabel("Heat part over\nclean gases", labelpad=1)
     c.set_title("(c)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     F.save(fig, "figS9", F.WIDE)
+
+
+def heat_part(b):
+    """scattering that heat adds to the three clean gases of Yu et al. (2024), 1/mobility above that at 10 K, and 1/mobility of holes in lightly doped bulk GaN (Horita et al. 2017)"""
+    import run_clean_heat as ch
+    d = np.array(ch.js("gan_bulk_mobility.json")["samples"]["Mg 6.5e16 cm^-3"])
+    k = d[:, 0] < 330
+    b.plot(d[k, 0], 1e3 / d[k, 1], "-", color="0.35", lw=1.1)
+    for i, (m, c) in enumerate((("s", "#0072B2"), ("o", "#D55E00"), ("^", "#009E73"))):
+        b.plot(ch.TY, 1e3 * ch.ADD[i], m, color=c, ms={"^": 3.6}.get(m, 3.0), mew=0, zorder=3)
+    b.text(18, 34, "three clean\nthin gases", fontsize=8, color="0.15", ha="left", va="center", linespacing=1.05)
+    b.text(302, 5.5, "bulk GaN", fontsize=8, color="0.35", ha="right", va="center")
+    b.set_xlim(0, 312)
+    b.set_ylim(-1.5, 43)
+    b.set_xticks([0, 100, 200, 300])
+    b.set_yticks([0, 20, 40])
+    b.set_xlabel("Temperature (K)")
+    b.set_ylabel("Scattering that\nheat adds", labelpad=1)
 
 
 def materials(a):

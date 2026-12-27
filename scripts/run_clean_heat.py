@@ -4,12 +4,13 @@ yu: three clean gases without Mg (Yu et al. 2024; data/gan_heat_curves.json) wit
    rate(T) is their mean; resistance(p, T) = rate(T) / (e p) is what the same scattering adds to a gas of density p. Nothing is fitted.
 amount: how much of this heat part each other gas of low density needs, a in R = (h/e^2) / (g_1 + k ln(T/100 K) / pi) + a rate / (e p), g_1 and a free, with k = 0, 0.73 and 0.88 (see cold).
    If heat added scattering in proportion to disorder, a would grow with the scattering of the cold gas, by a factor of ten over these gases.
+   ten gases one by one: a and k of P1 to P4, D, E, X1, Wa, B, C, each over all its readings. The scatter of k/a says how far off a turning point is when one a and one k are used for all.
 cold: six gases with g > 1 (P1 to P4, D, E) from 16 to 130 K with TWO numbers for all, a and k, and one g_1 per gas. Then each gas alone, one gas left out, each of the three clean curves in place of the mean, a = 1 fixed, and other shapes of the heat part.
    k = 1 is what interference of the holes alone gives in the simplest theory. P3 by density times mobility (its printed resistances do not agree with these).
 dense: seven GaN/AlN gases without Mg at the holes and with nearly the same high density. R(T) - R(cold) against R(cold): straight line at each temperature (a part common to all and a part in proportion to the disorder).
 turning: temperature of the lowest resistance of ten gases from their largest g and their density alone, with the clean heat part and one k for all (a, k from cold), nothing fitted to single gases. C, X1, B and Wa were not used to find k. Below 30 K the heat part is continued as T^1.7.
    Near the minimum (h/e^2) k / (pi g^2) = T dR_heat/dT, so the turning point falls with g and grows with the density.
-bulk: is the heat part as strong as that of holes in bulk GaN? Mobility of lightly doped p-GaN, 86, 31 cm^2/Vs at 200, 300 K (Horita et al., Jpn. J. Appl. Phys. 56, 031001 (2017), abstract; Hall), and of the first-principles calculation, 168, 85, 44 at 100, 200, 300 K (Ponce et al., Phys. Rev. B 100, 085204 (2019), Table II, drift).
+bulk: is the heat part as strong as that of holes in bulk GaN? Mobility of lightly doped p-GaN, 86, 31 cm^2/Vs at 200, 300 K (Horita et al., Jpn. J. Appl. Phys. 56, 031001 (2017), data/gan_bulk_mobility.json; Hall), and of the first-principles calculation, 168, 85, 44 at 100, 200, 300 K (Ponce et al., Phys. Rev. B 100, 085204 (2019), Table II, drift).
    For acoustic vibrations with the same constants, 1/mu(layer) / 1/mu(bulk) = (2 sqrt(2 pi) / 3) hbar I / sqrt(m k_B T), I = int psi^4 dz (Fang-Howard, 3 b / 16), m = 1.9. constants: bulk mobility that the constants of phonons.py would give.
 hiding: could charged defects give the part in proportion to the disorder. Boltzmann transport in a gas of 5e13 cm^-2 (mass 1.9, finite thickness), defects hidden by the warm gas (response at temperature T, Maldague 1978) and thermal average over the holes: scattering at T over that at 5 K, for charges at the interface and 1 nm away
    and for short-range defects that are hidden like any fixed potential. Charges scatter less when warm, since faster holes pass them more easily.
@@ -62,6 +63,8 @@ def curves():
     o["P3, printed resistance"] = (np.array(G["P3"][0], float), PD["P3"])
     for k, v in hl.edge_gases().items():
         o[k] = (np.array(v[0], float), PD[k])
+    h = js("samples.json")["Wang 2026"]["Hall_T_p_mu"]                          # Wa above 100 K from density and mobility
+    o["Wa"] = (np.r_[o["Wa"][0], [[v[0], 1 / (QE * v[1] * v[2])] for v in h if v[0] > 105]], PD["Wa"])
     w = js("warm_gases_digitized.json")
     s = w["Shao A and B"]
     for k in "AB":
@@ -111,9 +114,9 @@ def fit(C, names, lo, hi, a=None, k=None, own=False, f=rate):
 
 def amount():
     C, o = curves(), {}
-    for n in ("P1", "P2", "P3", "P4", "D", "E", "E, warm", "X1", "X2", "X3", "X4", "X5", "ShA", "ShB"):
+    for n in ("P1", "P2", "P3", "P4", "D", "E", "E, warm", "X1", "Wa", "X2", "X3", "X4", "X5", "ShA", "ShB"):
         a, p = C[n]
-        r = [fit(C, (n,), 40 if n[0] in "PDE" else 80, 205, k=k) for k in (0.0, 0.73, 0.88)]
+        r = [fit(C, (n,), 40 if n[0] in "PDE" else 80, 216, k=k) for k in (0.0, 0.73, 0.88)]
         g1 = r[1]["g at 100 K without heat"][n]
         o[n] = {"a (k = 0, 0.73, 0.88)": [v["a"][0] for v in r], "rms (%)": [v["rms (%)"][n] for v in r], "scattering without heat (1e-3 V s/cm^2)": r3(1e3 * QE * np.mean(p) * H / g1)}
     for n in "BC":                                                           # g < 1: fitted from 40 to 140 K
@@ -147,6 +150,11 @@ def cold():
     o["each gas alone"] = {n: fit(C, (n,), 16, 130) for n in SIX + ("P3, printed resistance",)}
     r = rate(100.0)
     sh = {"T^1.5": lambda T: r * (T / 100) ** 1.5, "T^2": lambda T: r * (T / 100) ** 2, "vibrations (Bloch-Grueneisen)": lambda T: r * np.array([phonons.bg(7e12, t) * t for t in np.atleast_1d(T)]) / (100 * phonons.bg(7e12, 100.0))}
+    W = {"P1": (16, 130), "P2": (16, 130), "P3": (16, 130), "P4": (16, 130), "D": (20, 150), "E": (20, 100), "X1": (90, 200), "Wa": (20, 216), "B": (40, 150), "C": (40, 150)}
+    q = {n: fit(C, (n,), *v) for n, v in W.items()}
+    a, k = (np.array([v[m][0] for v in q.values()]) for m in "ak")
+    o["ten gases one by one, a and k free"] = {**{n: {"from, to (K)": W[n], "a": v["a"], "k": v["k"], "rms (%)": v["rms (%)"][n]} for n, v in q.items()}, "a, mean and scatter": [r3(a.mean()), r3(a.std(ddof=1))], "k, mean and scatter": [r3(k.mean()), r3(k.std(ddof=1))],
+                                                "scatter factor of k/a, and of the turning point that follows (power 0.6)": [r3(np.exp(np.std(np.log(k / a), ddof=1))), r3(np.exp(0.6 * np.std(np.log(k / a), ddof=1)))]}
     o["other shapes of the heat part"] = {n: {"all six": {q: v for q, v in fit(C, SIX, 16, 130, f=f).items() if q != "g at 100 K without heat"}, **{m: {q: v for q, v in fit(C, (m,), 16, 130, f=f).items() if q != "g at 100 K without heat"} for m in SIX}} for n, f in sh.items()}
     o["g < 1, a = 1"] = {"Wa, 20 to 100 K": fit(C, ("Wa",), 20, 100, a=1.0), "X1, 90 to 200 K": fit(C, ("X1",), 90, 200, a=1.0), "B, 40 to 140 K": fit(C, ("B",), 40, 140, a=1.0), "C, 40 to 140 K": fit(C, ("C",), 40, 140, a=1.0)}
     x = {}
@@ -223,6 +231,12 @@ def bulk(m=1.9, eps=10.4):
         o[lab] = {"%d K" % T: {"bulk (1e-3 V s/cm^2)": r3(1e3 / v), "in a layer of 7.5e12 cm^-2": r3(1e3 / v * conv(T, 7.5e12)), "clean heat part over it": r3(rate(min(T, 290.0)) * v / conv(T, 7.5e12)),
                                 "in a layer of 5e13 cm^-2": r3(1e3 / v * conv(T, 5e13)), "common part of the dense gases over it": r3(dn[T] * v / conv(T, 5e13))} for T, v in d.items()}
     b = 2 * phonons.M0
+    d = np.array(js("gan_bulk_mobility.json")["samples"]["Mg 6.5e16 cm^-3"])
+    t = np.arange(130, 291, 20.0)
+    x = rate(t) * np.interp(t, *d.T)
+    sl = lambda y, u: r3(np.polyfit(np.log(u), np.log(y), 1)[0])  # noqa: E731
+    o["measured bulk mobility, full curve"] = {"T (K)": list(t), "clean heat part over 1/mobility of bulk GaN": [r3(v) for v in x], "power of T, 130 to 230 K, heat part and bulk": [sl(rate(t[:6]), t[:6]), sl(1 / np.interp(t[:6], *d.T), t[:6])],
+                                               "over the bulk value carried over to a layer": [r3(v / conv(u, 7.5e12)) for v, u in zip(x, t)]}
     o["constants of phonons.py, bulk mobility at 100, 200, 300 K (cm^2/Vs)"] = [r3(1e4 * 2 * np.sqrt(2 * np.pi) * QE * hb ** 4 * phonons.RHO * phonons.V ** 2 / (3 * b ** 2.5 * (kB * T) ** 1.5 * (phonons.D * QE) ** 2)) for T in (100, 200, 300)]
     o["thickness 1/I (nm) at 7.5e12 and 5e13"] = [r3(1e9 / I(7.5e12)), r3(1e9 / I(5e13))]
     return o
