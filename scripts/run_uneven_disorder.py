@@ -1,6 +1,6 @@
 """Can uneven disorder, on top of the uneven density that Mg at random places gives, explain the rise of the Hall density of C (and B)?
 
-As in run_hall_patches.py (energy edge, resistor network, Hall density), with the heat law of run_heat_law.py added. The spread s1 of the density is held at what Mg at random places gives (0.45 and 0.6 of the mean). The scattering rate also varies
+As in run_hall_patches.py (energy edge, resistor network, Hall density), with the heat part of clean gases added (run_clean_heat.py; all of it in C, a quarter in B, as their curves ask for). The spread s1 of the density is held at what Mg at random places gives (0.45 and 0.6 of the mean). The scattering rate also varies
 from place to place (lognormal, spread s2, mean 1), not linked to the density or linked with a correlation of -0.7 or +0.7. g_D, (kl)_c and s2 are fitted to the resistance and the Hall density from 30 K up; 20 K is not fitted. In every place (kl) = g_D E / (E_F rate).
 Result: s2 goes to zero. Places that conduct badly for other reasons than few holes do not raise the Hall density, so the rise asks for a larger spread of the density itself.
 usage: python3 scripts/run_uneven_disorder.py -> results/uneven_disorder.json (about 15 min; set OMP_NUM_THREADS=1)"""
@@ -15,10 +15,11 @@ from scipy.optimize import least_squares
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import run_hall_patches as hp  # noqa: E402
+import run_clean_heat as heat  # noqa: E402
 import run_heat_law as hl  # noqa: E402
 import run_microscopic as rm  # noqa: E402
 
-me, OUT, C0 = hp.me, os.path.join(HERE, "..", "results", "uneven_disorder.json"), 2.0e-5
+me, OUT, HEAT = hp.me, os.path.join(HERE, "..", "results", "uneven_disorder.json"), {"B": 0.25, "C": 1.0}
 r3 = lambda v: float("%.3g" % v)  # noqa: E731
 LU, LE = np.linspace(np.log(3e-3), np.log(40), 140), np.linspace(np.log(0.02), np.log(400), 160)
 
@@ -58,7 +59,7 @@ def fit(n, tab, s1, rho):
     def tot(x, TT):
         gd, k, s2 = np.exp(x)
         R, R0, P = run(tab, gd, k, s1, s2, TT, (1, 2), rho)
-        return R + C0 * np.array(TT) ** 2 * R0 + hl.ph(rm.PDEN[n], TT), P
+        return R + heat.resistance(rm.PDEN[n], np.array(TT, float), HEAT[n]), P
 
     def res(x):
         R, P = tot(x, Ts)

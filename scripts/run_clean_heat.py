@@ -1,0 +1,306 @@
+"""How much scattering does heat add to a hole gas in GaN, and what is left when it is taken out?
+
+yu: three clean gases without Mg (Yu et al. 2024; data/gan_heat_curves.json) with p = 0.5 to 1.0e13 cm^-2 and cold resistances of 2.6 to 6.6 kOhm. Scattering that heat adds, e p (R(T) - R(10 K)) as 1/mobility, is the same in all three.
+   rate(T) is their mean; resistance(p, T) = rate(T) / (e p) is what the same scattering adds to a gas of density p. Nothing is fitted.
+amount: how much of this heat part each other gas of low density needs, a in R = (h/e^2) / (g_1 + k ln(T/100 K) / pi) + a rate / (e p), g_1 and a free, with k = 0, 0.73 and 0.88 (see cold).
+   If heat added scattering in proportion to disorder, a would grow with the scattering of the cold gas, by a factor of ten over these gases.
+cold: six gases with g > 1 (P1 to P4, D, E) from 16 to 130 K with TWO numbers for all, a and k, and one g_1 per gas. Then each gas alone, one gas left out, each of the three clean curves in place of the mean, a = 1 fixed, and other shapes of the heat part.
+   k = 1 is what interference of the holes alone gives in the simplest theory. P3 by density times mobility (its printed resistances do not agree with these).
+dense: seven GaN/AlN gases without Mg at the holes and with nearly the same high density. R(T) - R(cold) against R(cold): straight line at each temperature (a part common to all and a part in proportion to the disorder).
+hiding: could charged defects give the part in proportion to the disorder. Boltzmann transport in a gas of 5e13 cm^-2 (mass 1.9, finite thickness), defects hidden by the warm gas (response at temperature T, Maldague 1978) and thermal average over the holes: scattering at T over that at 5 K, for charges at the interface and 1 nm away
+   and for short-range defects that are hidden like any fixed potential. Charges scatter less when warm, since faster holes pass them more easily.
+edge: gases with g < 1, energy edge of run_mobility_edge.py plus the clean heat part: temperature of the lowest resistance.
+patches: B and C with an uneven density as in run_hall_patches.py plus 0.25 and 1 times the clean heat part.
+theory: fit of run_full_interaction.py with the clean heat part: F for other readings of the formula, one gas left out, 0.75 and 1.25 times the heat, other masses of the holes.
+share: heat at the temperature at which g is read in results/budget_xc.json, with 0.75 to 1.25 times the clean heat part (0.25 to 1.25 for B and C, see amount), and the Drude g of B and C without it.
+Replaces the heat law of run_heat_law.py (1.73.0 to 1.75.0): with the curves of Yu et al. that law fails by up to 12 %, and the one common rate fits the 11 gases of low density better.
+usage: python3 scripts/run_clean_heat.py [yu amount cold dense hiding edge patches theory share] -> results/clean_heat.json (about 25 min; set OMP_NUM_THREADS=1)"""
+import json
+import os
+import sys
+
+import numpy as np
+from scipy.optimize import least_squares
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+R, DATA = os.path.join(HERE, "..", "results"), os.path.join(HERE, "..", "data")
+OUT = os.path.join(R, "clean_heat.json")
+H, QE = 25812.807, 1.602177e-19
+r3 = lambda v: float("%.3g" % v)  # noqa: E731
+js = lambda f: json.load(open(os.path.join(DATA, f)))  # noqa: E731
+NAMES = ("46 nm", "26 nm", "16 nm")
+_y = js("gan_heat_curves.json")["Yu 2024"]
+TY = np.array(_y["T_K"], float)
+ADD = np.array([QE * _y[n]["p"][0] * 1e13 * (np.array(_y[n]["R_ohm"], float) - _y[n]["R_ohm"][0]) for n in NAMES])      # 1/mobility (V s/cm^2), density of the cold gas
+MEAN = ADD.mean(0)
+PD = {"P1": 6.3e12, "P2": 6.4e12, "P3": 8.5e12, "P4": 6.9e12, "D": 9.6e12, "E": 1.2e13, "B": 2.9e12, "C": 4.7e12, "X1": 8.9e12, "Wa": 1.5e13, "X2": 1.9e13, "X3": 2.0e13, "X4": 2.12e13, "X5": 8.07e12}
+SIX = ("P3", "P1", "E", "P4", "P2", "D")
+
+
+def rate(T, k=None):
+    """scattering that heat adds to a clean gas, as 1/mobility (V s/cm^2), above that at 10 K; k: one of the three gases"""
+    return np.interp(T, TY, MEAN if k is None else ADD[k])
+
+
+def resistance(p, T, a=1.0):
+    """added sheet resistance (ohm) at density p (cm^-2)"""
+    return a * rate(T) / (QE * p)
+
+
+def curves():
+    """name: (T, R), density; P3 by density times mobility"""
+    import run_heat_law as hl
+    import run_scaling_theory as st
+    G = hl.gases()
+    o = {k: (np.array(G[k][0], float), PD[k]) for k in ("P1", "P2", "P4", "D", "E", "X2", "X3", "X4", "X5")}
+    o["P3"] = (np.array([[r[0], 1 / (QE * r[3] * 1e-5 * r[2])] for r in st.SAMP["Patelli_SI_hall_vs_T"]["860C"] if r[2] and r[3]]), PD["P3"])
+    o["P3, printed resistance"] = (np.array(G["P3"][0], float), PD["P3"])
+    for k, v in hl.edge_gases().items():
+        o[k] = (np.array(v[0], float), PD[k])
+    w = js("warm_gases_digitized.json")
+    s = w["Shao A and B"]
+    for k in "AB":
+        o["Sh" + k] = (np.c_[s["T_K"], s[k]["R_ohm"]].astype(float), np.array(s[k]["p_1e13"]) * 1e13)
+    o["Pa"] = (np.c_[w["Pardon"]["T_K"], w["Pardon"]["R_ohm"]].astype(float), 5e12)
+    e = w["E, warm"]
+    o["E, warm"] = (np.c_[e["T_K"], e["R_ohm"]].astype(float), 1.2e13)
+    return {k: (a[np.argsort(a[:, 0])], p) for k, (a, p) in o.items()}
+
+
+def yu():
+    o = {"T (K)": list(TY), "scattering that heat adds (1e-3 V s/cm^2)": {n: [r3(1e3 * v) for v in ADD[i]] for i, n in enumerate(NAMES)}}
+    o["mean"] = [r3(1e3 * v) for v in MEAN]
+    s = 100 * ADD[:, 2:].std(0, ddof=1) / MEAN[2:]
+    o["spread between the three gases, 50 to 290 K (%)"] = [r3(s.min()), r3(s.max())]
+    o["cold resistance (ohm), cold mobility"] = {n: [_y[n]["R_ohm"][0], r3(1 / (QE * _y[n]["p"][0] * 1e13 * _y[n]["R_ohm"][0]))] for n in NAMES}
+    import phonons
+    o["over the published vibrations at 100, 200, 290 K"] = [r3(rate(T) / (phonons.bg(7.5e12, T) / phonons.mu_warm(7.5e12, T))) for T in (100, 200, 290)]
+    # what the loss in the cold (k = 0.8) in these gases themselves would change
+    f = [QE * _y[n]["p"][0] * 1e13 * (np.array(_y[n]["R_ohm"]) - H / (H / _y[n]["R_ohm"][0] + 0.8 / np.pi * np.log(TY / 10))) for n in NAMES]
+    o["with the cold loss of these gases taken out, over the mean, 50, 90, 150 K"] = [r3(np.mean(f, 0)[i] / MEAN[i]) for i in (2, 4, 7)]
+    return o
+
+
+def fit(C, names, lo, hi, a=None, k=None, own=False, f=rate):
+    """R = (h/e^2) / (g_1 + k ln(T/100 K) / pi) + a f(T) / (e p); a or k None: fitted; own: one k per gas"""
+    D = {n: (C[n][0][(C[n][0][:, 0] >= lo) & (C[n][0][:, 0] <= hi)]) for n in names}
+    P = {n: C[n][1] if np.ndim(C[n][1]) == 0 else C[n][1][(C[n][0][:, 0] >= lo) & (C[n][0][:, 0] <= hi)] for n in names}
+    n0, nk = int(a is None), 0 if k is not None else (len(names) if own else 1)
+
+    def model(q, i, n, T=None):
+        t, p = (D[n][:, 0], P[n]) if T is None else (T, P[n])
+        kk = k if k is not None else q[n0 + (i if own else 0)]
+        return H / np.maximum(q[n0 + nk + i] + kk / np.pi * np.log(t / 100), 1e-3) + (q[0] if a is None else a) * f(t) / (QE * p)
+    res = lambda q: np.concatenate([np.log(model(q, i, n) / D[n][:, 1]) / np.sqrt(len(D[n])) for i, n in enumerate(names)])  # noqa: E731
+    s = least_squares(res, [1.0] * n0 + [0.8] * nk + [1.1 * H / np.median(D[n][:, 1]) for n in names])
+    cov = np.linalg.pinv(s.jac.T @ s.jac) * 2 * s.cost / max(1, len(s.fun) - len(s.x))
+    o = {}
+    if a is None:
+        o["a"] = [r3(s.x[0]), r3(np.sqrt(cov[0, 0]))]
+    if k is None:
+        o["k"] = [r3(s.x[n0]), r3(np.sqrt(cov[n0, n0]))] if not own else {n: r3(s.x[n0 + i]) for i, n in enumerate(names)}
+    o["g at 100 K without heat"] = {n: r3(s.x[n0 + nk + i]) for i, n in enumerate(names)}
+    o["rms (%)"] = {n: r3(100 * np.sqrt(np.mean(np.log(model(s.x, i, n) / D[n][:, 1]) ** 2))) for i, n in enumerate(names)}
+    return o
+
+
+def amount():
+    C, o = curves(), {}
+    for n in ("P1", "P2", "P3", "P4", "D", "E", "E, warm", "X1", "X2", "X3", "X4", "X5", "ShA", "ShB"):
+        a, p = C[n]
+        r = [fit(C, (n,), 40 if n[0] in "PDE" else 80, 205, k=k) for k in (0.0, 0.73, 0.88)]
+        g1 = r[1]["g at 100 K without heat"][n]
+        o[n] = {"a (k = 0, 0.73, 0.88)": [v["a"][0] for v in r], "rms (%)": [v["rms (%)"][n] for v in r], "scattering without heat (1e-3 V s/cm^2)": r3(1e3 * QE * np.mean(p) * H / g1)}
+    for n in "BC":                                                           # g < 1: fitted from 40 to 140 K
+        r = [fit(C, (n,), 40, 140, k=k) for k in (0.73, 0.88, 1.2)]
+        o["g < 1, " + n] = {"a with k = 0.73, 0.88, 1.2": [v["a"][0] for v in r], "rms (%)": [v["rms (%)"][n] for v in r]}
+    a, p = C["Pa"]                                                           # two readings only, 77 and 300 K (rate to 290 K, 3 % more at 300 K)
+    q = [(a[-1, 1] - H / (H / a[0, 1] * 1.13 + k / np.pi * np.log(300 / 77))) * QE * p / (1.03 * rate(290)) for k in (0.0, 0.73, 0.88)]
+    o["Pa"] = {"a (k = 0, 0.73, 0.88)": [r3(v) for v in q], "scattering without heat (1e-3 V s/cm^2)": r3(1e3 * QE * p * a[0, 1] / 1.13)}
+    for i, n in enumerate(NAMES):
+        s = (TY >= 90) & (TY <= 200)
+        o["Yu " + n] = {"a (k = 0, 0.73, 0.88)": [r3(np.mean(ADD[i][s] / MEAN[s]))] * 3, "scattering without heat (1e-3 V s/cm^2)": r3(1e3 * QE * _y[n]["p"][0] * 1e13 * _y[n]["R_ohm"][0])}
+    v = np.array([d["a (k = 0, 0.73, 0.88)"][1] for m, d in o.items() if m[:2] not in ("Yu", "E", "g ")])
+    x = np.array([d["scattering without heat (1e-3 V s/cm^2)"] for m, d in o.items() if m[:2] not in ("Yu", "E", "g ")])
+    o["Mg-capped gases"] = {"number": len(v), "mean, scatter, smallest, largest": [r3(v.mean()), r3(v.std(ddof=1)), r3(v.min()), r3(v.max())], "scattering without heat, smallest, largest": [r3(x.min()), r3(x.max())]}
+    al = [(d["scattering without heat (1e-3 V s/cm^2)"], d["a (k = 0, 0.73, 0.88)"][1]) for m, d in o.items() if m not in ("E", "Mg-capped gases") and m[:2] != "g "]
+    s, c = np.polyfit(*np.log(np.array(al)).T, 1, cov=True)
+    o["power of a against the scattering without heat, all gases of low density"] = [r3(s[0]), r3(np.sqrt(c[0, 0]))]
+    return o
+
+
+def cold():
+    import phonons
+    C, o = curves(), {}
+    o["two numbers, 16 to 130 K"] = fit(C, SIX, 16, 130)
+    o["a = 1"] = fit(C, SIX, 16, 130, a=1.0)
+    o["one k per gas"] = fit(C, SIX, 16, 130, own=True)
+    o["20 to 130 K"], o["16 to 100 K"] = fit(C, SIX, 20, 130), fit(C, SIX, 16, 100)
+    o["no loss in the cold (k = 0)"] = fit(C, SIX, 16, 130, k=0.0)
+    o["one gas left out"] = {n: {q: v for q, v in fit(C, [m for m in SIX if m != n], 16, 130).items() if q in "ak"} for n in SIX}
+    o["one clean gas instead of the mean"] = {m: {q: v for q, v in fit(C, SIX, 16, 130, f=lambda T, i=i: rate(T, i)).items() if q in "ak"} for i, m in enumerate(NAMES)}
+    o["each gas alone"] = {n: fit(C, (n,), 16, 130) for n in SIX + ("P3, printed resistance",)}
+    r = rate(100.0)
+    sh = {"T^1.5": lambda T: r * (T / 100) ** 1.5, "T^2": lambda T: r * (T / 100) ** 2, "vibrations (Bloch-Grueneisen)": lambda T: r * np.array([phonons.bg(7e12, t) * t for t in np.atleast_1d(T)]) / (100 * phonons.bg(7e12, 100.0))}
+    o["other shapes of the heat part"] = {n: {"all six": {q: v for q, v in fit(C, SIX, 16, 130, f=f).items() if q != "g at 100 K without heat"}, **{m: {q: v for q, v in fit(C, (m,), 16, 130, f=f).items() if q != "g at 100 K without heat"} for m in SIX}} for n, f in sh.items()}
+    o["g < 1, a = 1"] = {"Wa, 20 to 100 K": fit(C, ("Wa",), 20, 100, a=1.0), "X1, 90 to 200 K": fit(C, ("X1",), 90, 200, a=1.0), "B, 40 to 140 K": fit(C, ("B",), 40, 140, a=1.0), "C, 40 to 140 K": fit(C, ("C",), 40, 140, a=1.0)}
+    x = {}
+    for n in SIX + ("Wa", "X1", "B", "C"):                                   # resistance without the heat part: coldest reading over the mean of 75 to 130 K
+        a, p = C[n]
+        w = (a[:, 0] >= 75) & (a[:, 0] <= 130)
+        v = [(a[:, 1] - resistance(p, a[:, 0], q)) for q in (0.85, 1.0, 1.15)]
+        x[n] = {"coldest (K)": r3(a[0, 0]), "coldest over warm, heat x 0.85, 1, 1.15": [r3(u[0] / u[w].mean()) for u in v], "warm part, 75 to 130 K, spread (%)": r3(100 * v[1][w].std() / v[1][w].mean())}
+    o["resistance without heat"] = x
+    o["g without heat"] = {n: [[r3(t), r3(H / (Rm - resistance(p, t)))] for t, Rm in a if t <= 130] for n, (a, p) in C.items() if n in SIX}
+    return o
+
+
+def dense():
+    import phonons
+    import run_heat_law as hl
+    G, ch, o = hl.gases(), js("gan_heat_curves.json")["Chaudhuri 2021"], {}
+    D = {k: np.array(G[k][0], float) for k in ("Ch", "G1", "G2", "G3")}
+    D.update({"C21 " + k: np.array(ch[k]["T, R"], float) for k in "ABC"})
+    R0 = {k: v[v[:, 0] <= 21, 1].min() for k, v in D.items()}
+    o["cold resistance (ohm)"] = {k: r3(v) for k, v in R0.items()}
+
+    def line(T, names):
+        x = np.array([R0[k] for k in names if D[k][-1, 0] >= T - 1])
+        y = np.array([np.interp(T, *D[k].T) - R0[k] for k in names if D[k][-1, 0] >= T - 1])
+        s, c = np.polyfit(x, y, 1, cov=len(x) > 3)
+        return x, y, s, np.sqrt(np.diag(c))
+    for T in (60, 100, 150, 200, 260, 300):
+        x, y, s, e = line(T, list(D))
+        o["%d K" % T] = {"gases": len(x), "added in all gases (ohm)": [r3(s[1]), r3(e[1])], "added per ohm of cold resistance": [r3(s[0]), r3(e[0])], "misfit (ohm)": r3(np.std(y - np.polyval(s, x), ddof=2)), "scatter if the same in all (ohm)": r3(np.std(y, ddof=1)),
+                         "published vibrations (ohm)": r3(phonons.resistance(5e13, T)), "clean heat part of low density (ohm)": r3(resistance(5e13, min(T, 290))), "points": [[r3(a), r3(b)] for a, b in zip(x, y)]}
+    o["one gas left out, added per ohm at 100, 200, 300 K"] = {n: [r3(line(T, [k for k in D if k != n])[2][0]) for T in (100, 200, 300)] for n in D}
+    return o
+
+
+def hiding(p=5e13, m=1.9, eps=10.4):
+    e, hb, kB, e0, M, n = 1.602177e-19, 1.0545718e-34, 1.380649e-23, 8.8541878e-12, m * 9.1093837e-31, p * 1e4
+    D, o = M / (np.pi * hb ** 2), {}
+    b, Ts = (33 * M * e ** 2 * n / (8 * hb ** 2 * eps * e0)) ** (1 / 3), (5.0, 100.0, 200.0, 300.0)
+    F = lambda q: (8 * b ** 3 + 9 * b * b * q + 3 * b * q * q) / (8 * (b + q) ** 3)  # noqa: E731
+    V = {"charges at the interface": lambda q: (b / (b + q)) ** 3 / q, "charges 1 nm away": lambda q: (b / (b + q)) ** 3 / q * np.exp(-q * 1e-9), "short-range defects, hidden": lambda q: 1 + 0 * q}
+    q = np.linspace(1e-3, 1, 1500) * 2 * np.sqrt(2 * M * (n / D + 25 * kB * 300)) / hb
+    r = {k: [] for k in V}
+    for T in Ts:
+        kT = kB * T
+        x = n / (D * kT)
+        mu = kT * (x + np.log1p(-np.exp(-x)))
+        mp = np.linspace(max(mu - 25 * kT, 1e-6 * kT), mu + 25 * kT, 1200)
+        w = 1 / (4 * kT * np.cosh((mu - mp) / 2 / kT) ** 2)
+        P = np.array([D * np.trapezoid(np.where(v <= 2 * np.sqrt(2 * M * mp) / hb, 1, 1 - np.sqrt(np.clip(1 - 8 * M * mp / hb ** 2 / v ** 2, 0, 1))) * w, mp) for v in q])
+        E, th = np.linspace(1e-3, 1, 300) * (max(mu, 0) + 16 * kT), np.linspace(0.002, np.pi - 1e-4, 300)
+        f = 1 / (kT * 4 * np.cosh(np.clip((E - mu) / 2 / kT, -300, 300)) ** 2)
+        for k, bare in V.items():
+            S = bare(q) / (1 + e ** 2 / (2 * eps * e0 * q) * F(q) * P)
+            rate_ = np.array([np.trapezoid(np.interp(2 * v * np.sin(th / 2), q, S) ** 2 * (1 - np.cos(th)), th) for v in np.sqrt(2 * M * E) / hb])
+            r[k].append(np.trapezoid(E * f, E) / np.trapezoid(E / rate_ * f, E))
+    for k, v in r.items():
+        o[k + ", scattering at 100, 200, 300 K over cold"] = [r3(u / v[0]) for u in v[1:]]
+    return o
+
+
+def edge():
+    import run_heat_law as hl
+    import run_mobility_edge as me
+    T, o = np.arange(20, 281, 2.0), {}
+    for n, (a, ef, p) in hl.edge_gases().items():
+        o[n] = {"measured, lowest resistance at (K)": r3(a[a[:, 1].argmin(), 0])}
+        for q in (0.25, 0.75, 1.0, 1.25):
+            mod = lambda x, t: np.array([H / np.exp(x[0]) / me.frac(v, ef, x[1] * ef / np.exp(x[0])) for v in t]) + resistance(p, t, q)  # noqa: E731, B023
+            f = min((least_squares(lambda x: np.log(mod(x, a[:, 0]) / a[:, 1]), [np.log(g), k], diff_step=1e-3) for g in (0.6, 1.0, 1.6) for k in (0.8, 1.5, 2.2)), key=lambda r: r.cost)  # noqa: B023
+            m = mod(f.x, T)
+            o[n]["heat x %g" % q] = {"g_D": r3(np.exp(f.x[0])), "(kl)_c": r3(f.x[1]), "rms (%)": r3(100 * np.sqrt(np.mean(f.fun ** 2))), "lowest resistance at (K)": r3(T[m.argmin()])}
+        print(n, o[n], flush=True)
+    return o
+
+
+def patches():
+    import run_hall_patches as hp
+    import run_microscopic as rm
+    o, raw = {}, {n: dict(map(tuple, v)) for n, v in js("zhang2026_fig3b_RT_digitized.json").items() if n in ("B", "C")}
+    for n, a in (("B", 0.25), ("B", 1.0), ("C", 0.25), ("C", 1.0)):
+        EF = hp.EX[hp.KEY[n]]["subbands"]["EF_heavy_at_measured_p_meV"]
+
+        def run(x, Ts, L=128):
+            Rn, P = hp.patchy_edge_gas(*np.exp(x), EF, Ts, L=L, seeds=range(1, 4))  # noqa: B023
+            return Rn + resistance(rm.PDEN[n], np.array(Ts), a), P  # noqa: B023
+        Ts = [T for T in hp.PH[n] if 30 <= T <= 100]
+        Rm, pm = np.array([raw[n][T] for T in Ts]), np.array([hp.PH[n][T] / hp.PH[n][100] for T in Ts])
+
+        def res(x):
+            Rc, P = run(x, Ts)  # noqa: B023
+            return np.concatenate([np.log(Rc / Rm), np.log(P / P[-1] / pm)[:-1]])  # noqa: B023
+        f = least_squares(res, np.log([0.95 if n == "B" else 0.7, 2.0, 0.8]), diff_step=1e-2, max_nfev=12)
+        Rc, P = run(f.x, [20.0, 100.0])
+        k = "%s, heat x %g" % (n, a)
+        o[k] = {"g_D, (kl)_c, s": [r3(v) for v in np.exp(f.x)], "rms (%)": r3(100 * np.sqrt(np.mean(f.fun ** 2))), "Hall density at 20 K over 100 K, not fitted": r3(P[0] / P[1]), "measured": r3(hp.PH[n][20] / hp.PH[n][100]), "R at 20 K over measured": r3(Rc[0] / raw[n][20])}
+        print(k, o[k], flush=True)
+    return o
+
+
+def theory():
+    import run_full_interaction as rf
+    import run_microscopic as rm
+    import run_scaling_theory as st
+    cur, C, o = {k: v.copy() for k, v in st.curves().items()}, curves(), {}
+    cur["P3"] = C["P3"][0][C["P3"][0][:, 0] <= 56]
+    EF, q = dict(rf.EF), {"a": 1.0}
+    rf.HEAT = lambda n, T: resistance(PD[n], T, q["a"])
+
+    def one(names=rm.MET, **kw):
+        f, p = rf.fit(cur, names, **kw)
+        k2 = {k: v for k, v in kw.items() if k not in ("alpha", "F")}
+        ch = {}
+        for n in names:
+            a = cur[n][cur[n][:, 0] <= 60]
+            m = rf.model_R(n, a[:, 0], p[3][n], p[0], p[1], **k2)
+            ch[n] = [r3(100 * (m[-1] / m[0] - 1)), r3(100 * (a[-1, 1] / a[0, 1] - 1))]
+        return {"F": f["F"], "alpha": f["alpha_meV_nm"], "rms": f["rms_lnR"], "g_D": f["g_D"], "change of g on cooling (%), calculated and measured": ch}
+    try:
+        o["alpha = 0.26"], o["alpha free"], o["other reading of the formula"] = one(alpha=0.26, mode="full"), one(mode="full"), one(alpha=0.26, mode="full", tvar="t_f")
+        o["interference alone"], o["interference alone, alpha free"] = one(alpha=0.26, mode="none", F=-0.1), one(mode="none", F=-0.1)
+        fl = [np.log(cur[n][:, 1]) - np.log(cur[n][:, 1]).mean() for n in rm.MET]
+        o["flat line per gas, rms"] = r3(np.sqrt(np.mean(np.concatenate(fl) ** 2)))
+        for a in (0.75, 1.25):
+            q["a"] = a
+            o["heat x %g" % a] = one(alpha=0.26, mode="full")
+        q["a"] = 1.0
+        o["one gas left out, F"] = {n: one([m for m in rm.MET if m != n], alpha=0.26, mode="full")["F"] for n in rm.MET}
+        for m in (2.6, 1.61):
+            rf.EF.update({k: v * 1.9 / m for k, v in EF.items()})
+            o["mass %g" % m] = one(alpha=0.26, mode="full")
+    finally:
+        rf.HEAT = None
+        rf.EF.update(EF)
+    return o
+
+
+def share():
+    import run_budget_xc as bx
+    b, o = json.load(open(os.path.join(R, "budget_xc.json"))), {}
+    th = json.load(open(os.path.join(R, "flat_line_test.json")))["theory"]["theory, t integral"]["g_D"]
+    for n in ("B", "C", "D", "E", "P1", "P2", "P3", "P4"):
+        k, T = {"D": "D, AlN below"}.get(n, n), bx.TREAD[n]
+        gm = b[k]["g_measured"]
+        v = [resistance(PD[n], T, a) / H * gm for a in ((0.25, 0.75, 1.25) if n in "BC" else (0.75, 1.0, 1.25))]
+        o[n] = {"T (K)": T, "share of heat": r3(v[1]), "smallest and largest": [r3(v[0]), r3(v[2])]}
+        if n in "BC":
+            d, a = [gm / (1 - v[0]) + 0.51, gm / (1 - v[2]) + 0.95], b[n]["g_all"]
+            m = gm / (1 - v[1])
+            o[n].update({"g without heat": r3(m), "Drude g": [r3(q) for q in d], "calculated over Drude g": [r3(a[0] / d[1]), r3(a[1] / d[0])], "missing small centres (1e12 cm^-2)": [r3(max(np.pi * PD[n] * 1e-12 / 2 * (1 / d[1] - 1 / a[0]), 0)), r3(max(np.pi * PD[n] * 1e-12 / 2 * (1 / d[0] - 1 / a[1]), 0))]})
+        else:
+            o[n]["Drude g"] = th[n]
+    return o
+
+
+if __name__ == "__main__":
+    o = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    for k in sys.argv[1:] or ("yu", "amount", "cold", "dense", "hiding", "edge", "patches", "theory", "share"):
+        o[k] = globals()[k]()
+        json.dump(o, open(OUT, "w"), indent=1)
+        print(k, json.dumps(o[k])[:6000], flush=True)

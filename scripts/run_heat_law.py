@@ -1,4 +1,5 @@
-"""How much resistance does heat add to hole gases in GaN? One law for gases with and without Mg.
+"""SUPERSEDED since 1.76.0 by run_clean_heat.py for gases of low density: the curves of Yu et al. (2024) do not follow this law. Kept because its tables were cited in 1.73.0 to 1.75.0 and its helpers are used.
+How much resistance does heat add to hole gases in GaN? One law for gases with and without Mg.
 
 R(T) = R0 (1 + c T^2) + R_ph(T): R0 is the resistance of the cold gas (disorder), R_ph the lattice vibrations with the published strength (phonons.py, nothing fitted) and c ONE number for all gases.
 gases: 12 gases of seven papers that are read warm enough: G1, G2 (Chaudhuri 2019), G3 (Z. Zhang 2021), Ch (Chang 2026) without Mg; P1 to P4 (Patelli 2026), X2 to X5 (T. Zhang 2025) with a Mg-doped cap. R0 from 0.16 to 14 kOhm, density 6e12 to 5e13 cm^-2.

@@ -86,9 +86,12 @@ def g_full(T, ef, gd, F, so=np.inf, cphi=1.0, smag=0.0, klc=None, mode="full", t
     return gn, tphi_tau
 
 
+HEAT = None                                     # resistance that heat adds, HEAT(name, T) in ohm; None: published vibrations. run_flat_line_test.py uses the measured heat part of clean gases (run_clean_heat.py)
+
+
 def model_R(name, Ts, gd, F, alpha, klc=None, **kw):
     so = rm.tau_so_ratio(name, gd, alpha)
-    return np.array([H_E2 / g_full(T, EF[name], gd, F, so=so, klc=klc, **kw)[0] + x.r_phonon(name, T) for T in Ts])
+    return np.array([H_E2 / g_full(T, EF[name], gd, F, so=so, klc=klc, **kw)[0] + (HEAT or x.r_phonon)(name, T) for T in Ts])
 
 
 def fit(cur, names, F=None, alpha=None, klc=None, fit_klc=False, **kw):

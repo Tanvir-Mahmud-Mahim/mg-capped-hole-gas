@@ -10,7 +10,7 @@ Scatterers, each as g for all holes in one heavy band:
   neutral Mg: exact, two acceptor radii (neutral_2d.json, heavy band);
   alloy disorder: U = 0.6 to 0.8 eV, either not hidden by the holes (Bastard) or hidden like any other fixed potential (Gold, JETP Lett. 98, 416 (2013));
   roughness: Gaussian of rms height D and correlation length L, field e p / 2 eps, Born, hidden by the holes with or without (1).
-Then: the height D that closes the gap to the Drude g (flat_line_test.json, phase breaking 1 to 8 times standard; for B and C measured g plus 0.5 to 0.95), without the resistance that heat adds (vibrations, phonons.py; for B and C, read at 100 and 140 K, also c T^2 R0 with c = 2.0e-5 per K^2, run_heat_law.py)
+Then: the height D that closes the gap to the Drude g (flat_line_test.json, phase breaking 1 to 8 times standard; for B and C measured g plus 0.5 to 0.95), without the resistance that heat adds (0.75 to 1.25 times the part measured in clean gases of the same density, run_clean_heat.py; 0.25 to 1.25 for B and C, whose curves ask for 0.1 to 1.1)
 for L = 1 to 4 nm; the height at which an undoped GaN/AlN gas would have 190 cm^2/Vs (Chaudhuri et al. 2019) for the same L; the height for each of
 the four pieces of one wafer (P1 to P4); and the change of the mobility with density in that wafer with the roughness included.
 usage: python3 scripts/run_budget_xc.py -> results/budget_xc.json (about 10 min)"""
@@ -23,7 +23,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
-import phonons  # noqa: E402
+import run_clean_heat as heat  # noqa: E402
 import run_ion_spread as sp  # noqa: E402
 from holegas import build as B  # noqa: E402
 
@@ -113,11 +113,11 @@ def main():
         gc, h = gt[0] + gt[1], left_over(prof, p)
         lo, hi = par(min(gc), gn[0], ga[0]), par(max(gc), gn[1], ga[1] / h)
         gm = 25812.807 / sp.SAMP[name]["R_low"]
-        rph = phonons.resistance(p * 1e14, TREAD[lab[0] if lab[0] in "DE" else lab]) / 25812.807        # lattice vibrations, in units of h/e^2; the Drude g is without them
-        gq = (1 + 2.0e-5 * TREAD.get(lab, 0) ** 2) / (1 / gm - rph)                                          # used for B and C only: heat law
-        Dr = drude[lab[0] if lab[0] in "DE" else lab] if lab not in "BC" else [gq + 0.51, gq + 0.95]
+        T = TREAD[lab[0] if lab[0] in "DE" else lab]
+        rh = [heat.resistance(p * 1e14, T, a) / 25812.807 for a in ((0.25, 0.75, 1.25) if lab in "BC" else (0.75, 1.0, 1.25))]                       # heat part in units of h/e^2; the Drude g is without it
+        Dr = drude[lab[0] if lab[0] in "DE" else lab] if lab not in "BC" else [1 / (1 / gm - rh[0]) + 0.51, 1 / (1 / gm - rh[2]) + 0.95]
         row = {"g_measured": r3(gm), "g_Drude": [r3(v) for v in Dr], "g_charged": [r3(min(gc)), r3(max(gc))], "g_charged_thin": [r3(min(ch[WAYS[0]]["g"])), r3(max(ch[WAYS[0]]["g"]))], "g_charged_thick": [[r3(min(v)), r3(max(v))] for v in gt],
-               "g_charged_average_repulsion_only": [r3(min(ch[WAYS[1]]["g"])), r3(max(ch[WAYS[1]]["g"]))], "g_neutral": [r3(v) for v in gn], "share of lattice vibrations": r3(rph * gm),
+               "g_charged_average_repulsion_only": [r3(min(ch[WAYS[1]]["g"])), r3(max(ch[WAYS[1]]["g"]))], "g_neutral": [r3(v) for v in gn], "share of heat": r3(rh[1] * gm),
                "g_alloy": [r3(v) if v < 1e6 else None for v in ga], "alloy_rate_left_if_hidden": r3(h), "g_all": [r3(lo), r3(hi)],
                "all_over_measured": [r3(lo / gm), r3(hi / gm)], "all_over_Drude": [r3(lo / max(Dr)), r3(hi / min(Dr))],
                "shares_of_measured_R": {k: [r3(gm / x) for x in v[::-1]] for k, v in (("charged", [min(gc), max(gc)]), ("neutral", gn), ("alloy", [ga[0], ga[1] / h]))},

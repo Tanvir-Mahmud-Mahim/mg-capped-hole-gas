@@ -305,34 +305,32 @@ def fig2():
     b.set_ylabel("Conductance $g$")
     F.label(b, "(b)", x=-0.22)
 
-    # (c) measured resistance over the heat law, whose R0 is taken from the warm part only (results/heat_law.json)
-    cold_excess(c)
+    # (c) the same gases without the resistance that heat adds to clean gases (results/clean_heat.json, run_clean_heat.py cold)
+    without_heat(c)
     F.label(c, "(c)", x=-0.2)
     F.save(fig, "fig2", F.WIDE)
 
 
-def cold_excess(c):
-    """extra resistance at the coldest point over R0 (1 + c T^2) + vibrations, R0 from 80 K up (E: from 70 K), against the largest g. Bars: c = 2.0 to 2.4e-5 per K^2, for P3 both readings (results/heat_law.json, run_heat_law.py)"""
-    o, tr = load("heat_law.json")["cold"], {q: t for _, q, t in SAMPLES}
-    c.axhline(0, color="0.5", lw=0.8, ls="--", gid="back")
-    c.axvspan(G_LO, G_HI, color="0.86", lw=0, gid="back")
-    for n, x_, y_, ha in (("D", 1.17, 49, "left"), ("P2", 1.42, 31, "right"), ("P4", 1.50, 15.5, "right"), ("E", 1.86, 24, "left"), ("P1", 1.72, -5.5, "right"), ("P3", 2.5, 10, "left"), ("G1", 21.4, -10, "center"), ("G2", 12.3, -11, "right"), ("G3", 27, 7.5, "center")):
-        v = list(o[n]["measured over law, coldest"]) + (o["P3, density times mobility"]["measured over law, coldest"] if n == "P3" else [])
-        g, lo, hi, col = o[n]["largest g"], 100 * (min(v) - 1), 100 * (max(v) - 1), "0.4" if n[0] == "G" else COL[tr[n]]
-        c.plot([g, g], [lo, hi], "-", color=col, lw=1.1)
-        c.plot(g, (lo + hi) / 2, "o", color=col, ms=3.4, mew=0)
-        c.text(x_, y_, n, fontsize=8.5, color=col, ha=ha, va="center")
-    c.text(26, 17, "without Mg", fontsize=8, color="0.4", ha="right", va="center")
+def without_heat(c):
+    """g of the six gases above g = 1 when the heat part of clean gases of the same density is taken out, against the logarithm of the temperature, each from its own value at 100 K. Line: one slope for all, 0.88 ln(T) / pi (results/clean_heat.json, a = 1)"""
+    d = load("clean_heat.json")["cold"]
+    k, g1, tr = d["a = 1"]["k"][0], d["a = 1"]["g at 100 K without heat"], {q: t for _, q, t in SAMPLES}
+    T = np.array([14, 150.0])
+    c.plot(T, k / np.pi * np.log(T / 100), "-", color="0.45", lw=1.0, gid="back")
+    for n, m in (("P3", "o"), ("P1", "s"), ("E", "D"), ("P4", "o"), ("P2", "s"), ("D", "^")):
+        v = np.array([q for q in d["g without heat"][n] if q[0] >= 12])
+        c.plot(v[:, 0], v[:, 1] - g1[n], m, color=COL[tr[n]], ms={"^": 3.6, "D": 2.8}.get(m, 3.0), mew=0, label=n)
     c.set_xscale("log")
-    c.set_xlim(0.85, 40)
-    c.set_ylim(-20, 60)
-    c.xaxis.set_major_locator(FixedLocator([1, 2, 5, 10, 20]))
-    c.xaxis.set_major_formatter(FixedFormatter(["1", "2", "5", "10", "20"]))
-    c.xaxis.set_minor_locator(FixedLocator([3, 4, 6, 7, 8, 9, 30]))
+    c.set_xlim(13, 160)
+    c.set_ylim(-0.68, 0.32)
+    c.xaxis.set_major_locator(FixedLocator([20, 50, 100]))
+    c.xaxis.set_major_formatter(FixedFormatter(["20", "50", "100"]))
+    c.xaxis.set_minor_locator(FixedLocator([30, 40, 60, 70, 80, 90]))
     c.xaxis.set_minor_formatter(NullFormatter())
-    c.set_yticks([-20, 0, 20, 40, 60])
-    c.set_xlabel("Largest conductance $g$")
-    c.set_ylabel("Extra resistance when cold (%)", labelpad=0)
+    c.set_yticks([-0.6, -0.4, -0.2, 0, 0.2])
+    c.set_xlabel("Temperature (K)")
+    c.set_ylabel("Change of $g$ without heat")
+    c.legend(loc="upper left", frameon=False, fontsize=8.5, ncol=2, columnspacing=0.8, handletextpad=0.1, borderaxespad=0.2, labelspacing=0.3)
 
 
 def figS10():
@@ -364,8 +362,8 @@ def fig3():
     X = load("budget_xc.json")
     names = [(["P4"], "P4"), (["P3"], "P3"), (["P2"], "P2"), (["P1"], "P1"), (["E"], "E"), (["D, AlN below", "D, AlN on top"], "D"), (["C"], "C"), (["B"], "B")]
     cols = ["#009E73", "#CC79A7", "#E69F00", "#999999", "#56B4E9"]
-    # heat by the heat law at the temperature at which g is read, and the Drude g that belongs to it (results/heat_law.json, run_heat_law.py share)
-    hs = load("heat_law.json")["share"]
+    # heat part of clean gases at the temperature at which g is read, and the Drude g (results/clean_heat.json, run_clean_heat.py share)
+    hs = load("clean_heat.json")["share"]
     heat = lambda k, n: hs[n]["share of heat"]  # noqa: E731
     drude = lambda k, n: np.mean([X[k]["g_measured"] / v for v in np.atleast_1d(hs[n]["Drude g"])])  # noqa: E731
     for i, (keys, lab) in enumerate(names):
@@ -674,28 +672,31 @@ def scale(ax):
 
 
 def figS9():
-    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) what sets the scale of this temperature (Fig. 2(c) of versions up to 1.72.0); (c) scattering added by heat against the cold mobility (results/heat_origin.json)"""
+    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) what sets the scale of this temperature (Fig. 2(c) of versions up to 1.72.0); (c) heat part of each gas over that of the clean gases (results/clean_heat.json)"""
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 1.8), gridspec_kw=dict(wspace=0.42))
     materials(a)
     a.set_title("(a)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     scale(b)
     b.set_title("(b)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
-    # (c) scattering that heat adds at 100 K against that of the cold gas, both as 1/mobility (results/heat_origin.json, run_heat_origin.py rates)
-    v = load("heat_origin.json")["rates"]["cold mobility, mobility of the scattering that heat adds at 100 K (cm^2/Vs)"]
-    x = np.array([0, 40.0])
-    c.fill_between(x, 0.20 * x, 0.24 * x, color="0.82", lw=0, gid="back")
-    for n, (m0, m1) in v.items():
-        col = "0.45" if n[0] in "GC" else "#0072B2"
-        c.plot(1e3 / m0, 1e3 / m1, "o", ms=3.4, mew=0.8, color=col, mfc="w" if n[:2] in ("E", "Sh", "Pa") else col)
-    c.text(1.5, 7.3, "Mg-capped", color="#0072B2", fontsize=8, ha="left", va="center")
-    c.text(1.5, 6.3, "no Mg", color="0.35", fontsize=8, ha="left", va="center")
-    c.text(38.5, 0.7, "band, heat law", color="0.4", fontsize=8, ha="right", va="center")
-    c.set_xlim(-2, 40)
-    c.set_ylim(-0.3, 8.2)
-    c.set_xticks([0, 10, 20, 30, 40])
-    c.set_yticks([0, 2, 4, 6, 8])
-    c.set_xlabel("Scattering when cold")
-    c.set_ylabel("Scattering that\nheat adds", labelpad=1)
+    # (c) heat part of each gas over that of the clean gases, against the scattering without heat (results/clean_heat.json, amount and dense)
+    d = load("clean_heat.json")
+    c.axhspan(0.75, 1.25, color="0.88", lw=0, gid="back")
+    c.axhline(1, color="0.5", lw=0.8, gid="back")
+    for n, v in d["amount"].items():
+        if "scattering without heat (1e-3 V s/cm^2)" in v and n != "E":
+            q = v["a (k = 0, 0.73, 0.88)"]
+            c.plot(v["scattering without heat (1e-3 V s/cm^2)"], q[1], "o", color="0.35" if n[:2] == "Yu" else "#0072B2", ms=3.4, mew=0)
+    c.text(3.1, 2.12, "clean gases", color="0.35", fontsize=8, ha="left", va="center")
+    c.text(3.1, 1.72, "Mg-capped", color="#0072B2", fontsize=8, ha="left", va="center")
+    c.set_xscale("log")
+    c.set_xlim(2.7, 80)
+    c.set_ylim(0, 2.4)
+    c.xaxis.set_major_locator(FixedLocator([3, 10, 30]))
+    c.xaxis.set_major_formatter(FixedFormatter(["3", "10", "30"]))
+    c.xaxis.set_minor_formatter(NullFormatter())
+    c.set_yticks([0, 1, 2])
+    c.set_xlabel("Scattering without heat")
+    c.set_ylabel("Heat part over\nclean gases", labelpad=1)
     c.set_title("(c)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     F.save(fig, "figS9", F.WIDE)
 
@@ -910,8 +911,10 @@ def figS4():
     """(a) The six gases above g = 1 with the theory (results/flat_line_test.json); (b) B and C with
     their low-energy holes unable to move (results/mobility_edge.json); (c) four gases at 20 K, measured and in the two states calculated with exchange."""
     import run_full_interaction as rf
+    import run_clean_heat as ch
     import phonons
     import run_mobility_edge as me
+    rf.HEAT = lambda n, T: ch.resistance(ch.PD[n], T)
     ft = load("flat_line_test.json")
     fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.0), gridspec_kw={"wspace": 0.36})
     cur = low_t_curves(120.0, 80.0)

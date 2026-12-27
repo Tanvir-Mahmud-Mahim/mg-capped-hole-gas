@@ -1,4 +1,5 @@
-"""Where does the heat law of run_heat_law.py come from? What is known, and how much of it calculations give.
+"""SUPERSEDED in part since 1.76.0, see run_clean_heat.py.
+Where does the heat law of run_heat_law.py come from? What is known, and how much of it calculations give.
 
 gases: strength of the law in 16 gases one by one (12 fitted ones, E at 100 to 200 K, Shao A and B, Pardon): R0 and the extra resistance at 100 K beyond the published vibrations, then the powers m, n of extra = A R0^m p^n over the gases.
 rates: the same without the density, which enters both resistances: scattering added by heat at 100 K, 1/(e p extra), against that of the cold gas, 1/(e p R0). In proportion means a slope of 1, the same added scattering in all gases (usual rule) a slope of 0.

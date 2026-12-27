@@ -9,6 +9,7 @@ alternative, a resistance that does not change with temperature at all (one numb
 2. F held fixed: the rms against F shows how sharply the nearly flat curves fix it.
 3. The printed Hall data of P1 to P4, 24 to 56 K: how the change of the resistance divides between Hall
    density and Hall mobility (slopes of the logarithms against ln T).
+The resistance that heat adds is the one measured in clean gases of the same density (run_clean_heat.py; up to 1.75.0 the published vibrations).
 usage: python3 scripts/run_flat_line_test.py -> results/flat_line_test.json (about 10 min)"""
 import json
 import os
@@ -40,6 +41,8 @@ def change(T, g):
 
 
 def main():
+    import run_clean_heat as ch
+    rf.HEAT = lambda n, T: ch.resistance(ch.PD[n], T)              # since 1.76.0: heat part measured in clean gases of the same density, not the published vibrations
     cur = {n: v[v[:, 0] <= 60.0] for n, v in st.curves().items()}
     allc = st.curves()
     out = {"points": {n: len(allc[n]) for n in allc}}
