@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.70.0 (2026-12)
+
+The two newest results of 1.69.0 tested harder.
+
+- run_measured_al.py sisters (new part): the Al profile in X2 itself, where it was measured, and in X3. X2 gets 7.2 to 17 (13.1 in the middle, 5.9 of it from the neutral Mg of its cap) against 10 to 12.5e12 cm^-2 needed, X3 2.9 to 8.9 (6.8) against 9.1 to 10.6,
+  so X3 falls a little short. A weaker test than X4 and X5, because the Hall densities are over twice the calculated ones that are used.
+- run_exchange.py size, big (new parts): sheets of 26 and 41 holes. One strength A still describes both B and C within about a factor of two from 100 to 20 K, but it falls with the size, 0.5, 0.45 and 0.4, and has not settled (41 holes with A = 0.35: up to 2.5 and 2.2 times too high).
+- make_figures.py: Fig. 3(c) shows the scattering to be explained in X2 to X5 and what the Al gives; the two pairs of samples are now figS14 (lesson). figS4(b) shows the sheets of 41 holes.
+- One new test (60 in all).
+
 ## 1.69.0 (2026-12)
 
 The Al next to the holes has been measured in one series of samples, and it accounts for the missing scattering there.
