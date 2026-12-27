@@ -2932,5 +2932,233 @@
    2.24,
    1.19
   ]
+ },
+ "mose2": {
+  "holes": {
+   "1.24": {
+    "largest g": 0.481,
+    "measured (K)": 13.4,
+    "calculated (K)": 15.9,
+    "ratio": 1.19
+   },
+   "1.33": {
+    "largest g": 0.55,
+    "measured (K)": 12.3,
+    "calculated (K)": 15.2,
+    "ratio": 1.23
+   },
+   "1.41": {
+    "largest g": 0.628,
+    "measured (K)": 11.0,
+    "calculated (K)": 14.0,
+    "ratio": 1.27
+   },
+   "1.49": {
+    "largest g": 0.718,
+    "measured (K)": 10.6,
+    "calculated (K)": 12.6,
+    "ratio": 1.19
+   },
+   "1.58": {
+    "largest g": 0.82,
+    "measured (K)": 9.59,
+    "calculated (K)": 11.9,
+    "ratio": 1.24
+   },
+   "1.66": {
+    "largest g": 0.952,
+    "measured (K)": 8.69,
+    "calculated (K)": 11.4,
+    "ratio": 1.31
+   },
+   "1.74": {
+    "largest g": 1.11,
+    "measured (K)": 7.96,
+    "calculated (K)": 9.44,
+    "ratio": 1.19
+   },
+   "1.82": {
+    "largest g": 1.28,
+    "measured (K)": 7.46,
+    "calculated (K)": 9.06,
+    "ratio": 1.21
+   },
+   "1.91": {
+    "largest g": 1.57,
+    "measured (K)": 6.68,
+    "calculated (K)": 8.08,
+    "ratio": 1.21
+   },
+   "1.99": {
+    "largest g": 1.88,
+    "measured (K)": 5.95,
+    "calculated (K)": 7.73,
+    "ratio": 1.3
+   },
+   "2.07": {
+    "largest g": 2.32,
+    "measured (K)": "below 2.15",
+    "calculated (K)": 7.31
+   },
+   "2.16": {
+    "largest g": 2.93,
+    "measured (K)": "below 2.15",
+    "calculated (K)": 6.04
+   },
+   "2.24": {
+    "largest g": 3.67,
+    "measured (K)": "below 2.15",
+    "calculated (K)": 5.85
+   },
+   "2.32": {
+    "largest g": 4.19,
+    "measured (K)": "below 2.15",
+    "calculated (K)": 5.81
+   }
+  },
+  "holes: curves that turn, smallest, largest, mean ratio": [
+   10,
+   1.19,
+   1.31,
+   1.23
+  ],
+  "electrons": {
+   "0.41": {
+    "largest g": 1.66,
+    "measured (K)": "above 19.3",
+    "calculated (K)": 8.27
+   },
+   "0.45": {
+    "largest g": 2.06,
+    "measured (K)": "above 18.5",
+    "calculated (K)": 6.78
+   },
+   "0.48": {
+    "largest g": 2.46,
+    "measured (K)": "above 17.5",
+    "calculated (K)": 6.39
+   },
+   "0.51": {
+    "largest g": 2.86,
+    "measured (K)": "above 15.5",
+    "calculated (K)": 5.27
+   },
+   "0.55": {
+    "largest g": 3.23,
+    "measured (K)": "above 11.5",
+    "calculated (K)": 5.23
+   },
+   "0.58": {
+    "largest g": 4.13,
+    "measured (K)": "below 2.15",
+    "calculated (K)": 4.36
+   },
+   "0.61": {
+    "largest g": 5.0,
+    "measured (K)": "below 2.15",
+    "calculated (K)": 4.26
+   },
+   "0.65": {
+    "largest g": 5.81,
+    "measured (K)": "below 2.15",
+    "calculated (K)": 3.28
+   }
+  },
+  "electrons: curves that turn, smallest, largest, mean ratio": null,
+  "holes, turning point goes as g to the power, measured and calculated": [
+   -0.587,
+   -0.567
+  ],
+  "holes, other choices (number, smallest, largest, mean ratio)": {
+   "k = 0.6": [
+    10,
+    1.03,
+    1.23,
+    1.1
+   ],
+   "k = 1.2": [
+    10,
+    1.31,
+    1.43,
+    1.36
+   ],
+   "density left out": [
+    10,
+    1.45,
+    2.22,
+    1.86
+   ],
+   "heat part from the curve at 2.32": [
+    10,
+    0.695,
+    0.844,
+    0.782
+   ]
+  }
+ },
+ "errors": {
+  "scatter of a, nine gases (without Wa): data": 0.228,
+  "mean of a, nine gases": 0.883,
+  "from errors, median and 10 to 90 %": [
+   0.231,
+   0.16,
+   0.327
+  ],
+  "scatter of a, ten gases: data": 0.446,
+  "ten gases, from errors": [
+   0.228,
+   0.163,
+   0.316
+  ],
+  "scatter of k, ten gases: data": 0.335,
+  "k, from errors": [
+   0.138,
+   0.0966,
+   0.192
+  ],
+  "sets with a scatter as large as the data: a of nine, a of ten, k of ten": [
+   0.52,
+   0.0,
+   0.0
+  ],
+  "a, 1 to 99 % of single gases": [
+   0.565,
+   1.71
+  ],
+  "k from 16 to 60 K with the full heat part, theory and data": {
+   "P3": [
+    0.352,
+    0.709
+   ],
+   "P1": [
+    0.646,
+    0.468
+   ],
+   "E": [
+    0.339,
+    0.694
+   ],
+   "P4": [
+    0.81,
+    1.19
+   ],
+   "P2": [
+    0.702,
+    1.01
+   ],
+   "D": [
+    0.955,
+    0.836
+   ],
+   "mean": [
+    0.634,
+    0.818
+   ],
+   "scatter": [
+    0.247,
+    0.255
+   ],
+   "correlation": 0.468
+  }
  }
 }
