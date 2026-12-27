@@ -1138,3 +1138,21 @@ def test_al_sims_limit():
     import run_measured_al as ma
     s = ma.sims()
     assert all(1.9 < s[n]["longest tail towards the holes: length, 10 to 90 % (nm)"][1] < 2.5 for n in "BCD")
+
+
+def test_measured_al_in_x2_and_x3():
+    """run_measured_al.sisters: X2 is covered by the measured Al and the neutral Mg of its cap, X3 falls a little short; the density used is far below the Hall density"""
+    import json
+    import numpy as np
+    m = json.load(open(os.path.join(HERE, "..", "results", "measured_al.json")))["sisters"]
+    for n in ("X2", "X3"):
+        p, hall = m[n]["holes, calculated and Hall (1e12 cm^-2)"]
+        assert hall > 2 * p
+        # the needed scattering is pi p / (2 g) with g between the measured one and the one without quantum effects
+        lo, hi = m[n]["all scattering that is needed"]
+        g = 25.8128 / {"X2": 13.9, "X3": 11.9}[n]
+        assert hi < np.pi * p / 2 / g and lo < hi
+    a, b = m["X2"]["together"], m["X2"]["all scattering that is needed"]
+    assert a[0] < b[0] and a[2] > b[1]
+    a, b = m["X3"]["together"], m["X3"]["all scattering that is needed"]
+    assert 0.8 * b[0] < a[2] < b[0] and 0.6 < a[1] / b[1] < a[1] / b[0] < 0.8
