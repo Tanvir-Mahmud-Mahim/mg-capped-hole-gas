@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.78.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.79.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -275,6 +275,9 @@ profiles used by the transport scripts.
 | Scattering that heat adds to three clean N-polar gases (Yu et al. 2024), e p (R(T) - R(10 K)), at 50, 90, 150, 210, 290 K | 2.9, 6.5, 14, 25, 38e-3 V s/cm^2, spread 1 to 9 % although the cold resistances are 2.6 to 6.6 kOhm; 2.7 to 4.5 times the published vibrations | `run_clean_heat.py yu` |
 | Amount of this heat part that 15 Mg-capped gases need, k = 0.73 for all | 1.14 on average, scatter 0.41, 0.66 to 2.1; power 0.19 +- 0.08 of the scattering without heat | `run_clean_heat.py amount` |
 | Ten gases one by one, heat a and loss k free, all readings (Wa to 215 K) | a = 1.01 on average, scatter 0.45; k = 0.86, scatter 0.34; Wa a = 2.1, B k = 1.39, P1 k = 0.46. The scatter of k/a shifts a turning point by a factor of 1.35; the common rule misses by 1.39 | `run_clean_heat.py cold` |
+| The same with errors only: 200 artificial sets, a = 1 and k = 0.88 for all, assumed errors 1 % (readings), 10 % (heat part), 15 % (density), 10 % (device size) | scatter 0.23 in a and 0.14 in k; data 0.23 without Wa (0.45 with it) and 0.34, so nine gases can share one heat part and the loss differs | `run_clean_heat.py errors` |
+| k of P1 to P4, D, E from 16 to 60 K with the full heat part, theory / data | 0.34 to 0.96, mean 0.63 / 0.47 to 1.19, mean 0.82; correlation 0.5 | `run_clean_heat.py errors` |
+| The balance in gated MoSe2 (Kim et al. 2026): heat part of the best curve, k = 0.88 from GaN, nothing fitted | ten hole curves 1.19 to 1.31 times the measured 6 to 13 K; fails above the crossover (6 to 7 K calculated, below 2 K measured) and for the electrons (5 to 8 K, measured above 11 K) | `run_clean_heat.py mose2` |
 | P1 to P4, D, E from 16 to 130 K with two numbers for all | heat 0.89 +- 0.03 of the clean gases, loss k ln(T)/pi with k = 0.73 +- 0.05, misfit 1.1 to 3.8 %; k = 0.88 +- 0.03 with the full heat part. P1 alone would also fit T^2 without a loss | `run_clean_heat.py cold` |
 | Seven GaN/AlN gases without Mg at the holes, about 5e13 cm^-2: added resistance against the cold one | 0.69 kOhm + 0.17 R0 (100 K), 1.95 + 0.54 R0 (200 K), 3.6 + 0.97 R0 (300 K) | `run_clean_heat.py dense` |
 | Scattering at 100, 200, 300 K over cold, calculated at 5e13 cm^-2 | charges at the interface 0.99, 0.89, 0.78; small neutral defects that the holes hide 1.12, 1.24, 1.40 | `run_clean_heat.py hiding` |

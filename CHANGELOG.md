@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.79.0 (2026-12)
+
+What errors alone can do, and the balance in a second material.
+
+- NEW: run_clean_heat.py errors. With errors of ordinary size (assumed, listed in the script) nine of ten gases can share one heat part; Wa cannot. The loss in the cold differs more than such errors give. The theory expects losses of 0.34 to 0.96 for the six gases with g > 1 (data 0.47 to 1.19), but not in the same order.
+- NEW: run_clean_heat.py mose2. The heat part of the best curve and the loss from GaN give the ten turning points of holes in gated MoSe2 1.19 to 1.31 times too high, with nothing fitted. It fails above the crossover and for the electrons.
+- The other gated samples (MoS2, WSe2, ReS2, WS2) were tried too, but the result depends on densities that are not printed, so nothing is claimed for them.
+- CREDIT: a balance of this kind is known from thin metal films (Gerber et al., arXiv:1609.06850), and a loss hidden by heat was proposed for silicon (Das Sarma et al., Phys. Rev. B 90, 125410 (2014)). Both are now cited in the Letter.
+- CORRECTION: 1.78.0 named B, Wa and P1 as gases that differ. The heat part of B (0.6) is within the errors; its loss is not.
+- Supplement: Fig. S1(a) has the calculated points for MoSe2. Two new tests (77 in all).
+
 ## 1.78.0 (2026-12)
 
 Bulk GaN as a yardstick, and ten gases one by one.
