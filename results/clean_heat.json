@@ -2429,5 +2429,292 @@
    1.24,
    1.4
   ]
+ },
+ "turning": {
+  "C": {
+   "largest g": 0.368,
+   "p (cm^-2)": 4700000000000.0,
+   "calculated, a = 1, k = 0.88": [
+    149.0,
+    126.0,
+    170.0
+   ],
+   "calculated, a = 0.89, k = 0.73": [
+    149.0,
+    125.0,
+    172.0
+   ],
+   "measured": [
+    140.0,
+    140.0
+   ]
+  },
+  "B": {
+   "largest g": 0.589,
+   "p (cm^-2)": 2900000000000.0,
+   "calculated, a = 1, k = 0.88": [
+    66.0,
+    52.0,
+    84.0
+   ],
+   "calculated, a = 0.89, k = 0.73": [
+    65.0,
+    50.0,
+    85.0
+   ],
+   "measured": [
+    100.0,
+    120.0
+   ]
+  },
+  "Wa": {
+   "largest g": 0.655,
+   "p (cm^-2)": 15000000000000.0,
+   "calculated, a = 1, k = 0.88": [
+    167.0,
+    134.0,
+    200.0
+   ],
+   "calculated, a = 0.89, k = 0.73": [
+    164.0,
+    130.0,
+    202.0
+   ],
+   "measured": [
+    85.0,
+    100.0
+   ]
+  },
+  "X1": {
+   "largest g": 0.633,
+   "p (cm^-2)": 8900000000000.0,
+   "calculated, a = 1, k = 0.88": [
+    130.0,
+    106.0,
+    153.0
+   ],
+   "calculated, a = 0.89, k = 0.73": [
+    130.0,
+    103.0,
+    154.0
+   ],
+   "measured": [
+    114.0,
+    138.0
+   ]
+  },
+  "D": {
+   "largest g": 1.06,
+   "p (cm^-2)": 9600000000000.0,
+   "calculated, a = 1, k = 0.88": [
+    80.0,
+    57.0,
+    102.0
+   ],
+   "calculated, a = 0.89, k = 0.73": [
+    79.0,
+    54.0,
+    103.0
+   ],
+   "measured": [
+    60.0,
+    80.0
+   ]
+  },
+  "P2": {
+   "largest g": 1.56,
+   "p (cm^-2)": 6400000000000.0,
+   "calculated, a = 1, k = 0.88": [
+    30.0,
+    24.0,
+    42.0
+   ],
+   "calculated, a = 0.89, k = 0.73": [
+    30.0,
+    23.0,
+    42.0
+   ],
+   "measured": [
+    32.0,
+    48.0
+   ]
+  },
+  "P4": {
+   "largest g": 1.65,
+   "p (cm^-2)": 6900000000000.0,
+   "calculated, a = 1, k = 0.88": [
+    30.0,
+    24.0,
+    42.0
+   ],
+   "calculated, a = 0.89, k = 0.73": [
+    30.0,
+    23.0,
+    42.0
+   ],
+   "measured": [
+    24.0,
+    48.0
+   ]
+  },
+  "E": {
+   "largest g": 1.69,
+   "p (cm^-2)": 12000000000000.0,
+   "calculated, a = 1, k = 0.88": [
+    46.0,
+    30.0,
+    66.0
+   ],
+   "calculated, a = 0.89, k = 0.73": [
+    44.0,
+    29.0,
+    66.0
+   ],
+   "measured": [
+    20.0,
+    60.0
+   ]
+  },
+  "P1": {
+   "largest g": 1.89,
+   "p (cm^-2)": 6300000000000.0,
+   "calculated, a = 1, k = 0.88": [
+    28.0,
+    20.0,
+    35.0
+   ],
+   "calculated, a = 0.89, k = 0.73": [
+    27.0,
+    18.0,
+    35.0
+   ],
+   "measured": "below 16"
+  },
+  "P3": {
+   "largest g": 2.26,
+   "p (cm^-2)": 8500000000000.0,
+   "calculated, a = 1, k = 0.88": [
+    27.0,
+    18.0,
+    35.0
+   ],
+   "calculated, a = 0.89, k = 0.73": [
+    26.0,
+    17.0,
+    35.0
+   ],
+   "measured": "below 24"
+  },
+  "calculated over measured": {
+   "C": 1.06,
+   "B": 0.6,
+   "Wa": 1.81,
+   "X1": 1.03,
+   "D": 1.14,
+   "P2": 0.75,
+   "P4": 0.833,
+   "E": 1.15
+  },
+  "measured turning point times g (K)": {
+   "C": 51.5,
+   "B": 64.8,
+   "Wa": 60.6,
+   "X1": 79.8,
+   "D": 74.2,
+   "P2": 62.4,
+   "P4": 59.4,
+   "E": 67.6,
+   "geometric mean": 64.5,
+   "scatter factor": 1.15
+  },
+  "mean and scatter factor": [
+   0.997,
+   1.39
+  ],
+  "Yu, clean": {
+   "46 nm": [
+    9.78,
+    6.0
+   ],
+   "26 nm": [
+    8.41,
+    6.0
+   ],
+   "16 nm": [
+    3.88,
+    11.0
+   ]
+  },
+  "other densities": {
+   "Wa, 6e12": 98.0,
+   "Wa, 1.2e13": 148.0,
+   "B, 6e12": 110.0
+  }
+ },
+ "bulk": {
+  "measured bulk mobility (Horita et al.)": {
+   "200 K": {
+    "bulk (1e-3 V s/cm^2)": 11.6,
+    "in a layer of 7.5e12 cm^-2": 13.1,
+    "clean heat part over it": 1.75,
+    "in a layer of 5e13 cm^-2": 23.0,
+    "common part of the dense gases over it": 0.678
+   },
+   "300 K": {
+    "bulk (1e-3 V s/cm^2)": 32.3,
+    "in a layer of 7.5e12 cm^-2": 29.8,
+    "clean heat part over it": 1.29,
+    "in a layer of 5e13 cm^-2": 54.4,
+    "common part of the dense gases over it": 0.527
+   }
+  },
+  "the same with a Hall factor of 1.2": {
+   "200 K": {
+    "bulk (1e-3 V s/cm^2)": 14.0,
+    "in a layer of 7.5e12 cm^-2": 15.7,
+    "clean heat part over it": 1.46,
+    "in a layer of 5e13 cm^-2": 27.7,
+    "common part of the dense gases over it": 0.565
+   },
+   "300 K": {
+    "bulk (1e-3 V s/cm^2)": 38.7,
+    "in a layer of 7.5e12 cm^-2": 35.7,
+    "clean heat part over it": 1.07,
+    "in a layer of 5e13 cm^-2": 65.3,
+    "common part of the dense gases over it": 0.439
+   }
+  },
+  "first principles (Ponce et al.)": {
+   "100 K": {
+    "bulk (1e-3 V s/cm^2)": 5.95,
+    "in a layer of 7.5e12 cm^-2": 9.13,
+    "clean heat part over it": 0.834,
+    "in a layer of 5e13 cm^-2": 13.4,
+    "common part of the dense gases over it": 0.414
+   },
+   "200 K": {
+    "bulk (1e-3 V s/cm^2)": 11.8,
+    "in a layer of 7.5e12 cm^-2": 13.2,
+    "clean heat part over it": 1.73,
+    "in a layer of 5e13 cm^-2": 23.3,
+    "common part of the dense gases over it": 0.67
+   },
+   "300 K": {
+    "bulk (1e-3 V s/cm^2)": 22.7,
+    "in a layer of 7.5e12 cm^-2": 21.0,
+    "clean heat part over it": 1.83,
+    "in a layer of 5e13 cm^-2": 38.3,
+    "common part of the dense gases over it": 0.748
+   }
+  },
+  "constants of phonons.py, bulk mobility at 100, 200, 300 K (cm^2/Vs)": [
+   569.0,
+   201.0,
+   110.0
+  ],
+  "thickness 1/I (nm) at 7.5e12 and 5e13": [
+   2.24,
+   1.19
+  ]
  }
 }
