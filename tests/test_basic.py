@@ -1389,6 +1389,38 @@ def test_heat_part_against_bulk():
     """run_clean_heat.py bulk: the heat part is as strong as in bulk GaN within a factor of two; the constants of the layer formula are too weak there too"""
     import run_clean_heat as ch
     o = ch.bulk()
-    v = [d["clean heat part over it"] for k, q in o.items() if isinstance(q, dict) for d in q.values()]
+    v = [d["clean heat part over it"] for k, q in o.items() if isinstance(q, dict) for d in q.values() if isinstance(d, dict)]
     assert len(v) == 7 and 0.8 < min(v) and max(v) < 1.9
     assert all(b > 2 * m for b, m in zip(o["constants of phonons.py, bulk mobility at 100, 200, 300 K (cm^2/Vs)"][1:], (86, 31)))
+
+
+def test_ten_gases_one_by_one():
+    """run_clean_heat.py cold: heat and loss free for each of ten gases; the scatter explains the misses of the common rule"""
+    import run_clean_heat as ch
+    C = ch.curves()
+    assert C["Wa"][0][-1, 0] > 200 and abs(C["Wa"][0][-1, 1] / 46.6e3 - 1) < 0.01        # by hand: 1/(e 1.174e13 11.42)
+    o = json_of("clean_heat")["cold"]["ten gases one by one, a and k free"]
+    b = ch.fit(C, ("B",), 40, 150)
+    assert abs(b["k"][0] - o["B"]["k"][0]) < 0.01 and abs(b["a"][0] - 0.6) < 0.02 and b["rms (%)"]["B"] < 0.5
+    g = [v for v in o.values() if isinstance(v, dict)]
+    assert len(g) == 10 and all(v["k"][0] - 2 * v["k"][1] > 0 for v in g) and max(v["rms (%)"] for v in g) < 2.5
+    assert abs(o["a, mean and scatter"][0] - 1.0) < 0.05 and abs(o["k, mean and scatter"][0] - 0.86) < 0.03
+    t = json_of("clean_heat")["turning"]["mean and scatter factor"][1]
+    assert abs(t / o["scatter factor of k/a, and of the turning point that follows (power 0.6)"][1] - 1) < 0.1
+
+
+def test_bulk_mobility_readings():
+    """data/gan_bulk_mobility.json against the values printed by Horita et al. (2017), and the heat part against bulk"""
+    import json
+    import numpy as np
+    d = json.load(open(os.path.join(HERE, "..", "data", "gan_bulk_mobility.json")))
+    a = np.array(d["samples"]["Mg 6.5e16 cm^-3"])
+    assert all(abs(np.interp(T, *a.T) - m) < 0.3 for T, m in ((200, 86), (300, 31), (400, 14))) and "retracted" in d["ref"]
+    q = json_of("clean_heat")["bulk"]["measured bulk mobility, full curve"]
+    x = q["clean heat part over 1/mobility of bulk GaN"]
+    assert all(1.75 < v < 2.1 for v in x[:6]) and x[-1] < 1.4 and abs(np.subtract(*q["power of T, 130 to 230 K, heat part and bulk"])) < 0.15
+
+
+def json_of(n):
+    import json
+    return json.load(open(os.path.join(HERE, "..", "results", n + ".json")))
