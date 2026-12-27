@@ -1461,3 +1461,19 @@ def test_balance_in_mose2():
 def json_like(n):
     import json
     return json.load(open(os.path.join(HERE, "..", "data", n)))
+
+
+def test_heat_part_in_mos2():
+    """run_clean_heat.py mos2: densities against the values printed by Baugher et al. (2013), the heat part at four densities, and by hand at 300 K"""
+    import numpy as np
+    import run_clean_heat as ch
+    o = ch.mos2()
+    b, m = o["B2, two layers"], o["M1, one layer"]
+    assert abs(b["capacitance from the slope (nF/cm^2)"] - 13) < 1
+    assert all(abs(b["density (1e13 cm^-2)"][v] - n) < 0.03 for v, n in (("0", 0.7), ("25", 0.9), ("50", 1.1), ("75", 1.3)))
+    assert b["heat part"]["scatter (%)"][1] < 6 and b["heat part"]["scatter (%)"][2] < 2 and max(m["heat part"]["scatter (%)"][1:]) < 7
+    d = np.array(json_like("mos2_baugher2013.json")["two layers"]["75"])
+    assert abs(1.602e-19 * 1.29e13 * (np.interp(299, d[:, 0], d[:, 1]) - 1302) * 1e3 - b["heat part"]["75"]["added"][2]) < 0.05
+    assert 0.4 < b["turning"]["-50"]["ratio"] < 0.6 and 2.4 < m["turning"]["-50"]["ratio"] < 3      # the balance itself is poor here
+    h = ch.mose2()["heat part of the curves above the crossover"]
+    assert h["2.32"]["added"][0] > 4 * h["6.22"]["added"][0]                                      # and in MoSe2 the heat part is not the same
