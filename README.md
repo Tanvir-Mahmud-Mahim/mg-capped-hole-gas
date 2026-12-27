@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.73.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.74.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -166,6 +166,9 @@ python3 scripts/run_exchange.py                # older version of the next scrip
 python3 scripts/run_exact_sheets.py C:93:6:12 B:25:6:12 "D, AlN below:155:6:12" E:180:6:12 C:93:7:6 C:-1:6:1 B:-1:6:1   # which state is real: four holes solved exactly (about 1.5 h)
 python3 scripts/run_exchange_hall.py C:130:stopped:18:12   # Hall density of the stuck state (about 10 min)
 python3 scripts/run_heat_law.py               # one law for the resistance that heat adds, gases with and without Mg (about 20 min)
+python3 scripts/run_heat_origin.py            # where the heat law may come from: gas by gas, metal films, theory, frozen strained lattice (about 15 min)
+python3 scripts/run_uneven_disorder.py        # uneven scattering on top of uneven density in B and C (about 15 min)
+python3 scripts/run_six_holes.py C:93:12:4 B:25:12:3   # exact sheets with four and six holes (about 40 min)
 python3 scripts/run_heat_part.py              # superseded by run_heat_law.py; kept for the check of the table of P3 (about 10 min)
 python3 scripts/run_al_room.py                # how much Al B and P1 allow (about 5 min)
 python3 scripts/run_screened_exchange.py "C:130:stopped:0.5:24:6"   # what may stop the holes: both states with calculated exchange; jobs as in results/screened_exchange.json, "energies" for the energies (about 3 h in all)
@@ -270,6 +273,13 @@ profiles used by the transport scripts.
 | Hall density of the stuck state of C, over the true one | 0.59 (100 K), 0.61 (60 K), 0.43 (40 K), 0.51 +- 0.18 (20 K), damping 0.3 k_B T: no rise. A clean sheet gives 1.00 | `run_exchange_hall.py` |
 | Heat law R = R0 (1 + c T^2) + published lattice vibrations, one c for 12 gases of five studies with and without Mg, 90 to 205 K | c = 1.98e-5 per K^2, misfit 2.5 % (vibrations alone 9.5, stronger vibrations 8.1, same extra rate in all 6.6, no vibrations 5.5); without X2 and X3 2.4e-5 and 1.7 % | `run_heat_law.py fits` |
 | The law for gases that were not used, R0 from their coldest reading | E 100 to 200 K within 2 %, Shao A and B 80 to 180 K within 8 %, Pardon at 300 K within 2 % (c = 2.4e-5: 7, 13, 12 %) | `run_heat_law.py fits` |
+| The law gas by gas, 16 gases with R0 = 0.1 to 45 kOhm | added part goes as R0^(0.96 +- 0.06), c scatters by 24 % (13 gases; 46 % with X2, X3 and the cleanest one); Mg-capped gases alone cannot tell R0 from R0^0.6 p^-0.5 | `run_heat_origin.py gases` |
+| The same law in thin films of metals (Ptitsina et al. 1997), c in 1e-6 per K^2 | Al 1.1, Be 0.3, NbC 1.5, Nb 15, Au 2.7; GaN 20 to 24 | `run_heat_origin.py theory` |
+| Theory for a layer (Sergeev et al. 2004) over the measured strength at 100 K, at most | 0.33 to 0.77 below 1e13 cm^-2, 0.17 to 0.39 up to 2e13, 0.02 to 0.10 above | `run_heat_origin.py theory` |
+| Frozen strained lattice and disorder on the same sheets: resistance beyond the sum, over R0 | 0.05 to 0.10 at 100 K, 0.08 to 0.12 at 150 K, the same for g_D = 2.6 and 5 (P1) and for E; the law asks for 0.20 to 0.24 and 0.45 to 0.54 | `run_heat_origin.py frozen` |
+| Warm holes at neutral Mg, resistance at 200 K over 20 K | at most 1.05 | `run_heat_origin.py smear` |
+| Uneven scattering in C on top of the density spread of random Mg | fitted to nothing (0.02 to 0.11); Hall density at 20 K 1.34 to 1.47 times that at 100 K, measured 1.77 | `run_uneven_disorder.py` |
+| Al signal of SIMS in E (Ng et al. 2023, Fig. 3(a)): longest possible Al tail towards the holes; tail that E needs | 3.3 nm; at least 0.9 nm | `data/al_sims_ng2023.json`, `run_al_mixing.py` |
 | Measured resistance at the coldest point over the law, R0 from the warm part only | G1 0.96-1.01, G2 0.87-0.91, G3 0.97-1.03, P1 0.97-1.01, P3 1.05-1.13, P4 1.14-1.18, E 1.21-1.24, P2 1.29-1.33, D 1.47-1.51 | `run_heat_law.py cold` |
 | Turning points from the energy edge with the law | X1 130 K (measured 126), Wa 96 (85 to 100), B 100 (100 to 120), C 120 (140 or more) | `run_heat_law.py edge` |
 | B and C, uneven density with the law | spread 0.70 and 1.00, misfit 1.7 and 2.1 %, Hall density at 20 K 1.48 (1.40) and 1.80 (1.77) | `run_heat_law.py patches` |

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.74.0 (2026-12)
+
+Where the heat law comes from, and three open points tested further.
+
+- run_heat_origin.py (new): (1) gas by gas, 16 gases with cold resistances from 0.1 to 45 kOhm: the added resistance goes as R0^(0.96 +- 0.06), c scatters by 24 % (three doubtful gases left out). The Mg-capped gases alone cannot tell this from R0^0.6 p^-0.5. (2) Films of Al, Be, NbC, Nb and Au follow
+  the same law (Ptitsina et al., Phys. Rev. B 56, 10089 (1997)); Nb is almost as strong. (3) Theory for a layer (Sergeev et al., Phys. Rev. B 69, 075310 (2004)) gives at most 0.77 of the measured strength at low density and a tenth or less at high density. (4) Exact states of holes among
+  defects in a frozen strained lattice: extra resistance in proportion to R0, but only a quarter to a half of the measured size at 100 K. (5) Warm holes scatter at most 5 % more at neutral Mg. So the form is known, the strength is not explained.
+- run_uneven_disorder.py (new): uneven scattering does not raise the Hall density of C.
+- run_six_holes.py (new): exact sheets with six holes. The conductance of these sheets does not fall on cooling.
+- data/al_sims_ng2023.json (new): Al signal of the wafer of gas E. Its authors found Al outside the barrier. The spread is at most 3.3 nm; E needs at least 0.9 nm.
+- Three new tests (68 in all).
+
 ## 1.73.0 (2026-12)
 
 One law for the resistance that heat adds, and a correction of 1.72.0.
