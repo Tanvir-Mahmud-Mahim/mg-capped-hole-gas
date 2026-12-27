@@ -700,5 +700,57 @@
    ],
    "channel side, length (nm)": 1.49
   }
+ },
+ "sisters": {
+  "X2": {
+   "holes, calculated and Hall (1e12 cm^-2)": [
+    18.8,
+    52.2
+   ],
+   "Al (1e12 cm^-2), low, U = 0.7 eV, high": [
+    3.03,
+    7.12,
+    9.29
+   ],
+   "neutral Mg": [
+    4.16,
+    5.94,
+    7.72
+   ],
+   "together": [
+    7.19,
+    13.1,
+    17.0
+   ],
+   "all scattering that is needed": [
+    9.99,
+    12.5
+   ]
+  },
+  "X3": {
+   "holes, calculated and Hall (1e12 cm^-2)": [
+    19.9,
+    42.8
+   ],
+   "Al (1e12 cm^-2), low, U = 0.7 eV, high": [
+    2.89,
+    6.77,
+    8.85
+   ],
+   "neutral Mg": [
+    0.0255,
+    0.0364,
+    0.0473
+   ],
+   "together": [
+    2.91,
+    6.81,
+    8.89
+   ],
+   "all scattering that is needed": [
+    9.13,
+    10.6
+   ]
+  }
  }
 }
