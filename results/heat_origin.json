@@ -473,5 +473,180 @@
     0.54
    ]
   }
+ },
+ "rates": {
+  "cold mobility, mobility of the scattering that heat adds at 100 K (cm^2/Vs)": {
+   "Ch": [
+    1600.0,
+    1950.0
+   ],
+   "G1": [
+    110.0,
+    401.0
+   ],
+   "G2": [
+    64.3,
+    249.0
+   ],
+   "G3": [
+    122.0,
+    746.0
+   ],
+   "P1": [
+    76.2,
+    278.0
+   ],
+   "P2": [
+    70.7,
+    411.0
+   ],
+   "P3": [
+    68.6,
+    393.0
+   ],
+   "P4": [
+    69.1,
+    315.0
+   ],
+   "X2": [
+    27.6,
+    259.0
+   ],
+   "X3": [
+    32.1,
+    212.0
+   ],
+   "X4": [
+    35.9,
+    171.0
+   ],
+   "X5": [
+    69.7,
+    252.0
+   ],
+   "E": [
+    41.6,
+    224.0
+   ],
+   "Shao A": [
+    54.6,
+    397.0
+   ],
+   "Shao B": [
+    114.0,
+    407.0
+   ],
+   "Pardon": [
+    28.0,
+    146.0
+   ]
+  },
+  "slope, 16 gases": {
+   "gases": 16,
+   "slope": 0.595,
+   "error": 0.0673,
+   "5 to 95 % (gases drawn at random)": [
+    0.511,
+    0.829
+   ],
+   "correlation": 0.921,
+   "scatter if in proportion, if the same in all": [
+    0.454,
+    0.616
+   ]
+  },
+  "slope, without the cleanest": {
+   "gases": 15,
+   "slope": 0.676,
+   "error": 0.137,
+   "5 to 95 % (gases drawn at random)": [
+    0.432,
+    0.907
+   ],
+   "correlation": 0.807,
+   "scatter if in proportion, if the same in all": [
+    0.292,
+    0.413
+   ]
+  },
+  "slope, without the cleanest and X2, X3": {
+   "gases": 13,
+   "slope": 0.834,
+   "error": 0.156,
+   "5 to 95 % (gases drawn at random)": [
+    0.581,
+    1.05
+   ],
+   "correlation": 0.85,
+   "scatter if in proportion, if the same in all": [
+    0.239,
+    0.432
+   ]
+  },
+  "slope, only gases with a Mg-doped cap": {
+   "gases": 12,
+   "slope": 0.582,
+   "error": 0.156,
+   "5 to 95 % (gases drawn at random)": [
+    0.344,
+    0.838
+   ],
+   "correlation": 0.763,
+   "scatter if in proportion, if the same in all": [
+    0.296,
+    0.349
+   ]
+  },
+  "one lab": {
+   "resistance of A over B": {
+    "77 K": 2.52,
+    "300 K": 2.57,
+    "300 K, if heat added the same scattering": 1.33
+   },
+   "resistance of A over C": {
+    "77 K": 2.4,
+    "300 K": 1.89,
+    "300 K, if heat added the same scattering": 1.26
+   }
+  },
+  "clean gases, mobility at 300 K by the law over measured": {
+   "46 nm": 3.26,
+   "26 nm": 3.35,
+   "16 nm": 2.32
+  },
+  "cold, with the c of each gas alone": {
+   "G1": {
+    "c (1e-5/K^2)": 2.53,
+    "measured over law, coldest": 1.03
+   },
+   "G2": {
+    "c (1e-5/K^2)": 2.58,
+    "measured over law, coldest": 0.934
+   },
+   "G3": {
+    "c (1e-5/K^2)": 1.64,
+    "measured over law, coldest": 0.925
+   },
+   "P3": {
+    "c (1e-5/K^2)": 1.55,
+    "measured over law, coldest": 1.01
+   },
+   "P1": {
+    "c (1e-5/K^2)": 2.73,
+    "measured over law, coldest": 1.03
+   },
+   "P4": {
+    "c (1e-5/K^2)": 2.06,
+    "measured over law, coldest": 1.15
+   },
+   "P2": {
+    "c (1e-5/K^2)": 1.48,
+    "measured over law, coldest": 1.23
+   },
+   "E, warm part of Ng et al.": {
+    "c (1e-5/K^2)": 1.86,
+    "measured over law, coldest": 1.22
+   }
+  }
  }
 }
