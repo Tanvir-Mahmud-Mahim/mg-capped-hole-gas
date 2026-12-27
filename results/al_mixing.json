@@ -3,8 +3,8 @@
   "holes, abrupt (1e12 cm^-2)": 4.42,
   "alloy rate left if hidden": 0.411,
   "gap (1e12 cm^-2)": [
-   2.56,
-   5.52
+   2.62,
+   6.74
   ],
   "tail 0.5 nm": {
    "holes over abrupt": 0.995,
@@ -16,8 +16,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0132,
    "share of the gap": [
-    0.0243,
-    0.226
+    0.0199,
+    0.221
    ]
   },
   "tail 1 nm": {
@@ -30,8 +30,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0224,
    "share of the gap": [
-    0.048,
-    0.449
+    0.0393,
+    0.439
    ]
   },
   "tail 2 nm": {
@@ -44,8 +44,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0329,
    "share of the gap": [
-    0.0659,
-    0.613
+    0.054,
+    0.599
    ]
   },
   "0.25 of the Al over 3 nm": {
@@ -58,8 +58,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0362,
    "share of the gap": [
-    0.0542,
-    0.504
+    0.0444,
+    0.492
    ]
   },
   "0.33 of the Al over 3 nm": {
@@ -72,8 +72,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0391,
    "share of the gap": [
-    0.0433,
-    0.406
+    0.0355,
+    0.397
    ]
   }
  },
@@ -81,8 +81,8 @@
   "holes, abrupt (1e12 cm^-2)": 9.13,
   "alloy rate left if hidden": 0.49,
   "gap (1e12 cm^-2)": [
-   1.74,
-   6.53
+   1.83,
+   6.72
   ],
   "tail 0.5 nm": {
    "holes over abrupt": 0.996,
@@ -94,8 +94,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0243,
    "share of the gap": [
-    0.0646,
-    0.879
+    0.0628,
+    0.836
    ]
   },
   "tail 1 nm": {
@@ -108,8 +108,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0407,
    "share of the gap": [
-    0.115,
-    1.56
+    0.111,
+    1.49
    ]
   },
   "tail 2 nm": {
@@ -122,8 +122,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.06,
    "share of the gap": [
-    0.144,
-    1.96
+    0.14,
+    1.86
    ]
   },
   "0.25 of the Al over 3 nm": {
@@ -136,8 +136,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0521,
    "share of the gap": [
-    0.126,
-    1.71
+    0.122,
+    1.63
    ]
   },
   "0.33 of the Al over 3 nm": {
@@ -150,8 +150,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0615,
    "share of the gap": [
-    0.108,
-    1.47
+    0.105,
+    1.4
    ]
   }
  },
@@ -159,8 +159,8 @@
   "holes, abrupt (1e12 cm^-2)": 9.61,
   "alloy rate left if hidden": 0.473,
   "gap (1e12 cm^-2)": [
-   4.24,
-   7.48
+   4.34,
+   7.66
   ],
   "tail 0.5 nm": {
    "holes over abrupt": 1.02,
@@ -172,8 +172,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0266,
    "share of the gap": [
-    0.0778,
-    0.517
+    0.076,
+    0.505
    ]
   },
   "tail 1 nm": {
@@ -186,8 +186,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0454,
    "share of the gap": [
-    0.142,
-    0.943
+    0.138,
+    0.922
    ]
   },
   "tail 2 nm": {
@@ -200,8 +200,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0663,
    "share of the gap": [
-    0.182,
-    1.21
+    0.178,
+    1.18
    ]
   },
   "0.25 of the Al over 3 nm": {
@@ -214,8 +214,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0336,
    "share of the gap": [
-    0.0505,
-    0.335
+    0.0493,
+    0.327
    ]
   },
   "0.33 of the Al over 3 nm": {
@@ -228,8 +228,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0323,
    "share of the gap": [
-    0.0396,
-    0.262
+    0.0386,
+    0.256
    ]
   }
  },
@@ -237,8 +237,8 @@
   "holes, abrupt (1e12 cm^-2)": 10.3,
   "alloy rate left if hidden": 0.533,
   "gap (1e12 cm^-2)": [
-   2.55,
-   5.6
+   2.53,
+   5.71
   ],
   "tail 0.5 nm": {
    "holes over abrupt": 0.997,
@@ -250,8 +250,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0262,
    "share of the gap": [
-    0.0893,
-    0.655
+    0.0876,
+    0.66
    ]
   },
   "tail 1 nm": {
@@ -264,8 +264,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0436,
    "share of the gap": [
-    0.155,
-    1.14
+    0.152,
+    1.15
    ]
   },
   "tail 2 nm": {
@@ -278,8 +278,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.064,
    "share of the gap": [
-    0.191,
-    1.39
+    0.187,
+    1.4
    ]
   },
   "0.25 of the Al over 3 nm": {
@@ -292,8 +292,8 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0526,
    "share of the gap": [
-    0.168,
-    1.23
+    0.165,
+    1.24
    ]
   },
   "0.33 of the Al over 3 nm": {
@@ -306,7 +306,7 @@
    "converged": true,
    "Al fraction where the holes are, mean": 0.0628,
    "share of the gap": [
-    0.151,
+    0.148,
     1.11
    ]
   }
@@ -616,7 +616,7 @@
     0.688,
     0.898
    ],
-   "room": 1.63
+   "room": 2.03
   },
   "P1": {
    "tail 0.5 nm": [
@@ -634,8 +634,8 @@
     1.95,
     2.55
    ],
-   "room": 1.46,
-   "room, g_D with the heat law": 0.574
+   "room": 1.53,
+   "room, g_D with the clean heat part": 0.762
   }
  }
 }

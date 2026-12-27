@@ -104,94 +104,94 @@
  "left": {
   "X4": {
    "thermal share of R": [
-    0.217,
-    0.239
+    0.139,
+    0.231
    ],
    "Drude g": [
-    3.65,
-    4.18
+    3.36,
+    4.14
    ],
    "missing small centres (1e12 cm^-2)": [
-    7.88,
-    9.02
+    7.94,
+    9.79
    ],
    "with the published vibrations": [
     9.01,
     10.3
    ],
    "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
-    5.45,
-    6.24
+    5.49,
+    6.77
    ],
    "share filled by Al spread over 1 nm": [
-    0.279,
-    0.98
+    0.257,
+    0.973
    ]
   },
   "X5": {
    "thermal share of R": [
-    0.248,
-    0.268
+    0.242,
+    0.403
    ],
    "Drude g": [
-    2.7,
-    3.2
+    2.68,
+    3.71
    ],
    "missing small centres (1e12 cm^-2)": [
-    3.94,
-    4.68
+    3.39,
+    4.71
    ],
    "with the published vibrations": [
     4.45,
     5.28
    ],
    "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
-    2.74,
-    3.25
+    2.36,
+    3.27
    ],
    "share filled by Al spread over 1 nm": [
-    0.135,
-    0.633
+    0.134,
+    0.734
    ]
   },
   "S": {
    "thermal share of R": [
-    0.207,
-    0.223
+    0.19,
+    0.317
    ],
    "Drude g": [
-    3.7,
-    4.21
+    3.64,
+    4.66
    ],
    "missing small centres (1e12 cm^-2)": [
-    4.25,
-    5.14
+    3.78,
+    5.23
    ],
    "with the published vibrations": [
     4.76,
     5.69
    ],
    "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
-    3.35,
-    3.81
+    3.02,
+    3.87
    ],
    "share filled by Al spread over 1 nm": [
-    0.21,
-    0.855
+    0.206,
+    0.961
    ]
   },
   "Pa": {
    "thermal share of R": [
-    0.146,
-    0.164
+    0.097,
+    0.162
    ],
    "Drude g": [
-    1.09,
+    1.06,
     1.54
    ],
    "missing small centres (1e12 cm^-2)": [
     4.6,
-    6.96
+    7.18
    ],
    "with the published vibrations": [
     4.85,
@@ -199,18 +199,18 @@
    ],
    "neutral Mg that Eq. (1) would need (1e19 cm^-3)": [
     3.51,
-    4.96
+    5.11
    ]
   }
  },
  "law, thermal share at 90 K at the calculated density": {
   "X2": [
-   0.204,
-   0.225
+   0.117,
+   0.195
   ],
   "X3": [
-   0.211,
-   0.233
+   0.129,
+   0.215
   ]
  }
 }
