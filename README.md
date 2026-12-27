@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.74.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.75.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -273,7 +273,10 @@ profiles used by the transport scripts.
 | Hall density of the stuck state of C, over the true one | 0.59 (100 K), 0.61 (60 K), 0.43 (40 K), 0.51 +- 0.18 (20 K), damping 0.3 k_B T: no rise. A clean sheet gives 1.00 | `run_exchange_hall.py` |
 | Heat law R = R0 (1 + c T^2) + published lattice vibrations, one c for 12 gases of five studies with and without Mg, 90 to 205 K | c = 1.98e-5 per K^2, misfit 2.5 % (vibrations alone 9.5, stronger vibrations 8.1, same extra rate in all 6.6, no vibrations 5.5); without X2 and X3 2.4e-5 and 1.7 % | `run_heat_law.py fits` |
 | The law for gases that were not used, R0 from their coldest reading | E 100 to 200 K within 2 %, Shao A and B 80 to 180 K within 8 %, Pardon at 300 K within 2 % (c = 2.4e-5: 7, 13, 12 %) | `run_heat_law.py fits` |
-| The law gas by gas, 16 gases with R0 = 0.1 to 45 kOhm | added part goes as R0^(0.96 +- 0.06), c scatters by 24 % (13 gases; 46 % with X2, X3 and the cleanest one); Mg-capped gases alone cannot tell R0 from R0^0.6 p^-0.5 | `run_heat_origin.py gases` |
+| Scattering that heat adds at 100 K against that of the cold gas (density taken out) | power 0.83 +- 0.16 (13 gases), 0.68 +- 0.14 with X2 and X3, 0.58 +- 0.16 in the Mg-capped gases alone; in proportion would be 1, the same in all gases 0 | `run_heat_origin.py rates` |
+| Three GaN/AlN samples of one laboratory with nearly the same density (Chaudhuri et al. 2021): resistance of the one with impurities over the others | 2.4 and 2.5 at 77 K, 1.9 and 2.6 at 300 K; 1.3 if heat added the same scattering to each | `run_heat_origin.py rates` |
+| Clean gases against the law | Chang et al.: c = 8e-5 per K^2; Yu et al.: mobility at room temperature 2.3 to 3.4 times lower than the law gives | `run_heat_origin.py rates` |
+| Extra resistance in the cold with the c of each gas alone | G1 +3, G2 -7, G3 -8, P1 +3, P3 +1, P4 +15, E +22, P2 +23 % | `run_heat_origin.py rates` |
 | The same law in thin films of metals (Ptitsina et al. 1997), c in 1e-6 per K^2 | Al 1.1, Be 0.3, NbC 1.5, Nb 15, Au 2.7; GaN 20 to 24 | `run_heat_origin.py theory` |
 | Theory for a layer (Sergeev et al. 2004) over the measured strength at 100 K, at most | 0.33 to 0.77 below 1e13 cm^-2, 0.17 to 0.39 up to 2e13, 0.02 to 0.10 above | `run_heat_origin.py theory` |
 | Frozen strained lattice and disorder on the same sheets: resistance beyond the sum, over R0 | 0.05 to 0.10 at 100 K, 0.08 to 0.12 at 150 K, the same for g_D = 2.6 and 5 (P1) and for E; the law asks for 0.20 to 0.24 and 0.45 to 0.54 | `run_heat_origin.py frozen` |

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.75.0 (2026-12)
+
+The heat law tested more strictly.
+
+- CORRECTION: 1.73.0 and 1.74.0 said that the law holds although the cold resistance runs over a factor of 80. Much of that comes from the density, which enters both sides. With the density taken out (run_heat_origin.py rates) the scattering that heat adds grows as the 0.83th power (+- 0.16) of the
+  cold scattering in 13 gases, and as the 0.58th (+- 0.16) in the Mg-capped gases alone. So it is only roughly in proportion to disorder, but clearly not the same in all gases.
+- Direct evidence from one laboratory: three GaN/AlN samples with nearly the same density (Chaudhuri et al. 2021). Impurities raise the resistance 2.4 and 2.5 times at 77 K and still 1.9 and 2.6 times at 300 K. The same added scattering in each would give 1.3.
+- Limits of the law: the cleanest gases (Chang et al. 2026, Yu et al. 2024) gain more on warming than it says.
+- The extra resistance in the cold is also there with the strength c of each gas alone.
+- data/gan_warm_mobility.json (new); make_figures.py: figS9(c) shows the added against the cold scattering. One new test (69 in all).
+
 ## 1.74.0 (2026-12)
 
 Where the heat law comes from, and three open points tested further.
