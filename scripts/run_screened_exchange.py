@@ -22,6 +22,7 @@ import run_quantum_uneven as Q  # noqa: E402
 OUT = os.path.join(HERE, "..", "results", "screened_exchange.json")
 TS = (100.0, 60.0, 40.0, 20.0)
 KICK = 0.8                                                                # size of the random start of the spins, share of the density
+SPACING = None                                                            # nm between places, if not 0.53/k_F (run_exact_sheets.py)
 SCALE = 50.0                                                              # meV
 MADELUNG = 3.900265                                                      # potential at a point charge from its images and the background, square lattice, in e^2/L
 
@@ -56,10 +57,10 @@ def response(ev, mu, kT):
 def sheet(job):
     """rows of T: g for both dampings, misfits, unpaired share, W/v at the same place"""
     name, W, seed, A, Ts, L, mode = job
-    keep = mode in ("screened state", "stopped state")
+    keep, hams = mode in ("screened state", "stopped state"), mode.endswith("hamiltonians")
     mode = mode.split()[0]
     K = Q.kernel(name)
-    S = Q.Sheet(K, L, 0.53 / K["kF"], W, seed, True)
+    S = Q.Sheet(K, L, SPACING or 0.53 / K["kF"], W, seed, True)
     N, num, vel = L * L, S.num, Q.hamiltonian(L, 0, S.t)[1:]
     x, y = np.divmod(np.arange(N), L)
     ix = ((x[:, None] - x[None, :]) % L, (y[:, None] - y[None, :]) % L)
@@ -121,6 +122,9 @@ def sheet(job):
             WX, coh = (1 - m2) * WX + m2 * w, (1 - m2) * coh + m2 * c
         if mode == "state":
             return V, R
+        if hams:                                                               # for run_exchange_hall.py
+            out.append(([H0 + np.diag(V + coh) - WX * r for r in R], T))
+            continue
         out.append([*X.conductance(ev, mu, kT, vel, N), err, er, np.abs(np.diag(new[0]) - np.diag(new[1])).sum() / num, np.mean(np.diag(WX) / np.diag(VX)), steps, dw])
     if keep:
         return S, VM, VX, V, coh, WX, R, out[-1]

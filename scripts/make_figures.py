@@ -340,9 +340,14 @@ def fig3():
     X = load("budget_xc.json")
     names = [(["P4"], "P4"), (["P3"], "P3"), (["P2"], "P2"), (["P1"], "P1"), (["E"], "E"), (["D, AlN below", "D, AlN on top"], "D"), (["C"], "C"), (["B"], "B")]
     cols = ["#009E73", "#CC79A7", "#E69F00", "#999999", "#56B4E9"]
+    # heat part with the strength of each gas, and the share of all collisions with the g_D that belongs to it (results/heat_part.json); B and C as in run_budget_xc.py
+    hp = load("heat_part.json")
+    own, st_ = hp["alpha at the largest calculated value"], hp["edge"]
+    heat = lambda k, n: X[k]["share of lattice vibrations"] * (st_[n]["strength free"]["strength"] if n in "BC" else own["strength of the vibrations"][n])  # noqa: E731
+    drude = lambda k, n: np.mean([X[k]["g_measured"] / v for v in X[k]["g_Drude"]]) if n in "BC" else X[k]["g_measured"] / own["g_D"][n]  # noqa: E731
     for i, (keys, lab) in enumerate(names):
         w = np.mean([[np.mean(X[k]["shares_of_measured_R"][q]) for q in ("neutral", "charged", "alloy")]
-                     + [X[k]["share of lattice vibrations"], 1 - X[k]["share of lattice vibrations"] - np.mean([X[k]["g_measured"] / v for v in X[k]["g_Drude"]])] for k in keys], 0) * 100
+                     + [heat(k, lab), 1 - heat(k, lab) - drude(k, lab)] for k in keys], 0) * 100
         w = w * min(1, 100 / w.sum())
         x = 0
         for w_, co in zip(w, cols):
@@ -356,7 +361,7 @@ def fig3():
     a.set_xlim(0, 100)
     a.set_ylim(-0.55, 10.4)
     a.set_xlabel("Share of the measured resistance (%)")
-    h = [Patch(color=co, label=t) for co, t in zip(cols, ("neutral Mg", "charged Mg and donors", "random Al and Ga", "lattice vibrations", "quantum effects"))]
+    h = [Patch(color=co, label=t) for co, t in zip(cols, ("neutral Mg", "charged Mg and donors", "random Al and Ga", "heat", "quantum effects"))]
     h.append(Patch(fc="0.95", ec="0.55", lw=0.4, hatch="////", label="not explained"))
     a.legend(handles=h, loc="upper left", frameon=False, fontsize=8, ncol=2, columnspacing=0.6, handlelength=1.1, borderaxespad=0.3, labelspacing=0.3)
     F.label(a, "(a)", x=-0.1)
@@ -646,7 +651,7 @@ def scale(ax):
 
 
 def figS9():
-    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) B and C with the cooling slope of other materials; (c) turning temperatures calculated from the other curves
+    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) B and C with the cooling slope of other materials; (c) strength of the heat part; older: turning temperatures calculated from the other curves
     ((b), (c): results/turning_predict.json)"""
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 1.8), gridspec_kw=dict(wspace=0.42))
     materials(a)
@@ -670,23 +675,26 @@ def figS9():
     b.set_xlabel("Temperature (K)")
     b.set_ylabel("Conductance $g$", labelpad=0)
     b.set_title("(b)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
-    c.plot([3, 500], [3, 500], color="0.6", lw=0.8, ls="--", gid="back")
-    for (n, col, mk, f), (lab, x_, y_) in zip((("MoSe2, holes", "#D55E00", "o", 1), ("WSe2", "#009E73", "^", 1), ("ReS2", "0.35", "D", 1), ("GaN", "k", "s", 1), ("MoS2, one layer", "#0072B2", "v", 0), ("MoS2, two layers", "#0072B2", "v", 0)),
-                                              (("MoSe$_2$, holes", 3.8, 42), ("WSe$_2$", 24, 13), ("ReS$_2$", 105, 270), ("GaN", 60, 25), ("MoS$_2$", 190, 40), (None, 0, 0))):
-        v = np.array(t["calculated"][n])
-        c.plot(v[:, 2], np.minimum(v[:, 3], 480), mk, color=col, ms=3.0, mfc=col if f else "w", mew=0 if f else 0.8, zorder=5 if n == "GaN" else 3)
-        if lab:
-            c.text(x_, y_, lab, color=col, fontsize=8, ha="left", va="center")
+    # (c) strength of the heat part against the lowest resistance (results/heat_part.json)
+    o, low = load("heat_part.json"), {"P1": 13.7, "P2": 16.5, "P3": 11.4, "P4": 15.6, "D": 24.4, "E": 15.2, "X1": 40.8, "Wa": 39.4, "B": 43.8, "C": 70.0}
+    und = [(v["cold"][1] / 1e3, v["measured over published rise"]) for k, v in o["control"].items() if k[0] != "X"]
+    cap = [(low[n], v) for n, v in o["alpha at the largest calculated value"]["strength of the vibrations"].items()] + [(low[n], o["edge"][n]["strength free"]["strength"]) for n in ("X1", "Wa")]
+    cap += [(r, o["control"][n]["measured over published rise"]) for n, r in (("X4", 10.5), ("X5", 15.7))]
+    c.plot(*np.array(und).T, "o", color="0.45", ms=3.6, mew=0)
+    c.plot(*np.array(cap).T, "o", color="#0072B2", ms=3.6, mew=0)
+    c.plot([low[n] for n in "BC"], [o["edge"][n]["strength free"]["strength"] for n in "BC"], "o", mfc="w", mec="#0072B2", mew=0.9, ms=3.8)
+    c.axhline(1, color="0.6", lw=0.8, ls="--", gid="back")
+    c.text(0.16, 3.0, "without Mg", color="0.35", fontsize=8, ha="left", va="center")
+    c.text(0.45, 5.6, "Mg-capped", color="#0072B2", fontsize=8, ha="left", va="center")
+    c.text(75, 2.75, "B, C", color="#0072B2", fontsize=8, ha="center", va="center")
     c.set_xscale("log")
-    c.set_yscale("log")
-    c.set_xlim(3, 700)
-    c.set_ylim(3, 700)
-    for x in (c.xaxis, c.yaxis):
-        x.set_major_locator(FixedLocator([10, 100]))
-        x.set_major_formatter(FixedFormatter(["10", "100"]))
-        x.set_minor_formatter(NullFormatter())
-    c.set_xlabel("Turning point, measured (K)")
-    c.set_ylabel("Calculated (K)", labelpad=0)
+    c.set_xlim(0.12, 200)
+    c.set_ylim(0, 7)
+    c.xaxis.set_major_locator(FixedLocator([1, 10, 100]))
+    c.xaxis.set_major_formatter(FixedFormatter(["1", "10", "100"]))
+    c.xaxis.set_minor_formatter(NullFormatter())
+    c.set_xlabel(r"Lowest resistance (k$\Omega$)")
+    c.set_ylabel("Strength of\nthe heat part", labelpad=1)
     c.set_title("(c)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     F.save(fig, "figS9", F.WIDE)
 
@@ -826,8 +834,8 @@ def figS6():
     ax.set_xscale("log")
     ax.set_xlim(0.1, 200)
     ax.set_ylim(0.15, 1.05)
-    ax.xaxis.set_major_locator(FixedLocator([0.1, 1, 10, 100]))
-    ax.xaxis.set_major_formatter(FixedFormatter(["0.1", "1", "10", "100"]))
+    ax.xaxis.set_major_locator(FixedLocator([1, 10, 100]))
+    ax.xaxis.set_major_formatter(FixedFormatter(["1", "10", "100"]))
     ax.set_xlabel("Light / heavy mobility")
     ax.set_ylabel("Hall / true density")
     ax.legend(loc="lower left", frameon=False, handlelength=1.6)
@@ -904,7 +912,7 @@ def figS4():
     import phonons
     import run_mobility_edge as me
     ft = load("flat_line_test.json")
-    fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.2), gridspec_kw={"wspace": 0.36})
+    fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.0), gridspec_kw={"wspace": 0.36})
     cur = low_t_curves(120.0, 80.0)
     # (a) the six gases above g = 1 with the theory (results/flat_line_test.json, run_flat_line_test.py)
     th = load("flat_line_test.json")["theory"]["theory, t integral"]
