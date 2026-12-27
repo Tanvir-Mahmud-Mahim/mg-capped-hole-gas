@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.80.0 (2026-12)
+
+Hall densities of MoS2: the heat part checked in a second material.
+
+- NEW DATA: data/mos2_baugher2013.json now has the Hall densities of samples M1 and B2 and the resistance of M1 against temperature (supporting information of Baugher et al. 2013, vector figures).
+- NEW: run_clean_heat.py mos2. In both samples heat adds the same scattering at four densities, within 7 % from 200 to 300 K, as in the clean GaN gases. The turning points calculated with the loss from GaN are off by 0.44, 1.2 and 2.7 times.
+- CORRECTION: 1.79.0 gave the turning points of MoSe2 holes as 1.19 to 1.31 times too high. That is with the heat part of the best curve. With the curves just above the crossover it is 0.69 to 0.99 times, because heat adds 2 to 5 times more there. The Letter now says within a third.
+- CORRECTION: the turning point of one-layer MoS2 vanishes at g = 1.4 or more; sample M1 still turns at 28 K with g = 1.9.
+- Supplement: Fig. S1(b) shows MoS2 too; the paragraph and the column of Table S4 on the scale of the turning point are left out (still in run_turning.py). One new test (78 in all).
+
 ## 1.79.0 (2026-12)
 
 What errors alone can do, and the balance in a second material.
