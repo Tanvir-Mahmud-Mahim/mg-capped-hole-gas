@@ -1193,3 +1193,50 @@ def test_exchange_in_an_endless_plane_and_its_calculated_strength():
     assert at20("C:130:screened:0:24:4").min() > 20 * 0.0318 and at20("B:50:screened:0:24:4").min() > 5 * 0.141
     assert at20("D, AlN below:160:fixed:0.3:18:6:all").max() < 0.868 / 5
     assert min(o["energies, C"]["stopped minus conducting (meV per hole)"]) > 0                                          # the estimate favors the moving state
+
+
+def test_exact_sheets_against_full_diagonalization():
+    """run_exact_sheets.py: conductance and spin of four holes on 3 x 3 sites from the Lanczos method against all states; one_body against the same without repulsion"""
+    import numpy as np
+    import run_exact_sheets as x
+    import run_quantum_uneven as Q
+    S, h, v = x.setup("C", 93, 40, 3)
+    L, T, kT = 3, 150.0, Q.KB * 150.0
+    for w in (0 * v, v):
+        i, j, H, e = x.pairs(h, w)
+        n = len(i)
+        U = w[np.ix_(i, i)] + w[np.ix_(i, j)] + w[np.ix_(j, i)] + w[np.ix_(j, j)] + e[:, None] + e[None, :]
+        E, X = np.linalg.eigh(np.kron(H.toarray(), np.eye(n)) + np.kron(np.eye(n), H.toarray()) + np.diag(U.ravel()))
+        b, g = np.exp(-(E - E[0]) / kT), 0.0
+        for k in x.current(h, L):
+            K = x.pair_op(k, 9).toarray()
+            M = X.T @ (np.kron(K, np.eye(n)) + np.kron(np.eye(n), K)) @ X
+            g += np.sum(b[:, None] * M ** 2 * kT / (kT ** 2 + (E[:, None] - E[None, :]) ** 2)) / 2
+        g *= 2 * np.pi / b.sum() / kT / 9
+        s = x.spin2([X[:, a].reshape(n, n) for a in range(12)], (i, j), 9)
+        if w.any():
+            assert np.allclose(s, np.round(s), atol=1e-6) and abs(x.exact(h, w, (T,), L, seeds=20, m=40)[0][0] / g - 1) < 0.05
+        else:
+            assert abs(x.one_body(h, h, T, L, m=9)[0] / g - 1) < 1e-9
+
+
+def test_hall_density_of_a_clean_sheet_with_exchange_code():
+    """run_exchange_hall.py: a clean sheet gives the true density"""
+    import numpy as np
+    import run_exchange_hall as x
+    import run_quantum_uneven as Q
+    r = x.job(("C", 0, 0, "clean", 12, (60.0,), 2))
+    K = Q.kernel("C")
+    assert np.abs(x.ratio(r, K["p"] * (12 * 0.53 / K["kF"]) ** 2, 2) - 1).max() < 0.02
+
+
+def test_heat_part():
+    """run_heat_part.py: gases without Mg are near the published strength, ordered by their resistance; Mg-capped ones 4 to 6 times; P3 disagrees with itself"""
+    import json
+    o = json.load(open(os.path.join(HERE, "..", "results", "heat_part.json")))
+    c = [(v["cold"][1], v["measured over published rise"]) for k, v in o["control"].items() if k[0] != "X"]
+    assert [b for _, b in sorted(c)] == sorted(b for _, b in c) and 0.8 < min(b for _, b in c) and max(b for _, b in c) < 2.3
+    s = o["alpha at the largest calculated value"]["strength of the vibrations"]
+    assert all(4.0 < v < 6.5 for v in s.values()) and all(o["edge"][n]["strength free"]["strength"] > 5 for n in ("X1", "Wa"))
+    q = o["P1 to P4, g from p mu over g from R"]
+    assert abs(q["P3"]["24 K"] - 1) > 0.05 and all(abs(v - 1) < 0.003 for n in ("P1", "P2", "P4") for v in q[n].values())
