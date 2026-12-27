@@ -1424,3 +1424,40 @@ def test_bulk_mobility_readings():
 def json_of(n):
     import json
     return json.load(open(os.path.join(HERE, "..", "results", n + ".json")))
+
+
+def test_errors_alone():
+    """run_clean_heat.py errors: a few artificial sets reproduce the stored scatter roughly; the data have more scatter in k, and in a only because of Wa"""
+    import run_clean_heat as ch
+    o = json_of("clean_heat")["errors"]
+    q = ch.errors(sets=12, seed=5)
+    assert abs(q["k, from errors"][0] - o["k, from errors"][0]) < 0.06 and abs(q["ten gases, from errors"][0] - o["ten gases, from errors"][0]) < 0.09
+    s = o["sets with a scatter as large as the data: a of nine, a of ten, k of ten"]
+    assert s[0] > 0.2 and s[1] < 0.02 and s[2] < 0.02
+    assert not o["a, 1 to 99 % of single gases"][0] < 2.12 < o["a, 1 to 99 % of single gases"][1]
+
+
+def test_balance_in_mose2():
+    """run_clean_heat.py mose2: ten hole curves, nothing fitted; the failures are kept"""
+    import numpy as np
+    import run_clean_heat as ch
+    o = ch.mose2()
+    n, lo, hi, m = o["holes: curves that turn, smallest, largest, mean ratio"]
+    assert n == 10 and lo > 1.15 and hi < 1.35
+    up = [v for v in o["holes"].values() if isinstance(v["measured (K)"], str)]
+    assert len(up) == 4 and all(5 < v["calculated (K)"] < 8 for v in up)
+    e = [v for v in o["electrons"].values() if str(v["measured (K)"]).startswith("above")]
+    assert len(e) == 5 and all(float(v["measured (K)"].split()[1]) > v["calculated (K)"] for v in e)
+    # by hand for one curve: at the calculated turning point the slopes of heat part and loss cancel
+    d = json_like("mose2_kim2026.json")
+    b = np.array(d["best curves"]["holes"]["6.22"])
+    T = o["holes"]["1.49"]["calculated (K)"]
+    r = np.interp([T * 0.9, T, T * 1.1], b[:, 0], 1e3 * b[:, 1]) * 6.22 / 1.49
+    s = (r[2] - r[0]) / np.log(1.1 / 0.9)
+    g = ch.H / (ch.H / o["holes"]["1.49"]["largest g"] - (r[1] - 1e3 * b[0, 1] * 6.22 / 1.49))
+    assert abs(ch.H * 0.88 / np.pi / g ** 2 / s - 1) < 0.35
+
+
+def json_like(n):
+    import json
+    return json.load(open(os.path.join(HERE, "..", "data", n)))
