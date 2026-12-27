@@ -557,7 +557,7 @@ def test_budget_with_holes_that_keep_apart():
         assert max(b[n]["height_nm"]["holes keep apart"][w][1] for w in ("2 nm", "2.5 nm", "3 nm")) < 0.66
         assert b[n]["height_nm"]["average repulsion only"]["2 nm"][1] > 1.8 * b[n]["height_nm"]["holes keep apart"]["2 nm"][1]
     assert all(b[n]["all_over_Drude"][0] < 1 < b[n]["all_over_Drude"][1] for n in ("P1", "P2", "P3", "P4")) and all(b[n]["all_over_Drude"][0] > 1.3 for n in ("C", "D, AlN below", "D, AlN on top", "E"))
-    assert 0.98 < b["B"]["all_over_Drude"][0] < 1                         # B at the very edge
+    assert 0.88 < b["B"]["all_over_Drude"][0] < 0.96                      # B within the range since the heat law (1.73.0)
     u = b["GaN/AlN 190 cm2/Vs"]["holes keep apart"]
     assert 0.19 < u["2 nm"] < u["3 nm"] < 0.55
     k = np.array([b["anneal"]["k_all"][w] for w in ("2 nm", "3 nm")])
@@ -597,7 +597,7 @@ def test_steps_with_the_charge_that_moves():
         a, b = s["corrugated"][n]["q=1.2/nm"]["first order"], s["corrugated"][n]["q=1.2/nm"]["h=0.05 nm"]
         assert abs(a / b - 1) < 0.06
     h = {n: [s[n]["height_nm closing the gap"]["with second order"][w] for w in ("2 nm", "2.5 nm", "3 nm")] for n in ("C", "D, AlN below", "D, AlN on top", "E")}
-    assert min(v[0] for v in h["C"]) > 0.945 and min(v[0] for v in h["D, AlN below"] + h["E"]) > 0.34
+    assert min(v[0] for v in h["C"]) > 0.89 and min(v[0] for v in h["D, AlN below"] + h["E"]) > 0.34
     assert max(v[1] for v in h["D, AlN on top"]) < 0.41
 
 
@@ -756,7 +756,7 @@ def test_missing_centres_and_width():
     assert abs(2 * np.pi * tg.Q.HB2M * 0.09 / (W ** 2 / 12 * 0.49 / tg.Q.HB2M) - 5.0) < 1e-9
     o = json.load(open(os.path.join(HERE, "..", "results", "missing_count.json")))
     k = "missing small centres at the quantum limit (1e12 cm^-2)"
-    assert o["C"][k][0] > 3 and o["E"][k][0] > 2.4 and all(o[q][k][0] == 0 for q in ("P1", "P2", "P3", "P4"))
+    assert o["C"][k][0] > 2.4 and o["E"][k][0] > 2.4 and all(o[q][k][0] == 0 for q in ("P1", "P2", "P3", "P4"))
     q = o["near and far from Mg"]                                         # as much is missing 10 to 20 nm from the doped cap as among the Mg
     a, b = [[np.mean(v) for v in q[n].values()] for n in ("among Mg", "10 to 20 nm from the doped cap")]
     assert 3.9 < min(a) and max(a) < 6 and 4.8 < min(b) and max(b) < 10 and abs(q["no Mg at the interface, all scattering"]["G1"] - 3.68) < 0.1
@@ -1001,7 +1001,7 @@ def test_growth_and_mg_between_the_sites():
     d = json.load(open(os.path.join(HERE, "..", "results", "donor_limit.json")))
     # donors that stay constant with depth: B agrees with the Drude g, C does not; at the limit set by the hole number only D with its AlN below reaches it
     c, m = d["constant donors"], d["limit"]
-    assert c["B, 0.07"]["over the Drude g"][0] < 1 < c["B, 0.07"]["over the Drude g"][1] and c["C, 0.1"]["over the Drude g"][0] > 1.4
+    assert c["B, 0.07"]["over the Drude g"][0] < 1 < c["B, 0.07"]["over the Drude g"][1] and c["C, 0.1"]["over the Drude g"][0] > 1.25
     assert m["D, AlN below, charge 1"]["over the Drude g"][0] < 1 and min(m[k]["over the Drude g"][0] for k in ("C, charge 1", "E, charge 1", "D, AlN on top, charge 1")) > 1.1
     # the charged Mg that goes with the donors is not near the holes
     p = d["partners"]["C, 0.1, ionized Mg and donors (1e12 cm^-2) from, to (nm)"]
@@ -1027,7 +1027,7 @@ def test_dislocations_and_strongest_case():
     d = json.load(open(os.path.join(HERE, "..", "results", "dislocations.json")))
     assert 16 < d["near the Mg"]["C"]["f = 3"]["radius (nm)"] < 19 and d["near the Mg"]["C"]["f = 3"]["share and rise of R at 1e9, 3e9, 1e10 per cm^2"][2][1] < 1.25
     s = d["strongest"]
-    assert s["C"]["ratio"] > 1.4 and all(s[n]["ratio"] < 1 for n in s if n != "C")
+    assert s["C"]["ratio"] > 1.2 and all(s[n]["ratio"] < 1 for n in s if n != "C")
 
 
 def test_scaling_slope():
@@ -1072,27 +1072,27 @@ def test_al_mixing():
         assert 0.97 < d[n]["tail 1 nm"]["holes over abrupt"] < 1.05 and d[n]["tail 1 nm"]["converged"]
     assert d["C"]["tail 1 nm"]["share of the gap"][1] < 0.5 < 1 < d["E"]["tail 1 nm"]["share of the gap"][1]
     s = json.load(open(os.path.join(HERE, "..", "results", "dislocations.json")))["strongest"]["C"]
-    assert 1.0 < s["ratio, with Al spread over 1 nm"] < 1.15
+    assert 0.9 < s["ratio, with Al spread over 1 nm"] < 1
 
 
 def test_warm_share_and_uneven_barrier():
-    """run_warm_share.py: half or more of the resistance of X4 and X5 at 90 K is thermal; X4 misses more than point defects would give; an uneven barrier needs far more Al variation than measured"""
+    """run_warm_share.py: about a quarter of the resistance of X4 and X5 at 90 K is heat by the heat law (half or more if one stretched the vibrations instead); X4 misses more than point defects would give; an uneven barrier needs far more Al variation than measured"""
     import json
     import run_warm_share as ws
     f = {n: ws.fits(n) for n in ("X4", "X5")}
     assert all(0.45 < v["thermal share at 90 K"] < 0.75 for n in f for v in f[n].values()) and max(v["worst misfit (%)"] for v in f["X4"].values()) < 1.3
     d = json.load(open(os.path.join(HERE, "..", "results", "warm_share.json")))
     a, b = (d["left"][n]["missing small centres (1e12 cm^-2)"] for n in ("X4", "X5"))
-    assert a[0] / b[1] > 1.6
+    assert a[0] / b[1] > 1.6 and all(0.2 < v < 0.3 for n in ("X4", "X5") for v in d["left"][n]["thermal share of R"])
     al = json.load(open(os.path.join(HERE, "..", "results", "al_mixing.json")))
     k = "centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8"
     assert 2.9 < al["X4"]["tail 1 nm"][k][2] / al["X5"]["tail 1 nm"][k][2] < 4.1 and al["GaN on AlN"]["tail 0.2 nm"][k][0] > 1.0
     u = json.load(open(os.path.join(HERE, "..", "results", "uneven_barrier.json")))
-    assert min(v["holes keep apart"]["rms dx that fills the gap"][0] for n in ("C", "D, AlN below", "E") for v in u[n].values() if isinstance(v, dict)) > 0.05
+    assert min(v["holes keep apart"]["rms dx that fills the gap"][0] for n in ("C", "D, AlN below", "E") for v in u[n].values() if isinstance(v, dict)) > 0.045
 
 
 def test_measured_al_profile():
-    """run_measured_al.py: barrier at its nominal Al, sharp on the side of the channel, spread on the side of the holes for every blur; X4 and X5 get about what is missing"""
+    """run_measured_al.py: barrier at its nominal Al, sharp on the side of the channel, spread on the side of the holes for every blur; in the middle of its strength it gives 50 to 80 % of what X4 and X5 miss"""
     import json
     import numpy as np
     import run_measured_al as ma
@@ -1111,7 +1111,7 @@ def test_measured_al_profile():
     for n in ("X4", "X5"):
         v = d[n + ", blur 0.45 nm"]
         lo, hi = v["missing (1e12 cm^-2)"]
-        assert lo < v["centres (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.7, 0.8"][2] < hi and abs(v["holes over measured"] - 1) < 0.04
+        assert 0.5 * hi < v["centres (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.7, 0.8"][2] < 0.85 * lo and abs(v["holes over measured"] - 1) < 0.04
 
 
 def test_exchange_stops_the_holes():
@@ -1141,7 +1141,7 @@ def test_al_sims_limit():
 
 
 def test_measured_al_in_x2_and_x3():
-    """run_measured_al.sisters: X2 is covered by the measured Al and the neutral Mg of its cap, X3 falls a little short; the density used is far below the Hall density"""
+    """run_measured_al.sisters: X2 is covered by the measured Al and the neutral Mg of its cap, X3 only with Al at its strongest; the density used is far below the Hall density"""
     import json
     import numpy as np
     m = json.load(open(os.path.join(HERE, "..", "results", "measured_al.json")))["sisters"]
@@ -1155,7 +1155,7 @@ def test_measured_al_in_x2_and_x3():
     a, b = m["X2"]["together"], m["X2"]["all scattering that is needed"]
     assert a[0] < b[0] and a[2] > b[1]
     a, b = m["X3"]["together"], m["X3"]["all scattering that is needed"]
-    assert 0.8 * b[0] < a[2] < b[0] and 0.6 < a[1] / b[1] < a[1] / b[0] < 0.8
+    assert b[0] < a[2] < b[1] and 0.65 < a[1] / b[1] < a[1] / b[0] < 0.85
 
 
 def test_exchange_in_an_endless_plane_and_its_calculated_strength():
@@ -1240,3 +1240,24 @@ def test_heat_part():
     assert all(4.0 < v < 6.5 for v in s.values()) and all(o["edge"][n]["strength free"]["strength"] > 5 for n in ("X1", "Wa"))
     q = o["P1 to P4, g from p mu over g from R"]
     assert abs(q["P3"]["24 K"] - 1) > 0.05 and all(abs(v - 1) < 0.003 for n in ("P1", "P2", "P4") for v in q[n].values())
+
+
+def test_heat_law():
+    """run_heat_law.py: one c for gases with and without Mg beats the other laws, holds for gases that were not used, and the cold adds resistance only at small g"""
+    import json
+    import numpy as np
+    import run_heat_law as hl
+    o = json.load(open(os.path.join(HERE, "..", "results", "heat_law.json")))
+    G = hl.gases()
+    law = hl.fit(G, hl.FIT, "c T^2 R0", 90, 205)
+    assert abs(law["fitted"][0] - 0.198) < 0.005 and law["rms (%)"] < 2.6
+    assert all(hl.fit(G, hl.FIT, m, 90, 205)["rms (%)"] > 2 * law["rms (%)"] for m in ("vibrations alone", "one stronger strength of the vibrations", "c T^2 R0 without vibrations"))
+    # a made-up set of gases that follows the law gives its c back
+    H = {n: (np.stack([a[:, 0], 5e3 * (1 + 3e-5 * a[:, 0] ** 2) + hl.ph(p, a[:, 0])], 1), p) for n, (a, p) in G.items() if n in ("P1", "X4", "G1")}
+    assert abs(hl.fit(H, list(H), "c T^2 R0", 90, 205)["fitted"][0] - 0.3) < 1e-3
+    new = o["fits"]["new gases, R0 from the coldest point"]
+    assert max(abs(v - 1) for v in new["E, 100 to 200 K"]["law over measured, c = 2.0e-05"]) < 0.025 and max(abs(v - 1) for n in ("Shao A", "Shao B", "Pardon") for v in new[n]["law over measured, c = 2.0e-05"]) < 0.09
+    c = {n: v["measured over law, coldest"] for n, v in o["cold"].items()}
+    assert all(max(c[n]) < 1.04 for n in ("G1", "G2", "G3", "P1")) and all(min(c[n]) > 1.13 for n in ("P4", "E", "P2", "D")) and min(c["D"]) > max(c["P2"]) > max(c["E"])
+    e = o["edge"]
+    assert abs(e["X1"]["law, c = 2.0e-5"]["lowest resistance at (K)"] - 126) < 10 and 85 <= e["Wa"]["law, c = 2.0e-5"]["lowest resistance at (K)"] <= 100
