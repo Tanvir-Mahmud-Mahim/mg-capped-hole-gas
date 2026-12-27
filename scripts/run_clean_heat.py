@@ -7,6 +7,10 @@ amount: how much of this heat part each other gas of low density needs, a in R =
 cold: six gases with g > 1 (P1 to P4, D, E) from 16 to 130 K with TWO numbers for all, a and k, and one g_1 per gas. Then each gas alone, one gas left out, each of the three clean curves in place of the mean, a = 1 fixed, and other shapes of the heat part.
    k = 1 is what interference of the holes alone gives in the simplest theory. P3 by density times mobility (its printed resistances do not agree with these).
 dense: seven GaN/AlN gases without Mg at the holes and with nearly the same high density. R(T) - R(cold) against R(cold): straight line at each temperature (a part common to all and a part in proportion to the disorder).
+turning: temperature of the lowest resistance of ten gases from their largest g and their density alone, with the clean heat part and one k for all (a, k from cold), nothing fitted to single gases. C, X1, B and Wa were not used to find k. Below 30 K the heat part is continued as T^1.7.
+   Near the minimum (h/e^2) k / (pi g^2) = T dR_heat/dT, so the turning point falls with g and grows with the density.
+bulk: is the heat part as strong as that of holes in bulk GaN? Mobility of lightly doped p-GaN, 86, 31 cm^2/Vs at 200, 300 K (Horita et al., Jpn. J. Appl. Phys. 56, 031001 (2017), abstract; Hall), and of the first-principles calculation, 168, 85, 44 at 100, 200, 300 K (Ponce et al., Phys. Rev. B 100, 085204 (2019), Table II, drift).
+   For acoustic vibrations with the same constants, 1/mu(layer) / 1/mu(bulk) = (2 sqrt(2 pi) / 3) hbar I / sqrt(m k_B T), I = int psi^4 dz (Fang-Howard, 3 b / 16), m = 1.9. constants: bulk mobility that the constants of phonons.py would give.
 hiding: could charged defects give the part in proportion to the disorder. Boltzmann transport in a gas of 5e13 cm^-2 (mass 1.9, finite thickness), defects hidden by the warm gas (response at temperature T, Maldague 1978) and thermal average over the holes: scattering at T over that at 5 K, for charges at the interface and 1 nm away
    and for short-range defects that are hidden like any fixed potential. Charges scatter less when warm, since faster holes pass them more easily.
 edge: gases with g < 1, energy edge of run_mobility_edge.py plus the clean heat part: temperature of the lowest resistance.
@@ -14,7 +18,7 @@ patches: B and C with an uneven density as in run_hall_patches.py plus 0.25 and 
 theory: fit of run_full_interaction.py with the clean heat part: F for other readings of the formula, one gas left out, 0.75 and 1.25 times the heat, other masses of the holes.
 share: heat at the temperature at which g is read in results/budget_xc.json, with 0.75 to 1.25 times the clean heat part (0.25 to 1.25 for B and C, see amount), and the Drude g of B and C without it.
 Replaces the heat law of run_heat_law.py (1.73.0 to 1.75.0): with the curves of Yu et al. that law fails by up to 12 %, and the one common rate fits the 11 gases of low density better.
-usage: python3 scripts/run_clean_heat.py [yu amount cold dense hiding edge patches theory share] -> results/clean_heat.json (about 25 min; set OMP_NUM_THREADS=1)"""
+usage: python3 scripts/run_clean_heat.py [yu amount cold dense turning bulk hiding edge patches theory share] -> results/clean_heat.json (about 25 min; set OMP_NUM_THREADS=1)"""
 import json
 import os
 import sys
@@ -178,6 +182,52 @@ def dense():
     return o
 
 
+def turning_point(g, p, a=1.0, k=0.88):
+    """temperature of the lowest resistance (K) and the range within 1.5 % of it, for a gas whose largest g is g"""
+    from scipy.optimize import brentq
+    T = np.arange(3, 281, 1.0)
+    f = np.where(T < 30, rate(30.0) * (T / 30) ** 1.7, rate(T))
+
+    def Rs(g1):
+        v = g1 + k / np.pi * np.log(T / 100)
+        return np.where(v > 0.03, H / np.maximum(v, 0.03), 1e9) + a * f / (QE * p)
+    r = Rs(brentq(lambda x: H / Rs(x).min() - g, 0.05, 40))
+    w = T[r < 1.015 * r.min()]
+    return float(T[r.argmin()]), float(w.min()), float(w.max())
+
+
+def turning():
+    d, o = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"], {}
+    for n in ("C", "B", "Wa", "X1", "D", "P2", "P4", "E", "P1", "P3"):
+        v = d[n]
+        o[n] = {"largest g": r3(v["g"]), "p (cm^-2)": PD[n], "calculated, a = 1, k = 0.88": [r3(x) for x in turning_point(v["g"], PD[n])], "calculated, a = 0.89, k = 0.73": [r3(x) for x in turning_point(v["g"], PD[n], 0.89, 0.73)],
+                "measured": "below %g" % v["coldest point"] if v["still falling"] else [r3(x) for x in v["within 1.5 %"]]}
+    q = {n: np.log(v["calculated, a = 1, k = 0.88"][0] / np.mean(v["measured"])) for n, v in o.items() if not isinstance(v["measured"], str)}
+    o["calculated over measured"] = {n: r3(np.exp(v)) for n, v in q.items()}
+    w = {n: v["largest g"] * np.mean(v["measured"]) for n, v in o.items() if n in q}
+    o["measured turning point times g (K)"] = {**{n: r3(v) for n, v in w.items()}, "geometric mean": r3(np.exp(np.mean(np.log(list(w.values()))))), "scatter factor": r3(np.exp(np.std(np.log(list(w.values())), ddof=1)))}
+    o["mean and scatter factor"] = [r3(np.exp(np.mean(list(q.values())))), r3(np.exp(np.std(list(q.values()), ddof=1)))]
+    o["Yu, clean"] = {n: [r3(H / _y[n]["R_ohm"][0]), r3(turning_point(H / _y[n]["R_ohm"][0], _y[n]["p"][0] * 1e13)[0])] for n in NAMES}
+    o["other densities"] = {"Wa, 6e12": r3(turning_point(d["Wa"]["g"], 6e12)[0]), "Wa, 1.2e13": r3(turning_point(d["Wa"]["g"], 1.2e13)[0]), "B, 6e12": r3(turning_point(d["B"]["g"], 6e12)[0])}
+    return o
+
+
+def bulk(m=1.9, eps=10.4):
+    import phonons
+    hb, kB, M, e0 = 1.0545718e-34, 1.380649e-23, m * 9.1093837e-31, 8.8541878e-12
+    o = {}
+    I = lambda p: 3 / 16 * (33 * M * QE ** 2 * p * 1e4 / (8 * hb ** 2 * eps * e0)) ** (1 / 3)  # noqa: E731, E741
+    conv = lambda T, p: 2 * np.sqrt(2 * np.pi) / 3 * hb * I(p) / np.sqrt(M * kB * T) * phonons.bg(p, T)  # noqa: E731
+    dn = {T: dense()["%d K" % T]["added in all gases (ohm)"][0] * QE * 5e13 for T in (100, 200, 300)}
+    for lab, d in (("measured bulk mobility (Horita et al.)", {200: 86.0, 300: 31.0}), ("the same with a Hall factor of 1.2", {200: 86 / 1.2, 300: 31 / 1.2}), ("first principles (Ponce et al.)", {100: 168.0, 200: 85.0, 300: 44.0})):
+        o[lab] = {"%d K" % T: {"bulk (1e-3 V s/cm^2)": r3(1e3 / v), "in a layer of 7.5e12 cm^-2": r3(1e3 / v * conv(T, 7.5e12)), "clean heat part over it": r3(rate(min(T, 290.0)) * v / conv(T, 7.5e12)),
+                                "in a layer of 5e13 cm^-2": r3(1e3 / v * conv(T, 5e13)), "common part of the dense gases over it": r3(dn[T] * v / conv(T, 5e13))} for T, v in d.items()}
+    b = 2 * phonons.M0
+    o["constants of phonons.py, bulk mobility at 100, 200, 300 K (cm^2/Vs)"] = [r3(1e4 * 2 * np.sqrt(2 * np.pi) * QE * hb ** 4 * phonons.RHO * phonons.V ** 2 / (3 * b ** 2.5 * (kB * T) ** 1.5 * (phonons.D * QE) ** 2)) for T in (100, 200, 300)]
+    o["thickness 1/I (nm) at 7.5e12 and 5e13"] = [r3(1e9 / I(7.5e12)), r3(1e9 / I(5e13))]
+    return o
+
+
 def hiding(p=5e13, m=1.9, eps=10.4):
     e, hb, kB, e0, M, n = 1.602177e-19, 1.0545718e-34, 1.380649e-23, 8.8541878e-12, m * 9.1093837e-31, p * 1e4
     D, o = M / (np.pi * hb ** 2), {}
@@ -300,7 +350,7 @@ def share():
 
 if __name__ == "__main__":
     o = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for k in sys.argv[1:] or ("yu", "amount", "cold", "dense", "hiding", "edge", "patches", "theory", "share"):
+    for k in sys.argv[1:] or ("yu", "amount", "cold", "dense", "turning", "bulk", "hiding", "edge", "patches", "theory", "share"):
         o[k] = globals()[k]()
         json.dump(o, open(OUT, "w"), indent=1)
         print(k, json.dumps(o[k])[:6000], flush=True)

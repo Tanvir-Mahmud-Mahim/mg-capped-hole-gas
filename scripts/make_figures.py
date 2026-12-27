@@ -256,13 +256,13 @@ def fig1():
 
 
 # ---------------------------------------------------------------- Fig. 2
-def lowest_resistance(a):
-    """temperature of the lowest resistance against g for all gases with a minimum (spacer_series.json); arrows: still falling at the coldest point"""
-    d = load("spacer_series.json")["data"]["lowest resistance"]
+def lowest_resistance(a, calc=True):
+    """temperature of the lowest resistance against g for all gases with a minimum (spacer_series.json); arrows: still falling at the coldest point; open circles: from g and density alone with the balance of heat and loss (results/clean_heat.json, turning)"""
+    d, tu = load("spacer_series.json")["data"]["lowest resistance"], load("clean_heat.json")["turning"]
     a.axvspan(G_LO, G_HI, color="0.86", lw=0, gid="back")
     tr = {**{lab: t for _, lab, t in SAMPLES}, "Wa": "I", "X1": "U"}
-    lab = {"B": (0.50, 110, "right"), "C": (0.45, 151, "left"), "Wa": (0.75, 91, "left"), "X1": (0.73, 130, "left"), "D": (1.16, 72, "left"), "P2": (1.45, 42, "right"),
-           "P4": (1.55, 21, "right"), "E": (1.80, 52, "left"), "P1": (2.02, 12, "left"), "P3": (2.36, 25, "left")}
+    lab = {"B": (0.50, 108, "right"), "C": (0.28, 150, "right"), "Wa": (0.75, 91, "left"), "X1": (0.73, 122, "left"), "D": (1.16, 68, "left"), "P2": (1.45, 44, "right"),
+           "P4": (1.55, 19, "right"), "E": (1.80, 53, "left"), "P1": (2.02, 12, "left"), "P3": (2.36, 25, "left")}
     for n, (x_, y_, ha) in lab.items():
         v = d[n]
         if v["still falling"]:
@@ -273,11 +273,17 @@ def lowest_resistance(a):
             if n == "C":                                              # readings end here: the true value may be higher
                 a.errorbar(v["g"], y, yerr=9, lolims=True, fmt="none", color=COL[tr[n]], lw=0.8, capsize=1.8)
             a.errorbar(v["g"], y, yerr=[[y - lo], [hi - y]], fmt="o", color=COL[tr[n]], ms=2.8, mew=0, lw=0.8)
+        if calc:
+            a.plot(v["g"], tu[n]["calculated, a = 1, k = 0.88"][0], "o", mfc="none", mec="0.25", mew=0.7, ms=4.4, zorder=5)
         a.text(x_, y_, n, fontsize=8.5, va="center", ha=ha, color=COL[tr[n]])
-    a.text(G_LO - 0.06, 150, "crossover", fontsize=8, va="center", ha="right", color="0.3")
-    a.text(0.24, 34, "more resistive\nwhen colder", fontsize=8, va="center", ha="left", color="0.35")
-    a.set_xlim(0.15, 2.75)
-    a.set_ylim(0, 160)
+    a.text(G_LO - 0.06, 168, "crossover", fontsize=8, va="center", ha="right", color="0.3")
+    if calc:
+        a.plot(1.08, 148, "o", mfc="none", mec="0.25", mew=0.7, ms=4.4)
+        a.text(1.17, 148, "calculated", fontsize=8, va="center", ha="left", color="0.25")
+    a.text(0.18, 28, "more resistive\nwhen colder", fontsize=8, va="center", ha="left", color="0.35")
+    a.set_xlim(0.10, 2.75)
+    a.set_ylim(0, 180)
+    a.set_yticks([0, 40, 80, 120, 160])
     a.set_xlabel("Largest conductance $g$")
     a.set_ylabel("Temperature of lowest resistance (K)")
 
