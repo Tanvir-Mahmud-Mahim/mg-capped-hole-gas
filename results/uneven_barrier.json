@@ -93,16 +93,16 @@
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.107,
     "spread of the holes for rms dx = 0.01": 0.0627,
     "rms dx that fills the gap": [
-     0.0543,
-     0.0794
+     0.049,
+     0.072
     ]
    },
    "average repulsion": {
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.0176,
     "spread of the holes for rms dx = 0.01": 0.0505,
     "rms dx that fills the gap": [
-     0.133,
-     0.195
+     0.12,
+     0.177
     ]
    }
   },
@@ -111,16 +111,16 @@
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.0697,
     "spread of the holes for rms dx = 0.01": 0.0317,
     "rms dx that fills the gap": [
-     0.0671,
-     0.0981
+     0.0606,
+     0.089
     ]
    },
    "average repulsion": {
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.00988,
     "spread of the holes for rms dx = 0.01": 0.0247,
     "rms dx that fills the gap": [
-     0.178,
-     0.261
+     0.161,
+     0.236
     ]
    }
   },
@@ -129,16 +129,16 @@
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.0818,
     "spread of the holes for rms dx = 0.01": 0.0858,
     "rms dx that fills the gap": [
-     0.062,
-     0.0906
+     0.056,
+     0.0822
     ]
    },
    "average repulsion": {
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.0186,
     "spread of the holes for rms dx = 0.01": 0.0698,
     "rms dx that fills the gap": [
-     0.13,
-     0.19
+     0.117,
+     0.172
     ]
    }
   },
@@ -147,16 +147,16 @@
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.0652,
     "spread of the holes for rms dx = 0.01": 0.0551,
     "rms dx that fills the gap": [
-     0.0694,
-     0.101
+     0.0626,
+     0.092
     ]
    },
    "average repulsion": {
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.0127,
     "spread of the holes for rms dx = 0.01": 0.0434,
     "rms dx that fills the gap": [
-     0.157,
-     0.23
+     0.142,
+     0.208
     ]
    }
   },
@@ -165,16 +165,16 @@
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.0253,
     "spread of the holes for rms dx = 0.01": 0.11,
     "rms dx that fills the gap": [
-     0.111,
-     0.163
+     0.101,
+     0.148
     ]
    },
    "average repulsion": {
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.0127,
     "spread of the holes for rms dx = 0.01": 0.092,
     "rms dx that fills the gap": [
-     0.157,
-     0.23
+     0.142,
+     0.209
     ]
    }
   },
@@ -183,16 +183,16 @@
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.0201,
     "spread of the holes for rms dx = 0.01": 0.086,
     "rms dx that fills the gap": [
-     0.125,
-     0.183
+     0.113,
+     0.166
     ]
    },
    "average repulsion": {
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.00925,
     "spread of the holes for rms dx = 0.01": 0.0701,
     "rms dx that fills the gap": [
-     0.184,
-     0.269
+     0.166,
+     0.244
     ]
    }
   },
@@ -201,16 +201,16 @@
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.00833,
     "spread of the holes for rms dx = 0.01": 0.108,
     "rms dx that fills the gap": [
-     0.194,
-     0.284
+     0.175,
+     0.257
     ]
    },
    "average repulsion": {
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.0064,
     "spread of the holes for rms dx = 0.01": 0.0968,
     "rms dx that fills the gap": [
-     0.222,
-     0.324
+     0.2,
+     0.294
     ]
    }
   },
@@ -219,16 +219,16 @@
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.00708,
     "spread of the holes for rms dx = 0.01": 0.0967,
     "rms dx that fills the gap": [
-     0.211,
-     0.308
+     0.19,
+     0.279
     ]
    },
    "average repulsion": {
     "centres at the limit for rms dx = 0.01 (1e12 cm^-2)": 0.00537,
     "spread of the holes for rms dx = 0.01": 0.0863,
     "rms dx that fills the gap": [
-     0.242,
-     0.353
+     0.218,
+     0.321
     ]
    }
   }

@@ -2,7 +2,7 @@
  "B": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
    0.0,
-   2.03
+   1.63
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    0.784,
@@ -10,21 +10,21 @@
   ],
   "missing over neutral Mg": [
    0.0,
-   2.59
+   2.08
   ]
  },
  "C": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   3.14,
-   6.71
+   2.56,
+   5.52
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    0.753,
    0.964
   ],
   "missing over neutral Mg": [
-   3.26,
-   8.91
+   2.65,
+   7.33
   ]
  },
  "D, AlN below": {
@@ -128,8 +128,8 @@
  "near and far from Mg": {
   "among Mg": {
    "C": [
-    3.14,
-    6.71
+    2.56,
+    5.52
    ],
    "D, AlN below": [
     1.74,
@@ -180,8 +180,8 @@
   ],
   "needed (1e12 cm^-2)": {
    "C": [
-    1.17,
-    2.69
+    0.954,
+    2.21
    ],
    "D, AlN below": [
     0.649,
@@ -220,12 +220,12 @@
   ],
   "largest factor the Drude g allows": {
    "B": [
-    2.18,
-    2.93
+    1.91,
+    2.56
    ],
    "C": [
-    8.88,
-    12.0
+    7.45,
+    10.1
    ],
    "D, AlN below": [
     5.55,
@@ -258,12 +258,12 @@
   },
   "smallest factor that fills the gap": {
    "B": [
-    1.09,
-    1.51
+    0.963,
+    1.33
    ],
    "C": [
-    4.23,
-    5.96
+    3.68,
+    5.19
    ],
    "D, AlN below": [
     2.39,
