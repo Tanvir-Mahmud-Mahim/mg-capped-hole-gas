@@ -3022,6 +3022,106 @@
    1.31,
    1.23
   ],
+  "holes, turning point goes as g to the power, measured and calculated": [
+   -0.587,
+   -0.567
+  ],
+  "holes, other choices (number, smallest, largest, mean ratio)": {
+   "k = 0.6": [
+    10,
+    1.03,
+    1.23,
+    1.1
+   ],
+   "k = 1.2": [
+    10,
+    1.31,
+    1.43,
+    1.36
+   ],
+   "density left out": [
+    10,
+    1.45,
+    2.22,
+    1.86
+   ],
+   "heat part from the curve at 2.07": [
+    10,
+    0.695,
+    0.99,
+    0.812
+   ],
+   "heat part from the curve at 2.16": [
+    10,
+    0.693,
+    0.864,
+    0.783
+   ],
+   "heat part from the curve at 2.24": [
+    10,
+    0.695,
+    0.87,
+    0.79
+   ],
+   "heat part from the curve at 2.32": [
+    10,
+    0.695,
+    0.844,
+    0.782
+   ]
+  },
+  "heat part of the curves above the crossover": {
+   "T (K)": [
+    8,
+    12,
+    19
+   ],
+   "2.07": {
+    "cold": 3.69,
+    "added": [
+     0.425,
+     2.08,
+     4.93
+    ]
+   },
+   "2.16": {
+    "cold": 3.05,
+    "added": [
+     0.685,
+     2.39,
+     5.44
+    ]
+   },
+   "2.24": {
+    "cold": 2.53,
+    "added": [
+     0.791,
+     2.49,
+     5.65
+    ]
+   },
+   "2.32": {
+    "cold": 2.29,
+    "added": [
+     0.838,
+     2.53,
+     5.77
+    ]
+   },
+   "6.22": {
+    "cold": 0.516,
+    "added": [
+     0.164,
+     0.749,
+     2.54
+    ]
+   },
+   "scatter (%)": [
+    48.7,
+    36.5,
+    27.5
+   ]
+  },
   "electrons": {
    "0.41": {
     "largest g": 1.66,
@@ -3064,37 +3164,7 @@
     "calculated (K)": 3.28
    }
   },
-  "electrons: curves that turn, smallest, largest, mean ratio": null,
-  "holes, turning point goes as g to the power, measured and calculated": [
-   -0.587,
-   -0.567
-  ],
-  "holes, other choices (number, smallest, largest, mean ratio)": {
-   "k = 0.6": [
-    10,
-    1.03,
-    1.23,
-    1.1
-   ],
-   "k = 1.2": [
-    10,
-    1.31,
-    1.43,
-    1.36
-   ],
-   "density left out": [
-    10,
-    1.45,
-    2.22,
-    1.86
-   ],
-   "heat part from the curve at 2.32": [
-    10,
-    0.695,
-    0.844,
-    0.782
-   ]
-  }
+  "electrons: curves that turn, smallest, largest, mean ratio": null
  },
  "errors": {
   "scatter of a, nine gases (without Wa): data": 0.228,
@@ -3159,6 +3229,175 @@
     0.255
    ],
    "correlation": 0.468
+  }
+ },
+ "mos2": {
+  "B2, two layers": {
+   "density (1e13 cm^-2)": {
+    "-75": 0.081,
+    "-50": 0.282,
+    "-25": 0.484,
+    "0": 0.686,
+    "25": 0.887,
+    "50": 1.09,
+    "75": 1.29
+   },
+   "capacitance from the slope (nF/cm^2)": 12.9,
+   "heat part": {
+    "T (K)": [
+     100,
+     200,
+     299
+    ],
+    "0": {
+     "cold": 4.19,
+     "added": [
+      1.31,
+      3.96,
+      8.55
+     ]
+    },
+    "25": {
+     "cold": 4.0,
+     "added": [
+      1.2,
+      4.02,
+      8.67
+     ]
+    },
+    "50": {
+     "cold": 3.47,
+     "added": [
+      1.04,
+      4.13,
+      8.6
+     ]
+    },
+    "75": {
+     "cold": 2.69,
+     "added": [
+      1.09,
+      4.43,
+      8.43
+     ]
+    },
+    "scatter (%)": [
+     10.4,
+     5.05,
+     1.18
+    ]
+   },
+   "turning": {
+    "-75": {
+     "largest g": 0.315,
+     "measured (K)": "above 278",
+     "calculated (K)": 155.0
+    },
+    "-50": {
+     "largest g": 1.14,
+     "measured (K)": 174.0,
+     "calculated (K)": 76.6,
+     "ratio": 0.441
+    },
+    "-25": {
+     "largest g": 3.05,
+     "measured (K)": 49.3,
+     "calculated (K)": 57.5,
+     "ratio": 1.17
+    },
+    "0": {
+     "largest g": 6.77,
+     "measured (K)": "below 24",
+     "calculated (K)": 32.4
+    },
+    "25": {
+     "largest g": 9.18,
+     "measured (K)": "below 19.8",
+     "calculated (K)": 22.3
+    },
+    "50": {
+     "largest g": 13.0,
+     "measured (K)": "below 22.9",
+     "calculated (K)": 20.3
+    }
+   }
+  },
+  "M1, one layer": {
+   "density (1e13 cm^-2)": {
+    "-50": 1.04,
+    "-25": 1.26,
+    "0": 1.47,
+    "25": 1.69,
+    "50": 1.9
+   },
+   "capacitance from the slope (nF/cm^2)": 13.7,
+   "heat part": {
+    "T (K)": [
+     100,
+     200,
+     299
+    ],
+    "-25": {
+     "cold": 10.6,
+     "added": [
+      5.79,
+      11.0,
+      22.3
+     ]
+    },
+    "0": {
+     "cold": 8.09,
+     "added": [
+      4.13,
+      9.69,
+      22.4
+     ]
+    },
+    "25": {
+     "cold": 5.92,
+     "added": [
+      3.36,
+      9.62,
+      23.5
+     ]
+    },
+    "50": {
+     "cold": 3.85,
+     "added": [
+      4.09,
+      10.4,
+      25.2
+     ]
+    },
+    "scatter (%)": [
+     23.7,
+     6.4,
+     5.77
+    ]
+   },
+   "turning": {
+    "-50": {
+     "largest g": 1.85,
+     "measured (K)": 28.4,
+     "calculated (K)": 75.9,
+     "ratio": 2.67
+    },
+    "-25": {
+     "largest g": 4.9,
+     "measured (K)": "below 9.99",
+     "calculated (K)": 10.7
+    },
+    "0": {
+     "largest g": 7.52,
+     "measured (K)": "below 7.69",
+     "calculated (K)": 5.18
+    },
+    "25": {
+     "largest g": 11.8,
+     "measured (K)": "below 7.69",
+     "calculated (K)": 4.0
+    }
+   }
   }
  }
 }
