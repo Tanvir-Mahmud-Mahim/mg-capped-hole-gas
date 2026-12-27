@@ -1364,3 +1364,31 @@ def test_dense_gases_heat():
     assert min(v[1] for v in o["one gas left out, added per ohm at 100, 200, 300 K"].values()) > 0.5
     h = ch.hiding()
     assert all(v[-1] < 0.8 for k, v in h.items() if k[:6] == "charge") and 1.3 < h["short-range defects, hidden, scattering at 100, 200, 300 K over cold"][-1] < 1.5
+
+
+def test_turning_points_from_g_and_density():
+    """run_clean_heat.py turning: one heat part and one loss for all gases give the turning points of six gases within 25 %; the misses named in the Letter stay misses"""
+    import numpy as np
+    import run_clean_heat as ch
+    o = ch.turning()
+    q = o["calculated over measured"]
+    assert all(0.74 < q[n] < 1.26 for n in ("C", "X1", "D", "E", "P2", "P4")) and q["Wa"] > 1.6 and q["B"] < 0.7
+    assert o["P1"]["calculated, a = 1, k = 0.88"][1] > 16                      # P1 should have turned, but improves down to 16 K
+    assert all(abs(v["calculated, a = 1, k = 0.88"][0] - v["calculated, a = 0.89, k = 0.73"][0]) <= 3 for v in o.values() if isinstance(v, dict) and "p (cm^-2)" in v)
+    w = [v for n, v in o["measured turning point times g (K)"].items() if n in q]
+    assert min(w) > 51 and max(w) < 81
+    # near the minimum (h/e^2) k / (pi g^2) = T dR_heat/dT, g without heat
+    T, p, g1 = 60.0, 1e13, None
+    s = (ch.resistance(p, T + 5) - ch.resistance(p, T - 5)) / 10
+    g1 = np.sqrt(ch.H * 0.88 / np.pi / (T * s))
+    g = ch.H / (ch.H / g1 + ch.resistance(p, T))
+    assert abs(ch.turning_point(g, p)[0] / T - 1) < 0.12
+
+
+def test_heat_part_against_bulk():
+    """run_clean_heat.py bulk: the heat part is as strong as in bulk GaN within a factor of two; the constants of the layer formula are too weak there too"""
+    import run_clean_heat as ch
+    o = ch.bulk()
+    v = [d["clean heat part over it"] for k, q in o.items() if isinstance(q, dict) for d in q.values()]
+    assert len(v) == 7 and 0.8 < min(v) and max(v) < 1.9
+    assert all(b > 2 * m for b, m in zip(o["constants of phonons.py, bulk mobility at 100, 200, 300 K (cm^2/Vs)"][1:], (86, 31)))
