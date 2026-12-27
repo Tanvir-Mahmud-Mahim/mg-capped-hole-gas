@@ -1261,3 +1261,47 @@ def test_heat_law():
     assert all(max(c[n]) < 1.04 for n in ("G1", "G2", "G3", "P1")) and all(min(c[n]) > 1.13 for n in ("P4", "E", "P2", "D")) and min(c["D"]) > max(c["P2"]) > max(c["E"])
     e = o["edge"]
     assert abs(e["X1"]["law, c = 2.0e-5"]["lowest resistance at (K)"] - 126) < 10 and 85 <= e["Wa"]["law, c = 2.0e-5"]["lowest resistance at (K)"] <= 100
+
+
+def test_heat_origin():
+    """run_heat_origin.py: over 13 gases the added resistance grows as the disorder; the known theory and the frozen lattice give the right form but too little; warm holes do not scatter more at neutral Mg"""
+    import json
+    import numpy as np
+    import run_heat_origin as ho
+    o = json.load(open(ho.OUT))
+    g = ho.gases()["powers"]["without X2, X3 (density unclear) and Ch (vibrations dominate)"]
+    assert g["gases"] == 13 and abs(g["R0^m"]["powers"][0] - 1) < 0.12 and g["scatter if proportional to R0"] < 0.27
+    t = {n: v for n, v in o["theory"].items() if isinstance(v, dict) and "at most, share of measured" in v}
+    p = {n: v["p (cm^-2)"] for n, v in o["gases"]["each"].items()}
+    assert max(v["at most, share of measured"] for v in t.values()) < 0.8 and all(t[n]["at most, share of measured"] < 0.11 for n in t if p[n] > 3e13)
+    f = [v for k, v in o["frozen"].items()]
+    x = np.array([v["extra over R0"] for v in f if v["heat law, 2.0 to 2.4e-5 T^2"][0] < 0.3])
+    assert len(x) == 3 and 0.03 < x.min() and x.max() < 0.13 and np.ptp(x.mean(1)) < 0.04
+    assert all(abs(v - 1) < 0.06 for q in o["smear"].values() for v in q["R at 100, 150, 200 K over 20 K"])
+
+
+def test_al_signal_of_e():
+    """data/al_sims_ng2023.json: longest tail of the Al towards the holes in E that the blurred SIMS signal allows"""
+    import json
+    import numpy as np
+    d = json.load(open(os.path.join(HERE, "..", "data", "al_sims_ng2023.json")))
+    lv, s = np.array(d["levels, decades below the highest signal"]), np.array(d["cap side, s"]) * 12 / 43
+    k = (lv >= 0.6) & (lv <= 2.5)
+    lam = abs(np.polyfit(lv[k] * np.log(10), s[k], 1)[0])
+    assert 3.0 < lam * np.log(9) < 3.6 and np.all(np.diff(s) < 0)
+
+
+def test_uneven_disorder_and_six_holes():
+    """run_uneven_disorder.py: uneven scattering does not raise the Hall density of C; run_six_holes.py: agrees with run_exact_sheets.py for four holes, and the stored conductance does not fall on cooling"""
+    import json
+    import numpy as np
+    import run_exact_sheets as ex
+    import run_six_holes as sh
+    R = os.path.join(HERE, "..", "results")
+    u = json.load(open(os.path.join(R, "uneven_disorder.json")))
+    assert all(v["g_D, (kl)_c, spread of the scattering"][2] < 0.35 for v in u.values()) and all(v["Hall density at 20 K over 100 K"] < 1.55 < v["measured"] for k, v in u.items() if k[0] == "C")
+    S, h, v = ex.setup("C", 93.0, 40, 4, 4)
+    a, b = sh.exact(h, v, (100.0,), 4, 2, seeds=2, m=40)[0], ex.exact(h, v, (100.0,), 4, seeds=2, m=40)[0][0]
+    assert abs(a / b - 1) < 0.01
+    s = json.load(open(os.path.join(R, "six_holes.json")))
+    assert all(q["g"][0] > 0.6 * q["g"][-1] for q in s.values()) and any("6 holes" in k for k in s)
