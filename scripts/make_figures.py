@@ -708,17 +708,24 @@ def figS9():
 
 
 def heat_part(b):
-    """scattering that heat adds to the three clean gases of Yu et al. (2024), 1/mobility above that at 10 K, and 1/mobility of holes in lightly doped bulk GaN (Horita et al. 2017)"""
+    """scattering that heat adds to the three clean gases of Yu et al. (2024), 1/mobility above that at 10 K, 1/mobility of holes in lightly doped bulk GaN (Horita et al. 2017), and the same as for the clean gases in MoS2 with two layers at four densities (Baugher et al. 2013)"""
     import run_clean_heat as ch
     d = np.array(ch.js("gan_bulk_mobility.json")["samples"]["Mg 6.5e16 cm^-3"])
     k = d[:, 0] < 330
     b.plot(d[k, 0], 1e3 / d[k, 1], "-", color="0.35", lw=1.1)
     for i, (m, c) in enumerate((("s", "#0072B2"), ("o", "#D55E00"), ("^", "#009E73"))):
         b.plot(ch.TY, 1e3 * ch.ADD[i], m, color=c, ms={"^": 3.6}.get(m, 3.0), mew=0, zorder=3)
-    b.text(18, 34, "three clean\nthin gases", fontsize=8, color="0.15", ha="left", va="center", linespacing=1.05)
-    b.text(302, 5.5, "bulk GaN", fontsize=8, color="0.35", ha="right", va="center")
+    q = ch.js("mos2_baugher2013.json")["two layers"]
+    p = load("clean_heat.json")["mos2"]["B2, two layers"]["density (1e13 cm^-2)"]
+    for v, c in (("0", "#CC79A7"), ("25", "#E69F00"), ("50", "#56B4E9"), ("75", "0.2")):
+        r = np.array(q[v])
+        r = r[(r[:, 0] > 20)]
+        b.plot(r[:, 0], 1e3 * ch.QE * p[v] * 1e13 * (r[:, 1] - np.array(q[v])[:, 1].min()), "-", color=c, lw=0.9)
+    b.text(292, -2.9, "MoS$_2$, four densities", fontsize=8, color="0.15", ha="right", va="center")
+    b.text(18, 34, "three clean\nGaN gases", fontsize=8, color="0.15", ha="left", va="center", linespacing=1.05)
+    b.text(303, 14.2, "bulk\nGaN", fontsize=8, color="0.35", ha="right", va="center", linespacing=1.0)
     b.set_xlim(0, 312)
-    b.set_ylim(-1.5, 43)
+    b.set_ylim(-8, 43)
     b.set_xticks([0, 100, 200, 300])
     b.set_yticks([0, 20, 40])
     b.set_xlabel("Temperature (K)")

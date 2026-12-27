@@ -13,6 +13,8 @@ turning: temperature of the lowest resistance of ten gases from their largest g 
 errors: how much of the gas-to-gas scatter of a and k do errors alone give. 200 artificial sets of the ten gases with a = 1 and k = 0.88 for all, the same temperatures, and errors that we ASSUME (one standard deviation): readings 1 % at random and 1 % as a slope over the whole range,
    heat part 10 % and the curve of any one of the three clean gases, density 15 %, size of the device 10 %. Fitted like the data. Then the loss that the theory of run_full_interaction.py (F and g_D from theory) gives for each of the six gases, as a straight line of g against ln T from 16 to 60 K, next to the data without the heat part.
 mose2: the balance in another material. One gated MoSe2 sample (Kim et al. 2026, data/mose2_kim2026.json), the only one of our gated samples with printed densities. Heat part from the best curve (holes 6.22, electrons 2.57e12 cm^-2, without its own loss), scaled with 1/density; loss k = 0.88 from GaN; nothing fitted.
+   Also the heat part of the six curves above the crossover on its own, e p (R(T) - R(cold)): is it the same at each density.
+mos2: the same two questions in two MoS2 samples with Hall densities (Baugher et al. 2013, data/mos2_baugher2013.json), M1 (one layer) and B2 (two layers). Density linear in the gate voltage, line through the values at 5 K for 0, 25 and 50 V, continued to the other voltages (0.10, 0.30 and 0.50e13 cm^-2 for B2 at -75, -50 and -25 V are such continued values).
 bulk: is the heat part as strong as that of holes in bulk GaN? Mobility of lightly doped p-GaN, 86, 31 cm^2/Vs at 200, 300 K (Horita et al., Jpn. J. Appl. Phys. 56, 031001 (2017), data/gan_bulk_mobility.json; Hall), and of the first-principles calculation, 168, 85, 44 at 100, 200, 300 K (Ponce et al., Phys. Rev. B 100, 085204 (2019), Table II, drift).
    For acoustic vibrations with the same constants, 1/mu(layer) / 1/mu(bulk) = (2 sqrt(2 pi) / 3) hbar I / sqrt(m k_B T), I = int psi^4 dz (Fang-Howard, 3 b / 16), m = 1.9. constants: bulk mobility that the constants of phonons.py would give.
 hiding: could charged defects give the part in proportion to the disorder. Boltzmann transport in a gas of 5e13 cm^-2 (mass 1.9, finite thickness), defects hidden by the warm gas (response at temperature T, Maldague 1978) and thermal average over the holes: scattering at T over that at 5 K, for charges at the interface and 1 nm away
@@ -22,7 +24,7 @@ patches: B and C with an uneven density as in run_hall_patches.py plus 0.25 and 
 theory: fit of run_full_interaction.py with the clean heat part: F for other readings of the formula, one gas left out, 0.75 and 1.25 times the heat, other masses of the holes.
 share: heat at the temperature at which g is read in results/budget_xc.json, with 0.75 to 1.25 times the clean heat part (0.25 to 1.25 for B and C, see amount), and the Drude g of B and C without it.
 Replaces the heat law of run_heat_law.py (1.73.0 to 1.75.0): with the curves of Yu et al. that law fails by up to 12 %, and the one common rate fits the 11 gases of low density better.
-usage: python3 scripts/run_clean_heat.py [yu amount cold errors dense turning mose2 bulk hiding edge patches theory share] -> results/clean_heat.json (about 25 min; set OMP_NUM_THREADS=1)"""
+usage: python3 scripts/run_clean_heat.py [yu amount cold errors dense turning mose2 mos2 bulk hiding edge patches theory share] -> results/clean_heat.json (about 25 min; set OMP_NUM_THREADS=1)"""
 import json
 import os
 import sys
@@ -217,43 +219,74 @@ def errors(sets=200, seed=1):
     return o
 
 
-def mose2(k=0.88):
+def predict(ref, pr, curves_, dens, k=0.88):
+    """turning points of the curves {name: [[T, R], ...]} (ohm) from the heat part of ref (density pr), scaled with 1/density, and one loss k; nothing fitted"""
     from scipy.interpolate import PchipInterpolator
+    c, rows = np.array(ref, float), {}
+    T, g = c[:, 0], H / c[:, 1]
+    f = PchipInterpolator(np.log(T), np.maximum.accumulate(np.maximum(H / g - H / (g[0] + k / np.pi * np.log(T / T[0])), 0)))
+    t = np.geomspace(T[0], T[-1], 900)
+    h = f(np.log(t))
+    for n, v in curves_.items():
+        v = np.array(v, float)
+        y = H / v[:, 1]
+        near = v[y > y.max() / 1.015, 0]
+
+        def Rs(g1):
+            return H / np.maximum(g1 + k / np.pi * np.log(t / 100), 1e-3) + pr / dens[n] * h
+        lo, hi = 0.01, 200.0
+        for _ in range(60):
+            mid = np.sqrt(lo * hi)
+            lo, hi = (mid, hi) if H / Rs(mid).min() < y.max() else (lo, mid)
+        c_ = float(t[Rs(lo).argmin()])
+        o = {"largest g": r3(y.max()), "measured (K)": None, "calculated (K)": r3(c_)}
+        if near.min() <= 1.01 * v[0, 0]:
+            o["measured (K)"] = "below %.3g" % near.max() if near.max() > 1.3 * v[0, 0] else "below %.3g" % v[0, 0]
+        elif near.max() >= 0.99 * v[-1, 0]:
+            o["measured (K)"] = "above %.3g" % near.min()
+        else:
+            o["measured (K)"], o["ratio"] = r3(np.sqrt(near.min() * near.max())), r3(c_ / np.sqrt(near.min() * near.max()))
+        rows[n] = o
+    return rows
+
+
+def own_heat(curves_, dens, at):
+    """e p (R(T) - lowest R) in 1e-3 V s/cm^2 at the temperatures at, for each curve, with its scattering when cold, and the scatter (%) at each temperature"""
+    o = {n: {"cold": r3(1e3 * QE * dens[n] * np.array(v)[:, 1].min()), "added": [r3(1e3 * QE * dens[n] * (np.interp(T, np.array(v)[:, 0], np.array(v)[:, 1]) - np.array(v)[:, 1].min())) for T in at]} for n, v in curves_.items()}
+    m = np.array([v["added"] for v in o.values()])
+    return {"T (K)": list(at), **o, "scatter (%)": [r3(x) for x in 100 * m.std(0, ddof=1) / m.mean(0)]}
+
+
+def mose2(k=0.88):
     d, o = js("mose2_kim2026.json"), {}
-
-    def one(kind, k=k, dens=True, ref=None):
-        pb, c = ref or [(float(n), np.array(v)) for n, v in d["best curves"][kind].items()][0]
-        T, g = c[:, 0], H / (1e3 * c[:, 1])
-        f = PchipInterpolator(np.log(T), np.maximum.accumulate(np.maximum(H / g - H / (g[0] + k / np.pi * np.log(T / T[0])), 0)))
-        t = np.geomspace(T[0], T[-1], 900)
-        h, rows = f(np.log(t)), {}
-        for n, v in d[kind].items():
-            v = np.array(v)
-            y = H / (1e3 * v[:, 1])
-            near = v[y > y.max() / 1.015, 0]
-            s = pb / float(n) if dens else 1.0
-
-            def Rs(g1):
-                return H / np.maximum(g1 + k / np.pi * np.log(t / 100), 1e-3) + s * h
-            lo, hi = 0.01, 200.0
-            for _ in range(60):
-                mid = np.sqrt(lo * hi)
-                lo, hi = (mid, hi) if H / Rs(mid).min() < y.max() else (lo, mid)
-            c_ = float(t[Rs(lo).argmin()])
-            if near.min() <= v[0, 0] or near.max() >= v[-1, 0]:
-                rows[n] = {"largest g": r3(y.max()), "measured (K)": "below %g" % v[0, 0] if near.min() <= v[0, 0] else "above %g" % near.min(), "calculated (K)": r3(c_)}
-            else:
-                rows[n] = {"largest g": r3(y.max()), "measured (K)": r3(np.sqrt(near.min() * near.max())), "calculated (K)": r3(c_), "ratio": r3(c_ / np.sqrt(near.min() * near.max()))}
-        q = [v["ratio"] for v in rows.values() if "ratio" in v]
-        return rows, [len(q), r3(min(q)), r3(max(q)), r3(np.exp(np.mean(np.log(q))))] if q else None
+    kohm = lambda c: {n: [[T, 1e3 * v] for T, v in q] for n, q in c.items()}  # noqa: E731
+    short = lambda r: (lambda q: [len(q), r3(min(q)), r3(max(q)), r3(np.exp(np.mean(np.log(q))))] if q else None)([v["ratio"] for v in r.values() if "ratio" in v])  # noqa: E731
     for kind in ("holes", "electrons"):
-        o[kind], s = one(kind)
-        o[kind + ": curves that turn, smallest, largest, mean ratio"] = s
-    v = [r for r in o["holes"].values() if "ratio" in r]
-    g = np.log([r["largest g"] for r in v])
-    o["holes, turning point goes as g to the power, measured and calculated"] = [r3(np.polyfit(g, np.log([r[x] for r in v]), 1)[0]) for x in ("measured (K)", "calculated (K)")]
-    top = max(d["holes"], key=float)
-    o["holes, other choices (number, smallest, largest, mean ratio)"] = {"k = 0.6": one("holes", 0.6)[1], "k = 1.2": one("holes", 1.2)[1], "density left out": one("holes", dens=False)[1], "heat part from the curve at %s" % top: one("holes", ref=(float(top), np.array(d["holes"][top])))[1]}
+        c, b = kohm(d[kind]), kohm(d["best curves"][kind])
+        p, nb = {n: float(n) * 1e12 for n in c}, list(b)[0]
+        o[kind] = predict(b[nb], float(nb) * 1e12, c, p, k)
+        o[kind + ": curves that turn, smallest, largest, mean ratio"] = short(o[kind])
+        if kind == "holes":
+            v = [r for r in o[kind].values() if "ratio" in r]
+            g = np.log([r["largest g"] for r in v])
+            o["holes, turning point goes as g to the power, measured and calculated"] = [r3(np.polyfit(g, np.log([r[x] for r in v]), 1)[0]) for x in ("measured (K)", "calculated (K)")]
+            q = {"k = 0.6": short(predict(b[nb], float(nb) * 1e12, c, p, 0.6)), "k = 1.2": short(predict(b[nb], float(nb) * 1e12, c, p, 1.2)), "density left out": short(predict(b[nb], 1.0, c, {n: 1.0 for n in c}, k))}
+            up = sorted((n for n in c if np.array(c[n])[:, 1].argmin() == 0), key=float)
+            for n in up:
+                q["heat part from the curve at %s" % n] = short(predict(c[n], p[n], c, p, k))
+            o["holes, other choices (number, smallest, largest, mean ratio)"] = q
+            o["heat part of the curves above the crossover"] = own_heat({**{n: c[n] for n in up}, nb: b[nb]}, {**p, nb: float(nb) * 1e12}, (8, 12, 19))
+    return o
+
+
+def mos2(k=0.88):
+    d, o = js("mos2_baugher2013.json"), {}
+    for s, c, ok in (("B2, two layers", d["two layers"], ("0", "25", "50", "75")), ("M1, one layer", {n: v for n, v in d["one layer, M1"].items() if n != "source"}, ("-25", "0", "25", "50"))):
+        q = d["density"][s[:2]]
+        m, b = np.polyfit([0, 25, 50], [q[v][0] for v in ("0", "25", "50")], 1)
+        p = {n: (b + m * float(n)) * 1e13 for n in c}
+        o[s] = {"density (1e13 cm^-2)": {n: r3(v / 1e13) for n, v in p.items()}, "capacitance from the slope (nF/cm^2)": r3(m * 1e13 * QE * 1e9),
+                "heat part": own_heat({n: c[n] for n in ok}, p, (100, 200, 299)), "turning": predict(c[ok[-1]], p[ok[-1]], {n: v for n, v in c.items() if n != ok[-1]}, p, k)}
     return o
 
 
@@ -453,7 +486,7 @@ def share():
 
 if __name__ == "__main__":
     o = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for k in sys.argv[1:] or ("yu", "amount", "cold", "errors", "dense", "turning", "mose2", "bulk", "hiding", "edge", "patches", "theory", "share"):
+    for k in sys.argv[1:] or ("yu", "amount", "cold", "errors", "dense", "turning", "mose2", "mos2", "bulk", "hiding", "edge", "patches", "theory", "share"):
         o[k] = globals()[k]()
         json.dump(o, open(OUT, "w"), indent=1)
         print(k, json.dumps(o[k])[:6000], flush=True)
