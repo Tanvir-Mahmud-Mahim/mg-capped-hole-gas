@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.69.0 (2026-12)
+
+The Al next to the holes has been measured in one series of samples, and it accounts for the missing scattering there.
+
+- CORRECTION: version 1.68.0 and its paper said that nobody had measured the Al at the holes in these stacks. T. Zhang et al. (Fundam. Res. 5, 2901 (2025), Fig. 1(c)) show the element profile of X2, a sister sample of X4 and X5.
+- data/al_profile_zhangt2025.json (new): the Al fraction read from that figure (0.155 in the barrier, nominal 0.15).
+- run_measured_al.py (new). The side facing the channel below is as sharp as the blur of the picture (0.45 nm rms); on the side of the holes the Al falls off over 2.2 to 2.6 nm (10 to 90 %). Put into X4 and X5, with nothing fitted to the transport
+  data, it gives 2.7 to 8.3 and 0.8 to 3.3e12 cm^-2 centres at the quantum limit, 6.3 and 2.5 at U = 0.7 eV. Missing are 5.5 to 6.5 and 1.7 to 3.2. Limits: the profile is of the sister sample, and the picture cannot tell mixed Al from steps.
+- run_measured_al.py sims, data/al_sims_zhang2026.json (new): the Al signal of SIMS in B, C and D (H. Zhang et al. 2026, Fig. 2) limits the spread there to 2.1, 2.4 and 2.2 nm (10 to 90 %).
+- run_exchange.py (new). What stops the holes in B and C: disorder and repulsion with the exchange between places (Hartree-Fock, times one number A). With A = 0.5 for all gases and one disorder width each, g of B and C follows within a factor of two from
+  140 to 20 K on sheets of 15 holes (26 holes: up to three times too low at 20 K); A = 0.35 is too weak, 0.7 too strong, 0 gives no fall. The turning point falls with g as in the data, less steeply. D falls too fast at 20 K. A is fitted and the sheets are small, so this is a candidate.
+- make_figures.py: Fig. 3(b) shows this profile; the old panel (one neutral Mg) is now figS13. figS4(b) shows B and C with exchange.
+
 ## 1.68.0 (2026-12)
 
 What poor growth adds scatters strongly but takes no holes, and Al mixed into the GaN fits.

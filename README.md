@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.68.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.69.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -161,6 +161,8 @@ python3 scripts/run_extra_donors.py            # the 'holes keep apart' term fro
 python3 scripts/run_neutral_test.py            # is the scatterer that growth adds charged or neutral? (about 30 min)
 python3 scripts/run_al_mixing.py               # Al mixed into the GaN next to the holes (about 20 min)
 python3 scripts/run_warm_share.py              # gases far from the Mg: thermal share of the resistance, what is left for defects (seconds)
+python3 scripts/run_measured_al.py             # the Al profile measured in X2, and the scattering it causes in X4 and X5 (about 15 min)
+python3 scripts/run_exchange.py                # what stops the holes: disorder and repulsion with exchange (about 1.5 h)
 python3 scripts/run_uneven_barrier.py          # uneven Al in the barrier (about 2 min)
 python3 scripts/run_dislocations.py            # charged dislocations; all known causes taken at their strongest (seconds)
 python3 scripts/run_donor_limit.py             # donors that do not fall with the Mg near the holes, and the most donors that the measured hole number allows (about 1 h)
@@ -255,6 +257,9 @@ profiles used by the transport scripts.
 | All known causes at their strongest together, over the largest Drude g | B 0.61, D 0.76 (AlN below) and 0.51 (on top), E 0.83, C 1.5; with Al spread over 1 nm C 1.07 | `run_dislocations.py` |
 | Two pairs of samples that differ in growth: scattering, and number of holes, poorer over better | 1.6 and 1.2 (Wu et al., 100 K); 2.5 to 2.8 and 1.05 to 1.13 (Chaudhuri et al., 77 K). Charged defects would have taken the holes, so the added ones are probably mostly neutral | `run_neutral_test.py` |
 | Al spread over 1 nm into the GaN (atom probe), share of the missing scattering | C 4 to 37 %, D 12 to 156 %, E 16 to 114 %, X4 39 to 140 %, X5 20 to 148 %, S 19 to 195 %; holes -2 to +4 % | `run_al_mixing.py`, `run_warm_share.py` |
+| Al signal of SIMS in B, C, D: longest possible Al tail towards the holes (10 to 90 %) | 2.1, 2.4 and 2.2 nm | `run_measured_al.py sims` |
+| Disorder and repulsion with half of the full exchange, g calculated over measured, 140 to 20 K | C 0.5 to 2.0 and B 0.8 to 1.6 (one strength for both, one disorder width each; on sheets of 26 holes 0.3 to 1.1 at 20 K); D within 33 % down to 40 K, 0.4 to 0.7 at 20 K. Without exchange g grows on cooling | `run_exchange.py` |
+| Al measured across X2 (T. Zhang et al. 2025): spread on the side of the holes, and its scattering in X4 and X5 against what is missing (1e12 cm^-2) | 2.2 to 2.6 nm (10 to 90 %), the other side sharp; X4 2.7 to 8.3 (6.3 at U = 0.7 eV) against 5.5 to 6.5, X5 0.8 to 3.3 (2.5) against 1.7 to 3.2 | `run_measured_al.py` |
 | Share of the resistance of X4 and X5 at 90 K that grows with temperature | 47 to 51 % and 53 to 74 %, 4 to 6 times the published vibrations; missing small centres then 5.5 to 6.5 and 1.7 to 3.2e12 cm^-2 | `run_warm_share.py` |
 | Uneven Al in the barrier (uneven fixed charge): rms Al fraction that would fill the gap | C 0.05 or more, D and E 0.1 or more; atom probe found 0.011 | `run_uneven_barrier.py` |
 | Warm rise of the resistance against the lattice vibrations | GaN: 0.8 to 1.6 times the published strength in B, E, P2 to P4, 2.4 in D and P1, 3 to 5 in X1, X4, X5; MoSe2 holes: 14 kOhm from 6 to 19 K, vibrations at most 0.8 kOhm | `run_turning.py` |
