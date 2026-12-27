@@ -6,6 +6,8 @@ The sheets of run_quantum_uneven.py (waves on a periodic lattice, ions at random
    exchange. A = 0 has no exchange. The local density treatment of run_spin_sheets.py has no exchange over distances.
 All states, the filling at temperature T and both density matrices are iterated until they agree, from warm to cold. g from the Kubo formula without field, damping 0.3 and 1 k_B T, its share taken out with a clean sheet.
 One A for all gases, one W for each curve. unpaired: sum over the sites of |up - down| over the number of holes.
+NOTE (version 1.71.0): the exchange here uses the repulsion of the repeating sheet, which leaves out its average. That makes it too weak by a part that falls as one over the size, so A came out larger on small sheets (0.5, 0.45, 0.4).
+run_screened_exchange.py corrects this (A = 0.3 at every size) and is used in the papers.
 Known limits: A is fitted; Hartree-Fock on small lattices overstates how much interactions localize (Vojta, Epperlein, Schreiber, Phys. Rev. Lett. 81, 4212 (1998), arXiv:cond-mat/9806194); sheets of 18 x 18 sites hold 15 holes. size: a smaller A on sheets of 24 x 24 sites (26 holes), where
 the fall is steeper; big: 30 x 30 sites (41 holes).
 usage: python3 scripts/run_exchange.py map|check|weak|size|big -> results/exchange.json (map about 1 h, check 20 min, weak 20 min)"""

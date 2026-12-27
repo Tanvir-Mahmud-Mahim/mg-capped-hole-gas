@@ -872,9 +872,34 @@ def figS3():
     F.save(fig, "figS3")
 
 
+def fig_two_effects():
+    """interference and interaction for E, each alone and both (Fig. S2(c) up to version 1.70.0), for the lesson"""
+    import run_full_interaction as rf
+    ft, cur = load("flat_line_test.json"), low_t_curves(120.0, 80.0)
+    fig, c = plt.subplots(figsize=(3.0, 2.4))
+    th = ft["theory"]["theory, t integral"]
+    gd, Fv, al = th["g_D"]["E"], th["F"], th["alpha_meV_nm"]
+    T = np.linspace(18.0, 72.0, 40)
+    g = lambda **k: H_E2 / rf.model_R("E", T, gd, Fv, al, **k)  # noqa: E731
+    c.axhline(gd, color="0.5", lw=0.6, ls="--")
+    c.text(20, gd + 0.04, "neither", fontsize=TXT, va="bottom")
+    c.plot(T, g(mode="full", wl=False), "-", color=COL["M"], lw=0.9, label="interaction only")
+    c.plot(T, g(mode="full"), "-", color="k", lw=1.0, label="both")
+    c.plot(T, g(mode="none"), "-", color=COL["I"], lw=0.9, label="interference only")
+    arr, tr = cur["E"]
+    arr = arr[arr[:, 0] <= 70]
+    mark(c, arr[:, 0], H_E2 / arr[:, 1], tr, ms=3.4, zorder=3)
+    c.set_xlim(10, 80)
+    c.set_ylim(0.35, 3.4)
+    c.set_xlabel("Temperature (K)")
+    c.set_ylabel("$g$ of sample E")
+    c.legend(loc="lower left", frameon=False, borderaxespad=0.2, labelspacing=0.25, handlelength=1.4)
+    F.save(fig, "figS15", 3.0)
+
+
 def figS4():
     """(a) The six gases above g = 1 with the theory (results/flat_line_test.json); (b) B and C with
-    their low-energy holes unable to move (results/mobility_edge.json); (c) the two effects for E."""
+    their low-energy holes unable to move (results/mobility_edge.json); (c) four gases at 20 K, measured and in the two states calculated with exchange."""
     import run_full_interaction as rf
     import phonons
     import run_mobility_edge as me
@@ -906,33 +931,30 @@ def figS4():
         bb.plot(T[T >= 30], y[T >= 30], "-", color="0.25", lw=0.8)
         bb.plot(T[T <= 30], y[T <= 30], ls=(0, (2, 1.5)), color="0.25", lw=0.8)
         bb.text(120, arr[-1, 1] / 1e3 * {"B": 0.72, "C": 1.38}[lab], lab, fontsize=TXT + 0.4, va="center", ha="center")
-    ex = load("exchange.json")["big"]
-    for k in ("B, W = 50 meV, A = 0.4, L = 30, ns = 4, first = 60", "C, W = 130 meV, A = 0.4, L = 30, ns = 4, first = 60"):  # with exchange (run_exchange.py big), both dampings
-        y = H_E2 / 1e3 / np.array(ex[k]["g, damping 0.3 and 1 k_B T"])
-        bb.fill_between(ex[k]["T_K"], y.min(1) * 0.97, y.max(1) * 1.03, color="#56B4E9", alpha=0.45, lw=0, zorder=0).set_gid("back")
     bb.set_yscale("log")
     bb.set_xlim(0, 135)
     bb.set_ylim(20, 3500)
     bb.set_xlabel("Temperature (K)")
     bb.set_ylabel(r"Sheet resistance (k$\Omega$)", labelpad=1)
     F.label(bb, "(b)", x=-0.24)
-    th = ft["theory"]["theory, t integral"]
-    gd, Fv, al = th["g_D"]["E"], th["F"], th["alpha_meV_nm"]
-    T = np.linspace(18.0, 72.0, 40)
-    g = lambda **k: H_E2 / rf.model_R("E", T, gd, Fv, al, **k)  # noqa: E731
-    c.axhline(gd, color="0.5", lw=0.6, ls="--")
-    c.text(20, gd + 0.04, "neither", fontsize=TXT, va="bottom")
-    c.plot(T, g(mode="full", wl=False), "-", color=COL["M"], lw=0.9, label="interaction only")
-    c.plot(T, g(mode="full"), "-", color="k", lw=1.0, label="both")
-    c.plot(T, g(mode="none"), "-", color=COL["I"], lw=0.9, label="interference only")
-    arr, tr = cur["E"]
-    arr = arr[arr[:, 0] <= 70]
-    mark(c, arr[:, 0], H_E2 / arr[:, 1], tr, ms=3.4, zorder=3)
-    c.set_xlim(10, 80)
-    c.set_ylim(0.35, 3.4)
-    c.set_xlabel("Temperature (K)")
-    c.set_ylabel("$g$ of sample E")
-    c.legend(loc="lower left", frameon=False, borderaxespad=0.2, labelspacing=0.25, handlelength=1.4)
+    # (c) the four gases at 20 K, measured and in the two states of the calculation with exchange (results/screened_exchange.json)
+    ex, k20 = load("screened_exchange.json"), "g, damping 0.3 and 1 k_B T"
+    for i, (lab, W) in enumerate((("C", "C:130"), ("B", "B:50"), ("D", "D, AlN below:160"), ("E", "E:185"))):
+        for mode, x, col, name in (("stopped:0.5", -0.13, "#0072B2", "many holes stuck"), ("screened:0", 0.13, "0.6", "all holes move")):
+            v = next(ex[k] for k in ("%s:%s:%d:%d" % (W, mode, L, n) for L, n in ((24, 6), (24, 4), (18, 6))) if k in ex)
+            g = v[k20][v["T_K"].index(20.0)]
+            e = v["error"][v["T_K"].index(20.0)]
+            c.plot([i + x] * 2, [min(g) - e[int(np.argmin(g))], max(g) + e[int(np.argmax(g))]], "-", color=col, lw=5, solid_capstyle="butt", label=name if i == 0 else None)
+        arr = cur[lab][0]
+        c.plot(i, H_E2 / arr[np.argmin(np.abs(arr[:, 0] - 20.0)), 1], "o", color="k", ms=4, zorder=4, label="measured" if i == 0 else None)
+    c.set_yscale("log")
+    c.set_xlim(-0.6, 3.6)
+    c.set_ylim(0.012, 40)
+    c.set_xticks(range(4))
+    c.set_xticklabels(["C", "B", "D", "E"])
+    c.tick_params(axis="x", which="both", length=0)
+    c.set_ylabel("$g$ at 20 K", labelpad=1)
+    c.legend(loc="upper left", frameon=False, borderaxespad=0.2, labelspacing=0.25, handlelength=1.0)
     F.label(c, "(c)", x=-0.24)
     F.save(fig, "figS4", F.WIDE)
 
@@ -943,6 +965,7 @@ if __name__ == "__main__":
     fig3()
     fig_neutral()
     fig_pairs()
+    fig_two_effects()
     fig4()
     plt.rcParams.update(SM_FONT)
     figS1()
