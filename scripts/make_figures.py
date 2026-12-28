@@ -276,7 +276,7 @@ def lowest_resistance(a, calc=True):
         if calc:
             a.plot(v["g"], tu[n]["calculated, a = 1, k = 0.88"][0], "o", mfc="none", mec="0.25", mew=0.7, ms=4.4, zorder=5)
         a.text(x_, y_, n, fontsize=8.5, va="center", ha=ha, color=COL[tr[n]])
-    a.text(G_LO - 0.06, 168, "crossover", fontsize=8, va="center", ha="right", color="0.3")
+    a.text(G_HI + 0.06, 168, "crossover", fontsize=8, va="center", ha="left", color="0.3")
     if calc:
         a.plot(1.08, 148, "o", mfc="none", mec="0.25", mew=0.7, ms=4.4)
         a.text(1.17, 148, "calculated", fontsize=8, va="center", ha="left", color="0.25")
@@ -678,31 +678,29 @@ def scale(ax):
 
 
 def figS9():
-    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) scattering that heat adds to three clean gases and to holes in bulk GaN (data/gan_heat_curves.json, gan_bulk_mobility.json); (c) heat part of each gas over that of the clean gases (results/clean_heat.json)"""
+    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) scattering that heat adds to three clean gases and to holes in bulk GaN (data/gan_heat_curves.json, gan_bulk_mobility.json); (c) heat part that seven gases seem to need without and with the loss in the cold (results/clean_heat.json)"""
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 1.8), gridspec_kw=dict(wspace=0.42))
     materials(a)
     a.set_title("(a)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     heat_part(b)
     b.set_title("(b)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
-    # (c) heat part of each gas over that of the clean gases, against the scattering without heat (results/clean_heat.json, amount and dense)
-    d = load("clean_heat.json")
-    c.axhspan(0.75, 1.25, color="0.88", lw=0, gid="back")
+    # (c) heat part that seven gases measured both cold and warm seem to need, without and with the loss (results/clean_heat.json, mooij)
+    q = load("clean_heat.json")["mooij"]["heat needed by seven gases without a loss, with k = 0.73, with k = 0.88"]
+    g = {n: v["g"] for n, v in load("spacer_series.json")["data"]["lowest resistance"].items()}
+    c.axhspan(0.8, 1.2, color="0.88", lw=0, gid="back")
     c.axhline(1, color="0.5", lw=0.8, gid="back")
-    for n, v in d["amount"].items():
-        if "scattering without heat (1e-3 V s/cm^2)" in v and n != "E":
-            q = v["a (k = 0, 0.73, 0.88)"]
-            c.plot(v["scattering without heat (1e-3 V s/cm^2)"], q[1], "o", color="0.35" if n[:2] == "Yu" else "#0072B2", ms=3.4, mew=0)
-    c.text(3.1, 2.12, "clean gases", color="0.35", fontsize=8, ha="left", va="center")
-    c.text(3.1, 1.72, "Mg-capped", color="#0072B2", fontsize=8, ha="left", va="center")
-    c.set_xscale("log")
-    c.set_xlim(2.7, 110)
-    c.set_ylim(0, 2.4)
-    c.xaxis.set_major_locator(FixedLocator([3, 10, 30]))
-    c.xaxis.set_major_formatter(FixedFormatter(["3", "10", "30"]))
-    c.xaxis.set_minor_formatter(NullFormatter())
-    c.set_yticks([0, 1, 2])
-    c.set_xlabel("Scattering without heat")
-    c.set_ylabel("Heat part over\nclean gases", labelpad=1)
+    for n in ("P1", "P2", "P3", "P4", "D", "E", "X1"):
+        c.plot(g[n], q[n][0], "o", mfc="white", mec="#D55E00", mew=0.9, ms=3.6)
+        c.plot(g[n], q[n][2], "o", color="#0072B2", ms=3.9, mew=0)
+    c.text(0.5, 1.42, "with the loss", color="#0072B2", fontsize=8, ha="left", va="center")
+    c.text(0.5, 0.08, "without the loss", color="#D55E00", fontsize=8, ha="left", va="center")
+    c.set_xlim(0.4, 2.6)
+    c.set_ylim(-0.05, 1.6)
+    c.set_xticks([1, 2])
+    c.set_yticks([0, 0.5, 1, 1.5])
+    c.set_yticklabels(["0", "0.5", "1", "1.5"])
+    c.set_xlabel("Largest conductance $g$")
+    c.set_ylabel("Heat part needed,\nover clean gases", labelpad=1)
     c.set_title("(c)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
     F.save(fig, "figS9", F.WIDE)
 

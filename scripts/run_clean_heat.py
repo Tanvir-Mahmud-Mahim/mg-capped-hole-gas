@@ -10,6 +10,8 @@ cold: six gases with g > 1 (P1 to P4, D, E) from 16 to 130 K with TWO numbers fo
 dense: seven GaN/AlN gases without Mg at the holes and with nearly the same high density. R(T) - R(cold) against R(cold): straight line at each temperature (a part common to all and a part in proportion to the disorder).
 turning: temperature of the lowest resistance of ten gases from their largest g and their density alone, with the clean heat part and one k for all (a, k from cold), nothing fitted to single gases. C, X1, B and Wa were not used to find k. Below 30 K the heat part is continued as T^1.7.
    Near the minimum (h/e^2) k / (pi g^2) = T dR_heat/dT, so the turning point falls with g and grows with the density.
+mooij: in disordered metals the resistance rises less with heat the more resistive the metal is (Mooij, Phys. Status Solidi A 17, 521 (1973)). Proposed reasons: disorder weakens the heat part itself (Ciuchi et al., npj Quantum Mater. 3, 44 (2018)), or a loss from interference hides it (Gantmakher, JETP Lett. 94, 626 (2011)).
+   Ten gases over all their readings, two numbers per gas each: heat part x a without a loss (it can only rise or fall with T, never turn), or the full clean heat part with a loss k. Then how much heat the seven gases measured both cold and warm seem to need without and with a loss (from amount).
 errors: how much of the gas-to-gas scatter of a and k do errors alone give. 200 artificial sets of the ten gases with a = 1 and k = 0.88 for all, the same temperatures, and errors that we ASSUME (one standard deviation): readings 1 % at random and 1 % as a slope over the whole range,
    heat part 10 % and the curve of any one of the three clean gases, density 15 %, size of the device 10 %. Fitted like the data. Then the loss that the theory of run_full_interaction.py (F and g_D from theory) gives for each of the six gases, as a straight line of g against ln T from 16 to 60 K, next to the data without the heat part.
 mose2: the balance in another material. One gated MoSe2 sample (Kim et al. 2026, data/mose2_kim2026.json), the only one of our gated samples with printed densities. Heat part from the best curve (holes 6.22, electrons 2.57e12 cm^-2, without its own loss), scaled with 1/density; loss k = 0.88 from GaN; nothing fitted.
@@ -24,7 +26,7 @@ patches: B and C with an uneven density as in run_hall_patches.py plus 0.25 and 
 theory: fit of run_full_interaction.py with the clean heat part: F for other readings of the formula, one gas left out, 0.75 and 1.25 times the heat, other masses of the holes.
 share: heat at the temperature at which g is read in results/budget_xc.json, with 0.75 to 1.25 times the clean heat part (0.25 to 1.25 for B and C, see amount), and the Drude g of B and C without it.
 Replaces the heat law of run_heat_law.py (1.73.0 to 1.75.0): with the curves of Yu et al. that law fails by up to 12 %, and the one common rate fits the 11 gases of low density better.
-usage: python3 scripts/run_clean_heat.py [yu amount cold errors dense turning mose2 mos2 bulk hiding edge patches theory share] -> results/clean_heat.json (about 25 min; set OMP_NUM_THREADS=1)"""
+usage: python3 scripts/run_clean_heat.py [yu amount cold mooij errors dense turning mose2 mos2 bulk hiding edge patches theory share] -> results/clean_heat.json (about 25 min; set OMP_NUM_THREADS=1)"""
 import json
 import os
 import sys
@@ -174,6 +176,21 @@ def cold():
 
 
 WINDOW = {"P1": (16, 130), "P2": (16, 130), "P3": (16, 130), "P4": (16, 130), "D": (20, 150), "E": (20, 100), "X1": (90, 200), "Wa": (20, 216), "B": (40, 150), "C": (40, 150)}
+
+
+def mooij():
+    C, o = curves(), {}
+    for n, w in WINDOW.items():
+        a, b, c = fit(C, (n,), *w, k=0.0), fit(C, (n,), *w, a=1.0), fit(C, (n,), *w, a=1.0, k=0.88)
+        o[n] = {"weakened heat, no loss: a, rms (%)": [a["a"][0], a["rms (%)"][n]], "full heat, loss: k, rms (%)": [b["k"][0], b["rms (%)"][n]], "full heat, k = 0.88: rms (%)": c["rms (%)"][n]}
+    m = json.load(open(OUT))["amount"]
+    s = [n for n in ("P1", "P2", "P3", "P4", "D", "E", "X1")]
+    v = np.array([m[n]["a (k = 0, 0.73, 0.88)"] for n in s])
+    q = np.array([[d["weakened heat, no loss: a, rms (%)"][1], d["full heat, loss: k, rms (%)"][1]] for d in o.values()])
+    o["rms over the ten gases (%), weakened heat and loss"] = [r3(x) for x in np.sqrt((q ** 2).mean(0))]
+    o["loss fits better in"] = [n for n, x in zip(WINDOW, q) if x[1] < x[0]]
+    o["heat needed by seven gases without a loss, with k = 0.73, with k = 0.88"] = {**{n: list(x) for n, x in zip(s, v)}, "mean": [r3(x) for x in v.mean(0)], "scatter": [r3(x) for x in v.std(0, ddof=1)]}
+    return o
 
 
 def errors(sets=200, seed=1):
@@ -486,7 +503,7 @@ def share():
 
 if __name__ == "__main__":
     o = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for k in sys.argv[1:] or ("yu", "amount", "cold", "errors", "dense", "turning", "mose2", "mos2", "bulk", "hiding", "edge", "patches", "theory", "share"):
+    for k in sys.argv[1:] or ("yu", "amount", "cold", "mooij", "errors", "dense", "turning", "mose2", "mos2", "bulk", "hiding", "edge", "patches", "theory", "share"):
         o[k] = globals()[k]()
         json.dump(o, open(OUT, "w"), indent=1)
         print(k, json.dumps(o[k])[:6000], flush=True)
