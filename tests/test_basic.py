@@ -1494,3 +1494,23 @@ def test_mooij_rule():
     assert abs(np.polyfit(ch.resistance(p, a[m, 0]), a[m, 1], 1)[0] - q["D"][0]) < 0.06
     six = np.array([[o[n]["weakened heat, no loss: a, rms (%)"][1], o[n]["full heat, loss: k, rms (%)"][1]] for n in ch.SIX])
     assert np.allclose(np.sqrt((six ** 2).mean(0)), (3.3, 1.5), atol=0.1)
+
+
+def test_mooij_plot_and_limit():
+    """run_clean_heat.py mooij: temperature coefficient at 100 K of 18 gases, and a lower limit of the free path as a third reason"""
+    import numpy as np
+    import run_clean_heat as ch
+    c = ch.coefficient()
+    lo, hi = c["most resistive gas with a positive, least resistive with a negative one (kohm)"]
+    assert c["number"] == 18 and c["rank correlation"] < -0.7 and 40 < lo < hi < 43
+    z = c["zero from the balance at 0.5, 1, 2e13 cm^-2 (kohm)"]
+    assert z[0] > lo > z[1] > z[2]
+    for w in ((69, 145), (60, 130), (79, 121)):                              # the signs do not depend on the range; Wa is about zero
+        d = ch.coefficient(lo=w[0], hi=w[1])["resistance (kohm), coefficient (% per K)"]
+        assert all(v[1] > 0 for v in d.values() if v[0] < 30) and all(v[1] < 0 for n, v in d.items() if v[0] > 30 and n != "Wa") and abs(d["Wa"][1]) < 0.1
+    a = ch.curves()["C"][0]                                                  # by hand: C, readings at 80, 100 and 120 K
+    r = np.interp([80, 100, 120], a[:, 0], a[:, 1])
+    assert abs(100 * (r[2] - r[0]) / 40 / r[1] - d["C"][1]) < 0.03
+    C = ch.curves()
+    u = np.array([ch.limit(C, n, *w) for n, w in ch.WINDOW.items()])
+    assert 13 < np.sqrt((u ** 2).mean()) < 15
