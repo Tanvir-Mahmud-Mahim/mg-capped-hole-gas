@@ -3399,5 +3399,179 @@
     }
    }
   }
+ },
+ "mooij": {
+  "P1": {
+   "weakened heat, no loss: a, rms (%)": [
+    0.81,
+    1.44
+   ],
+   "full heat, loss: k, rms (%)": [
+    0.518,
+    0.706
+   ],
+   "full heat, k = 0.88: rms (%)": 2.72
+  },
+  "P2": {
+   "weakened heat, no loss: a, rms (%)": [
+    0.392,
+    3.08
+   ],
+   "full heat, loss: k, rms (%)": [
+    1.29,
+    2.43
+   ],
+   "full heat, k = 0.88: rms (%)": 4.22
+  },
+  "P3": {
+   "weakened heat, no loss: a, rms (%)": [
+    0.596,
+    1.95
+   ],
+   "full heat, loss: k, rms (%)": [
+    1.23,
+    1.94
+   ],
+   "full heat, k = 0.88: rms (%)": 2.65
+  },
+  "P4": {
+   "weakened heat, no loss: a, rms (%)": [
+    0.587,
+    2.79
+   ],
+   "full heat, loss: k, rms (%)": [
+    1.17,
+    0.584
+   ],
+   "full heat, k = 0.88: rms (%)": 1.87
+  },
+  "D": {
+   "weakened heat, no loss: a, rms (%)": [
+    -0.0744,
+    6.46
+   ],
+   "full heat, loss: k, rms (%)": [
+    0.762,
+    1.37
+   ],
+   "full heat, k = 0.88: rms (%)": 2.41
+  },
+  "E": {
+   "weakened heat, no loss: a, rms (%)": [
+    0.159,
+    1.16
+   ],
+   "full heat, loss: k, rms (%)": [
+    0.815,
+    1.31
+   ],
+   "full heat, k = 0.88: rms (%)": 1.42
+  },
+  "X1": {
+   "weakened heat, no loss: a, rms (%)": [
+    0.262,
+    2.59
+   ],
+   "full heat, loss: k, rms (%)": [
+    0.841,
+    0.811
+   ],
+   "full heat, k = 0.88: rms (%)": 0.868
+  },
+  "Wa": {
+   "weakened heat, no loss: a, rms (%)": [
+    -0.849,
+    15.7
+   ],
+   "full heat, loss: k, rms (%)": [
+    0.622,
+    5.84
+   ],
+   "full heat, k = 0.88: rms (%)": 9.72
+  },
+  "B": {
+   "weakened heat, no loss: a, rms (%)": [
+    -0.926,
+    13.5
+   ],
+   "full heat, loss: k, rms (%)": [
+    2.04,
+    5.56
+   ],
+   "full heat, k = 0.88: rms (%)": 19.3
+  },
+  "C": {
+   "weakened heat, no loss: a, rms (%)": [
+    -4.89,
+    20.1
+   ],
+   "full heat, loss: k, rms (%)": [
+    0.849,
+    1.09
+   ],
+   "full heat, k = 0.88: rms (%)": 1.77
+  },
+  "rms over the ten gases (%), weakened heat and loss": [
+   9.52,
+   2.85
+  ],
+  "loss fits better in": [
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "D",
+   "X1",
+   "Wa",
+   "B",
+   "C"
+  ],
+  "heat needed by seven gases without a loss, with k = 0.73, with k = 0.88": {
+   "P1": [
+    0.873,
+    1.04,
+    1.07
+   ],
+   "P2": [
+    0.534,
+    0.763,
+    0.802
+   ],
+   "P3": [
+    0.631,
+    0.824,
+    0.858
+   ],
+   "P4": [
+    0.695,
+    0.906,
+    0.942
+   ],
+   "D": [
+    0.288,
+    1.02,
+    1.13
+   ],
+   "E": [
+    0.286,
+    0.809,
+    0.898
+   ],
+   "X1": [
+    0.262,
+    0.943,
+    1.04
+   ],
+   "mean": [
+    0.51,
+    0.901,
+    0.963
+   ],
+   "scatter": [
+    0.239,
+    0.107,
+    0.12
+   ]
+  }
  }
 }
