@@ -821,6 +821,31 @@ def figS16():
     F.save(fig, "figS16", 0.74 * F.WIDE)
 
 
+def figS17():
+    """size of the loss in the cold of ten gases, each alone, with its error, in the order of their largest g; the common value and what the theory of a good metal expects (results/common_loss.json)"""
+    d, low = load("common_loss.json"), load("spacer_series.json")["data"]["lowest resistance"]
+    fig, a = plt.subplots(figsize=(3.6, 2.2))
+    n = sorted(d["data"]["logarithm"]["loss c"], key=lambda q: low[q]["g"])
+    e = d["errors"]["logarithm"]
+    c, s = e["common value, weighted, and its error"]
+    a.axhspan(c - s, c + s, color="#56B4E9", alpha=0.45, lw=0, gid="back")
+    t = [d["theory"]["k from it"][q] for q in n]
+    a.plot(range(10), t, "-", color="#D55E00", lw=1.2, gid="back")
+    a.errorbar(range(10), [d["data"]["logarithm"]["loss c"][q] for q in n], yerr=[e["error of single gases (half of 16 to 84 %)"][q] for q in n], fmt="o", color="k", ms=3.4, mew=0, lw=0.9)
+    a.text(9.35, 1.68, "theory", fontsize=TXT, color="#D55E00", ha="right", va="center")
+    a.text(9.35, 1.51, "one loss for all", fontsize=TXT, color="#0072B2", ha="right", va="center")
+    a.text(4.6, 1.68, "each gas alone", fontsize=TXT, color="k", ha="center", va="center")
+    a.set_xlim(-0.6, 9.6)
+    a.set_ylim(0, 1.82)
+    a.set_yticks([0, 0.5, 1, 1.5])
+    a.set_xticks(range(10))
+    a.set_xticklabels(n)
+    a.tick_params(axis="x", length=0)
+    a.set_xlabel("Gas, in the order of its conductance")
+    a.set_ylabel("Size of the loss $k$")
+    F.save(fig, "figS17", 0.52 * F.WIDE)
+
+
 def figS8():
     """Holes of C that repel each other above random Mg (run_phase_breaking.py), with the known centres only and with the disorder made strong enough to give the measured g at 100 K:
     (a) share of unpaired spins, (b) g on cooling, with the measured g. Bands: both ways to put in the thickness of the gas and dampings of 0.05 to 1 k_B T."""
@@ -1067,7 +1092,8 @@ if __name__ == "__main__":
     figS10()
     figS12()
     figS16()
-    bad = {n: F.CLASHES[n] for n in ("fig1", "fig2", "fig3", "fig4", "figS4", "figS8", "figS9", "figS10", "figS16")}
+    figS17()
+    bad = {n: F.CLASHES[n] for n in ("fig1", "fig2", "fig3", "fig4", "figS4", "figS8", "figS9", "figS10", "figS16", "figS17")}
     json.dump(bad, open(os.path.join(R, "figure_clashes.json"), "w"), indent=1)
     print("clashes in the figures:", {n: v for n, v in bad.items() if v} or "none")
     print("figures written to", F.FIG)
