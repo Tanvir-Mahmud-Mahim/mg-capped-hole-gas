@@ -368,6 +368,12 @@
    ],
    "scattering without heat (1e-3 V s/cm^2)": 5.62
   },
+  "g with Hall density, X2": {
+   "a, k = 0.73": 3.3
+  },
+  "g with Hall density, X3": {
+   "a, k = 0.73": 2.91
+  },
   "Mg-capped gases": {
    "number": 15,
    "mean, scatter, smallest, largest": [
