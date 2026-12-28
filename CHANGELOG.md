@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.82.0 (2026-12)
+
+Mooij's paper read in full.
+
+- CORRECTION: 1.81.0 spoke of a rule of metals. Mooij's rule is about disordered alloys, mostly of transition metals, near room temperature, with data up to 1100 K. The Letter now says so, and that the result for GaN does not settle the question for alloys.
+- NEW: his own explanation, a lower limit of the free path, tested as a third reason (run_clean_heat.py mooij). It misses the readings of the ten gases by 13.9 % (weaker heat part 9.5 %, hidden loss 2.9 %).
+- NEW: his plot for 18 GaN gases at 100 K, without a model. The temperature coefficient falls with the resistance and changes sign near 41 kohm (Wa, zero within 0.1 % per K). The balance puts this at 21 to 47 kohm, depending on the density. Gas by gas it is only rough and has the wrong sign for B and Wa.
+- Supplement: the short check with independent holes on a lattice is left out for room (still in the code).
+- One new test (80 in all).
+
 ## 1.81.0 (2026-12)
 
 Why poor gases seem less sensitive to heat (Mooij's rule).
