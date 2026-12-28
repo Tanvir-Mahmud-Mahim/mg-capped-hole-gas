@@ -1,5 +1,5 @@
 {
- "about": "GaN hole gases without Mg at the interface. mobility in cm^2/Vs, density in cm^-2",
+ "about": "GaN hole gases without Mg at the interface. mobility in cm^2/Vs, density in cm^-2. A21, B21, C21: the mobility is for T_K = 77, the density is the value at 300 K of Table I (densities on cooling: gan_heat_curves.json)",
  "gases": {
   "A21": {
    "mobility": 19.1,
