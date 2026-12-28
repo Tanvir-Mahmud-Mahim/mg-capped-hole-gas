@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.88.0 (2026-12)
+
+Is the disorder that poor growth adds neutral. One pair of samples says so, the other does not decide.
+
+- CORRECTION: the second pair (GaN on AlN with and without Si and O at the interface, Chaudhuri et al. 2021) was taken as a sign of neutral defects, since the poorer sample holds 5 to 13 % more holes. These densities are for 300 K. At 100 K the ratio is 0.85 or 1.16, depending on the cleaner sample taken. Si and O are donors, so they are charged. The numbers of holes do not decide.
+- NEW: run_neutral_test.py counts. The known donors would lower the density by only 9 to 10 %. In our calculation they scatter 5 to 8 times less than measured. If charges scattered 5 times more in all gases, they alone would make B more resistive than it is and would still not explain E.
+- The first pair (Wu et al. 2024) stands. The charges needed would take more holes than there are. The Letter now says that the authors themselves blame doubly charged Mg and that this is one pair with g below 0.2.
+- The sentence on growth is gone from the abstract and the summary of the Letter.
+- One new test (86 in all).
+
 ## 1.87.0 (2026-12)
 
 Why does the loss in the cold differ between the gases. Mostly it does not.

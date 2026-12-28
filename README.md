@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.87.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.88.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -267,7 +267,7 @@ profiles used by the transport scripts.
 | B and C with the slope of other materials, from 100 K, over the measured g between 140 and 30 K | MoSe2 holes 0.94 to 1.09 (B) and 0.67 to 1.03 (C) with the scaling law; with three forms 0.80 to 1.28 and 0.67 to 1.07; ReS2 0.79 to 1.21, 0.40 to 1.07; WSe2 0.89 to 1.8, 0.86 to 3.0 | `run_turning_predict.py` |
 | Dislocations with 3 positive charges per lattice step (Kamiyama et al. 2026 find 1.1 to 2.8 in thick p-GaN), 1e10 per cm^2 | empty at most 10 % (B, C) or 5 % (D, E) of the gas, resistance up by about 20 or 10 %; X4 6, S 9, X5 24, Pa 60 %. The older numbers (g above 7 in B, above 27 elsewhere) assumed one charge and weak scattering | `run_dislocations.py` |
 | All known causes at their strongest together, over the largest Drude g | B 0.48, D 0.77 (AlN below) and 0.51 (on top), E 0.83, C 1.3; with Al spread over 1 nm C 0.97 | `run_dislocations.py` |
-| Two pairs of samples that differ in growth: scattering, and number of holes, poorer over better | 1.6 and 1.2 (Wu et al., 100 K); 2.5 to 2.8 and 1.05 to 1.13 (Chaudhuri et al., 77 K). Charged defects would have taken the holes, so the added ones are probably mostly neutral | `run_neutral_test.py` |
+| Two pairs of samples that differ in growth: scattering, and number of holes, poorer over better | 1.6 and 1.2 (Wu et al., 100 K). Charged defects would have taken more holes than there are, so the added ones are probably mostly neutral there. 2.5 to 2.8 (Chaudhuri et al., 77 K) and 1.05 to 1.13 at 300 K, 0.85 and 1.16 at 100 K. Si and O donors are known to be there, and the numbers of holes do not decide | `run_neutral_test.py` |
 | Al spread over 1 nm into the GaN (atom probe), share of the missing scattering | C 4 to 44 %, D 11 to 149 %, E 15 to 115 %, X4 26 to 97 %, X5 13 to 73 %, S 21 to 96 %; holes -2 to +4 % | `run_al_mixing.py`, `run_warm_share.py` |
 | Al signal of SIMS in B, C, D: longest possible Al tail towards the holes (10 to 90 %) | 2.1, 2.4 and 2.2 nm | `run_measured_al.py sims` |
 | Disorder and repulsion with exchange, its strength calculated from the response of the states (static screened exchange), one disorder width per gas, sheets of 26 holes, 20 K | two states: many holes stuck, g = 0.029-0.057 (C, measured 0.032), 0.15-0.19 (B, 0.14), 0.51-0.53 +- 0.45 (D, 0.87), 1.3-1.4 +- 0.8 (E, 1.68), unpaired 75, 51, 52, 38 %; all holes moving, 0.7 (C, B), 1.6-1.9 (D), 2.0-2.8 (E). At 100 K 1.7 (C) and 2.8 (B) times too small. An energy estimate favors the moving state by 4 to 7 (C) and 1 to 6 (B) meV per hole, its error in an even gas is 25 to 30. E with 145 instead of 185 meV is not stuck | `run_screened_exchange.py` |
