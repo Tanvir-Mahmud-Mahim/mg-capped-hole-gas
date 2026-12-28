@@ -10,7 +10,8 @@ cold: six gases with g > 1 (P1 to P4, D, E) from 16 to 130 K with TWO numbers fo
 dense: seven GaN/AlN gases without Mg at the holes and with nearly the same high density. R(T) - R(cold) against R(cold): straight line at each temperature (a part common to all and a part in proportion to the disorder).
 turning: temperature of the lowest resistance of ten gases from their largest g and their density alone, with the clean heat part and one k for all (a, k from cold), nothing fitted to single gases. C, X1, B and Wa were not used to find k. Below 30 K the heat part is continued as T^1.7.
    Near the minimum (h/e^2) k / (pi g^2) = T dR_heat/dT, so the turning point falls with g and grows with the density.
-mooij: in disordered metals the resistance rises less with heat the more resistive the metal is (Mooij, Phys. Status Solidi A 17, 521 (1973)). Proposed reasons: disorder weakens the heat part itself (Ciuchi et al., npj Quantum Mater. 3, 44 (2018)), or a loss from interference hides it (Gantmakher, JETP Lett. 94, 626 (2011)).
+mooij: in disordered metals the resistance rises less with heat the more resistive the metal is (Mooij, Phys. Status Solidi A 17, 521 (1973)). His rule is for disordered alloys, mostly of transition metals, with a coefficient measured near room temperature and data up to 1100 K. Proposed reasons: the free path reaches a lower limit (Mooij himself; here as a limit in parallel, 1/R = 1/(R0 + heat) + 1/Rmax), disorder weakens the heat part itself (Ciuchi et al., npj Quantum Mater. 3, 44 (2018)), or a loss from interference hides it (Gantmakher, JETP Lett. 94, 626 (2011)).
+   coefficient: his plot for our gases, (1/R) dR/dT at 100 K against R, straight lines in ln T through the readings from 69 to 145 K, no model; and the R at which the balance (a = 1, k = 0.88) gives zero, for three densities.
    Ten gases over all their readings, two numbers per gas each: heat part x a without a loss (it can only rise or fall with T, never turn), or the full clean heat part with a loss k. Then how much heat the seven gases measured both cold and warm seem to need without and with a loss (from amount).
 errors: how much of the gas-to-gas scatter of a and k do errors alone give. 200 artificial sets of the ten gases with a = 1 and k = 0.88 for all, the same temperatures, and errors that we ASSUME (one standard deviation): readings 1 % at random and 1 % as a slope over the whole range,
    heat part 10 % and the curve of any one of the three clean gases, density 15 %, size of the device 10 %. Fitted like the data. Then the loss that the theory of run_full_interaction.py (F and g_D from theory) gives for each of the six gases, as a straight line of g against ln T from 16 to 60 K, next to the data without the heat part.
@@ -178,16 +179,50 @@ def cold():
 WINDOW = {"P1": (16, 130), "P2": (16, 130), "P3": (16, 130), "P4": (16, 130), "D": (20, 150), "E": (20, 100), "X1": (90, 200), "Wa": (20, 216), "B": (40, 150), "C": (40, 150)}
 
 
+def limit(C, n, lo, hi):
+    """1/R = 1/(R0 + clean heat part) + 1/Rmax: rms misfit (%) of the best R0 and Rmax"""
+    x, p = C[n]
+    m = (x[:, 0] >= lo) & (x[:, 0] <= hi)
+    h, Rs = resistance(p if np.ndim(p) == 0 else p[m], x[m, 0]), x[m, 1]
+    f = lambda q: np.log(1 / (1 / (np.exp(q[0]) + h) + 1 / np.exp(q[1])) / Rs)  # noqa: E731
+    return r3(min(100 * np.sqrt(np.mean(least_squares(f, [np.log(a * Rs.mean()), np.log(b * Rs.mean())]).fun ** 2)) for a in (0.3, 1, 3, 30) for b in (1.01, 1.5, 5, 50)))
+
+
+def coefficient(T0=100.0, lo=69, hi=145):
+    from scipy.optimize import brentq
+    from scipy.stats import spearmanr
+    C, o = curves(), {}
+    d = {n: (a[:, 0], a[:, 1]) for n, (a, _) in C.items() if n not in ("P3, printed resistance", "E, warm")}
+    d.update({"Yu " + n: (TY, np.array(_y[n]["R_ohm"], float)) for n in NAMES})
+    for n, (T, Rs) in d.items():
+        m = (T >= lo) & (T <= hi)
+        if m.sum() >= 3 and T[m].min() <= 0.9 * T0 and T[m].max() >= 1.1 * T0:
+            s, c = np.polyfit(np.log(T[m] / T0), Rs[m], 1)
+            o[n] = [r3(c / 1e3), r3(100 * s / T0 / c)]
+    v = np.array(sorted(o.values()))
+    x = np.log(np.linspace(lo, hi, 9) / T0)
+
+    def zero(p):
+        slope = lambda g: np.polyfit(x, H / (g + 0.88 / np.pi * x) + resistance(p, T0 * np.exp(x)), 1)  # noqa: E731
+        return r3(slope(brentq(lambda g: slope(g)[0], 0.3, 5))[1] / 1e3)
+    return {"resistance (kohm), coefficient (% per K)": dict(sorted(o.items(), key=lambda q: q[1][0])), "number": len(v), "rank correlation": r3(spearmanr(*v.T)[0]),
+            "most resistive gas with a positive, least resistive with a negative one (kohm)": [float(v[v[:, 1] > 0, 0].max()), float(v[v[:, 1] < 0, 0].min())],
+            "zero from the balance at 0.5, 1, 2e13 cm^-2 (kohm)": [zero(p) for p in (5e12, 1e13, 2e13)]}
+
+
 def mooij():
     C, o = curves(), {}
     for n, w in WINDOW.items():
         a, b, c = fit(C, (n,), *w, k=0.0), fit(C, (n,), *w, a=1.0), fit(C, (n,), *w, a=1.0, k=0.88)
-        o[n] = {"weakened heat, no loss: a, rms (%)": [a["a"][0], a["rms (%)"][n]], "full heat, loss: k, rms (%)": [b["k"][0], b["rms (%)"][n]], "full heat, k = 0.88: rms (%)": c["rms (%)"][n]}
+        o[n] = {"weakened heat, no loss: a, rms (%)": [a["a"][0], a["rms (%)"][n]], "full heat, loss: k, rms (%)": [b["k"][0], b["rms (%)"][n]], "full heat, k = 0.88: rms (%)": c["rms (%)"][n], "lower limit of the free path: rms (%)": limit(C, n, *w)}
     m = json.load(open(OUT))["amount"]
     s = [n for n in ("P1", "P2", "P3", "P4", "D", "E", "X1")]
     v = np.array([m[n]["a (k = 0, 0.73, 0.88)"] for n in s])
     q = np.array([[d["weakened heat, no loss: a, rms (%)"][1], d["full heat, loss: k, rms (%)"][1]] for d in o.values()])
     o["rms over the ten gases (%), weakened heat and loss"] = [r3(x) for x in np.sqrt((q ** 2).mean(0))]
+    u = np.array([o[n]["lower limit of the free path: rms (%)"] for n in WINDOW])
+    o["rms with a lower limit of the free path (%), ten gases and the six with g > 1"] = [r3(np.sqrt(np.mean(u ** 2))), r3(np.sqrt(np.mean([o[n]["lower limit of the free path: rms (%)"] ** 2 for n in SIX])))]
+    o["temperature coefficient at 100 K"] = coefficient()
     o["loss fits better in"] = [n for n, x in zip(WINDOW, q) if x[1] < x[0]]
     o["heat needed by seven gases without a loss, with k = 0.73, with k = 0.88"] = {**{n: list(x) for n, x in zip(s, v)}, "mean": [r3(x) for x in v.mean(0)], "scatter": [r3(x) for x in v.std(0, ddof=1)]}
     return o
