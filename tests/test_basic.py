@@ -1477,3 +1477,20 @@ def test_heat_part_in_mos2():
     assert 0.4 < b["turning"]["-50"]["ratio"] < 0.6 and 2.4 < m["turning"]["-50"]["ratio"] < 3      # the balance itself is poor here
     h = ch.mose2()["heat part of the curves above the crossover"]
     assert h["2.32"]["added"][0] > 4 * h["6.22"]["added"][0]                                      # and in MoSe2 the heat part is not the same
+
+
+def test_mooij_rule():
+    """run_clean_heat.py mooij: a hidden loss against a weaker heat part, two numbers per gas each"""
+    import numpy as np
+    import run_clean_heat as ch
+    o = ch.mooij()
+    weak, loss = o["rms over the ten gases (%), weakened heat and loss"]
+    assert 9 < weak < 10 and 2.5 < loss < 3.2 and len(o["loss fits better in"]) >= 8
+    q = o["heat needed by seven gases without a loss, with k = 0.73, with k = 0.88"]
+    assert q["mean"][0] < 0.55 and 0.9 < q["mean"][2] < 1.05 and q["scatter"][2] < 0.6 * q["scatter"][0]
+    # by hand for D, without any fit routine: straight line of R against the clean heat part between 40 and 150 K
+    a, p = ch.curves()["D"]
+    m = (a[:, 0] >= 40) & (a[:, 0] <= 150)
+    assert abs(np.polyfit(ch.resistance(p, a[m, 0]), a[m, 1], 1)[0] - q["D"][0]) < 0.06
+    six = np.array([[o[n]["weakened heat, no loss: a, rms (%)"][1], o[n]["full heat, loss: k, rms (%)"][1]] for n in ch.SIX])
+    assert np.allclose(np.sqrt((six ** 2).mean(0)), (3.3, 1.5), atol=0.1)
