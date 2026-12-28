@@ -375,10 +375,11 @@
    "a, k = 0.73": 2.91
   },
   "Mg-capped gases": {
-   "number": 15,
+   "which": "all but X2 to X5",
+   "number": 11,
    "mean, scatter, smallest, largest": [
-    1.14,
-    0.411,
+    1.09,
+    0.46,
     0.664,
     2.06
    ],
@@ -3787,6 +3788,530 @@
   "without B and Wa, k = 0.88, typical factor": {
    "own density": 1.18,
    "one density for all": 1.21
+  }
+ },
+ "second": {
+  "six gases, 16 to 130 K": {
+   "k, a, b free": {
+    "k": [
+     0.728,
+     0.0557
+    ],
+    "a": [
+     0.894,
+     0.0522
+    ],
+    "b": [
+     -0.012,
+     0.168
+    ],
+    "rms (%)": 2.33
+   },
+   "k, b free": {
+    "k": [
+     0.711,
+     0.0561
+    ],
+    "b": [
+     -0.305,
+     0.0828
+    ],
+    "rms (%)": 2.41
+   },
+   "k free": {
+    "k": [
+     0.88,
+     0.0344
+    ],
+    "rms (%)": 2.63
+   }
+  },
+  "six gases and X1, all readings": {
+   "k, a, b free": {
+    "k": [
+     0.739,
+     0.0521
+    ],
+    "a": [
+     0.867,
+     0.0351
+    ],
+    "b": [
+     0.095,
+     0.0891
+    ],
+    "rms (%)": 2.24
+   },
+   "k, b free": {
+    "k": [
+     0.782,
+     0.0555
+    ],
+    "b": [
+     -0.12,
+     0.0673
+    ],
+    "rms (%)": 2.46
+   },
+   "k free": {
+    "k": [
+     0.864,
+     0.031
+    ],
+    "rms (%)": 2.51
+   }
+  },
+  "D alone, k = 0.88, b free": {
+   "b": [
+    0.228,
+    0.0572
+   ],
+   "rms (%)": 1.16
+  },
+  "misfit (%), one number per gas, from 75 K up": {
+   "P1": {
+    "p (cm^-2)": 6300000000000.0,
+    "T (K)": [
+     80.0,
+     128.0
+    ],
+    "clean heat part, loss 0.88": 0.686,
+    "clean heat part, no loss": 0.521,
+    "rule of the GaN/AlN gases": 1.56,
+    "the same with a loss 0.88": 0.204
+   },
+   "P2": {
+    "p (cm^-2)": 6400000000000.0,
+    "T (K)": [
+     80.0,
+     128.0
+    ],
+    "clean heat part, loss 0.88": 1.8,
+    "clean heat part, no loss": 2.95,
+    "rule of the GaN/AlN gases": 3.99,
+    "the same with a loss 0.88": 2.61
+   },
+   "P3": {
+    "p (cm^-2)": 8500000000000.0,
+    "T (K)": [
+     80.0,
+     128.0
+    ],
+    "clean heat part, loss 0.88": 0.539,
+    "clean heat part, no loss": 1.55,
+    "rule of the GaN/AlN gases": 2.8,
+    "the same with a loss 0.88": 1.63
+   },
+   "P4": {
+    "p (cm^-2)": 6900000000000.0,
+    "T (K)": [
+     80.0,
+     128.0
+    ],
+    "clean heat part, loss 0.88": 0.107,
+    "clean heat part, no loss": 1.3,
+    "rule of the GaN/AlN gases": 2.52,
+    "the same with a loss 0.88": 1.11
+   },
+   "D": {
+    "p (cm^-2)": 9600000000000.0,
+    "T (K)": [
+     80.0,
+     140.0
+    ],
+    "clean heat part, loss 0.88": 1.51,
+    "clean heat part, no loss": 2.23,
+    "rule of the GaN/AlN gases": 5.7,
+    "the same with a loss 0.88": 2.24
+   },
+   "X1": {
+    "p (cm^-2)": 8900000000000.0,
+    "T (K)": [
+     90.0,
+     198.0
+    ],
+    "clean heat part, loss 0.88": 0.868,
+    "clean heat part, no loss": 6.75,
+    "rule of the GaN/AlN gases": 11.9,
+    "the same with a loss 0.88": 5.57
+   },
+   "Wa": {
+    "p (cm^-2)": 15000000000000.0,
+    "T (K)": [
+     75.0,
+     215.0
+    ],
+    "clean heat part, loss 0.88": 8.8,
+    "clean heat part, no loss": 2.79,
+    "rule of the GaN/AlN gases": 11.1,
+    "the same with a loss 0.88": 1.9
+   },
+   "ShA": {
+    "p (cm^-2)": 14526666666666.666,
+    "T (K)": [
+     80.0,
+     180.0
+    ],
+    "clean heat part, loss 0.88": 7.27,
+    "clean heat part, no loss": 8.43,
+    "rule of the GaN/AlN gases": 10.0,
+    "the same with a loss 0.88": 8.61
+   },
+   "ShB": {
+    "p (cm^-2)": 14453333333333.334,
+    "T (K)": [
+     80.0,
+     180.0
+    ],
+    "clean heat part, loss 0.88": 10.3,
+    "clean heat part, no loss": 10.6,
+    "rule of the GaN/AlN gases": 8.11,
+    "the same with a loss 0.88": 7.57
+   },
+   "X2": {
+    "p (cm^-2)": 52000000000000.0,
+    "T (K)": [
+     90.0,
+     198.0
+    ],
+    "clean heat part, loss 0.88": 10.4,
+    "clean heat part, no loss": 6.82,
+    "rule of the GaN/AlN gases": 0.768,
+    "the same with a loss 0.88": 2.2
+   },
+   "X3": {
+    "p (cm^-2)": 43000000000000.0,
+    "T (K)": [
+     90.0,
+     174.0
+    ],
+    "clean heat part, loss 0.88": 8.84,
+    "clean heat part, no loss": 6.37,
+    "rule of the GaN/AlN gases": 0.807,
+    "the same with a loss 0.88": 2.84
+   },
+   "X4": {
+    "p (cm^-2)": 21200000000000.0,
+    "T (K)": [
+     90.0,
+     198.0
+    ],
+    "clean heat part, loss 0.88": 6.61,
+    "clean heat part, no loss": 4.8,
+    "rule of the GaN/AlN gases": 0.996,
+    "the same with a loss 0.88": 2.71
+   },
+   "X5": {
+    "p (cm^-2)": 8070000000000.0,
+    "T (K)": [
+     90.0,
+     198.0
+    ],
+    "clean heat part, loss 0.88": 1.24,
+    "clean heat part, no loss": 0.489,
+    "rule of the GaN/AlN gases": 0.884,
+    "the same with a loss 0.88": 1.62
+   },
+   "Yu 46 nm": {
+    "p (cm^-2)": 10350000000000.0,
+    "T (K)": [
+     90.0,
+     210.0
+    ],
+    "clean heat part, loss 0.88": 2.17,
+    "clean heat part, no loss": 2.33,
+    "rule of the GaN/AlN gases": 4.48,
+    "the same with a loss 0.88": 4.9
+   },
+   "Yu 26 nm": {
+    "p (cm^-2)": 7470000000000.0,
+    "T (K)": [
+     90.0,
+     210.0
+    ],
+    "clean heat part, loss 0.88": 1.51,
+    "clean heat part, no loss": 1.22,
+    "rule of the GaN/AlN gases": 6.7,
+    "the same with a loss 0.88": 7.46
+   },
+   "Yu 16 nm": {
+    "p (cm^-2)": 5280000000000.0,
+    "T (K)": [
+     90.0,
+     210.0
+    ],
+    "clean heat part, loss 0.88": 1.64,
+    "clean heat part, no loss": 1.12,
+    "rule of the GaN/AlN gases": 6.25,
+    "the same with a loss 0.88": 7.44
+   },
+   "X2, density calculated": {
+    "p (cm^-2)": 19000000000000.0,
+    "T (K)": [
+     90.0,
+     198.0
+    ],
+    "clean heat part, loss 0.88": 2.9,
+    "clean heat part, no loss": 0.673,
+    "rule of the GaN/AlN gases": 3.93,
+    "the same with a loss 0.88": 1.72
+   },
+   "X3, density calculated": {
+    "p (cm^-2)": 20000000000000.0,
+    "T (K)": [
+     90.0,
+     174.0
+    ],
+    "clean heat part, loss 0.88": 3.62,
+    "clean heat part, no loss": 1.87,
+    "rule of the GaN/AlN gases": 1.67,
+    "the same with a loss 0.88": 0.237
+   }
+  },
+  "two numbers per gas, its own loss k": {
+   "X1": {
+    "clean": {
+     "k": 0.841,
+     "misfit (%)": 0.811
+    },
+    "AlN": {
+     "k": 1.64,
+     "misfit (%)": 0.348
+    }
+   },
+   "X2": {
+    "clean": {
+     "k": -1.68,
+     "misfit (%)": 0.442
+    },
+    "AlN": {
+     "k": 0.225,
+     "misfit (%)": 0.17
+    }
+   },
+   "X3": {
+    "clean": {
+     "k": -2.26,
+     "misfit (%)": 0.629
+    },
+    "AlN": {
+     "k": -0.289,
+     "misfit (%)": 0.412
+    }
+   },
+   "X4": {
+    "clean": {
+     "k": -2.31,
+     "misfit (%)": 0.366
+    },
+    "AlN": {
+     "k": -0.458,
+     "misfit (%)": 0.393
+    }
+   },
+   "X5": {
+    "clean": {
+     "k": 0.173,
+     "misfit (%)": 0.393
+    },
+    "AlN": {
+     "k": 0.202,
+     "misfit (%)": 0.777
+    }
+   },
+   "P1": {
+    "clean": {
+     "k": 0.518,
+     "misfit (%)": 0.706
+    },
+    "AlN": {
+     "k": 0.504,
+     "misfit (%)": 1.39
+    }
+   },
+   "P2": {
+    "clean": {
+     "k": 1.29,
+     "misfit (%)": 2.43
+    },
+    "AlN": {
+     "k": 1.27,
+     "misfit (%)": 3.31
+    }
+   },
+   "P3": {
+    "clean": {
+     "k": 1.23,
+     "misfit (%)": 1.94
+    },
+    "AlN": {
+     "k": 1.34,
+     "misfit (%)": 2.79
+    }
+   },
+   "P4": {
+    "clean": {
+     "k": 1.17,
+     "misfit (%)": 0.584
+    },
+    "AlN": {
+     "k": 1.22,
+     "misfit (%)": 1.08
+    }
+   },
+   "D": {
+    "clean": {
+     "k": 0.762,
+     "misfit (%)": 1.37
+    },
+    "AlN": {
+     "k": 1.03,
+     "misfit (%)": 2.37
+    }
+   },
+   "Wa": {
+    "clean": {
+     "k": 0.163,
+     "misfit (%)": 1.82
+    },
+    "AlN": {
+     "k": 0.967,
+     "misfit (%)": 1.65
+    }
+   }
+  },
+  "rule from six of the seven, misfit (%) of X2 to X5 and X1": {
+   "Ch": [
+    0.701,
+    0.834,
+    0.894,
+    1.04,
+    12.0
+   ],
+   "G1": [
+    0.777,
+    0.805,
+    1.02,
+    0.88,
+    11.9
+   ],
+   "G2": [
+    0.779,
+    0.84,
+    1.28,
+    0.901,
+    11.8
+   ],
+   "G3": [
+    0.692,
+    0.823,
+    0.784,
+    1.19,
+    12.0
+   ],
+   "C21 A": [
+    1.64,
+    0.455,
+    0.612,
+    0.882,
+    12.5
+   ],
+   "C21 B": [
+    0.755,
+    0.821,
+    1.05,
+    0.857,
+    11.9
+   ],
+   "C21 C": [
+    0.766,
+    0.811,
+    0.989,
+    0.834,
+    11.9
+   ]
+  },
+  "with the Hall density and this rule": {
+   "X2": {
+    "share of heat at 90 K": 0.167,
+    "needed (1e12 cm^-2)": [
+     25.7,
+     29.8
+    ]
+   },
+   "X3": {
+    "share of heat at 90 K": 0.166,
+    "needed (1e12 cm^-2)": [
+     19.0,
+     21.7
+    ]
+   },
+   "X4": {
+    "share of heat at 90 K": 0.228,
+    "needed (1e12 cm^-2)": [
+     8.06,
+     9.02
+    ]
+   },
+   "X5": {
+    "share of heat at 90 K": 0.346,
+    "needed (1e12 cm^-2)": [
+     3.66,
+     4.19
+    ]
+   }
+  },
+  "Al in X2 and X3": {
+   "X2": {
+    "holes, calculated and Hall (1e12 cm^-2)": [
+     18.8,
+     52.2
+    ],
+    "Al (1e12 cm^-2), low, U = 0.7 eV, high": [
+     3.03,
+     7.12,
+     9.29
+    ],
+    "neutral Mg": [
+     4.16,
+     5.94,
+     7.72
+    ],
+    "together": [
+     7.19,
+     13.1,
+     17.0
+    ],
+    "all scattering that is needed": [
+     9.07,
+     11.3
+    ]
+   },
+   "X3": {
+    "holes, calculated and Hall (1e12 cm^-2)": [
+     19.9,
+     42.8
+    ],
+    "Al (1e12 cm^-2), low, U = 0.7 eV, high": [
+     2.89,
+     6.77,
+     8.85
+    ],
+    "neutral Mg": [
+     0.0255,
+     0.0364,
+     0.0473
+    ],
+    "together": [
+     2.91,
+     6.81,
+     8.89
+    ],
+    "all scattering that is needed": [
+     8.42,
+     10.4
+    ]
+   }
   }
  }
 }
