@@ -3680,5 +3680,113 @@
     0.12
    ]
   }
+ },
+ "turntest": {
+  "k from P1 and P3 alone": {
+   "k": [
+    0.757,
+    0.0804
+   ],
+   "k from 16 to 100, 20 to 130 K": [
+    0.727,
+    0.879
+   ],
+   "over measured": {
+    "C": 0.986,
+    "B": 0.545,
+    "Wa": 1.64,
+    "X1": 0.976,
+    "D": 1.03,
+    "P2": 0.75,
+    "P4": 0.833,
+    "E": 1.03
+   },
+   "typical factor": 1.35,
+   "within 25 %": 6,
+   "chance": 0.00417
+  },
+  "k from P1 alone": {
+   "k": 0.518,
+   "over measured": {
+    "C": 0.886,
+    "B": 0.436,
+    "Wa": 1.41,
+    "X1": 0.825,
+    "D": 0.757,
+    "P2": 0.65,
+    "P4": 0.722,
+    "E": 0.75
+   },
+   "typical factor": 1.5,
+   "within 25 %": 4
+  },
+  "k from P3 alone": {
+   "k": 1.23,
+   "over measured": {
+    "C": 1.17,
+    "B": 0.727,
+    "Wa": 2.05,
+    "X1": 1.15,
+    "D": 1.29,
+    "P2": 0.95,
+    "P4": 1.03,
+    "E": 1.43
+   },
+   "typical factor": 1.39,
+   "within 25 %": 4
+  },
+  "k from the six gases, 0.88": {
+   "over measured": {
+    "C": 1.06,
+    "B": 0.6,
+    "Wa": 1.81,
+    "X1": 1.03,
+    "D": 1.14,
+    "P2": 0.75,
+    "P4": 0.833,
+    "E": 1.15
+   },
+   "typical factor": 1.36,
+   "within 25 %": 6,
+   "chance": 0.00456
+  },
+  "k without the gas itself": {
+   "over measured": {
+    "C": 1.06,
+    "B": 0.6,
+    "Wa": 1.81,
+    "X1": 1.03,
+    "D": 1.24,
+    "P2": 0.75,
+    "P4": 0.833,
+    "E": 1.15
+   },
+   "typical factor": 1.37,
+   "within 25 %": 6
+  },
+  "simpler rules, each gas from the other seven, typical factor": {
+   "one temperature for all": 1.81,
+   "A / g": 1.16,
+   "A g^-n": 1.19,
+   "density alone": 1.88
+  },
+  "one density for all, k = 0.88": {
+   "over measured": {
+    "C": 1.36,
+    "B": 1.15,
+    "Wa": 1.19,
+    "X1": 0.913,
+    "D": 0.886,
+    "P2": 0.85,
+    "P4": 0.861,
+    "E": 0.75
+   },
+   "typical factor": 1.21,
+   "within 25 %": 7
+  },
+  "without B and Wa, k = 0.88, typical factor": {
+   "own density": 1.18,
+   "one density for all": 1.21
+  }
  }
 }
