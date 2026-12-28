@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.88.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.89.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -183,6 +183,7 @@ python3 scripts/run_missing_count.py        # fewest small centres that could fi
 python3 scripts/run_spacer_series.py        # five gases with 0 to 15 nm of undoped GaN (T. Zhang et al. 2025), and those of Shao and Pardon (about 1 h)
 python3 scripts/run_turning_predict.py      # turning point calculated from the other curves of the same material; B and C with the cooling slope of MoSe2 holes, ReS2 and WSe2 (about 1 min)
 python3 scripts/run_warm_gas.py              # is the loss in the cold only the warming of the holes, and is it a logarithm (rates about 15 min, the rest under 1 min)
+python3 scripts/run_clean_loss.py            # do clean gases lose conductance in the cold too, and does the same theory fit them (about 15 min)
 python3 scripts/run_common_loss.py           # is the loss in the cold the same in all gases, and what theory expects (about 20 min)
 python3 scripts/run_turning.py              # does theory give the temperature at which a gas conducts best? the same in gated samples of MoS2, MoSe2, WSe2, ReS2 and WS2 (under 1 min)
 python3 scripts/run_phonons.py              # what the published strength of the lattice vibrations changes (about 20 min)
@@ -282,6 +283,8 @@ profiles used by the transport scripts.
 | One k = 0.83 for all, heat part of each gas 1 +- 0.21 | misfit 0.8 to 1.6 % in eight gases, 2.7 % (Wa), 5.1 % (B); own k: at most 0.6 % better in the eight; k with ln g, ln p, ln T or T/T_F: sum of squares 123, 119, 124, 115 instead of 126; another k for E, P1, P3: 113 | `run_common_loss.py laws` |
 | Loss of the three gases with the largest g (E, P1, P3) against the other seven | 0.47 against 0.92, error of the difference 0.13, chance 0.2 %; with sqrt(T) 4 %, with a loss linear in T no difference; limit chosen after the turning points, so a hint only | `run_common_loss.py groups` |
 | What theory expects | cold limit k = 2 + 3 (1 - ln(1 + F)/F), 1 at F = -0.454, 1.03 to 1.20 for F from r_s; full theory from 16 to 60 K with F = -0.414 and one reading per gas: 0.31 (E) to 1.00 (D), rank correlation with the fits 0.89, 0.14 to 0.77 for 15 other settings | `run_common_loss.py theory order` |
+| Loss of three clean gases (g = 4 to 10), heat part free and the same in all three | k = -0.24 +- 0.26, -0.10 +- 0.28, 0.14 +- 0.33 (heat of the same shape, vibrations with 5000 and 7963 m/s); -0.8 to 0.7 in 27 settings, middle 0.0; k = 0.88: chance about 2 % at most | `run_clean_loss.py own chance` |
+| The full theory in the same three gases | F = -0.42 (-0.33 to -0.44), six Mg-capped gases -0.414; other reading of the formula -0.38 and -0.376. Without the most resistive clean gas F is not fixed; no quantum effects at all fit as well | `run_clean_loss.py full sets joint` |
 | Second heat part, found in seven GaN/AlN gases, R = R0 + A(T) 5e13/p + B(T) R0, taken unchanged for X2 to X5 (AlN at the holes, Hall densities), one number per gas, 90 to 198 K | misfit 0.77, 0.81, 1.0 and 0.88 %, 1.6 % at most with one of the seven left out; X1 (no AlN at the holes) 11.9 %, or k = 1.6 instead of 0.84 | `run_clean_heat.py second` |
 | Is it there in P1 to P4, D, E (shared a, k and share b of the second part, 16 to 130 K) | b = -0.01 +- 0.17, a = 0.89, k = 0.73; D alone 0.23 +- 0.06 | `run_clean_heat.py second` |
 | Densities of X2 and X3, Hall (5.2, 4.3e13 cm^-2) or calculated (1.9, 2.0e13) | heat does not decide: with the second part the Hall densities fit within 0.8 %, with the clean heat part alone and no loss the calculated ones within 0.7 and 1.9 % (1.83.0 and 1.84.0 said that heat speaks for the calculated ones, this was wrong) | `run_clean_heat.py second` |

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.89.0 (2026-12)
+
+Do clean gases lose conductance in the cold too. It seems they do not, and the same theory expects this.
+
+- NEW: run_clean_loss.py own, chance. Until now the curves of the three clean gases of Yu et al. were taken as pure heat. If heat adds the same scattering to each, their curves together fix a loss of their own. It is k = 0.0 +- 0.3 (-0.8 to 0.7 in 27 settings), against 0.88 in the Mg-capped gases with g between 1 and 2.3.
+- NEW: run_clean_loss.py full, sets, joint. The full theory of interference and repulsion, fitted to the clean gases alone, gives F = -0.42, the Mg-capped gases gave -0.414 before. In poor gases interference wins, in clean ones repulsion makes up for it.
+- LIMITS: the most resistive clean gas decides the result. No quantum effects at all would fit the clean gases as well. The theory is used partly above the temperatures for which it is safe.
+- NEW: run_clean_loss.py aln. Six GaN/AlN gases with g of 7 to 120 show no loss (-0.7 +- 0.6). The one with g = 2.6 seems to lose.
+- Fig. S2 (figS17) shows the clean gases too. One new test (87 in all).
+
 ## 1.88.0 (2026-12)
 
 Is the disorder that poor growth adds neutral. One pair of samples says so, the other does not decide.
