@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.81.0 (2026-12)
+
+Why poor gases seem less sensitive to heat (Mooij's rule).
+
+- NEW: run_clean_heat.py mooij. In metals the resistance rises less with heat the more resistive they are (Mooij 1973). Two reasons are debated, a heat part that disorder weakens (Ciuchi et al. 2018) and a loss from interference that hides it (Gantmakher 2011). With two numbers per gas each, the first misses the readings of the ten gases by 9.5 %, the second by 2.9 % (3.3 and 1.5 % for the six gases with g > 1). Without the loss the seven gases measured cold and warm seem to need 0.26 to 0.87 times the clean heat part, with it 0.80 to 1.13 times, without a trend.
+- Tried and not claimed: slope of the resistance at 100 K of 15 gases against the expected loss. A line gives heat 0.94 +- 0.14 and k = 0.56 +- 0.24, but Wa and B lie far off.
+- Letter: new paragraph, abstract and summary changed. The design rule (undoped GaN under the cap) and the list of g where the turning point vanishes are left out of the Letter; both are in the Supplement or the lesson.
+- Supplement: Fig. S1(c) shows the seven gases without and with the loss. The paragraph on the usual rule for the crossover is left out (still in run_turning.py).
+- Fig. 2(a): the word "crossover" stands to the right of the band, so that a calculated point next to it no longer looks like its symbol.
+- One new test (79 in all).
+
 ## 1.80.0 (2026-12)
 
 Hall densities of MoS2: the heat part checked in a second material.
