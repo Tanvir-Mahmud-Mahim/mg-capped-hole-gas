@@ -1631,3 +1631,22 @@ def test_common_loss():
     assert abs(g[0] - 0.92) < 0.02 and abs(g[1] - 0.47) < 0.02 and abs(d["groups"]["straight line"]["difference and its error"][0]) < 0.05
     r = [v["rank correlation"] for k, v in d["order"].items() if "F" in k]
     assert len(r) == 16 and min(r) > 0.1 and 0.88 < max(r) < 0.89
+
+
+def test_clean_gases_do_not_lose():
+    """run_clean_loss.py: the clean gases alone give no loss; a loss put into artificial data is found again; the full theory gives the same F as in the Mg-capped gases"""
+    import json
+    import numpy as np
+    import run_clean_loss as c
+    d = json.load(open(c.OUT))
+    k, e, _ = c.fit(c.R, 130)
+    w = d["own"]["same shape, up to 130 K, scale 10 %"]["k"]
+    assert abs(k - w[0]) < 0.02 and abs(k) < 1.5 * e < 0.5
+    r = c.H / (c.H / c.R[:, :1] + 0.88 / np.pi * np.log(c.T / 10)) + c.ch.MEAN / (c.ch.QE * c.P0[:, None] * 1e13)
+    assert abs(c.fit(r, 130)[0] - 0.88) < 0.05
+    lo, mid, hi = d["own"]["k over all"]
+    assert lo > -0.9 and abs(mid) < 0.1 and hi < 0.75
+    t = c.T[c.T <= 130]
+    q = {F: c.match(c.R[:, c.T <= 130], c.surfaces(F, t, c.R[:, c.T <= 130]), t)[0] for F in (-0.25, -0.33, -0.42, -0.47)}
+    assert min(q, key=q.get) == -0.42 and q[-0.25] > 60 and abs(d["full"]["up to 130 K, same shape"]["F"] + 0.42) < 0.01
+    assert abs(d["joint"]["t_int"]["F of the six gases, step by step"][-1] + 0.42) < 0.005
