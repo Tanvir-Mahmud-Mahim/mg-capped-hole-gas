@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.84.0 (2026-12)
+
+Is the agreement of the turning points a product of the fit.
+
+- NEW: run_clean_heat.py turntest. Four of the eight gases that turn had helped to set the loss k. With k from P1 and P3 alone, which do not turn (0.76 +- 0.08), all eight turning points still come out within a factor of two and the same six within 25 %. Of all orders in which the measured points can be given to the gases, 0.4 % agree as well.
+- NOW STATED: the plain rule 65 K / g is closer (16 %) but gives no reason, and the growth of the turning point with the density that the balance expects does not show in these gases, because of B and Wa.
+- Letter and abstract: "without fitting any" is gone, as k had been fitted to four of these gases. The test with two other gases takes its place.
+- Fig. 2(a): the word "calculated" ran into the gray band and its circle looked like a data point. It now stands next to a calculated point.
+- One new test (82 in all).
+
 ## 1.83.0 (2026-12)
 
 Both papers read from start to end, their main numbers checked against the stored results.
