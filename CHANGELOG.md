@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.87.0 (2026-12)
+
+Why does the loss in the cold differ between the gases. Mostly it does not.
+
+- NEW: run_common_loss.py. One loss for all (k = 0.83) matches eight of ten gases within 1.6 %, although g differs sixfold. An own loss for each gas improves this by at most 0.6 %.
+- CORRECTION: the earlier estimate assumed 1 % reading errors for all gases. The curves of B to E and Wa were read from figures with about 3 %. With this the scatter of k is less telling than said (chance 6 %). If each gas is weighted with its own error, a small real difference is still likely (chance 1 % or less).
+- HINT: the three gases with the largest g (E, P1, P3) seem to lose half as much (0.47 against 0.92). It depends on the shape assumed for the loss and may be a matter of selection.
+- THEORY: in the cold the logarithm of the repulsion vanishes at F = -0.454, close to the values of these gases, so that interference alone is left, the same in all. At the temperatures of the data the full theory allows differences and gives roughly the measured order.
+- Letter: the paragraph on what may stop the holes of B and C is now in the Supplement only.
+- New Fig. S2 of the Supplement (figS17), the figures after it move by one. One new test (85 in all).
+
 ## 1.86.0 (2026-12)
 
 The loss in the cold put to two tests.

@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.86.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.87.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -183,6 +183,7 @@ python3 scripts/run_missing_count.py        # fewest small centres that could fi
 python3 scripts/run_spacer_series.py        # five gases with 0 to 15 nm of undoped GaN (T. Zhang et al. 2025), and those of Shao and Pardon (about 1 h)
 python3 scripts/run_turning_predict.py      # turning point calculated from the other curves of the same material; B and C with the cooling slope of MoSe2 holes, ReS2 and WSe2 (about 1 min)
 python3 scripts/run_warm_gas.py              # is the loss in the cold only the warming of the holes, and is it a logarithm (rates about 15 min, the rest under 1 min)
+python3 scripts/run_common_loss.py           # is the loss in the cold the same in all gases, and what theory expects (about 20 min)
 python3 scripts/run_turning.py              # does theory give the temperature at which a gas conducts best? the same in gated samples of MoS2, MoSe2, WSe2, ReS2 and WS2 (under 1 min)
 python3 scripts/run_phonons.py              # what the published strength of the lattice vibrations changes (about 20 min)
 python3 scripts/run_mg_level.py           # density with a Mg level that depends on the doping (about 3 min)
@@ -277,6 +278,10 @@ profiles used by the transport scripts.
 | Amount of this heat part that 11 Mg-capped gases on AlGaN need, k = 0.73 for all | 1.09 on average, scatter 0.46, 0.66 to 2.1; power 0.19 +- 0.08 of the scattering without heat | `run_clean_heat.py amount` |
 | Shape of the loss in the cold, six gases with g > 1, one number for all, heat part of clean gases | misfit 16 to 130 K: ln T 2.63, sqrt T 2.51, T 2.84 %; 16 to 60 K: 1.89, 1.62, 1.49 %. The curves do not fix the shape. Turning points of eight gases off by a typical factor of 1.36, 1.50, 1.76, within 25 % in six, four, two gases | `run_warm_gas.py shapes` |
 | Is the loss only the warming of the holes (fast holes scattered less, Das Sarma and Hwang 2000 for GaAs) | g rises by 0.03 (E) to 0.13 (P1) from 16 to 130 K, the loss is 0.59; with it k = 0.78 +- 0.03 instead of 0.88; only readings below half the Fermi temperature: 0.77 +- 0.05 | `run_warm_gas.py warm` |
+| Does the loss differ between the gases, reading errors 1 to 3 % | scatter of k 39 % of its mean, from errors 24 % (chance 6 %); each gas weighted with its error: chance below 1 % (1 % without B); common value 0.86 +- 0.05 | `run_common_loss.py errors weighted` |
+| One k = 0.83 for all, heat part of each gas 1 +- 0.21 | misfit 0.8 to 1.6 % in eight gases, 2.7 % (Wa), 5.1 % (B); own k: at most 0.6 % better in the eight; k with ln g, ln p, ln T or T/T_F: sum of squares 123, 119, 124, 115 instead of 126; another k for E, P1, P3: 113 | `run_common_loss.py laws` |
+| Loss of the three gases with the largest g (E, P1, P3) against the other seven | 0.47 against 0.92, error of the difference 0.13, chance 0.2 %; with sqrt(T) 4 %, with a loss linear in T no difference; limit chosen after the turning points, so a hint only | `run_common_loss.py groups` |
+| What theory expects | cold limit k = 2 + 3 (1 - ln(1 + F)/F), 1 at F = -0.454, 1.03 to 1.20 for F from r_s; full theory from 16 to 60 K with F = -0.414 and one reading per gas: 0.31 (E) to 1.00 (D), rank correlation with the fits 0.89, 0.14 to 0.77 for 15 other settings | `run_common_loss.py theory order` |
 | Second heat part, found in seven GaN/AlN gases, R = R0 + A(T) 5e13/p + B(T) R0, taken unchanged for X2 to X5 (AlN at the holes, Hall densities), one number per gas, 90 to 198 K | misfit 0.77, 0.81, 1.0 and 0.88 %, 1.6 % at most with one of the seven left out; X1 (no AlN at the holes) 11.9 %, or k = 1.6 instead of 0.84 | `run_clean_heat.py second` |
 | Is it there in P1 to P4, D, E (shared a, k and share b of the second part, 16 to 130 K) | b = -0.01 +- 0.17, a = 0.89, k = 0.73; D alone 0.23 +- 0.06 | `run_clean_heat.py second` |
 | Densities of X2 and X3, Hall (5.2, 4.3e13 cm^-2) or calculated (1.9, 2.0e13) | heat does not decide: with the second part the Hall densities fit within 0.8 %, with the clean heat part alone and no loss the calculated ones within 0.7 and 1.9 % (1.83.0 and 1.84.0 said that heat speaks for the calculated ones, this was wrong) | `run_clean_heat.py second` |
@@ -285,7 +290,7 @@ profiles used by the transport scripts.
 | Three reasons for Mooij's rule, ten gases, two numbers per gas each: lower limit of the free path (1/R = 1/(R0 + heat) + 1/Rmax), heat part x a without a loss, clean heat part with a loss k | misfit 13.9, 9.5 and 2.9 % (rms); six gases with g > 1 3.5, 3.3 and 1.5 %. The first two can never give a lowest resistance | `run_clean_heat.py mooij` |
 | Mooij's plot for 18 gases at 100 K, (1/R) dR/dT against R, no model | rank correlation -0.74, zero within 0.1 % per K in Wa at 41 kohm, positive in all gases below, negative in all above; the balance gives 47, 31, 21 kohm at 0.5, 1, 2e13 cm^-2 | `run_clean_heat.py mooij` |
 | Heat part that P1 to P4, D, E and X1 seem to need without the loss / with k = 0.88 | 0.87, 0.53, 0.63, 0.70, 0.29, 0.29, 0.26 / 1.07, 0.80, 0.86, 0.94, 1.13, 0.90, 1.04 | `run_clean_heat.py mooij` |
-| The same with errors only: 200 artificial sets, a = 1 and k = 0.88 for all, assumed errors 1 % (readings), 10 % (heat part), 15 % (density), 10 % (device size) | scatter 0.23 in a and 0.14 in k; data 0.23 without Wa (0.45 with it) and 0.34, so nine gases can share one heat part and the loss differs | `run_clean_heat.py errors` |
+| The same with errors only: 200 artificial sets, a = 1 and k = 0.88 for all, assumed errors 1 % (readings), 10 % (heat part), 15 % (density), 10 % (device size) | scatter 0.23 in a and 0.14 in k; data 0.23 without Wa (0.45 with it) and 0.34, so nine gases can share one heat part. The 1 % is too small for the curves read from figures, see the next rows | `run_clean_heat.py errors` |
 | k of P1 to P4, D, E from 16 to 60 K with the full heat part, theory / data | 0.34 to 0.96, mean 0.63 / 0.47 to 1.19, mean 0.82; correlation 0.5 | `run_clean_heat.py errors` |
 | The balance in gated MoSe2 (Kim et al. 2026): heat part of one curve, k = 0.88 from GaN, nothing fitted | ten hole curves 1.19 to 1.31 times the measured 6 to 13 K with the best curve, 0.69 to 0.99 times with those just above the crossover; fails above the crossover (6 to 7 K calculated, below 2 K measured) and for the electrons (5 to 8 K, measured above 11 K) | `run_clean_heat.py mose2` |
 | Heat part of MoSe2 holes, 8 to 19 K, 2.1 to 2.3e12 against 6.2e12 cm^-2 | 2 to 5 times larger, so not the same at all densities | `run_clean_heat.py mose2` |
