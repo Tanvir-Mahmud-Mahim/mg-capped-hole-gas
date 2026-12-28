@@ -1,0 +1,823 @@
+{
+ "data": {
+  "logarithm": {
+   "loss c": {
+    "P1": 0.456,
+    "P2": 0.767,
+    "P3": 0.643,
+    "P4": 1.24,
+    "D": 0.855,
+    "E": 0.384,
+    "X1": 1.23,
+    "Wa": 0.856,
+    "B": 1.39,
+    "C": 0.811
+   },
+   "heat part a": {
+    "P1": 0.976,
+    "P2": 0.76,
+    "P3": 0.815,
+    "P4": 1.02,
+    "D": 1.13,
+    "E": 0.574,
+    "X1": 1.24,
+    "Wa": 2.12,
+    "B": 0.596,
+    "C": 0.838
+   },
+   "mean and scatter of c": [
+    0.863,
+    0.335
+   ],
+   "scatter over mean": 0.388
+  },
+  "square root": {
+   "loss c": {
+    "P1": 0.211,
+    "P2": 0.333,
+    "P3": 0.278,
+    "P4": 0.477,
+    "D": 0.328,
+    "E": 0.181,
+    "X1": 0.265,
+    "Wa": 0.283,
+    "B": 0.411,
+    "C": 0.237
+   },
+   "heat part a": {
+    "P1": 1.07,
+    "P2": 0.916,
+    "P3": 0.936,
+    "P4": 1.17,
+    "D": 1.48,
+    "E": 0.8,
+    "X1": 1.37,
+    "Wa": 2.79,
+    "B": 0.772,
+    "C": 1.42
+   },
+   "mean and scatter of c": [
+    0.3,
+    0.0903
+   ],
+   "scatter over mean": 0.301
+  },
+  "straight line": {
+   "loss c": {
+    "P1": 0.4,
+    "P2": 0.562,
+    "P3": 0.49,
+    "P4": 0.719,
+    "D": 0.482,
+    "E": 0.369,
+    "X1": 0.226,
+    "Wa": 0.349,
+    "B": 0.472,
+    "C": 0.269
+   },
+   "heat part a": {
+    "P1": 1.22,
+    "P2": 1.12,
+    "P3": 1.13,
+    "P4": 1.34,
+    "D": 1.89,
+    "E": 1.22,
+    "X1": 1.53,
+    "Wa": 3.43,
+    "B": 0.945,
+    "C": 1.98
+   },
+   "mean and scatter of c": [
+    0.434,
+    0.144
+   ],
+   "scatter over mean": 0.333
+  }
+ },
+ "theory": {
+  "F at which the repulsion leaves no logarithm": -0.454,
+  "r_s": {
+   "P1": 7.76,
+   "P2": 7.7,
+   "P3": 6.68,
+   "P4": 7.42,
+   "D": 6.29,
+   "E": 5.62,
+   "X1": 6.53,
+   "Wa": 5.03,
+   "B": 11.4,
+   "C": 8.98
+  },
+  "F from r_s": {
+   "P1": -0.423,
+   "P2": -0.422,
+   "P3": -0.413,
+   "P4": -0.42,
+   "D": -0.408,
+   "E": -0.4,
+   "X1": -0.411,
+   "Wa": -0.39,
+   "B": -0.445,
+   "C": -0.432
+  },
+  "k from it": {
+   "P1": 1.1,
+   "P2": 1.1,
+   "P3": 1.13,
+   "P4": 1.11,
+   "D": 1.14,
+   "E": 1.17,
+   "X1": 1.14,
+   "Wa": 1.2,
+   "B": 1.03,
+   "C": 1.07
+  },
+  "k for F of the fit to the curves, -0.41, and for -0.35, -0.43": [
+   1.14,
+   1.31,
+   1.08
+  ],
+  "k_B T tau / hbar at 16 and 130 K, g_D of 2 and 3, Fermi temperature 100 K": [
+   [
+    0.16,
+    1.3
+   ],
+   [
+    0.24,
+    1.95
+   ]
+  ]
+ },
+ "errors": {
+  "logarithm": {
+   "scatter over mean, data": 0.388,
+   "from errors, median, 10 and 90 %": [
+    0.236,
+    0.156,
+    0.362
+   ],
+   "sets with a scatter as large as the data": 0.0633,
+   "error of single gases (half of 16 to 84 %)": {
+    "P1": 0.141,
+    "P2": 0.126,
+    "P3": 0.36,
+    "P4": 0.166,
+    "D": 0.163,
+    "E": 0.408,
+    "X1": 0.169,
+    "Wa": 0.0925,
+    "B": 0.234,
+    "C": 0.107
+   },
+   "common value, weighted, and its error": [
+    0.859,
+    0.0459
+   ],
+   "mean and its error": [
+    0.863,
+    0.0672
+   ]
+  },
+  "square root": {
+   "scatter over mean, data": 0.301,
+   "from errors, median, 10 and 90 %": [
+    0.233,
+    0.148,
+    0.385
+   ],
+   "sets with a scatter as large as the data": 0.262,
+   "error of single gases (half of 16 to 84 %)": {
+    "P1": 0.0543,
+    "P2": 0.0473,
+    "P3": 0.129,
+    "P4": 0.0594,
+    "D": 0.0558,
+    "E": 0.164,
+    "X1": 0.0381,
+    "Wa": 0.0312,
+    "B": 0.0612,
+    "C": 0.0338
+   },
+   "common value, weighted, and its error": [
+    0.294,
+    0.015
+   ],
+   "mean and its error": [
+    0.3,
+    0.0245
+   ]
+  },
+  "straight line": {
+   "scatter over mean, data": 0.333,
+   "from errors, median, 10 and 90 %": [
+    0.225,
+    0.14,
+    0.41
+   ],
+   "sets with a scatter as large as the data": 0.195,
+   "error of single gases (half of 16 to 84 %)": {
+    "P1": 0.08,
+    "P2": 0.0681,
+    "P3": 0.169,
+    "P4": 0.0798,
+    "D": 0.0696,
+    "E": 0.258,
+    "X1": 0.0437,
+    "Wa": 0.0445,
+    "B": 0.0694,
+    "C": 0.0469
+   },
+   "common value, weighted, and its error": [
+    0.38,
+    0.0201
+   ],
+   "mean and its error": [
+    0.434,
+    0.036
+   ]
+  },
+  "logarithm, 1 % everywhere": {
+   "scatter over mean, data": 0.388,
+   "from errors, median, 10 and 90 %": [
+    0.162,
+    0.111,
+    0.226
+   ],
+   "sets with a scatter as large as the data": 0.0,
+   "error of single gases (half of 16 to 84 %)": {
+    "P1": 0.141,
+    "P2": 0.126,
+    "P3": 0.21,
+    "P4": 0.166,
+    "D": 0.101,
+    "E": 0.174,
+    "X1": 0.169,
+    "Wa": 0.0877,
+    "B": 0.123,
+    "C": 0.0897
+   },
+   "common value, weighted, and its error": [
+    0.873,
+    0.0379
+   ],
+   "mean and its error": [
+    0.863,
+    0.0428
+   ]
+  }
+ },
+ "true": {
+  "true scatter of k 0.0": {
+   "median scatter seen": 0.205,
+   "sets with less scatter than the data": 0.93
+  },
+  "true scatter of k 0.1": {
+   "median scatter seen": 0.228,
+   "sets with less scatter than the data": 0.882
+  },
+  "true scatter of k 0.2": {
+   "median scatter seen": 0.285,
+   "sets with less scatter than the data": 0.723
+  },
+  "true scatter of k 0.3": {
+   "median scatter seen": 0.364,
+   "sets with less scatter than the data": 0.362
+  },
+  "true scatter of k 0.4": {
+   "median scatter seen": 0.448,
+   "sets with less scatter than the data": 0.128
+  },
+  "true scatter of k 0.5": {
+   "median scatter seen": 0.525,
+   "sets with less scatter than the data": 0.0475
+  }
+ },
+ "laws": {
+  "ten gases": {
+   "readings": 118,
+   "one k for all": {
+    "sum of squares": 126.0,
+    "numbers of the law": [
+     0.826
+    ],
+    "misfit (%)": {
+     "P1": 1.25,
+     "P2": 0.961,
+     "P3": 1.58,
+     "P4": 1.07,
+     "D": 1.18,
+     "E": 1.29,
+     "X1": 0.816,
+     "Wa": 2.7,
+     "B": 5.12,
+     "C": 0.787
+    },
+    "heat part": {
+     "P1": 1.09,
+     "P2": 0.785,
+     "P3": 0.872,
+     "P4": 0.9,
+     "D": 1.08,
+     "E": 0.978,
+     "X1": 1.01,
+     "Wa": 1.88,
+     "B": 0.236,
+     "C": 0.911
+    }
+   },
+   "k with ln g": {
+    "sum of squares": 123.0,
+    "numbers of the law": [
+     0.791,
+     -0.0584
+    ]
+   },
+   "k with ln of the density": {
+    "sum of squares": 119.0,
+    "numbers of the law": [
+     0.836,
+     -0.11
+    ]
+   },
+   "k with ln T": {
+    "sum of squares": 124.0,
+    "numbers of the law": [
+     0.856,
+     0.0702
+    ]
+   },
+   "k with T over the Fermi temperature": {
+    "sum of squares": 115.0,
+    "numbers of the law": [
+     0.739,
+     0.228
+    ]
+   },
+   "another k for E, P1, P3": {
+    "sum of squares": 113.0,
+    "numbers of the law": [
+     0.848,
+     0.526
+    ]
+   },
+   "own k for each gas": {
+    "sum of squares": 69.6,
+    "misfit (%)": {
+     "P1": 0.68,
+     "P2": 0.934,
+     "P3": 1.55,
+     "P4": 0.558,
+     "D": 1.19,
+     "E": 1.07,
+     "X1": 0.271,
+     "Wa": 2.88,
+     "B": 0.944,
+     "C": 0.829
+    },
+    "k": {
+     "P1": 0.458,
+     "P2": 0.779,
+     "P3": 0.734,
+     "P4": 1.24,
+     "D": 0.811,
+     "E": 0.7,
+     "X1": 1.15,
+     "Wa": 0.786,
+     "B": 1.49,
+     "C": 0.832
+    }
+   }
+  },
+  "without B and Wa": {
+   "readings": 91,
+   "one k for all": {
+    "sum of squares": 61.5,
+    "numbers of the law": [
+     0.816
+    ],
+    "misfit (%)": {
+     "P1": 1.22,
+     "P2": 0.952,
+     "P3": 1.58,
+     "P4": 1.09,
+     "D": 1.19,
+     "E": 1.27,
+     "X1": 0.836,
+     "C": 0.766
+    },
+    "heat part": {
+     "P1": 1.09,
+     "P2": 0.781,
+     "P3": 0.869,
+     "P4": 0.896,
+     "D": 1.07,
+     "E": 0.971,
+     "X1": 1.0,
+     "C": 0.882
+    }
+   },
+   "k with ln g": {
+    "sum of squares": 60.7,
+    "numbers of the law": [
+     0.799,
+     -0.0292
+    ]
+   },
+   "k with ln of the density": {
+    "sum of squares": 61.4,
+    "numbers of the law": [
+     0.827,
+     0.0359
+    ]
+   },
+   "k with ln T": {
+    "sum of squares": 50.6,
+    "numbers of the law": [
+     0.908,
+     0.228
+    ]
+   },
+   "k with T over the Fermi temperature": {
+    "sum of squares": 59.0,
+    "numbers of the law": [
+     0.735,
+     0.152
+    ]
+   },
+   "another k for E, P1, P3": {
+    "sum of squares": 48.6,
+    "numbers of the law": [
+     0.862,
+     0.526
+    ]
+   },
+   "own k for each gas": {
+    "sum of squares": 33.9,
+    "misfit (%)": {
+     "P1": 0.68,
+     "P2": 0.934,
+     "P3": 1.55,
+     "P4": 0.558,
+     "D": 1.19,
+     "E": 1.07,
+     "X1": 0.271,
+     "C": 0.829
+    },
+    "k": {
+     "P1": 0.458,
+     "P2": 0.779,
+     "P3": 0.734,
+     "P4": 1.24,
+     "D": 0.811,
+     "E": 0.7,
+     "X1": 1.15,
+     "C": 0.832
+    }
+   }
+  }
+ },
+ "weighted": {
+  "logarithm": {
+   "distance from the common value over the error": {
+    "P1": -3.02,
+    "P2": -0.685,
+    "P3": -0.574,
+    "P4": 2.41,
+    "D": 0.0393,
+    "E": -1.18,
+    "X1": 2.06,
+    "Wa": 0.0888,
+    "B": 2.37,
+    "C": -0.374
+   },
+   "ten gases": {
+    "sum of squares": 27.1,
+    "median from errors": 8.99,
+    "chance": 0.0
+   },
+   "without B": {
+    "sum of squares": 21.2,
+    "median from errors": 7.89,
+    "chance": 0.01
+   },
+   "P1 to P4": {
+    "sum of squares": 14.3,
+    "median from errors": 2.51,
+    "chance": 0.00167
+   },
+   "P1 to P4, D, E": {
+    "sum of squares": 15.5,
+    "median from errors": 4.36,
+    "chance": 0.015
+   }
+  },
+  "square root": {
+   "distance from the common value over the error": {
+    "P1": -1.61,
+    "P2": 0.891,
+    "P3": -0.123,
+    "P4": 3.19,
+    "D": 0.558,
+    "E": -0.706,
+    "X1": -0.697,
+    "Wa": -0.318,
+    "B": 1.92,
+    "C": -1.71
+   },
+   "ten gases": {
+    "sum of squares": 21.6,
+    "median from errors": 8.97,
+    "chance": 0.02
+   },
+   "without B": {
+    "sum of squares": 17.6,
+    "median from errors": 7.77,
+    "chance": 0.0333
+   },
+   "P1 to P4": {
+    "sum of squares": 12.1,
+    "median from errors": 2.47,
+    "chance": 0.015
+   },
+   "P1 to P4, D, E": {
+    "sum of squares": 12.9,
+    "median from errors": 4.33,
+    "chance": 0.0533
+   }
+  },
+  "straight line": {
+   "distance from the common value over the error": {
+    "P1": 0.247,
+    "P2": 2.8,
+    "P3": 0.663,
+    "P4": 4.2,
+    "D": 1.31,
+    "E": -0.0517,
+    "X1": -3.28,
+    "Wa": -0.701,
+    "B": 1.35,
+    "C": -2.47
+   },
+   "ten gases": {
+    "sum of squares": 46.8,
+    "median from errors": 9.0,
+    "chance": 0.0
+   },
+   "without B": {
+    "sum of squares": 44.8,
+    "median from errors": 7.79,
+    "chance": 0.0
+   },
+   "P1 to P4": {
+    "sum of squares": 8.39,
+    "median from errors": 2.42,
+    "chance": 0.065
+   },
+   "P1 to P4, D, E": {
+    "sum of squares": 9.54,
+    "median from errors": 4.4,
+    "chance": 0.14
+   }
+  }
+ },
+ "groups": {
+  "logarithm": {
+   "other seven, E P1 P3": [
+    0.923,
+    0.473
+   ],
+   "difference and its error": [
+    0.45,
+    0.132
+   ],
+   "chance": 0.00167,
+   "share of all groups of three with a mean as small": 0.00833
+  },
+  "square root": {
+   "other seven, E P1 P3": [
+    0.304,
+    0.217
+   ],
+   "difference and its error": [
+    0.0863,
+    0.0492
+   ],
+   "chance": 0.0417,
+   "share of all groups of three with a mean as small": 0.025
+  },
+  "straight line": {
+   "other seven, E P1 P3": [
+    0.382,
+    0.411
+   ],
+   "difference and its error": [
+    -0.0294,
+    0.0713
+   ],
+   "chance": 0.702,
+   "share of all groups of three with a mean as small": 0.45
+  }
+ },
+ "order": {
+  "fitted, each gas alone": {
+   "P1": 0.456,
+   "P2": 0.767,
+   "P3": 0.643,
+   "P4": 1.24,
+   "D": 0.855,
+   "E": 0.384
+  },
+  "F = -0.35, g at 60 K, 16 to 60 K": {
+   "k": {
+    "P1": 1.86,
+    "P2": 1.82,
+    "P3": 1.59,
+    "P4": 2.04,
+    "D": 2.19,
+    "E": 1.17
+   },
+   "rank correlation": 0.771,
+   "chance": 0.0514
+  },
+  "F = -0.35, g at 60 K, 16 to 130 K": {
+   "k": {
+    "P1": 3.39,
+    "P2": 3.19,
+    "P3": 3.13,
+    "P4": 3.69,
+    "D": 2.68,
+    "E": 2.04
+   },
+   "rank correlation": 0.486,
+   "chance": 0.178
+  },
+  "F = -0.35, g at 100 K, 16 to 60 K": {
+   "k": {
+    "P1": 2.36,
+    "P2": 2.29,
+    "P3": 1.59,
+    "P4": 2.14,
+    "D": 1.31,
+    "E": 1.28
+   },
+   "rank correlation": 0.143,
+   "chance": 0.401
+  },
+  "F = -0.35, g at 100 K, 16 to 130 K": {
+   "k": {
+    "P1": 3.25,
+    "P2": 3.18,
+    "P3": 2.92,
+    "P4": 3.36,
+    "D": 2.33,
+    "E": 2.03
+   },
+   "rank correlation": 0.486,
+   "chance": 0.178
+  },
+  "F = -0.414, g at 60 K, 16 to 60 K": {
+   "k": {
+    "P1": 0.76,
+    "P2": 0.771,
+    "P3": 0.37,
+    "P4": 0.883,
+    "D": 1.0,
+    "E": 0.308
+   },
+   "rank correlation": 0.886,
+   "chance": 0.0167
+  },
+  "F = -0.414, g at 60 K, 16 to 130 K": {
+   "k": {
+    "P1": 2.32,
+    "P2": 2.17,
+    "P3": 1.69,
+    "P4": 2.56,
+    "D": 1.61,
+    "E": 0.927
+   },
+   "rank correlation": 0.486,
+   "chance": 0.178
+  },
+  "F = -0.414, g at 100 K, 16 to 60 K": {
+   "k": {
+    "P1": 0.994,
+    "P2": 0.906,
+    "P3": 0.441,
+    "P4": 1.01,
+    "D": 1.27,
+    "E": 0.351
+   },
+   "rank correlation": 0.771,
+   "chance": 0.0514
+  },
+  "F = -0.414, g at 100 K, 16 to 130 K": {
+   "k": {
+    "P1": 2.22,
+    "P2": 2.12,
+    "P3": 1.69,
+    "P4": 2.44,
+    "D": 1.87,
+    "E": 0.952
+   },
+   "rank correlation": 0.6,
+   "chance": 0.121
+  },
+  "F = -0.43, g at 60 K, 16 to 60 K": {
+   "k": {
+    "P1": 0.377,
+    "P2": 0.422,
+    "P3": -0.0435,
+    "P4": 0.479,
+    "D": 0.668,
+    "E": 0.0511
+   },
+   "rank correlation": 0.771,
+   "chance": 0.0514
+  },
+  "F = -0.43, g at 60 K, 16 to 130 K": {
+   "k": {
+    "P1": 1.94,
+    "P2": 1.81,
+    "P3": 1.19,
+    "P4": 2.15,
+    "D": 1.29,
+    "E": 0.575
+   },
+   "rank correlation": 0.6,
+   "chance": 0.121
+  },
+  "F = -0.43, g at 100 K, 16 to 60 K": {
+   "k": {
+    "P1": 0.649,
+    "P2": 0.564,
+    "P3": 0.0108,
+    "P4": 0.649,
+    "D": 1.26,
+    "E": 0.0633
+   },
+   "rank correlation": 0.657,
+   "chance": 0.0875
+  },
+  "F = -0.43, g at 100 K, 16 to 130 K": {
+   "k": {
+    "P1": 1.91,
+    "P2": 1.81,
+    "P3": 1.21,
+    "P4": 2.11,
+    "D": 1.65,
+    "E": 0.584
+   },
+   "rank correlation": 0.6,
+   "chance": 0.121
+  },
+  "F = -0.45, g at 60 K, 16 to 60 K": {
+   "k": {
+    "P1": -0.218,
+    "P2": -0.109,
+    "P3": -0.663,
+    "P4": -0.144,
+    "D": 0.277,
+    "E": -0.305
+   },
+   "rank correlation": 0.657,
+   "chance": 0.0875
+  },
+  "F = -0.45, g at 60 K, 16 to 130 K": {
+   "k": {
+    "P1": 1.34,
+    "P2": 1.26,
+    "P3": 0.431,
+    "P4": 1.52,
+    "D": 0.865,
+    "E": 0.0745
+   },
+   "rank correlation": 0.6,
+   "chance": 0.121
+  },
+  "F = -0.45, g at 100 K, 16 to 60 K": {
+   "k": {
+    "P1": 0.138,
+    "P2": 0.0431,
+    "P3": -0.707,
+    "P4": 0.0725,
+    "D": 0.517,
+    "E": -0.366
+   },
+   "rank correlation": 0.429,
+   "chance": 0.21
+  },
+  "F = -0.45, g at 100 K, 16 to 130 K": {
+   "k": {
+    "P1": 1.43,
+    "P2": 1.31,
+    "P3": 0.402,
+    "P4": 1.57,
+    "D": 1.03,
+    "E": 0.0158
+   },
+   "rank correlation": 0.6,
+   "chance": 0.121
+  }
+ }
+}
