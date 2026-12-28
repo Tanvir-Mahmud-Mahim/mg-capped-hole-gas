@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.84.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.85.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -273,8 +273,11 @@ profiles used by the transport scripts.
 | The two states against the exact solution of sheets with four holes (6 x 6 sites, twelve sheets, damping k_B T), 20 K | exact g 0.157 (C), 0.547 (B), 0.379 (D), 0.373 (E); moving state 0.59, 0.77, 1.46, 1.86; stuck state 0.29, 0.66, 0.24, 0.33 (errors 10 to 25 %). C on 7 x 7 sites: 0.30, 1.02, 0.64. Unpaired share of the exact states 0.58 to 0.96, but 0.73 to 0.95 without disorder too, so it is no sign of stuck holes | `run_exact_sheets.py` |
 | Hall density of the stuck state of C, over the true one | 0.59 (100 K), 0.61 (60 K), 0.43 (40 K), 0.51 +- 0.18 (20 K), damping 0.3 k_B T: no rise. A clean sheet gives 1.00 | `run_exchange_hall.py` |
 | Scattering that heat adds to three clean N-polar gases (Yu et al. 2024), e p (R(T) - R(10 K)), at 50, 90, 150, 210, 290 K | 2.9, 6.5, 14, 25, 38e-3 V s/cm^2, spread 1 to 9 % although the cold resistances are 2.6 to 6.6 kOhm; 2.7 to 4.5 times the published vibrations | `run_clean_heat.py yu` |
-| Amount of this heat part that 15 Mg-capped gases need, k = 0.73 for all | 1.14 on average, scatter 0.41, 0.66 to 2.1; power 0.19 +- 0.08 of the scattering without heat | `run_clean_heat.py amount` |
-| The same for X2 and X3 with their Hall densities (5.2 and 4.3e13 cm^-2) in place of the calculated ones (1.9 and 2.0e13) | 3.3 and 2.9 times, all other gases 0.7 to 2.1; so the heat part speaks for the calculated densities | `run_clean_heat.py amount` |
+| Amount of this heat part that 11 Mg-capped gases on AlGaN need, k = 0.73 for all | 1.09 on average, scatter 0.46, 0.66 to 2.1; power 0.19 +- 0.08 of the scattering without heat | `run_clean_heat.py amount` |
+| Second heat part, found in seven GaN/AlN gases, R = R0 + A(T) 5e13/p + B(T) R0, taken unchanged for X2 to X5 (AlN at the holes, Hall densities), one number per gas, 90 to 198 K | misfit 0.77, 0.81, 1.0 and 0.88 %, 1.6 % at most with one of the seven left out; X1 (no AlN at the holes) 11.9 %, or k = 1.6 instead of 0.84 | `run_clean_heat.py second` |
+| Is it there in P1 to P4, D, E (shared a, k and share b of the second part, 16 to 130 K) | b = -0.01 +- 0.17, a = 0.89, k = 0.73; D alone 0.23 +- 0.06 | `run_clean_heat.py second` |
+| Densities of X2 and X3, Hall (5.2, 4.3e13 cm^-2) or calculated (1.9, 2.0e13) | heat does not decide: with the second part the Hall densities fit within 0.8 %, with the clean heat part alone and no loss the calculated ones within 0.7 and 1.9 % (1.83.0 and 1.84.0 said that heat speaks for the calculated ones, this was wrong) | `run_clean_heat.py second` |
+| Scattering needed in X2 and X3 at their Hall densities (1e12 cm^-2) | 26 to 30 and 19 to 22; Al and neutral Mg give 7 to 17 and 2.9 to 8.9 | `run_clean_heat.py second` |
 | Ten gases one by one, heat a and loss k free, all readings (Wa to 215 K) | a = 1.01 on average, scatter 0.45; k = 0.86, scatter 0.34; Wa a = 2.1, B k = 1.39, P1 k = 0.46. The scatter of k/a shifts a turning point by a factor of 1.35; the common rule misses by 1.39 | `run_clean_heat.py cold` |
 | Three reasons for Mooij's rule, ten gases, two numbers per gas each: lower limit of the free path (1/R = 1/(R0 + heat) + 1/Rmax), heat part x a without a loss, clean heat part with a loss k | misfit 13.9, 9.5 and 2.9 % (rms); six gases with g > 1 3.5, 3.3 and 1.5 %. The first two can never give a lowest resistance | `run_clean_heat.py mooij` |
 | Mooij's plot for 18 gases at 100 K, (1/R) dR/dT against R, no model | rank correlation -0.74, zero within 0.1 % per K in Wa at 41 kohm, positive in all gases below, negative in all above; the balance gives 47, 31, 21 kohm at 0.5, 1, 2e13 cm^-2 | `run_clean_heat.py mooij` |

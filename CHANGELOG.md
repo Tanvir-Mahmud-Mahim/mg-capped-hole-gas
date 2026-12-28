@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.85.0 (2026-12)
+
+Heat and disorder where the holes touch AlN, and a correction.
+
+- CORRECTION: 1.83.0 and 1.84.0 took the heat part as a sign that the Hall densities of X2 and X3 are too high. This overlooked the second heat part, known from GaN/AlN gases, whose holes touch AlN like those of X2 to X5. With it the Hall densities fit just as well. Heat does not decide, and both papers now say so.
+- CONSEQUENCE: at their Hall densities Al (and Mg) give about half of the missing scattering in X2 and a third in X3. The abstract now says much, not most, of the missing scattering.
+- NEW: run_clean_heat.py second. The rule of the seven GaN/AlN gases, taken unchanged, describes X2 to X5 within 1 % with one number per gas (0.8 to 5.2e13 cm^-2, another laboratory, Mg-doped cap). X1 of the same series, without AlN at the holes, misses it by 12 % or needs twice the usual loss.
+- NEW: the second part is absent in P1 to P4, D and E (-0.01 +- 0.17 of its strength on AlN), so their loss in the cold is not a second heat part in disguise.
+- NOW STATED: X1, X2 and X3 hold 1.6, 1.8 and 1.4 times what the density model allows at most.
+- X2 to X5 are taken out of the average of the clean heat part (11 gases, 1.1 times, scatter 0.5).
+- New Fig. S2 of the Supplement (figS16). One new test (83 in all).
+
 ## 1.84.0 (2026-12)
 
 Is the agreement of the turning points a product of the fit.
