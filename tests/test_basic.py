@@ -1514,3 +1514,29 @@ def test_mooij_plot_and_limit():
     C = ch.curves()
     u = np.array([ch.limit(C, n, *w) for n, w in ch.WINDOW.items()])
     assert 13 < np.sqrt((u ** 2).mean()) < 15
+
+
+def test_numbers_of_the_letter():
+    """numbers printed in the Letter against the stored results"""
+    import run_clean_heat as ch
+    R = json_of
+    c = R("clean_heat")
+    q = [v[0] for v in c["theory"]["interference alone"]["change of g on cooling (%), calculated and measured"].values()]
+    assert round(-max(q)) == 6 and round(-min(q)) == 41
+    s = R("steps")
+    h = [s["E"]["height_nm closing the gap"][k][w][0] for k in ("as calculated", "with second order", "fixed charge -20 %") for w in ("2 nm", "2.5 nm", "3 nm")]
+    assert 0.35 < min(h) < 0.45 and min(s["C"]["height_nm closing the gap"]["with second order"][w][0] for w in ("2 nm", "2.5 nm", "3 nm")) > 0.9
+    b = R("budget_xc")
+    g = ("B", "C", "D, AlN below", "D, AlN on top", "E", "P1", "P2", "P3", "P4")
+    x = [b[n]["g_charged_average_repulsion_only"][i] / b[n]["g_charged_thick"][j][i] for n in g for j in (0, 1) for i in (0, 1)]
+    assert 1.3 < min(x) < 1.45 and 2.95 < max(x) < 3.05
+    assert round(min(b[n]["g_all"][0] for n in g), 1) == 1.6 and round(max(b[n]["g_all"][1] for n in g), 1) == 8.1
+    far = [v for n in ("C", "D, AlN below", "D, AlN on top", "E") for v in b[n]["all_over_Drude"]]
+    assert round(min(far), 1) in (1.3, 1.4) and round(max(far), 1) == 5.7
+    p = R("hall_patches")
+    assert all(abs(p["patches"][n]["gases"][n]["Hall_over_100K"][0] / m - 1) < 0.031 for n, m in (("B", 1.40), ("C", 1.77)))
+    m = p["split"]["B"]
+    assert abs(m["Hall_mobility_cm2Vs"][m["T_K"].index(100)] - 53) < 1 and all(1.5 < p["split"][n]["Hall_density_20K_over_barrier_Mg"] < 1.6 for n in "CD")
+    o = ch.amount()
+    a = [v["a (k = 0, 0.73, 0.88)"][1] for n, v in o.items() if n[:2] not in ("Yu", "E", "g ", "Mg", "po")]
+    assert len(a) == 15 and 0.6 < min(a) and max(a) < 2.1 and all(o["g with Hall density, " + n]["a, k = 0.73"] > 2.8 for n in ("X2", "X3"))
