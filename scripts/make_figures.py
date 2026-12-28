@@ -776,6 +776,51 @@ def figS12():
     F.save(fig, "figS12", 0.44 * F.WIDE)
 
 
+def figS16():
+    """heat and disorder where the holes touch AlN: (a) resistance that heat adds by 200 K to the seven GaN/AlN gases against their cold resistance, with the line; (b) X1 to X5 with the rule of these gases, one number per gas (results/clean_heat.json, dense and second)"""
+    import run_clean_heat as ch
+    from scipy.interpolate import PchipInterpolator
+    from scipy.optimize import least_squares
+    d = load("clean_heat.json")["dense"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(5.2, 2.05), gridspec_kw={"wspace": 0.42})
+    q = d["200 K"]
+    x = np.array(q["points"]) / 1e3
+    a.plot([0, 10.8], [q["added in all gases (ohm)"][0] / 1e3 + q["added per ohm of cold resistance"][0] * v for v in (0, 10.8)], "-", color="0.45", lw=1.0)
+    a.plot(x[:, 0], x[:, 1], "o", color="#0072B2", ms=3.6, mew=0)
+    a.set_xlim(0, 10.8)
+    a.set_ylim(0, 8.4)
+    a.set_xticks([0, 5, 10])
+    a.set_yticks([0, 2, 4, 6, 8])
+    a.set_xlabel(r"Resistance when cold (k$\Omega$)")
+    a.set_ylabel(r"Added by heat, 200 K (k$\Omega$)")
+    a.text(0.5, 7.5, "GaN/AlN, no Mg", fontsize=TXT, va="center", ha="left", color="#0072B2")
+    t = (60, 100, 150, 200, 260, 300)
+    A, B = (PchipInterpolator((10,) + t, [0] + [d["%d K" % T][k][0] for T in t]) for k in ("added in all gases (ohm)", "added per ohm of cold resistance"))
+    C = ch.curves()
+    for n, col, y in (("X1", "0.35", 45.4), ("X5", "#56B4E9", 28.5), ("X2", "#D55E00", 20.6), ("X4", "#0072B2", 16.9), ("X3", "#E69F00", 14.0)):
+        D, p = C[n][0], ch.HALL.get(n, C[n][1])
+        D = D[D[:, 0] <= 220]
+        f = lambda r, T: r * (1 + B(T)) + A(T) * 5e13 / p  # noqa: E731
+        r = least_squares(lambda r: np.log(f(r[0], D[:, 0]) / D[:, 1]), [0.7 * D[0, 1]]).x[0]
+        T = np.linspace(D[0, 0], D[-1, 0], 60)
+        b.plot(T, f(r, T) / 1e3, "--" if n == "X1" else "-", color=col, lw=1.0)
+        b.plot(D[:, 0], D[:, 1] / 1e3, "o", color=col, ms=2.6, mew=0)
+        b.text(204 if n != "X3" else 180, y, n, fontsize=8.5, va="center", ha="left", color=col)
+    b.text(88, 58, "X1, no AlN at the holes", fontsize=TXT, va="center", ha="left", color="0.35")
+    b.set_yscale("log")
+    b.set_xlim(80, 226)
+    b.set_ylim(9, 70)
+    b.set_yticks([10, 20, 50])
+    b.set_yticklabels(["10", "20", "50"])
+    b.yaxis.set_minor_formatter(NullFormatter())
+    b.set_xticks([100, 150, 200])
+    b.set_xlabel("Temperature (K)")
+    b.set_ylabel(r"Sheet resistance (k$\Omega$)", labelpad=1)
+    F.label(a, "(a)", x=-0.2)
+    F.label(b, "(b)", x=-0.2)
+    F.save(fig, "figS16", 0.74 * F.WIDE)
+
+
 def figS8():
     """Holes of C that repel each other above random Mg (run_phase_breaking.py), with the known centres only and with the disorder made strong enough to give the measured g at 100 K:
     (a) share of unpaired spins, (b) g on cooling, with the measured g. Bands: both ways to put in the thickness of the gas and dampings of 0.05 to 1 k_B T."""
@@ -1021,7 +1066,8 @@ if __name__ == "__main__":
     figS9()
     figS10()
     figS12()
-    bad = {n: F.CLASHES[n] for n in ("fig1", "fig2", "fig3", "fig4", "figS4", "figS8", "figS9", "figS10")}
+    figS16()
+    bad = {n: F.CLASHES[n] for n in ("fig1", "fig2", "fig3", "fig4", "figS4", "figS8", "figS9", "figS10", "figS16")}
     json.dump(bad, open(os.path.join(R, "figure_clashes.json"), "w"), indent=1)
     print("clashes in the figures:", {n: v for n, v in bad.items() if v} or "none")
     print("figures written to", F.FIG)
