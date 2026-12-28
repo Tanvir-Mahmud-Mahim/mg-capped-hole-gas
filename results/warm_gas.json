@@ -1,0 +1,447 @@
+{
+ "rates": {
+  "k (1/nm)": [
+   0.05,
+   0.12,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.75,
+   0.9,
+   1.1,
+   1.4,
+   1.8,
+   2.3
+  ],
+  "Patelli 860C, hydrogenic 0.29 nm": [
+   2120000000000.0,
+   2840000000000.0,
+   3520000000000.0,
+   4200000000000.0,
+   4730000000000.0,
+   5120000000000.0,
+   5400000000000.0,
+   5650000000000.0,
+   5740000000000.0,
+   5740000000000.0,
+   5730000000000.0,
+   5900000000000.0,
+   6140000000000.0
+  ],
+  "Patelli 860C, from E_A 0.41 nm": [
+   2570000000000.0,
+   3740000000000.0,
+   4750000000000.0,
+   5690000000000.0,
+   6340000000000.0,
+   6740000000000.0,
+   6920000000000.0,
+   6970000000000.0,
+   6990000000000.0,
+   7150000000000.0,
+   7540000000000.0,
+   7900000000000.0,
+   7960000000000.0
+  ],
+  "Zheng D AlN below, hydrogenic 0.29 nm": [
+   1710000000000.0,
+   2390000000000.0,
+   2950000000000.0,
+   3520000000000.0,
+   3960000000000.0,
+   4280000000000.0,
+   4510000000000.0,
+   4700000000000.0,
+   4770000000000.0,
+   4770000000000.0,
+   4760000000000.0,
+   4900000000000.0,
+   5090000000000.0
+  ],
+  "Zheng E / Ng, hydrogenic 0.29 nm": [
+   1560000000000.0,
+   2250000000000.0,
+   2800000000000.0,
+   3280000000000.0,
+   3630000000000.0,
+   3900000000000.0,
+   4090000000000.0,
+   4250000000000.0,
+   4310000000000.0,
+   4300000000000.0,
+   4290000000000.0,
+   4380000000000.0,
+   4500000000000.0
+  ]
+ },
+ "warm": {
+  "P3": {
+   "Fermi temperature (K)": 126.0,
+   "shares: neutral Mg, charges, the same at every energy": [
+    0.522,
+    0.0531,
+    0.425
+   ],
+   "conductance at 16, 30, 60, 100, 130 K over that at 0 K": [
+    [
+     1.0,
+     1.0,
+     1.01,
+     1.01,
+     1.01
+    ],
+    [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "change of g from 16 to 130 K by warming": [
+    0.0414,
+    8.12e-05
+   ],
+   "by the loss, k = 0.88": 0.587
+  },
+  "P1": {
+   "Fermi temperature (K)": 93.6,
+   "shares: neutral Mg, charges, the same at every energy": [
+    0.638,
+    0.137,
+    0.225
+   ],
+   "conductance at 16, 30, 60, 100, 130 K over that at 0 K": [
+    [
+     1.0,
+     1.0,
+     1.02,
+     1.04,
+     1.05
+    ],
+    [
+     1.0,
+     1.01,
+     1.03,
+     1.04,
+     1.05
+    ]
+   ],
+   "change of g from 16 to 130 K by warming": [
+    0.128,
+    0.121
+   ],
+   "by the loss, k = 0.88": 0.587
+  },
+  "E": {
+   "Fermi temperature (K)": 178.0,
+   "shares: neutral Mg, charges, the same at every energy": [
+    0.277,
+    0.0408,
+    0.682
+   ],
+   "conductance at 16, 30, 60, 100, 130 K over that at 0 K": [
+    [
+     1.0,
+     1.0,
+     1.0,
+     1.01,
+     1.01
+    ]
+   ],
+   "change of g from 16 to 130 K by warming": [
+    0.0316
+   ],
+   "by the loss, k = 0.88": 0.587
+  },
+  "P4": {
+   "Fermi temperature (K)": 103.0,
+   "shares: neutral Mg, charges, the same at every energy": [
+    0.543,
+    0.116,
+    0.341
+   ],
+   "conductance at 16, 30, 60, 100, 130 K over that at 0 K": [
+    [
+     1.0,
+     1.0,
+     1.02,
+     1.03,
+     1.04
+    ],
+    [
+     1.0,
+     1.01,
+     1.02,
+     1.03,
+     1.04
+    ]
+   ],
+   "change of g from 16 to 130 K by warming": [
+    0.103,
+    0.0875
+   ],
+   "by the loss, k = 0.88": 0.587
+  },
+  "P2": {
+   "Fermi temperature (K)": 95.1,
+   "shares: neutral Mg, charges, the same at every energy": [
+    0.547,
+    0.106,
+    0.347
+   ],
+   "conductance at 16, 30, 60, 100, 130 K over that at 0 K": [
+    [
+     1.0,
+     1.0,
+     1.01,
+     1.03,
+     1.03
+    ],
+    [
+     1.0,
+     1.01,
+     1.02,
+     1.03,
+     1.03
+    ]
+   ],
+   "change of g from 16 to 130 K by warming": [
+    0.0807,
+    0.0744
+   ],
+   "by the loss, k = 0.88": 0.587
+  },
+  "D": {
+   "Fermi temperature (K)": 143.0,
+   "shares: neutral Mg, charges, the same at every energy": [
+    0.254,
+    0.148,
+    0.597
+   ],
+   "conductance at 16, 30, 60, 100, 130 K over that at 0 K": [
+    [
+     1.0,
+     1.01,
+     1.02,
+     1.05,
+     1.06
+    ]
+   ],
+   "change of g from 16 to 130 K by warming": [
+    0.109
+   ],
+   "by the loss, k = 0.88": 0.587
+  },
+  "loss k with the warming taken into account, rms (%)": [
+   0.78,
+   0.0348,
+   2.69
+  ],
+  "loss k below 0.5 of the Fermi temperature, no warming": {
+   "k": [
+    0.767,
+    0.0499
+   ],
+   "rms (%)": 1.72,
+   "readings": {
+    "P3": 5,
+    "P1": 4,
+    "E": 8,
+    "P4": 4,
+    "P2": 4,
+    "D": 3
+   }
+  }
+ },
+ "shapes": {
+  "ln T": {
+   "rms (%), six gases, 16 to 130, 16 to 60, 40 to 130 K": [
+    2.63,
+    1.89,
+    1.89
+   ],
+   "the same with the size of the heat part free": [
+    2.33,
+    1.86,
+    1.71
+   ],
+   "loss from six gases": {
+    "c": 0.28,
+    "turning points over measured": {
+     "C": 1.06,
+     "B": 0.595,
+     "Wa": 1.8,
+     "X1": 1.03,
+     "D": 1.15,
+     "P2": 0.75,
+     "P4": 0.833,
+     "E": 1.14
+    },
+    "typical factor": 1.36,
+    "within 25 %": 6,
+    "P1 and P3 turn at (K)": [
+     28.0,
+     27.0
+    ]
+   },
+   "loss from P1 and P3 alone": {
+    "c": 0.241,
+    "turning points over measured": {
+     "C": 0.986,
+     "B": 0.545,
+     "Wa": 1.65,
+     "X1": 0.972,
+     "D": 1.04,
+     "P2": 0.75,
+     "P4": 0.833,
+     "E": 1.01
+    },
+    "typical factor": 1.35,
+    "within 25 %": 6,
+    "P1 and P3 turn at (K)": [
+     25.5,
+     25.0
+    ]
+   },
+   "each of ten gases alone, heat part free, c": {
+    "P1": 0.145,
+    "P2": 0.244,
+    "P3": 0.205,
+    "P4": 0.396,
+    "D": 0.272,
+    "E": 0.122,
+    "X1": 0.39,
+    "Wa": 0.272,
+    "B": 0.442,
+    "C": 0.242
+   }
+  },
+  "sqrt T": {
+   "rms (%), six gases, 16 to 130, 16 to 60, 40 to 130 K": [
+    2.51,
+    1.62,
+    1.98
+   ],
+   "the same with the size of the heat part free": [
+    2.41,
+    1.61,
+    1.85
+   ],
+   "loss from six gases": {
+    "c": 0.258,
+    "turning points over measured": {
+     "C": 1.27,
+     "B": 0.691,
+     "Wa": 2.57,
+     "X1": 1.24,
+     "D": 1.29,
+     "P2": 0.75,
+     "P4": 0.833,
+     "E": 1.12
+    },
+    "typical factor": 1.5,
+    "within 25 %": 4,
+    "P1 and P3 turn at (K)": [
+     23.0,
+     22.5
+    ]
+   },
+   "loss from P1 and P3 alone": {
+    "c": 0.224,
+    "turning points over measured": {
+     "C": 1.21,
+     "B": 0.609,
+     "Wa": 2.3,
+     "X1": 1.19,
+     "D": 1.29,
+     "P2": 0.7,
+     "P4": 0.764,
+     "E": 0.925
+    },
+    "typical factor": 1.49,
+    "within 25 %": 4,
+    "P1 and P3 turn at (K)": [
+     21.0,
+     20.0
+    ]
+   },
+   "each of ten gases alone, heat part free, c": {
+    "P1": 0.211,
+    "P2": 0.333,
+    "P3": 0.278,
+    "P4": 0.477,
+    "D": 0.328,
+    "E": 0.181,
+    "X1": 0.265,
+    "Wa": 0.283,
+    "B": 0.411,
+    "C": 0.244
+   }
+  },
+  "T": {
+   "rms (%), six gases, 16 to 130, 16 to 60, 40 to 130 K": [
+    2.84,
+    1.49,
+    2.14
+   ],
+   "the same with the size of the heat part free": [
+    2.82,
+    1.49,
+    2.04
+   ],
+   "loss from six gases": {
+    "c": 0.273,
+    "turning points over measured": {
+     "C": 1.58,
+     "B": 0.805,
+     "Wa": 3.03,
+     "X1": 1.57,
+     "D": 1.57,
+     "P2": 0.562,
+     "P4": 0.597,
+     "E": 0.75
+    },
+    "typical factor": 1.76,
+    "within 25 %": 2,
+    "P1 and P3 turn at (K)": [
+     13.5,
+     12.5
+    ]
+   },
+   "loss from P1 and P3 alone": {
+    "c": 0.235,
+    "turning points over measured": {
+     "C": 1.5,
+     "B": 0.695,
+     "Wa": 3.03,
+     "X1": 1.48,
+     "D": 1.39,
+     "P2": 0.475,
+     "P4": 0.5,
+     "E": 0.75
+    },
+    "typical factor": 1.83,
+    "within 25 %": 1,
+    "P1 and P3 turn at (K)": [
+     11.0,
+     10.5
+    ]
+   },
+   "each of ten gases alone, heat part free, c": {
+    "P1": 0.4,
+    "P2": 0.562,
+    "P3": 0.49,
+    "P4": 0.719,
+    "D": 0.482,
+    "E": 0.369,
+    "X1": 0.226,
+    "Wa": 0.349,
+    "B": 0.472,
+    "C": 0.302
+   }
+  }
+ }
+}
