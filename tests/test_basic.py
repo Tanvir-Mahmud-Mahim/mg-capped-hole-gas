@@ -967,7 +967,7 @@ def test_figures_do_not_clash():
     """no text of the printed figures touches another text, a symbol, a line, a coloured area, a tick or the frame, and no symbol is cut (figstyle.clashes, written by make_figures.py)"""
     import json
     c = json.load(open(os.path.join(HERE, "..", "results", "figure_clashes.json")))
-    assert len(c) == 9 and not any(c.values())
+    assert len(c) == 10 and not any(c.values())
 
 
 def test_turning_point_from_the_other_curves():
@@ -1598,3 +1598,23 @@ def test_loss_shape_and_warmth():
     assert abs(s["ln T"][a][0] - s["sqrt T"][a][0]) < 0.3 and s["T"][a][1] < s["ln T"][a][1]
     f = [s[k]["loss from six gases"]["typical factor"] for k in ("ln T", "sqrt T", "T")]
     assert f[0] < f[1] < f[2] and all(v > 0 for k in s for v in s[k]["each of ten gases alone, heat part free, c"].values())
+
+
+def test_common_loss():
+    """one loss for all gases; the logarithm of the theory; numbers of the Letter"""
+    import numpy as np
+    import run_common_loss as cl
+    d = json_of("common_loss")
+    assert abs(cl.size(-0.454) - 1) < 0.01 and abs(cl.size(-1e-6) - 2) < 1e-3 and 1.0 < min(d["theory"]["k from it"].values()) and max(d["theory"]["k from it"].values()) < 1.21
+    # fit of made-up readings gives back what went in
+    T = np.linspace(20, 130, 12)
+    R = cl.H / (1.8 + 0.7 * cl.SHAPE["logarithm"](T)) + 1.1 * cl.ch.rate(T) / (cl.QE * 7e12)
+    assert np.allclose(cl.fit(T, R, 7e12, cl.SHAPE["logarithm"]), [1.8, 0.7, 1.1], atol=1e-3)
+    q = d["laws"]["ten gases"]
+    m, own = q["one k for all"]["misfit (%)"], q["own k for each gas"]["misfit (%)"]
+    eight = [n for n in cl.N if n not in ("B", "Wa")]
+    assert max(m[n] for n in eight) < 1.65 and max(m[n] - own[n] for n in eight) < 0.62 and 0.8 < q["one k for all"]["numbers of the law"][0] < 0.85
+    g = d["groups"]["logarithm"]["other seven, E P1 P3"]
+    assert abs(g[0] - 0.92) < 0.02 and abs(g[1] - 0.47) < 0.02 and abs(d["groups"]["straight line"]["difference and its error"][0]) < 0.05
+    r = [v["rank correlation"] for k, v in d["order"].items() if "F" in k]
+    assert len(r) == 16 and min(r) > 0.1 and 0.88 < max(r) < 0.89
