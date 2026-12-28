@@ -1058,6 +1058,19 @@ def test_growth_adds_neutral_defects():
     assert all(r["holes lost per charge, spread over %g nm" % h] > 0.85 for r in d["taken"].values() for h in (1, 5))
 
 
+def test_hole_counts_do_not_decide():
+    """run_neutral_test.py, counts: for the GaN/AlN samples the numbers of holes at 300 and 100 K allow both answers; charges scattering 5 times more would contradict B and not explain E"""
+    import json
+    import run_neutral_test as nt
+    d, c = json.load(open(nt.OUT))["counts"], nt.counts()
+    assert c == d
+    cold = d["A over B and C, 100 K, Fig. 3"]
+    assert min(cold) < 0.9 and max(cold) > 1.1 and min(d["A over B and C, 300 K, Table I"]) > 1
+    assert abs(d["expected A over the others if only the known donors (4.8e12 cm^-2) take one hole each"][0] - (1 - 4.8 / 48.6)) < 2e-3
+    g = d["g of the charges alone if they scattered 5 times more, and the Drude g"]
+    assert max(g["B"]["g"]) < min(g["B"]["Drude"]) and min(g["E"]["g"]) > 2 * max(g["E"]["Drude"])
+
+
 def test_al_mixing():
     """run_al_mixing.py: number of scatterers against the textbook alloy rate, and hardly any holes lost"""
     import json
