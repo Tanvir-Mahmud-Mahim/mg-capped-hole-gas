@@ -3,6 +3,9 @@
 A positive charge (donor, N vacancy) near the holes takes holes away; a neutral defect does not. Two published pairs of samples differ mainly in growth, and one of each pair scatters much more:
 Wu et al. 2024 (data/gan_growth_wu2024.json, ammonia to gallium ratio of the undoped channel 3500 or 700) and Chaudhuri et al. 2021 (data/gan_no_mg.json, GaN/AlN without and with layers that block Si and O).
 pairs: extra scattering of the poorer sample, in centres at the quantum limit (run_missing_count.py; a mobility mu means e/(4 hbar mu) of them), against the holes it has lost.
+   Both groups of authors blame charges (Mg2+ between the lattice sites; Si and O donors).
+counts: can the numbers of holes of the GaN/AlN samples decide. Holes of A over B and C at 300 K (their Table I and Fig. 3) and at 100 K (Fig. 3), against what is expected if the known donors (1.6e19 cm^-3 over 3 nm) or all of the added
+   scattering were charged. Mobility that these donors alone would allow in our calculation (results/extra_donors.json) against the measured difference. And what would happen to B and E if charges scattered that much more in all gases.
 taken: holes that disappear per positive charge added at the holes, in the first 5 nm, or in the whole undoped layer (density model of the Supplement, 150 K; X5, S, a stack like that of Wu et al., C with its Mg
    profile, and undoped GaN on AlN).
 strength: scattering of a point charge +1 or +3 at the interface (N vacancy next to the valence band: +3, Miceli and Pasquarello, Phys. Rev. B 93, 165207 (2016)), exact states (run_quantum_uneven.py scatter), in centres at the
@@ -12,7 +15,7 @@ bound: an N vacancy (+3) with three Mg (-1 each) on the Ga sites next to it (0.1
    (no resonance; the holes would hide a part of it). With the static dielectric constant 10.4 and, since the charges are so close, with the electronic one, 5.35. The chemical core of the vacancy is not known and left
    out. needed: number of such groups that would fill the gaps of results/missing_count.json.
 Holes from the data of Wu et al. below 100 K: 1/(e mu R). Limits: the gas of Wu et al. has g < 0.2, where a mobility no longer counts collisions well; steps at the interface do not take holes either.
-usage: python3 scripts/run_neutral_test.py [pairs taken bound strength] -> results/neutral_test.json (about 25 min)"""
+usage: python3 scripts/run_neutral_test.py [pairs counts taken bound strength] -> results/neutral_test.json (about 25 min)"""
 import json
 import os
 import sys
@@ -47,6 +50,29 @@ def pairs():
                                           "scattering, poorer over better": r3(g[n_]["mobility 77 K"] / g["A21"]["mobility"]),
                                           "extra centres in the poorer one (1e12 cm^-2)": r3(limit(g["A21"]["mobility"]) - limit(g[n_]["mobility 77 K"]))}
     return out
+
+
+def counts():
+    c = json.load(open(os.path.join(DATA, "gan_heat_curves.json")))["Chaudhuri 2021"]
+    g = json.load(open(os.path.join(DATA, "gan_no_mg.json")))["gases"]
+    x = json.load(open(os.path.join(R, "extra_donors.json")))["GaN/AlN, donors 1.6e19 in 3 nm"]
+    s = json.load(open(OUT))["strength"]
+    b = json.load(open(os.path.join(R, "budget_xc.json")))
+    p = {n: dict(c[n]["T, p"]) for n in "ABC"}
+    o = {"A over B and C, 300 K, Table I": [r3(g["A21"]["p"] / g[n]["p"]) for n in ("B21", "C21")]}
+    for T in (300, 200, 100):
+        o["A over B and C, %d K, Fig. 3" % T] = [r3(p["A"][T] / p[n][T]) for n in "BC"]
+    o["100 K over 300 K in A, B, C"] = [r3(p[n][100] / p[n][300]) for n in "ABC"]
+    donors = 4.8
+    o["expected A over the others if only the known donors (4.8e12 cm^-2) take one hole each"] = [r3(1 - donors / (g[n]["p"] / 1e12)) for n in ("B21", "C21")]
+    per = [min(min(s[k]["per charge"]) for k in ("C, charge 1", "S, charge 1")), max(max(s[k]["per charge"]) for k in ("C, charge 1", "S, charge 1"))]
+    extra = [limit(g["A21"]["mobility"]) - limit(g[n]["mobility 77 K"]) for n in ("B21", "C21")]
+    o["expected if all added scattering came from single charges"] = [r3(1 - max(extra) / per[0] / 48.6), r3(1 - min(extra) / per[1] / 52.4)]
+    lo, hi = min(x["measured, 1/(1/mu_without - 1/mu_with)"]), max(x["measured, 1/(1/mu_without - 1/mu_with)"])
+    f = [x["as used"] / hi, x["pair structure"] / lo]
+    o["scattering of these donors, measured over calculated"] = [r3(f[0]), r3(f[1])]
+    o["g of the charges alone if they scattered 5 times more, and the Drude g"] = {n: {"g": [r3(v / 5) for v in b[n]["g_charged"]], "Drude": b[n]["g_Drude"]} for n in ("B", "E")}
+    return o
 
 
 def holes(kw, nb, add=0.0, hi=1.0):
@@ -143,8 +169,8 @@ def strength(ns=8):
 
 if __name__ == "__main__":
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for k in sys.argv[1:] or ("pairs", "taken", "bound", "strength"):
+    for k in sys.argv[1:] or ("pairs", "taken", "bound", "strength", "counts"):
         out[k] = globals()[k]()
         json.dump(out, open(OUT, "w"), indent=1)
-        if k == "pairs":
+        if k in ("pairs", "counts"):
             print(json.dumps(out[k], indent=1))
