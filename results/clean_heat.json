@@ -3410,7 +3410,8 @@
     0.518,
     0.706
    ],
-   "full heat, k = 0.88: rms (%)": 2.72
+   "full heat, k = 0.88: rms (%)": 2.72,
+   "lower limit of the free path: rms (%)": 1.66
   },
   "P2": {
    "weakened heat, no loss: a, rms (%)": [
@@ -3421,7 +3422,8 @@
     1.29,
     2.43
    ],
-   "full heat, k = 0.88: rms (%)": 4.22
+   "full heat, k = 0.88: rms (%)": 4.22,
+   "lower limit of the free path: rms (%)": 3.32
   },
   "P3": {
    "weakened heat, no loss: a, rms (%)": [
@@ -3432,7 +3434,8 @@
     1.23,
     1.94
    ],
-   "full heat, k = 0.88: rms (%)": 2.65
+   "full heat, k = 0.88: rms (%)": 2.65,
+   "lower limit of the free path: rms (%)": 2.15
   },
   "P4": {
    "weakened heat, no loss: a, rms (%)": [
@@ -3443,7 +3446,8 @@
     1.17,
     0.584
    ],
-   "full heat, k = 0.88: rms (%)": 1.87
+   "full heat, k = 0.88: rms (%)": 1.87,
+   "lower limit of the free path: rms (%)": 3.02
   },
   "D": {
    "weakened heat, no loss: a, rms (%)": [
@@ -3454,7 +3458,8 @@
     0.762,
     1.37
    ],
-   "full heat, k = 0.88: rms (%)": 2.41
+   "full heat, k = 0.88: rms (%)": 2.41,
+   "lower limit of the free path: rms (%)": 6.51
   },
   "E": {
    "weakened heat, no loss: a, rms (%)": [
@@ -3465,7 +3470,8 @@
     0.815,
     1.31
    ],
-   "full heat, k = 0.88: rms (%)": 1.42
+   "full heat, k = 0.88: rms (%)": 1.42,
+   "lower limit of the free path: rms (%)": 1.18
   },
   "X1": {
    "weakened heat, no loss: a, rms (%)": [
@@ -3476,7 +3482,8 @@
     0.841,
     0.811
    ],
-   "full heat, k = 0.88: rms (%)": 0.868
+   "full heat, k = 0.88: rms (%)": 0.868,
+   "lower limit of the free path: rms (%)": 2.63
   },
   "Wa": {
    "weakened heat, no loss: a, rms (%)": [
@@ -3487,7 +3494,8 @@
     0.622,
     5.84
    ],
-   "full heat, k = 0.88: rms (%)": 9.72
+   "full heat, k = 0.88: rms (%)": 9.72,
+   "lower limit of the free path: rms (%)": 16.6
   },
   "B": {
    "weakened heat, no loss: a, rms (%)": [
@@ -3498,7 +3506,8 @@
     2.04,
     5.56
    ],
-   "full heat, k = 0.88: rms (%)": 19.3
+   "full heat, k = 0.88: rms (%)": 19.3,
+   "lower limit of the free path: rms (%)": 20.2
   },
   "C": {
    "weakened heat, no loss: a, rms (%)": [
@@ -3509,12 +3518,104 @@
     0.849,
     1.09
    ],
-   "full heat, k = 0.88: rms (%)": 1.77
+   "full heat, k = 0.88: rms (%)": 1.77,
+   "lower limit of the free path: rms (%)": 34.1
   },
   "rms over the ten gases (%), weakened heat and loss": [
    9.52,
    2.85
   ],
+  "rms with a lower limit of the free path (%), ten gases and the six with g > 1": [
+   13.9,
+   3.45
+  ],
+  "temperature coefficient at 100 K": {
+   "resistance (kohm), coefficient (% per K)": {
+    "ShB": [
+     6.62,
+     0.498
+    ],
+    "Yu 46 nm": [
+     7.29,
+     0.777
+    ],
+    "Yu 26 nm": [
+     10.4,
+     0.9
+    ],
+    "ShA": [
+     10.9,
+     0.252
+    ],
+    "X4": [
+     11.0,
+     0.549
+    ],
+    "X3": [
+     12.3,
+     0.429
+    ],
+    "X2": [
+     14.3,
+     0.357
+    ],
+    "P3": [
+     15.4,
+     0.39
+    ],
+    "Yu 16 nm": [
+     15.7,
+     0.749
+    ],
+    "X5": [
+     16.5,
+     0.625
+    ],
+    "P4": [
+     18.8,
+     0.415
+    ],
+    "P2": [
+     19.1,
+     0.339
+    ],
+    "P1": [
+     19.5,
+     0.493
+    ],
+    "D": [
+     25.6,
+     0.211
+    ],
+    "Wa": [
+     40.7,
+     0.0142
+    ],
+    "X1": [
+     42.3,
+     -0.135
+    ],
+    "B": [
+     45.1,
+     -0.074
+    ],
+    "C": [
+     78.4,
+     -0.381
+    ]
+   },
+   "number": 18,
+   "rank correlation": -0.744,
+   "most resistive gas with a positive, least resistive with a negative one (kohm)": [
+    40.7,
+    42.3
+   ],
+   "zero from the balance at 0.5, 1, 2e13 cm^-2 (kohm)": [
+    46.8,
+    30.9,
+    20.8
+   ]
+  },
   "loss fits better in": [
    "P1",
    "P2",
