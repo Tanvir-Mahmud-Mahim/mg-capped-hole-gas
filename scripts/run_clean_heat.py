@@ -47,6 +47,7 @@ _y = js("gan_heat_curves.json")["Yu 2024"]
 TY = np.array(_y["T_K"], float)
 ADD = np.array([QE * _y[n]["p"][0] * 1e13 * (np.array(_y[n]["R_ohm"], float) - _y[n]["R_ohm"][0]) for n in NAMES])      # 1/mobility (V s/cm^2), density of the cold gas
 MEAN = ADD.mean(0)
+# densities (cm^-2) used for the heat part: P1 to P4 mean Hall density over the fitted range; X2 and X3 calculated for their stacks (run_measured_al.py), as their Hall densities, 5.2 and 4.3e13, are over twice as large; the others Hall
 PD = {"P1": 6.3e12, "P2": 6.4e12, "P3": 8.5e12, "P4": 6.9e12, "D": 9.6e12, "E": 1.2e13, "B": 2.9e12, "C": 4.7e12, "X1": 8.9e12, "Wa": 1.5e13, "X2": 1.9e13, "X3": 2.0e13, "X4": 2.12e13, "X5": 8.07e12}
 SIX = ("P3", "P1", "E", "P4", "P2", "D")
 
@@ -136,6 +137,8 @@ def amount():
     for i, n in enumerate(NAMES):
         s = (TY >= 90) & (TY <= 200)
         o["Yu " + n] = {"a (k = 0, 0.73, 0.88)": [r3(np.mean(ADD[i][s] / MEAN[s]))] * 3, "scattering without heat (1e-3 V s/cm^2)": r3(1e3 * QE * _y[n]["p"][0] * 1e13 * _y[n]["R_ohm"][0])}
+    for n, ph in (("X2", 5.2e13), ("X3", 4.3e13)):                            # with the Hall density in place of the calculated one (PD)
+        o["g with Hall density, " + n] = {"a, k = 0.73": fit({n: (C[n][0], ph)}, (n,), 80, 216, k=0.73)["a"][0]}
     v = np.array([d["a (k = 0, 0.73, 0.88)"][1] for m, d in o.items() if m[:2] not in ("Yu", "E", "g ")])
     x = np.array([d["scattering without heat (1e-3 V s/cm^2)"] for m, d in o.items() if m[:2] not in ("Yu", "E", "g ")])
     o["Mg-capped gases"] = {"number": len(v), "mean, scatter, smallest, largest": [r3(v.mean()), r3(v.std(ddof=1)), r3(v.min()), r3(v.max())], "scattering without heat, smallest, largest": [r3(x.min()), r3(x.max())]}
