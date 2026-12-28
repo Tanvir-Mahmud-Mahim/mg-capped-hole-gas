@@ -822,9 +822,9 @@ def figS16():
 
 
 def figS17():
-    """size of the loss in the cold of ten gases, each alone, with its error, in the order of their largest g; the common value and what the theory of a good metal expects (results/common_loss.json)"""
+    """size of the loss in the cold of ten gases and of three clean ones (results/clean_loss.json, all settings), each alone, with its error, in the order of their largest g; the common value and what the theory of a good metal expects (results/common_loss.json)"""
     d, low = load("common_loss.json"), load("spacer_series.json")["data"]["lowest resistance"]
-    fig, a = plt.subplots(figsize=(3.6, 2.2))
+    fig, a = plt.subplots(figsize=(3.6, 2.15))
     n = sorted(d["data"]["logarithm"]["loss c"], key=lambda q: low[q]["g"])
     e = d["errors"]["logarithm"]
     c, s = e["common value, weighted, and its error"]
@@ -832,14 +832,17 @@ def figS17():
     t = [d["theory"]["k from it"][q] for q in n]
     a.plot(range(10), t, "-", color="#D55E00", lw=1.2, gid="back")
     a.errorbar(range(10), [d["data"]["logarithm"]["loss c"][q] for q in n], yerr=[e["error of single gases (half of 16 to 84 %)"][q] for q in n], fmt="o", color="k", ms=3.4, mew=0, lw=0.9)
-    a.text(9.35, 1.68, "theory", fontsize=TXT, color="#D55E00", ha="right", va="center")
-    a.text(9.35, 1.51, "one loss for all", fontsize=TXT, color="#0072B2", ha="right", va="center")
+    m = load("clean_loss.json")["own"]["k over all"]
+    a.errorbar([10.6], [m[1]], yerr=[[m[1] - m[0]], [m[2] - m[1]]], fmt="o", mfc="w", mec="k", color="k", ms=4.2, mew=0.9, lw=0.9)
+    a.axhline(0, color="0.6", lw=0.6, ls=(0, (4, 3)), gid="back")
+    a.text(11.1, 1.36, "good metal", fontsize=TXT, color="#D55E00", ha="right", va="center")
+    a.text(-0.3, 0.55, "one loss for all", fontsize=TXT, color="#0072B2", ha="left", va="center")
     a.text(4.6, 1.68, "each gas alone", fontsize=TXT, color="k", ha="center", va="center")
-    a.set_xlim(-0.6, 9.6)
-    a.set_ylim(0, 1.82)
-    a.set_yticks([0, 0.5, 1, 1.5])
-    a.set_xticks(range(10))
-    a.set_xticklabels(n)
+    a.set_xlim(-0.6, 11.3)
+    a.set_ylim(-1.0, 1.95)
+    a.set_yticks([-1, -0.5, 0, 0.5, 1, 1.5])
+    a.set_xticks([*range(10), 10.6])
+    a.set_xticklabels([*n, "clean"])
     a.tick_params(axis="x", length=0)
     a.set_xlabel("Gas, in the order of its conductance")
     a.set_ylabel("Size of the loss $k$")
