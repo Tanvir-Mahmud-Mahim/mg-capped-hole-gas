@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.85.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.86.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -182,6 +182,7 @@ python3 scripts/run_phase_breaking.py main 4 # (and 'main 4 pair', 'size 4') con
 python3 scripts/run_missing_count.py        # fewest small centres that could fill the gap in C, D and E
 python3 scripts/run_spacer_series.py        # five gases with 0 to 15 nm of undoped GaN (T. Zhang et al. 2025), and those of Shao and Pardon (about 1 h)
 python3 scripts/run_turning_predict.py      # turning point calculated from the other curves of the same material; B and C with the cooling slope of MoSe2 holes, ReS2 and WSe2 (about 1 min)
+python3 scripts/run_warm_gas.py              # is the loss in the cold only the warming of the holes, and is it a logarithm (rates about 15 min, the rest under 1 min)
 python3 scripts/run_turning.py              # does theory give the temperature at which a gas conducts best? the same in gated samples of MoS2, MoSe2, WSe2, ReS2 and WS2 (under 1 min)
 python3 scripts/run_phonons.py              # what the published strength of the lattice vibrations changes (about 20 min)
 python3 scripts/run_mg_level.py           # density with a Mg level that depends on the doping (about 3 min)
@@ -274,6 +275,8 @@ profiles used by the transport scripts.
 | Hall density of the stuck state of C, over the true one | 0.59 (100 K), 0.61 (60 K), 0.43 (40 K), 0.51 +- 0.18 (20 K), damping 0.3 k_B T: no rise. A clean sheet gives 1.00 | `run_exchange_hall.py` |
 | Scattering that heat adds to three clean N-polar gases (Yu et al. 2024), e p (R(T) - R(10 K)), at 50, 90, 150, 210, 290 K | 2.9, 6.5, 14, 25, 38e-3 V s/cm^2, spread 1 to 9 % although the cold resistances are 2.6 to 6.6 kOhm; 2.7 to 4.5 times the published vibrations | `run_clean_heat.py yu` |
 | Amount of this heat part that 11 Mg-capped gases on AlGaN need, k = 0.73 for all | 1.09 on average, scatter 0.46, 0.66 to 2.1; power 0.19 +- 0.08 of the scattering without heat | `run_clean_heat.py amount` |
+| Shape of the loss in the cold, six gases with g > 1, one number for all, heat part of clean gases | misfit 16 to 130 K: ln T 2.63, sqrt T 2.51, T 2.84 %; 16 to 60 K: 1.89, 1.62, 1.49 %. The curves do not fix the shape. Turning points of eight gases off by a typical factor of 1.36, 1.50, 1.76, within 25 % in six, four, two gases | `run_warm_gas.py shapes` |
+| Is the loss only the warming of the holes (fast holes scattered less, Das Sarma and Hwang 2000 for GaAs) | g rises by 0.03 (E) to 0.13 (P1) from 16 to 130 K, the loss is 0.59; with it k = 0.78 +- 0.03 instead of 0.88; only readings below half the Fermi temperature: 0.77 +- 0.05 | `run_warm_gas.py warm` |
 | Second heat part, found in seven GaN/AlN gases, R = R0 + A(T) 5e13/p + B(T) R0, taken unchanged for X2 to X5 (AlN at the holes, Hall densities), one number per gas, 90 to 198 K | misfit 0.77, 0.81, 1.0 and 0.88 %, 1.6 % at most with one of the seven left out; X1 (no AlN at the holes) 11.9 %, or k = 1.6 instead of 0.84 | `run_clean_heat.py second` |
 | Is it there in P1 to P4, D, E (shared a, k and share b of the second part, 16 to 130 K) | b = -0.01 +- 0.17, a = 0.89, k = 0.73; D alone 0.23 +- 0.06 | `run_clean_heat.py second` |
 | Densities of X2 and X3, Hall (5.2, 4.3e13 cm^-2) or calculated (1.9, 2.0e13) | heat does not decide: with the second part the Hall densities fit within 0.8 %, with the clean heat part alone and no loss the calculated ones within 0.7 and 1.9 % (1.83.0 and 1.84.0 said that heat speaks for the calculated ones, this was wrong) | `run_clean_heat.py second` |

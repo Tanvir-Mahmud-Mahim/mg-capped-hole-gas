@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.86.0 (2026-12)
+
+The loss in the cold put to two tests.
+
+- NEW: run_warm_gas.py shapes. The logarithm is not fixed by the resistance curves. A loss as sqrt(T) fits as well, and below 60 K a loss linear in T fits slightly better. All ten gases lose conductance on cooling with each shape. The turning points favor the logarithm (six of eight within 25 %, against four and two). The Letter said that one logarithm describes the gases, now it says that the curves do not fix the shape.
+- NEW: run_warm_gas.py warm. The gases P1 to P4 are no longer cold at 130 K (Fermi temperature 94 to 126 K), and warm holes can conduct better without any quantum effect. With the scattering of neutral Mg solved at each energy this gives at most about a fifth of the loss (k = 0.78 +- 0.03 instead of 0.88).
+- A loss linear in T would turn P1 and P3 at 13 to 14 K, below their coldest readings.
+- One new test (84 in all).
+
 ## 1.85.0 (2026-12)
 
 Heat and disorder where the holes touch AlN, and a correction.
