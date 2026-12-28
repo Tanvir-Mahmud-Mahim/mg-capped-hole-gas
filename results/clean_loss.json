@@ -1,0 +1,907 @@
+{
+ "chance": {
+  "same shape, true k = 0": {
+   "k found": [
+    0.00508,
+    0.289
+   ],
+   "as low as measured (-0.24)": 0.173,
+   "as high as measured": 0.827
+  },
+  "same shape, true k = 0.47": {
+   "k found": [
+    0.493,
+    0.297
+   ],
+   "as low as measured (-0.24)": 0.00667,
+   "as high as measured": 0.993
+  },
+  "same shape, true k = 0.88": {
+   "k found": [
+    0.899,
+    0.33
+   ],
+   "as low as measured (-0.24)": 0.0,
+   "as high as measured": 1.0
+  },
+  "vibrations, 7963 m/s, true k = 0": {
+   "k found": [
+    -0.0978,
+    0.377
+   ],
+   "as low as measured (0.14)": 0.7,
+   "as high as measured": 0.3
+  },
+  "vibrations, 7963 m/s, true k = 0.47": {
+   "k found": [
+    0.408,
+    0.392
+   ],
+   "as low as measured (0.14)": 0.257,
+   "as high as measured": 0.743
+  },
+  "vibrations, 7963 m/s, true k = 0.88": {
+   "k found": [
+    0.817,
+    0.386
+   ],
+   "as low as measured (0.14)": 0.0233,
+   "as high as measured": 0.977
+  },
+  "vibrations, 5000 m/s, true k = 0": {
+   "k found": [
+    -0.0585,
+    0.325
+   ],
+   "as low as measured (-0.10)": 0.433,
+   "as high as measured": 0.567
+  },
+  "vibrations, 5000 m/s, true k = 0.47": {
+   "k found": [
+    0.434,
+    0.337
+   ],
+   "as low as measured (-0.10)": 0.0567,
+   "as high as measured": 0.943
+  },
+  "vibrations, 5000 m/s, true k = 0.88": {
+   "k found": [
+    0.821,
+    0.34
+   ],
+   "as low as measured (-0.10)": 0.0,
+   "as high as measured": 1.0
+  }
+ },
+ "own": {
+  "g at 10 K": {
+   "46 nm": 9.78,
+   "26 nm": 8.41,
+   "16 nm": 3.88
+  },
+  "same shape, up to 90 K, scale 5 %": {
+   "k": [
+    -0.27,
+    0.271
+   ],
+   "chi2": 13.5,
+   "more for k = 0, 0.47, 0.88": [
+    1.04,
+    6.84,
+    14.8
+   ]
+  },
+  "same shape, up to 90 K, scale 10 %": {
+   "k": [
+    -0.59,
+    0.291
+   ],
+   "chi2": 7.51,
+   "more for k = 0, 0.47, 0.88": [
+    3.83,
+    11.1,
+    19.4
+   ]
+  },
+  "same shape, up to 90 K, scale 30 %": {
+   "k": [
+    -0.784,
+    0.304
+   ],
+   "chi2": 4.54,
+   "more for k = 0, 0.47, 0.88": [
+    5.76,
+    13.5,
+    21.9
+   ]
+  },
+  "same shape, up to 130 K, scale 5 %": {
+   "k": [
+    -0.128,
+    0.251
+   ],
+   "chi2": 18.9,
+   "more for k = 0, 0.47, 0.88": [
+    0.273,
+    5.44,
+    14.3
+   ]
+  },
+  "same shape, up to 130 K, scale 10 %": {
+   "k": [
+    -0.245,
+    0.26
+   ],
+   "chi2": 14.8,
+   "more for k = 0, 0.47, 0.88": [
+    0.896,
+    7.04,
+    16.2
+   ]
+  },
+  "same shape, up to 130 K, scale 30 %": {
+   "k": [
+    -0.289,
+    0.264
+   ],
+   "chi2": 13.4,
+   "more for k = 0, 0.47, 0.88": [
+    1.19,
+    7.63,
+    16.9
+   ]
+  },
+  "same shape, up to 170 K, scale 5 %": {
+   "k": [
+    0.225,
+    0.239
+   ],
+   "chi2": 27.8,
+   "more for k = 0, 0.47, 0.88": [
+    1.01,
+    1.1,
+    7.31
+   ]
+  },
+  "same shape, up to 170 K, scale 10 %": {
+   "k": [
+    0.196,
+    0.243
+   ],
+   "chi2": 25.0,
+   "more for k = 0, 0.47, 0.88": [
+    0.737,
+    1.32,
+    7.71
+   ]
+  },
+  "same shape, up to 170 K, scale 30 %": {
+   "k": [
+    0.187,
+    0.244
+   ],
+   "chi2": 24.2,
+   "more for k = 0, 0.47, 0.88": [
+    0.662,
+    1.4,
+    7.84
+   ]
+  },
+  "vibrations, 7963 m/s, up to 90 K, scale 5 %": {
+   "k": [
+    0.096,
+    0.349
+   ],
+   "chi2": 17.5,
+   "more for k = 0, 0.47, 0.88": [
+    0.088,
+    1.15,
+    4.45
+   ]
+  },
+  "vibrations, 7963 m/s, up to 90 K, scale 10 %": {
+   "k": [
+    -0.259,
+    0.374
+   ],
+   "chi2": 13.6,
+   "more for k = 0, 0.47, 0.88": [
+    0.483,
+    3.37,
+    7.4
+   ]
+  },
+  "vibrations, 7963 m/s, up to 90 K, scale 30 %": {
+   "k": [
+    -0.469,
+    0.389
+   ],
+   "chi2": 11.6,
+   "more for k = 0, 0.47, 0.88": [
+    1.34,
+    4.83,
+    9.09
+   ]
+  },
+  "vibrations, 7963 m/s, up to 130 K, scale 5 %": {
+   "k": [
+    0.255,
+    0.315
+   ],
+   "chi2": 27.3,
+   "more for k = 0, 0.47, 0.88": [
+    0.76,
+    0.482,
+    3.71
+   ]
+  },
+  "vibrations, 7963 m/s, up to 130 K, scale 10 %": {
+   "k": [
+    0.141,
+    0.325
+   ],
+   "chi2": 24.4,
+   "more for k = 0, 0.47, 0.88": [
+    0.208,
+    1.02,
+    4.73
+   ]
+  },
+  "vibrations, 7963 m/s, up to 130 K, scale 30 %": {
+   "k": [
+    0.0998,
+    0.329
+   ],
+   "chi2": 23.5,
+   "more for k = 0, 0.47, 0.88": [
+    0.0991,
+    1.24,
+    5.1
+   ]
+  },
+  "vibrations, 7963 m/s, up to 170 K, scale 5 %": {
+   "k": [
+    0.657,
+    0.298
+   ],
+   "chi2": 36.0,
+   "more for k = 0, 0.47, 0.88": [
+    6.13,
+    0.451,
+    0.588
+   ]
+  },
+  "vibrations, 7963 m/s, up to 170 K, scale 10 %": {
+   "k": [
+    0.632,
+    0.302
+   ],
+   "chi2": 33.7,
+   "more for k = 0, 0.47, 0.88": [
+    5.47,
+    0.329,
+    0.703
+   ]
+  },
+  "vibrations, 7963 m/s, up to 170 K, scale 30 %": {
+   "k": [
+    0.625,
+    0.303
+   ],
+   "chi2": 33.0,
+   "more for k = 0, 0.47, 0.88": [
+    5.27,
+    0.295,
+    0.741
+   ]
+  },
+  "vibrations, 5000 m/s, up to 90 K, scale 5 %": {
+   "k": [
+    -0.133,
+    0.298
+   ],
+   "chi2": 14.1,
+   "more for k = 0, 0.47, 0.88": [
+    0.216,
+    3.83,
+    9.62
+   ]
+  },
+  "vibrations, 5000 m/s, up to 90 K, scale 10 %": {
+   "k": [
+    -0.464,
+    0.32
+   ],
+   "chi2": 9.08,
+   "more for k = 0, 0.47, 0.88": [
+    1.99,
+    7.18,
+    13.5
+   ]
+  },
+  "vibrations, 5000 m/s, up to 90 K, scale 30 %": {
+   "k": [
+    -0.662,
+    0.334
+   ],
+   "chi2": 6.58,
+   "more for k = 0, 0.47, 0.88": [
+    3.45,
+    9.15,
+    15.6
+   ]
+  },
+  "vibrations, 5000 m/s, up to 130 K, scale 5 %": {
+   "k": [
+    0.0165,
+    0.274
+   ],
+   "chi2": 20.8,
+   "more for k = 0, 0.47, 0.88": [
+    0.00397,
+    2.69,
+    8.93
+   ]
+  },
+  "vibrations, 5000 m/s, up to 130 K, scale 10 %": {
+   "k": [
+    -0.0981,
+    0.283
+   ],
+   "chi2": 17.2,
+   "more for k = 0, 0.47, 0.88": [
+    0.124,
+    3.81,
+    10.5
+   ]
+  },
+  "vibrations, 5000 m/s, up to 130 K, scale 30 %": {
+   "k": [
+    -0.141,
+    0.287
+   ],
+   "chi2": 16.0,
+   "more for k = 0, 0.47, 0.88": [
+    0.245,
+    4.24,
+    11.0
+   ]
+  },
+  "vibrations, 5000 m/s, up to 170 K, scale 5 %": {
+   "k": [
+    0.387,
+    0.26
+   ],
+   "chi2": 29.2,
+   "more for k = 0, 0.47, 0.88": [
+    2.61,
+    0.109,
+    3.57
+   ]
+  },
+  "vibrations, 5000 m/s, up to 170 K, scale 10 %": {
+   "k": [
+    0.361,
+    0.264
+   ],
+   "chi2": 26.6,
+   "more for k = 0, 0.47, 0.88": [
+    2.18,
+    0.182,
+    3.84
+   ]
+  },
+  "vibrations, 5000 m/s, up to 170 K, scale 30 %": {
+   "k": [
+    0.353,
+    0.265
+   ],
+   "chi2": 25.8,
+   "more for k = 0, 0.47, 0.88": [
+    2.05,
+    0.209,
+    3.92
+   ]
+  },
+  "k over all": [
+   -0.784,
+   0.0165,
+   0.657
+  ],
+  "k without one gas (up to 130 K)": {
+   "same shape": {
+    "46 nm": [
+     -0.355,
+     0.26
+    ],
+    "26 nm": [
+     0.051,
+     0.343
+    ],
+    "16 nm": [
+     -5.87,
+     0.229
+    ]
+   },
+   "vibrations, 7963 m/s": {
+    "46 nm": [
+     -0.0401,
+     0.308
+    ],
+    "26 nm": [
+     1.66,
+     0.742
+    ],
+    "16 nm": [
+     -5.89,
+     0.228
+    ]
+   },
+   "vibrations, 5000 m/s": {
+    "46 nm": [
+     -0.247,
+     0.277
+    ],
+    "26 nm": [
+     0.495,
+     0.432
+    ],
+    "16 nm": [
+     -5.88,
+     0.228
+    ]
+   }
+  }
+ },
+ "aln": {
+  "all seven": {
+   "k": [
+    0.644,
+    0.137
+   ],
+   "misfit (%)": [
+    3.08,
+    "without a bend",
+    3.77
+   ]
+  },
+  "without the gas with Si and O": {
+   "k": [
+    -0.703,
+    0.564
+   ],
+   "misfit (%)": [
+    3.01,
+    "without a bend",
+    3.07
+   ]
+  },
+  "g of the gas with Si and O at 20 K": 2.61
+ },
+ "back": {
+  "clean gases with k = 0": {
+   "heat part at 50, 90, 130 K over the one used": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "six gases, a = 1": [
+    0.88,
+    0.0344
+   ],
+   "six gases, a free": {
+    "a": [
+     0.891,
+     0.0262
+    ],
+    "k": [
+     0.73,
+     0.0462
+    ]
+   }
+  },
+  "clean gases with k = 0.44": {
+   "heat part at 50, 90, 130 K over the one used": [
+    1.06,
+    1.03,
+    1.02
+   ],
+   "six gases, a = 1": [
+    0.917,
+    0.0361
+   ],
+   "six gases, a free": {
+    "a": [
+     0.876,
+     0.0256
+    ],
+    "k": [
+     0.741,
+     0.0465
+    ]
+   }
+  },
+  "clean gases with k = 0.88": {
+   "heat part at 50, 90, 130 K over the one used": [
+    1.11,
+    1.07,
+    1.04
+   ],
+   "six gases, a = 1": [
+    0.95,
+    0.0378
+   ],
+   "six gases, a free": {
+    "a": [
+     0.864,
+     0.0251
+    ],
+    "k": [
+     0.75,
+     0.0468
+    ]
+   }
+  }
+ },
+ "theory": {
+  "k_B T tau / hbar at 10, 30, 100 K": {
+   "46 nm": [
+    0.323,
+    0.969,
+    3.23
+   ],
+   "26 nm": [
+    0.385,
+    1.15,
+    3.85
+   ],
+   "16 nm": [
+    0.252,
+    0.755,
+    2.52
+   ],
+   "P1": [
+    0.102,
+    0.307,
+    1.02
+   ]
+  },
+  "Fermi temperature (K)": {
+   "46 nm": 151.0,
+   "26 nm": 109.0,
+   "16 nm": 77.2
+  },
+  "check, unit of EF over meV": 1.63,
+  "F = -0.35": {
+   "46 nm": {
+    "Drude g": 11.2,
+    "k, 10 to 40 K": -0.0438,
+    "k, 10 to 130 K": 2.22
+   },
+   "26 nm": {
+    "Drude g": 9.77,
+    "k, 10 to 40 K": 0.28,
+    "k, 10 to 130 K": 4.55
+   },
+   "16 nm": {
+    "Drude g": 5.12,
+    "k, 10 to 40 K": 1.37,
+    "k, 10 to 130 K": 5.57
+   }
+  },
+  "F = -0.414": {
+   "46 nm": {
+    "Drude g": 11.3,
+    "k, 10 to 40 K": -1.88,
+    "k, 10 to 130 K": -1.73
+   },
+   "26 nm": {
+    "Drude g": 9.9,
+    "k, 10 to 40 K": -2.04,
+    "k, 10 to 130 K": 0.283
+   },
+   "16 nm": {
+    "Drude g": 5.2,
+    "k, 10 to 40 K": -0.25,
+    "k, 10 to 130 K": 3.17
+   }
+  },
+  "F = -0.45": {
+   "46 nm": {
+    "Drude g": 11.3,
+    "k, 10 to 40 K": -3.08,
+    "k, 10 to 130 K": -4.36
+   },
+   "26 nm": {
+    "Drude g": 9.98,
+    "k, 10 to 40 K": -3.6,
+    "k, 10 to 130 K": -2.62
+   },
+   "16 nm": {
+    "Drude g": 5.24,
+    "k, 10 to 40 K": -1.33,
+    "k, 10 to 130 K": 1.53
+   }
+  }
+ },
+ "joint": {
+  "t_int": {
+   "F of the six gases, step by step": [
+    -0.414,
+    -0.419,
+    -0.42,
+    -0.42
+   ],
+   "rms": 0.0222
+  },
+  "t_f": {
+   "F of the six gases, step by step": [
+    -0.376,
+    -0.379,
+    -0.379,
+    -0.379
+   ],
+   "rms": 0.029
+  }
+ },
+ "sets": {
+  "true F = -0.25": {
+   "found": [
+    -0.255,
+    0.00999
+   ]
+  },
+  "true F = -0.33": {
+   "found": [
+    -0.323,
+    0.0187
+   ]
+  },
+  "true F = -0.41": {
+   "found": [
+    -0.407,
+    0.0076
+   ]
+  }
+ },
+ "full": {
+  "up to 50 K, same shape": {
+   "F": -0.403,
+   "range": [
+    -0.445,
+    -0.355
+   ],
+   "chi2 and degrees of freedom": [
+    7.31,
+    4
+   ]
+  },
+  "up to 50 K, vibrations, 7963 m/s": {
+   "F": -0.333,
+   "range": [
+    -0.415,
+    -0.255
+   ],
+   "chi2 and degrees of freedom": [
+    8.95,
+    4
+   ]
+  },
+  "up to 50 K, vibrations, 5000 m/s": {
+   "F": -0.381,
+   "range": [
+    -0.435,
+    -0.305
+   ],
+   "chi2 and degrees of freedom": [
+    7.78,
+    4
+   ]
+  },
+  "up to 90 K, same shape": {
+   "F": -0.416,
+   "range": [
+    -0.425,
+    -0.405
+   ],
+   "chi2 and degrees of freedom": [
+    15.3,
+    8
+   ]
+  },
+  "up to 90 K, vibrations, 7963 m/s": {
+   "F": -0.4,
+   "range": [
+    -0.425,
+    -0.375
+   ],
+   "chi2 and degrees of freedom": [
+    20.3,
+    8
+   ]
+  },
+  "up to 90 K, vibrations, 5000 m/s": {
+   "F": -0.41,
+   "range": [
+    -0.425,
+    -0.395
+   ],
+   "chi2 and degrees of freedom": [
+    16.9,
+    8
+   ]
+  },
+  "up to 130 K, same shape": {
+   "F": -0.419,
+   "range": [
+    -0.425,
+    -0.405
+   ],
+   "chi2 and degrees of freedom": [
+    19.8,
+    12
+   ]
+  },
+  "up to 130 K, vibrations, 7963 m/s": {
+   "F": -0.404,
+   "range": [
+    -0.425,
+    -0.385
+   ],
+   "chi2 and degrees of freedom": [
+    25.1,
+    12
+   ]
+  },
+  "up to 130 K, vibrations, 5000 m/s": {
+   "F": -0.414,
+   "range": [
+    -0.425,
+    -0.395
+   ],
+   "chi2 and degrees of freedom": [
+    21.7,
+    12
+   ]
+  },
+  "other reading of the formula, up to 50 K": {
+   "F": -0.357,
+   "range": [
+    -0.385,
+    -0.315
+   ],
+   "chi2 and degrees of freedom": [
+    7.46,
+    4
+   ]
+  },
+  "other reading of the formula": {
+   "F": -0.38,
+   "range": [
+    -0.395,
+    -0.375
+   ],
+   "chi2 and degrees of freedom": [
+    19.4,
+    12
+   ]
+  },
+  "scale 5 %": {
+   "F": -0.412,
+   "range": [
+    -0.425,
+    -0.395
+   ],
+   "chi2 and degrees of freedom": [
+    34.2,
+    12
+   ]
+  },
+  "scale 30 %": {
+   "F": -0.421,
+   "range": [
+    -0.435,
+    -0.415
+   ],
+   "chi2 and degrees of freedom": [
+    15.2,
+    12
+   ]
+  },
+  "density at each T": {
+   "F": -0.43,
+   "range": [
+    -0.435,
+    -0.415
+   ],
+   "chi2 and degrees of freedom": [
+    27.4,
+    12
+   ]
+  },
+  "no spin-orbit coupling": {
+   "F": -0.418,
+   "range": [
+    -0.425,
+    -0.405
+   ],
+   "chi2 and degrees of freedom": [
+    20.5,
+    12
+   ]
+  },
+  "mass 2.6": {
+   "F": -0.411,
+   "range": [
+    -0.435,
+    -0.385
+   ],
+   "chi2 and degrees of freedom": [
+    99.4,
+    12
+   ]
+  },
+  "mass 1.61": {
+   "F": -0.405,
+   "range": [
+    -0.415,
+    -0.395
+   ],
+   "chi2 and degrees of freedom": [
+    14.1,
+    12
+   ]
+  },
+  "without 46 nm": {
+   "F": -0.436,
+   "range": [
+    -0.445,
+    -0.425
+   ],
+   "chi2 and degrees of freedom": [
+    6.45,
+    6
+   ]
+  },
+  "without 26 nm": {
+   "F": -0.41,
+   "range": [
+    -0.425,
+    -0.395
+   ],
+   "chi2 and degrees of freedom": [
+    10.1,
+    6
+   ]
+  },
+  "without 16 nm": {
+   "F": -0.22,
+   "range": [
+    -0.335,
+    -0.255
+   ],
+   "chi2 and degrees of freedom": [
+    1.93,
+    6
+   ]
+  },
+  "F = -0.414": {
+   "chi2": 20.2,
+   "scale": [
+    0.842,
+    1.05,
+    1.13
+   ],
+   "heat part over the one used, 30 to 130 K": [
+    0.754,
+    0.874,
+    0.961,
+    1.02,
+    1.06,
+    1.08
+   ]
+  },
+  "no loss and no repulsion at all, chi2": 15.7,
+  "k = 0.88, chi2": 31.0
+ }
+}
