@@ -278,8 +278,7 @@ def lowest_resistance(a, calc=True):
         a.text(x_, y_, n, fontsize=8.5, va="center", ha=ha, color=COL[tr[n]])
     a.text(G_HI + 0.06, 168, "crossover", fontsize=8, va="center", ha="left", color="0.3")
     if calc:
-        a.plot(1.08, 148, "o", mfc="none", mec="0.25", mew=0.7, ms=4.4)
-        a.text(1.17, 148, "calculated", fontsize=8, va="center", ha="left", color="0.25")
+        a.text(0.75, 167, "calculated", fontsize=8, va="center", ha="left", color="0.25")
     a.text(0.18, 28, "more resistive\nwhen colder", fontsize=8, va="center", ha="left", color="0.35")
     a.set_xlim(0.10, 2.75)
     a.set_ylim(0, 180)

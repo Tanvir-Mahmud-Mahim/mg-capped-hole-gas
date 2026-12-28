@@ -10,6 +10,8 @@ cold: six gases with g > 1 (P1 to P4, D, E) from 16 to 130 K with TWO numbers fo
 dense: seven GaN/AlN gases without Mg at the holes and with nearly the same high density. R(T) - R(cold) against R(cold): straight line at each temperature (a part common to all and a part in proportion to the disorder).
 turning: temperature of the lowest resistance of ten gases from their largest g and their density alone, with the clean heat part and one k for all (a, k from cold), nothing fitted to single gases. C, X1, B and Wa were not used to find k. Below 30 K the heat part is continued as T^1.7.
    Near the minimum (h/e^2) k / (pi g^2) = T dR_heat/dT, so the turning point falls with g and grows with the density.
+turntest: is the agreement of these turning points a product of the fit of k. k from P1 and P3 alone, the two gases that do not turn (also other ranges and each of them), and for each gas k from the others; then the eight turning points again.
+   Next to simpler rules (one temperature for all, A/g, a power of g, density alone; each gas predicted from the other seven), one density for all, and chance (the measured points given to the gases in all 40320 orders).
 mooij: in disordered metals the resistance rises less with heat the more resistive the metal is (Mooij, Phys. Status Solidi A 17, 521 (1973)). His rule is for disordered alloys, mostly of transition metals, with a coefficient measured near room temperature and data up to 1100 K. Proposed reasons: the free path reaches a lower limit (Mooij himself; here as a limit in parallel, 1/R = 1/(R0 + heat) + 1/Rmax), disorder weakens the heat part itself (Ciuchi et al., npj Quantum Mater. 3, 44 (2018)), or a loss from interference hides it (Gantmakher, JETP Lett. 94, 626 (2011)).
    coefficient: his plot for our gases, (1/R) dR/dT at 100 K against R, straight lines in ln T through the readings from 69 to 145 K, no model; and the R at which the balance (a = 1, k = 0.88) gives zero, for three densities.
    Ten gases over all their readings, two numbers per gas each: heat part x a without a loss (it can only rise or fall with T, never turn), or the full clean heat part with a loss k. Then how much heat the seven gases measured both cold and warm seem to need without and with a loss (from amount).
@@ -27,7 +29,7 @@ patches: B and C with an uneven density as in run_hall_patches.py plus 0.25 and 
 theory: fit of run_full_interaction.py with the clean heat part: F for other readings of the formula, one gas left out, 0.75 and 1.25 times the heat, other masses of the holes.
 share: heat at the temperature at which g is read in results/budget_xc.json, with 0.75 to 1.25 times the clean heat part (0.25 to 1.25 for B and C, see amount), and the Drude g of B and C without it.
 Replaces the heat law of run_heat_law.py (1.73.0 to 1.75.0): with the curves of Yu et al. that law fails by up to 12 %, and the one common rate fits the 11 gases of low density better.
-usage: python3 scripts/run_clean_heat.py [yu amount cold mooij errors dense turning mose2 mos2 bulk hiding edge patches theory share] -> results/clean_heat.json (about 25 min; set OMP_NUM_THREADS=1)"""
+usage: python3 scripts/run_clean_heat.py [yu amount cold mooij errors dense turning turntest mose2 mos2 bulk hiding edge patches theory share] -> results/clean_heat.json (about 25 min; set OMP_NUM_THREADS=1)"""
 import json
 import os
 import sys
@@ -397,6 +399,47 @@ def turning():
     return o
 
 
+def turntest():
+    from itertools import permutations
+    d, C = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"], curves()
+    N, S = ("C", "B", "Wa", "X1", "D", "P2", "P4", "E"), ("P1", "P2", "P3", "P4", "D", "E")
+    y = np.log([np.mean(d[n]["within 1.5 %"]) for n in N])
+    g, p = np.log([d[n]["g"] for n in N]), np.log([PD[n] for n in N])
+    F = lambda r: r3(np.exp(np.sqrt(np.mean(np.square(r)))))  # noqa: E731
+    calc = lambda k, dens=None: np.array([np.log(turning_point(d[n]["g"], dens or PD[n], 1.0, k)[0]) for n in N])  # noqa: E731
+    K = lambda ns, lo=16, hi=130: fit(C, ns, lo, hi, a=1.0)["k"]  # noqa: E731
+
+    def show(c):
+        return {"over measured": dict(zip(N, [r3(v) for v in np.exp(c - y)])), "typical factor": F(c - y), "within 25 %": int(np.sum(np.abs(np.exp(c - y) - 1) <= 0.25))}
+
+    def chance(c):
+        return r3(np.mean([np.sum((c - y[list(q)]) ** 2) <= np.sum((c - y) ** 2) + 1e-9 for q in permutations(range(8))]))
+
+    def others(X):
+        e = []
+        for i in range(8):
+            m = np.arange(8) != i
+            e.append(y[i] - X[i] @ np.linalg.lstsq(X[m], y[m], rcond=None)[0])
+        return F(e)
+    k2, o = K(("P1", "P3"))[0], {}
+    o["k from P1 and P3 alone"] = {"k": K(("P1", "P3")), "k from 16 to 100, 20 to 130 K": [K(("P1", "P3"), 16, 100)[0], K(("P1", "P3"), 20, 130)[0]], **show(calc(k2)), "chance": chance(calc(k2))}
+    for n in ("P1", "P3"):
+        k1 = K((n,))[0]
+        o["k from %s alone" % n] = {"k": k1, **show(calc(k1))}
+    o["k from the six gases, 0.88"] = {**show(calc(0.88)), "chance": chance(calc(0.88))}
+    c = []
+    for i, n in enumerate(N):
+        c.append(calc(K(tuple(m for m in S if m != n))[0])[i])
+    o["k without the gas itself"] = show(np.array(c))
+    e = np.ones(8)
+    o["simpler rules, each gas from the other seven, typical factor"] = {"one temperature for all": others(np.c_[e]), "A / g": F([(y + g)[i] - np.delete(y + g, i).mean() for i in range(8)]), "A g^-n": others(np.c_[e, g]), "density alone": others(np.c_[e, p])}
+    o["one density for all, k = 0.88"] = show(calc(0.88, float(np.exp(p.mean()))))
+    j = [i for i, n in enumerate(N) if n not in ("B", "Wa")]
+    q = float(np.exp(p[j].mean()))
+    o["without B and Wa, k = 0.88, typical factor"] = {"own density": F((calc(0.88) - y)[j]), "one density for all": F((calc(0.88, q) - y)[j])}
+    return o
+
+
 def bulk(m=1.9, eps=10.4):
     import phonons
     hb, kB, M, e0 = 1.0545718e-34, 1.380649e-23, m * 9.1093837e-31, 8.8541878e-12
@@ -541,7 +584,7 @@ def share():
 
 if __name__ == "__main__":
     o = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for k in sys.argv[1:] or ("yu", "amount", "cold", "mooij", "errors", "dense", "turning", "mose2", "mos2", "bulk", "hiding", "edge", "patches", "theory", "share"):
+    for k in sys.argv[1:] or ("yu", "amount", "cold", "mooij", "errors", "dense", "turning", "turntest", "mose2", "mos2", "bulk", "hiding", "edge", "patches", "theory", "share"):
         o[k] = globals()[k]()
         json.dump(o, open(OUT, "w"), indent=1)
         print(k, json.dumps(o[k])[:6000], flush=True)
