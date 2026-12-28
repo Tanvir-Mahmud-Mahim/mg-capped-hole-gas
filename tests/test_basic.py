@@ -1579,3 +1579,22 @@ def test_second_heat_part_at_aln():
     assert max(miss[n] for n in ("X2", "X3", "X4", "X5")) < 1.6 and miss["X1"] > 8
     s = c["second"]["six gases, 16 to 130 K"]["k, a, b free"]
     assert abs(s["b"][0]) < 0.05 and s["b"][1] < 0.2 and 0.7 < s["k"][0] < 0.76
+
+
+def test_loss_shape_and_warmth():
+    """warming of a gas against exact limits; the loss with and without it; the shapes of the loss"""
+    import numpy as np
+    import run_warm_gas as w
+    p = 7e12
+    TF = np.pi * w.HB ** 2 * p * 1e4 / w.M / w.KB
+    assert 100 < TF < 108 and all(abs(w.factor(p, t, lambda k, e: np.ones_like(e)) - 1) < 1e-4 for t in (10, 60, 130))
+    assert abs(w.factor(p, 10, lambda k, e: 1 / e) - (1 + np.pi ** 2 / 3 * (10 / TF) ** 2)) < 1e-4           # cold gas, rate 1/E
+    assert abs(w.factor(p, 3000, lambda k, e: 1 / e) / (2 * 3000 / TF) - 1) < 0.02                              # hot gas
+    d = json_of("warm_gas")
+    g = [v for n in ("P1", "P2", "P3", "P4", "D", "E") for v in d["warm"][n]["change of g from 16 to 130 K by warming"]]
+    assert -0.01 < min(g) and max(g) < 0.23 * d["warm"]["P1"]["by the loss, k = 0.88"]
+    s = w.shapes()
+    a = "rms (%), six gases, 16 to 130, 16 to 60, 40 to 130 K"
+    assert abs(s["ln T"][a][0] - s["sqrt T"][a][0]) < 0.3 and s["T"][a][1] < s["ln T"][a][1]
+    f = [s[k]["loss from six gases"]["typical factor"] for k in ("ln T", "sqrt T", "T")]
+    assert f[0] < f[1] < f[2] and all(v > 0 for k in s for v in s[k]["each of ten gases alone, heat part free, c"].values())
