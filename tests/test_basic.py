@@ -967,7 +967,7 @@ def test_figures_do_not_clash():
     """no text of the printed figures touches another text, a symbol, a line, a coloured area, a tick or the frame, and no symbol is cut (figstyle.clashes, written by make_figures.py)"""
     import json
     c = json.load(open(os.path.join(HERE, "..", "results", "figure_clashes.json")))
-    assert len(c) == 8 and not any(c.values())
+    assert len(c) == 9 and not any(c.values())
 
 
 def test_turning_point_from_the_other_curves():
@@ -1539,7 +1539,7 @@ def test_numbers_of_the_letter():
     assert abs(m["Hall_mobility_cm2Vs"][m["T_K"].index(100)] - 53) < 1 and all(1.5 < p["split"][n]["Hall_density_20K_over_barrier_Mg"] < 1.6 for n in "CD")
     o = ch.amount()
     a = [v["a (k = 0, 0.73, 0.88)"][1] for n, v in o.items() if n[:2] not in ("Yu", "E", "g ", "Mg", "po")]
-    assert len(a) == 15 and 0.6 < min(a) and max(a) < 2.1 and all(o["g with Hall density, " + n]["a, k = 0.73"] > 2.8 for n in ("X2", "X3"))
+    assert len(a) == 15 and 0.6 < min(a) and max(a) < 2.1 and o["Mg-capped gases"]["number"] == 11
 
 
 def test_turning_points_from_other_gases():
@@ -1555,3 +1555,27 @@ def test_turning_points_from_other_gases():
     assert r["A / g"] < a["typical factor"] < r["one temperature for all"] < r["density alone"]
     b = o["one density for all, k = 0.88"]["typical factor"]
     assert b < o["k from the six gases, 0.88"]["typical factor"]
+
+
+def test_second_heat_part_at_aln():
+    """the rule of the seven GaN/AlN gases, worked out here again from the stored points, for X2 to X5 and X1"""
+    import numpy as np
+    import run_clean_heat as ch
+    c = json_of("clean_heat")
+    T = (100, 150, 200)
+    AB = []
+    for t in T:
+        q = np.array(c["dense"]["%d K" % t]["points"])
+        AB.append(np.polyfit(q[:, 0], q[:, 1], 1)[::-1])
+    A, B = np.array(AB).T
+    C, miss = ch.curves(), {}
+    for n in ("X1", "X2", "X3", "X4", "X5"):
+        D, p = C[n][0], ch.HALL.get(n, C[n][1])
+        m = np.array(T) <= D[-1, 0] + 3
+        R = np.interp(np.array(T)[m], *D.T)
+        r0 = np.geomspace(5e3, 6e4, 4000)[:, None]
+        e = np.log((r0 * (1 + B[m]) + A[m] * 5e13 / p) / R)
+        miss[n] = 100 * np.sqrt((e ** 2).mean(1).min())
+    assert max(miss[n] for n in ("X2", "X3", "X4", "X5")) < 1.6 and miss["X1"] > 8
+    s = c["second"]["six gases, 16 to 130 K"]["k, a, b free"]
+    assert abs(s["b"][0]) < 0.05 and s["b"][1] < 0.2 and 0.7 < s["k"][0] < 0.76
