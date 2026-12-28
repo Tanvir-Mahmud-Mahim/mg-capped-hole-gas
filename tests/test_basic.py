@@ -1540,3 +1540,18 @@ def test_numbers_of_the_letter():
     o = ch.amount()
     a = [v["a (k = 0, 0.73, 0.88)"][1] for n, v in o.items() if n[:2] not in ("Yu", "E", "g ", "Mg", "po")]
     assert len(a) == 15 and 0.6 < min(a) and max(a) < 2.1 and all(o["g with Hall density, " + n]["a, k = 0.73"] > 2.8 for n in ("X2", "X3"))
+
+
+def test_turning_points_from_other_gases():
+    """turning points of eight gases with the loss of the two that do not turn"""
+    import run_clean_heat as ch
+    o = json_of("clean_heat")["turntest"]
+    a = o["k from P1 and P3 alone"]
+    k = ch.fit(ch.curves(), ("P1", "P3"), 16, 130, a=1.0)["k"]
+    assert abs(k[0] - a["k"][0]) < 0.002 and 0.75 < k[0] < 0.77
+    v = list(a["over measured"].values())
+    assert len(v) == 8 and 0.5 < min(v) and max(v) < 2 and a["within 25 %"] == 6 and a["chance"] < 0.005
+    r = o["simpler rules, each gas from the other seven, typical factor"]
+    assert r["A / g"] < a["typical factor"] < r["one temperature for all"] < r["density alone"]
+    b = o["one density for all, k = 0.88"]["typical factor"]
+    assert b < o["k from the six gases, 0.88"]["typical factor"]
