@@ -248,5 +248,62 @@
     50.3
    ]
   }
+ },
+ "counts": {
+  "A over B and C, 300 K, Table I": [
+   1.13,
+   1.05
+  ],
+  "A over B and C, 300 K, Fig. 3": [
+   1.1,
+   1.1
+  ],
+  "A over B and C, 200 K, Fig. 3": [
+   1.03,
+   1.14
+  ],
+  "A over B and C, 100 K, Fig. 3": [
+   0.854,
+   1.16
+  ],
+  "100 K over 300 K in A, B, C": [
+   0.615,
+   0.789,
+   0.582
+  ],
+  "expected A over the others if only the known donors (4.8e12 cm^-2) take one hole each": [
+   0.901,
+   0.908
+  ],
+  "expected if all added scattering came from single charges": [
+   0.668,
+   0.819
+  ],
+  "scattering of these donors, measured over calculated": [
+   4.89,
+   7.73
+  ],
+  "g of the charges alone if they scattered 5 times more, and the Drude g": {
+   "B": {
+    "g": [
+     0.542,
+     0.85
+    ],
+    "Drude": [
+     1.16,
+     2.05
+    ]
+   },
+   "E": {
+    "g": [
+     8.74,
+     17.3
+    ],
+    "Drude": [
+     2.35,
+     2.96
+    ]
+   }
+  }
  }
 }
