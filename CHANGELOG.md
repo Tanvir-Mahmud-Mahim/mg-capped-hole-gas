@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.83.0 (2026-12)
+
+Every number of the papers read against the stored results.
+
+- CORRECTIONS in the Letter: interference alone lowers g by 6 to 41 % (was 5 to 41); steps in E at least 0.4 nm high (was 0.35, an older run); Hall density of B and C at 20 K within 3 % (was 6); charges scatter 1.4 to 3 times more than in the usual theory (was 1.5 to 2.8); P1 should turn near 28 K (was 27).
+- CORRECTION in the Supplement: Hall mobility at 100 K 53 (B) and 18 cm^2/Vs (C), the 48 of before was the value at 80 K.
+- NOW STATED: densities used for the heat part. P1 to P4 mean over the fitted range; X2 and X3 the calculated density, not the Hall density.
+- NEW: with their Hall densities X2 and X3 would need 3.3 and 2.9 times the clean heat part, far outside all other gases. So the heat part speaks for the calculated densities.
+- README: five rows brought to the values of the stored results.
+- One new test that holds these numbers (81 in all).
+
 ## 1.82.0 (2026-12)
 
 Mooij's paper read in full.
