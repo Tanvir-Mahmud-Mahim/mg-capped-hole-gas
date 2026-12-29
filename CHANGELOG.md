@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.98.0 (2026-12)
+
+The law of the dense gases checked on two gases that were not used for it.
+
+- run_new_platforms.py real_holes: both gases of Dill et al., J. Appl. Phys. 137, 025702 (2025) and its supplement, read in full. With the numbers of holes calculated there and nothing fitted the law gives their heat part within 12 % at five temperatures (50 to 295 K). Replaces the rougher check of 1.97.0 at room temperature only.
+- The ratio of light to heavy mobility when vibrations limit both is 2.9 to 4.0 in these two gases (2.9 used before). The factor from two kinds of holes stays 1.00 to 1.14.
+- Papers: the same authors saw weak localization, that is interference, in a clean gas below 30 K in a small magnetic field. This fits the theory, in which interference is present in clean gases but hidden by the repulsion.
+- 97 tests.
+
 ## 1.97.0 (2026-12)
 
 Measured heavy and light holes in place of fitted ones.
