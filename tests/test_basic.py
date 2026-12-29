@@ -967,7 +967,7 @@ def test_figures_do_not_clash():
     """no text of the printed figures touches another text, a symbol, a line, a coloured area, a tick or the frame, and no symbol is cut (figstyle.clashes, written by make_figures.py)"""
     import json
     c = json.load(open(os.path.join(HERE, "..", "results", "figure_clashes.json")))
-    assert len(c) == 10 and not any(c.values())
+    assert len(c) == 9 and not any(c.values())
 
 
 def test_turning_point_from_the_other_curves():
@@ -1679,6 +1679,40 @@ def test_field_on_locked_holes():
     assert all(-10 < q < 0 for q in last)
     s = json.load(open(os.path.join(HERE, "..", "results", "field_test.json")))["spins"]
     assert all(min(v["g grows at 15 T by a factor of, g_s = 0, 2, 4"]) > 2 for v in s.values())
+
+
+def test_second_heat_part_of_dense_gases():
+    """run_new_platforms.py: the rule on Q1 and Q2 calculated again, and the numbers of the papers"""
+    import json
+    import numpy as np
+    import run_new_platforms as n
+    h = n.heat()
+    assert h["Q1, 100 to 225 K, Hall density at 100 K"]["rule of the GaN/AlN gases"]["rms (%)"] < 1.8
+    assert h["Q2, 100 to 225 K, Hall density at 100 K"]["rule of the GaN/AlN gases"]["rms (%)"] < 3.2
+    d = json.load(open(n.OUT))
+    g, s = d["second"]["gases"], d["second"]["groups"]
+    A, B = n.rule()
+    T, R, p = n.all_gases()["Q1"]
+    assert abs(n.share(T, R, p, B)[0] - g["Q1"]["b"]) < 0.01
+    assert s["not at AlN, fewer"]["weighted mean of b"] < 0.1 and 0.8 < s["not at AlN, more"]["weighted mean of b"] < 1.3
+    c = s["sum of squared errors, 23 gases"]
+    assert c["b = 1 above 1.46e13, 0 below"] < 24 and c["b = 1 at AlN, 0 elsewhere"] > 36
+    t = d["turning"]
+    assert 85 <= t["Wa, k = 0.88, b = 1"]["lowest resistance at (K)"] <= 100 and t["eight turning points, k = 0.757"]["within 25 %"] == 7
+    w = n.D["conventional data"]
+    m, q, r = (dict(map(tuple, w[k])) for k in ("T, mobility (cm2/Vs)", "T, density (1e13 cm^-2)", "T, R_sh (kOhm)"))
+    assert max(abs(1e-3 / (1.602e-19 * q[k] * 1e13 * m[k]) / r[k] - 1) for k in (100, 150, 200) if k in m and k in q and k in r) < 0.02
+
+
+def test_undoped_gan_under_a_gate():
+    """run_threshold.py third, fourth"""
+    import json
+    import run_threshold as t
+    f = t.fourth()
+    c = f["charge of the interface, constants BFV"]
+    assert 0.25 < c["slope from it alone (V/nm)"] < 0.29 and all(4 < v < 6 for v in c["charge in the GaN that gives the rest (1e18 cm^-3)"][1:])
+    d = json.load(open(t.OUT))["third"]
+    assert abs(d["5 nm GaN, 15 nm barrier, Mg in the barrier 0"][0] + 0.78) < 0.02 and abs(d["5 nm GaN, 15 nm barrier, Mg in the barrier 4e+12"][0] - 0.135) < 0.02
 
 
 def test_threshold_of_a_gate():
