@@ -4,7 +4,9 @@ heat: R(T) from 100 K up to where the Hall density starts to rise (225 K), ONE n
 density: what the density model gives for both stacks with 0 to as much Mg in the barrier as in the cap.
 second: is the second heat part (in proportion to the cold resistance) tied to AlN at the holes or to many holes. All gases with readings from 60 to 226 K.
 turning: does it also explain why Wa turns at a lower temperature than the clean heat part says.
-usage: python3 scripts/run_new_platforms.py [heat density second turning strength] -> results/new_platforms.json"""
+strength: the simpler rule with one factor at all temperatures, and the strength of the heat part in 28 gases.
+two_kinds: could two kinds of holes sharing the current give this rule. no_mg: does a poor gas without Mg lose conductance in the cold.
+usage: python3 scripts/run_new_platforms.py [heat density second turning strength two_kinds no_mg] -> results/new_platforms.json"""
 import json
 import os
 import sys
@@ -253,8 +255,63 @@ def strength():
     return o
 
 
+def two_kinds():
+    """could two kinds of holes that share the current give the law of the dense gases without Mg (the usual reason why heat adds more in a dirty sample). Share c of the holes meets u times the disorder and v times the heat scattering of the others. Nine numbers, best of 60 starts, against the one factor of strength (seven numbers)"""
+    d, t = ch.dense(), (60, 100, 150, 200, 260, 300)
+    q = np.array([(x / 1e3, y / 1e3, i) for i, T in enumerate(t) for x, y in d["%d K" % T]["points"]])
+    X, Y, I, rng, best = q[:, 0], q[:, 1], q[:, 2].astype(int), np.random.default_rng(0), []
+
+    def f(z):
+        c, u, v, A = 1 / (1 + np.exp(-z[0])), np.exp(z[1]), np.exp(z[2]), np.exp(z[3:])[I]
+        rho = X * (c / u + 1 - c)
+        return np.log(np.maximum(1 / (c / (rho * u + A * v) + (1 - c) / (rho + A)) - X, 1e-9) / Y)
+    for _ in range(60):
+        s = least_squares(f, np.r_[np.clip(rng.normal(0, 2, 3), -6, 6), np.log([0.3, 0.7, 1.3, 2, 2.8, 3.6]) + rng.normal(0, 0.5, 6)], bounds=(np.r_[-8, -7, -7, [-8] * 6], np.r_[8, 7, 7, [6] * 6]))
+        best.append(100 * np.sqrt(np.mean(s.fun ** 2)))
+    return {"rms (%), nine numbers": r3(min(best)), "rms (%), one factor, seven numbers": json.load(open(OUT))["strength"]["GaN/AlN, one factor at all T"]["rms (%)"]}
+
+
+def no_mg():
+    """does a gas without Mg that conducts as poorly as the best Mg-capped ones lose conductance in the cold: GaN/AlN with Si and O at the interface (Chaudhuri 2021 A, g = 2.6 at 20 K, 20 to 300 K).
+    R = (h/e^2) / (g_1 + (k/pi) ln(T/100 K)) + f * heat, g_1, k, f free. Heat: curve above 20 K of each of the six other GaN/AlN gases and of the three clean gases; readings up to 100, 140, 220 K. Misfit with k held at 0 and 0.88.
+    theory: interference and repulsion (run_full_interaction.g_full, no spin-orbit coupling) with F = -0.414 of the Mg-capped gases, and F from r_s, g at 20 K given: k from 20 to 100 K. Density 2.3e13 (Hall, 20 K) and 5e13 (300 K and calculated)."""
+    import run_full_interaction as rf
+    import run_heat_law as hl
+    from scipy.optimize import brentq
+    G, C = hl.gases(), ch.js("gan_heat_curves.json")["Chaudhuri 2021"]
+    D = {k: np.array(G[k][0], float) for k in ("Ch", "G1", "G2", "G3")}
+    D.update({"C21 " + k: np.array(C[k]["T, R"], float) for k in "ABC"})
+    D = {k: v[np.argsort(v[:, 0])] for k, v in D.items()}
+    v = D.pop("C21 A")
+    S = {k: (lambda T, w=w: np.interp(T, *w.T) - np.interp(20, *w.T)) for k, w in D.items()}
+    S.update({"Yu %d" % i: (lambda T, i=i: (ch.rate(np.maximum(T, 20), i) - ch.rate(20, i)) / (ch.QE * 5e13)) for i in range(3)})
+    o, rows = {"g at 20 K": r3(ch.H / v[0, 1]), "fits": {}}, []
+    for hi in (100, 140, 220):
+        T, R = v[v[:, 0] <= hi].T
+        for n, s in S.items():
+            if n in D and D[n][-1, 0] < hi:
+                continue
+            F = lambda x, k=None: np.log(np.maximum(ch.H / np.maximum(x[0] + (x[2] if k is None else k) / np.pi * np.log(T / 100), 0.02) + x[1] * s(T), 1) / R)  # noqa: B023
+            m = lambda q: 100 * np.sqrt(np.mean(q.fun ** 2))  # noqa: E731
+            a = least_squares(F, [2.7, 3.0, 0.2])
+            rows.append([a.x[2], m(a), m(least_squares(lambda y: F(y, 0.0), [2.7, 3.0])), m(least_squares(lambda y: F(y, 0.88), [2.7, 3.0]))])  # noqa: B023
+            o["fits"]["%s, up to %d K" % (n, hi)] = [r3(q) for q in rows[-1]]
+    q = np.array(rows)
+    q = q[q[:, 1] < 0.5]
+    o["fits: k, misfit (%), misfit with k = 0, with k = 0.88"] = "order of the four numbers"
+    o["fits within 0.5 %"] = {"number": len(q), "k, lowest, middle, highest": [r3(x) for x in (q[:, 0].min(), np.median(q[:, 0]), q[:, 0].max())], "misfit, middle, own k, k = 0, k = 0.88": [r3(x) for x in np.median(q[:, 1:], 0)]}
+    o["theory"] = {}
+    for p in (2.3e13, 5e13):
+        ef, rs = 2.3948e-12 * p / 1.9, 1e8 / np.sqrt(np.pi * p) / (0.529177 * 9.5 / 1.9)
+        for lab, F in (("F = -0.414", -0.414), ("F from r_s", -0.5 * rs / (rs + 2 ** 0.5))):
+            f = lambda gd, x: rf.g_full(x, ef, gd, F)[0]  # noqa: B023,E731
+            gd, T = brentq(lambda g: f(g, 20.0) - ch.H / v[0, 1], 1.3, 9), np.array([20, 30, 40, 60, 80, 100.0])  # noqa: B023
+            o["theory"]["%.2g holes, %s" % (p, lab)] = {"F": r3(F), "r_s": r3(rs), "Drude g": r3(gd), "k, 20 to 100 K": r3(np.pi * np.polyfit(np.log(T), [f(gd, x) for x in T], 1)[0])}
+    return o
+
+
 if __name__ == "__main__":
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for part in sys.argv[1:] or ("heat", "density", "second", "turning", "strength"):
-        out[part] = {"heat": heat, "density": density, "second": second, "turning": turning, "strength": strength}[part]()
+    for part in sys.argv[1:] or ("heat", "density", "second", "turning", "strength", "two_kinds", "no_mg"):
+        out[part] = {"heat": heat, "density": density, "second": second, "turning": turning, "strength": strength, "two_kinds": two_kinds, "no_mg": no_mg}[part]()
         json.dump(out, open(OUT, "w"), indent=1)

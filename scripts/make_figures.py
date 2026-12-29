@@ -828,7 +828,7 @@ def figS12():
 
 
 def loss_of_each(a):
-    """size of the loss in the cold of ten gases and of three clean ones (results/clean_loss.json, all settings), each alone, with its error, in the order of their largest g; the common value and what the theory of a good metal expects (results/common_loss.json)"""
+    """size of the loss in the cold of ten gases and of three clean ones (results/clean_loss.json, all settings) and of one poor gas without Mg (results/new_platforms.json, no_mg), each alone, with its error, in the order of their largest g; the common value and what the theory of a good metal expects (results/common_loss.json)"""
     d, low = load("common_loss.json"), load("spacer_series.json")["data"]["lowest resistance"]
     n = sorted(d["data"]["logarithm"]["loss c"], key=lambda q: low[q]["g"])
     e = d["errors"]["logarithm"]
@@ -838,16 +838,18 @@ def loss_of_each(a):
     a.plot(range(10), t, "-", color="#D55E00", lw=1.2, gid="back")
     a.errorbar(range(10), [d["data"]["logarithm"]["loss c"][q] for q in n], yerr=[e["error of single gases (half of 16 to 84 %)"][q] for q in n], fmt="o", color="k", ms=3.4, mew=0, lw=0.9)
     m = load("clean_loss.json")["own"]["k over all"]
-    a.errorbar([10.6], [m[1]], yerr=[[m[1] - m[0]], [m[2] - m[1]]], fmt="o", mfc="w", mec="k", color="k", ms=4.2, mew=0.9, lw=0.9)
+    a.errorbar([11.9], [m[1]], yerr=[[m[1] - m[0]], [m[2] - m[1]]], fmt="o", mfc="w", mec="k", color="k", ms=4.2, mew=0.9, lw=0.9)
+    q = load("new_platforms.json")["no_mg"]["fits within 0.5 %"]["k, lowest, middle, highest"]              # GaN/AlN with Si and O, g = 2.6
+    a.errorbar([10.5], [q[1]], yerr=[[q[1] - q[0]], [q[2] - q[1]]], fmt="o", mfc="w", mec="k", color="k", ms=4.2, mew=0.9, lw=0.9)
     a.axhline(0, color="0.6", lw=0.6, ls=(0, (4, 3)), gid="back")
-    a.text(11.1, 1.36, "good metal", fontsize=TXT, color="#D55E00", ha="right", va="center")
+    a.text(12.6, 1.32, "good metal", fontsize=TXT, color="#D55E00", ha="right", va="center")
     a.text(-0.3, 0.55, "one loss for all", fontsize=TXT, color="#0072B2", ha="left", va="center")
     a.text(4.6, 1.68, "each gas alone", fontsize=TXT, color="k", ha="center", va="center")
-    a.set_xlim(-0.6, 11.3)
+    a.set_xlim(-0.6, 12.8)
     a.set_ylim(-1.0, 1.95)
     a.set_yticks([-1, -0.5, 0, 0.5, 1, 1.5])
-    a.set_xticks([*range(10), 10.6])
-    a.set_xticklabels([*n, "clean"])
+    a.set_xticks([*range(10), 11.2])
+    a.set_xticklabels([*n, "no Mg"])
     a.tick_params(axis="x", length=0)
     a.set_xlabel("Gas, in the order of its conductance")
     a.set_ylabel("Size of the loss $k$")
@@ -855,7 +857,7 @@ def loss_of_each(a):
 
 def figS16():
     """(a) loss of each gas (loss_of_each); (b) heat part needed without and with the loss (heat_needed); (c) temperature of the lowest resistance against g in single samples of other materials (materials)"""
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.1, 2.05), gridspec_kw={"wspace": 0.42, "width_ratios": [1.3, 0.8, 1.2]})
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.1, 2.05), gridspec_kw={"wspace": 0.42, "width_ratios": [1.5, 0.75, 1.15]})
     loss_of_each(a)
     heat_needed(b)
     materials(c)
