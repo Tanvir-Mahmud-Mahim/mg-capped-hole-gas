@@ -5,8 +5,8 @@ density: what the density model gives for both stacks with 0 to as much Mg in th
 second: is the second heat part (in proportion to the cold resistance) tied to AlN at the holes or to many holes. All gases with readings from 60 to 226 K.
 turning: does it also explain why Wa turns at a lower temperature than the clean heat part says.
 strength: the simpler rule with one factor at all temperatures, and the strength of the heat part in 28 gases.
-two_kinds: could two kinds of holes sharing the current give this rule. no_mg: does a poor gas without Mg lose conductance in the cold. light: checks of what the one factor can mean (PdCoO2, terahertz light, piezoelectric vibrations, part of the area).
-usage: python3 scripts/run_new_platforms.py [heat density second turning strength two_kinds no_mg light] -> results/new_platforms.json"""
+two_kinds: could two kinds of holes sharing the current give this rule. no_mg: does a poor gas without Mg lose conductance in the cold. light: checks of what the one factor can mean (PdCoO2, terahertz light, piezoelectric vibrations, part of the area). real_holes: the same with measured heavy and light holes, and an outside check of the law.
+usage: python3 scripts/run_new_platforms.py [heat density second turning strength two_kinds no_mg light real_holes] -> results/new_platforms.json"""
 import json
 import os
 import sys
@@ -336,8 +336,38 @@ def light():
     return o
 
 
+def real_holes():
+    """heavy and light holes as measured by terahertz light in a clean GaN/AlN gas at 8 K (Wang et al., APL 126, 213102 (2025), Table I: 4.6 +- 0.2 and 0.65 +- 0.03e13, masses 2.6 +- 0.2 and 0.57 +- 0.01, scattering times 3.9 +- 0.2 and 4.0 +- 0.2e-13 s, mobilities 262 +- 30 and 1242 +- 80).
+    Total number, sheet resistance, and the number that a Hall voltage in a small field would show, (sum p mu)^2 / sum p mu^2, which is never larger than the true one.
+    Then two_kinds again with this share of light holes and this ratio of resistances per hole to disorder; free: how much more strongly heat scatters one kind (0.05 to 20 times), and six A(T)."""
+    p, mu, o = np.array([4.6, 0.65]), np.array([262.0, 1242.0]), {}
+    o["holes in all (1e13)"], o["sheet resistance (ohm)"] = r3(p.sum()), r3(1 / (ch.QE * 1e13 * (p @ mu)))
+    o["Hall count (1e13)"] = r3((p @ mu) ** 2 / (p @ mu ** 2))
+    d, t = ch.dense(), (60, 100, 150, 200, 260, 300)
+    q = np.array([(x / 1e3, y / 1e3, i) for i, T in enumerate(t) for x, y in d["%d K" % T]["points"]])
+    X, Y, I, c, u = q[:, 0], q[:, 1], q[:, 2].astype(int), p[1] / p.sum(), mu[0] / mu[1]
+
+    def f(z):
+        v, A = np.exp(z[0]), np.exp(z[1:])[I]
+        rho = X * (c / u + 1 - c)
+        return np.log(np.maximum(1 / (c / (rho * u + A * v) + (1 - c) / (rho + A)) - X, 1e-9) / Y)
+    b = [least_squares(f, np.r_[z, np.log([0.3, 0.7, 1.3, 2, 2.8, 3.6])], bounds=(np.r_[-3, [-8] * 6], np.r_[3, [6] * 6])) for z in (-2, -1, 0.0, 1, 2)]
+    b = min(b, key=lambda s: s.cost)
+    o["two kinds with these numbers, rms (%), heat on light over heavy holes"] = [r3(100 * np.sqrt(np.mean(b.fun ** 2))), r3(np.exp(b.x[0]))]
+    # measured ratios of light to heavy mobility: 3.7 to 6.1 when cold (disorder), 2.9 when vibrations limit both (Dill et al., JAP 137, 025702 (2025), arXiv:2412.03818, Sec. III B; here 4.7), share of light holes 11 to 17 %
+    # largest factor by which heat can then act more strongly in a very dirty gas than in a clean one
+    m = lambda c, u, v: (c * v / u ** 2 + 1 - c) / (c / u + 1 - c) ** 2 * (c / v + 1 - c)  # noqa: E731
+    o["largest factor from two kinds, measured numbers, lowest and highest"] = [r3(m(c, u, 1 / 2.9))] + [r3(w([m(a, 1 / b, 1 / 2.9) for a in (0.11, 0.17) for b in (3.7, 4.7, 6.1)])) for w in (min, max)]
+    # outside check of the law: the gas of Dill et al., 0.33 kohm at 2 K, 5.1 kohm at room temperature, 3.9 to 4.5e13 holes
+    A, Rs = factor()
+    o["gas of Dill et al. at 300 K (kohm), law with 4.5 and 3.9e13 holes, measured"] = [r3(0.33 + A(300) / 1e3 * 5 / n * (1 + 0.33e3 / Rs)) for n in (4.5, 3.9)] + [5.1]
+    G = ch.js("gan_heat_curves.json")["Chaudhuri 2021"]["A"]
+    o["Chaudhuri 2021 A, Hall count at 20 K (1e13)"] = r3(1e-13 / (ch.QE * np.array(G["T, R"], float)[:, 1].min() * dict(map(tuple, G["T, mobility"]))[20]))
+    return o
+
+
 if __name__ == "__main__":
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for part in sys.argv[1:] or ("heat", "density", "second", "turning", "strength", "two_kinds", "no_mg", "light"):
-        out[part] = {"heat": heat, "density": density, "second": second, "turning": turning, "strength": strength, "two_kinds": two_kinds, "no_mg": no_mg, "light": light}[part]()
+    for part in sys.argv[1:] or ("heat", "density", "second", "turning", "strength", "two_kinds", "no_mg", "light", "real_holes"):
+        out[part] = {"heat": heat, "density": density, "second": second, "turning": turning, "strength": strength, "two_kinds": two_kinds, "no_mg": no_mg, "light": light, "real_holes": real_holes}[part]()
         json.dump(out, open(OUT, "w"), indent=1)
