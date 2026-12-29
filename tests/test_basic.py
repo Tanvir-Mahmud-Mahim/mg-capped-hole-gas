@@ -1704,6 +1704,20 @@ def test_second_heat_part_of_dense_gases():
     assert max(abs(1e-3 / (1.602e-19 * q[k] * 1e13 * m[k]) / r[k] - 1) for k in (100, 150, 200) if k in m and k in q and k in r) < 0.02
 
 
+def test_undoped_layers_etched_to_three_depths():
+    """run_threshold.py fifth: the numbers of the Supplement"""
+    import json
+    import run_threshold as t
+    from holegas import build
+    d = json.load(open(t.OUT))["fifth"]
+    a, b, c = d["Al 0.2, Mg in the barrier 0"]
+    n, v = d["charge of the outer face of Al0.05GaN (1e12 cm^-2), shift (V)"]
+    assert abs(n - 2.67) < 0.02 and abs(v - 0.905) < 0.01
+    assert 0.15 < c - b < 0.35 and abs(b + v - a - 0.07) < 0.03 and abs(b - a + 0.83) < 0.02
+    s = build.stack(0.2, 23.0, 5.0, 1e15, t_pp=5.0, Na_pp=1e15, x_pp=0.05, x_interlayer=1.0, t_interlayer=2.0)
+    assert s.z_top == 325.0
+
+
 def test_undoped_gan_under_a_gate():
     """run_threshold.py third, fourth"""
     import json
