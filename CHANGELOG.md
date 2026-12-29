@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.90.0 (2026-12)
+
+Does interference stop the holes where g is below 1. Probably not.
+
+- NEW: run_field_test.py, data/gan_field_yamada2024.json. A magnetic field undoes interference. In sample P of Yamada et al. 2024 (g = 0.65 at room temperature, 0.18 or 0.04 between 1.6 and 5 K) g falls by 1.3 % up to 15 T.
+- With interference alone (exact transmission through squares with random obstacles) the field raises g in all 48 settings, by 7 % or more where the squares have g = 0.03 to 0.25, and 2.0 to 2.7 times where interference brings g down from 0.5 or more.
+- LIMITS: one gas, exact temperature not given, its doped top layer may carry part of the current. Spins turned by the field and repulsion are left out of the calculation.
+- One new test (88 in all).
+
 ## 1.89.0 (2026-12)
 
 Do clean gases lose conductance in the cold too. It seems they do not, and the same theory expects this.
