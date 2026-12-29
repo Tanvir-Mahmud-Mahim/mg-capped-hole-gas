@@ -5,7 +5,7 @@ The surface potential is stepped, the drop over the oxide follows from the field
 oxide, 0.34 V per 1e12 cm^-2) is not known. For Ti on GaN without such charge it is about 0.2 V. It is the same for every thickness of one series, so differences do not depend on it. Threshold: straight line through the hole density from 1 to 4e12 cm^-2, continued to zero (0.5 to 2e12 as a check).
 measured: Chowdhury et al., IEEE Electron Device Lett. 40, 1036 (2019), Fig. 5(a): 70 nm GaN with 3e19 cm^-3 Mg on 15 nm Al0.2Ga0.8N, etched to 9, 15 and 21 nm under the gate, threshold -1, 2 and 5 V. Hole density 4e12 cm^-2 (capacitance, 15 nm).
    Two numbers of the wafer were not measured: Mg in the barrier and in the last nanometres of the cap. map: both are varied. In the gases B to E the SIMS profiles give 3.7 to 13e12 cm^-2 and 2.5 to 6 times less than the nominal doping.
-usage: python3 scripts/run_threshold.py [map fit vary second third fourth] -> results/threshold.json (about 1 h on two cores)"""
+usage: python3 scripts/run_threshold.py [map fit vary second third fourth fifth] -> results/threshold.json (about 1 h on two cores)"""
 import json
 import os
 import sys
@@ -30,8 +30,9 @@ r3 = lambda v: None if v is None or not np.isfinite(v) else float("%.3g" % v)  #
 def point(a):
     """-> gate voltage without offset, holes (cm^-2), holes within 4 nm of the barrier. o: other values of xb, tb, tox, eox, consts, uid (undoped GaN between barrier and the Mg-doped part)"""
     t, cap, bar, phi, o = a
-    tb, uid = o.get("tb", TB), o.get("uid", 0.0)
-    s = B.stack(x_bar=o.get("xb", XB), t_bar=tb, t_p=t - uid, t_uid=uid, Na_p=cap, Na_bar=bar / (tb * 1e-7), T=T, phi_B=phi, t_buf=150.0, win_above=min(15.0, t - uid - 0.3), Nd_buf=5e16, consts=o.get("consts", "BFV"), **({"x_interlayer": 1.0, "t_interlayer": o["aln"]} if "aln" in o else {}))
+    tb, uid, top = o.get("tb", TB), o.get("uid", 0.0), o.get("al05", 0.0)              # al05: part of t that is undoped Al0.05GaN, on top
+    t = t - top
+    s = B.stack(x_bar=o.get("xb", XB), t_bar=tb, t_p=t - uid, t_uid=uid, Na_p=cap, Na_bar=bar / (tb * 1e-7), T=T, phi_B=phi, t_buf=150.0, win_above=min(15.0, t - uid - 0.3), Nd_buf=5e16, consts=o.get("consts", "BFV"), **({"t_pp": top, "Na_pp": 1e15, "x_pp": 0.05} if top else {}), **({"x_interlayer": 1.0, "t_interlayer": o["aln"]} if "aln" in o else {}))
     r = s.solve(tol=3e-5, max_outer=300, hook=B.field_lowered_levels(s) if bar else None)
     h = s.dz * 1e-7
     F = (3 * r["Ec"][-1] - 4 * r["Ec"][-2] + r["Ec"][-3]) / (2 * h)                 # dE_c/dz at the surface (eV/cm)
@@ -133,8 +134,30 @@ def fourth():
     return o
 
 
+def fifth():
+    """X. Zhang et al., IEEE Electron Device Lett. 47, 712 (2026), Fig. 5: undoped layers under the gate, 5 nm GaN and up to 5 nm Al0.05GaN on 2 nm AlN and 23 nm AlGaN (share not given), 15 nm AlON (relative permittivity not given, 8 taken), Ti/TiN gate.
+    10, 7 and 5 nm left: 0.5, 0.4 and -0.6 V (at 10 uA/mm). The doped GaN is grown on top of the Al0.05GaN, so Mg has 10 nm to go to reach the holes. Only the steps are compared, the offset is open"""
+    o = {"measured (V) at 5, 7, 10 nm": [-0.6, 0.4, 0.5]}
+    with Pool(2) as P:
+        for lab, q in {"Al 0.2": {}, "Al 0.25": {"xb": 0.25}, "Al 0.2, Al0.05GaN taken as GaN": {"plain": 1}}.items():
+            for bar in (0.0, 4e12) if lab == "Al 0.2" else (0.0,):
+                w = []
+                for t in (5.0, 7.0, 10.0):
+                    d = {k: v for k, v in q.items() if k != "plain"}
+                    if t > 5 and "plain" not in q:
+                        d["al05"] = t - 5.0
+                    w.append(r3(threshold(curve(t, 1e15, bar, P, tb=23.0, tox=15.0, eox=8.0, aln=2.0, **d))))
+                o["%s, Mg in the barrier %.2g" % (lab, bar)] = w
+                print(lab, bar, w, flush=True)
+    # the outer face of Al0.05GaN carries a fixed negative charge that a GaN face does not have; if nothing compensates it, the voltage at 7 and 10 nm is higher by
+    from holegas import materials as M
+    c = abs(M.alloy(0.05)["P"] - M.alloy(0.0)["P"]) * 1e-4                               # C/cm^2
+    o["charge of the outer face of Al0.05GaN (1e12 cm^-2), shift (V)"] = [r3(c / 1.602177e-19 / 1e12), r3(c * 15e-7 / (8 * E0))]
+    return o
+
+
 if __name__ == "__main__":
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for part in sys.argv[1:] or ("map", "fit", "vary", "second", "third", "fourth"):
-        out[part] = {"map": map_, "fit": fit, "vary": vary, "second": second, "third": third, "fourth": fourth}[part]()
+    for part in sys.argv[1:] or ("map", "fit", "vary", "second", "third", "fourth", "fifth"):
+        out[part] = {"map": map_, "fit": fit, "vary": vary, "second": second, "third": third, "fourth": fourth, "fifth": fifth}[part]()
         json.dump(out, open(OUT, "w"), indent=1)

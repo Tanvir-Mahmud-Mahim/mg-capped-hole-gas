@@ -678,31 +678,63 @@ def scale(ax):
     ax.set_ylabel("Poorer samples turn (K)", labelpad=0)
 
 
-def figS9():
-    """(a) temperature of the lowest resistance against g in single samples of other materials; (b) scattering that heat adds to three clean gases and to holes in bulk GaN (data/gan_heat_curves.json, gan_bulk_mobility.json); (c) heat part that seven gases seem to need without and with the loss in the cold (results/clean_heat.json)"""
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 1.8), gridspec_kw=dict(wspace=0.42))
-    materials(a)
-    a.set_title("(a)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
-    heat_part(b)
-    b.set_title("(b)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
-    # (c) heat part that seven gases measured both cold and warm seem to need, without and with the loss (results/clean_heat.json, mooij)
+def heat_needed(a):
+    """heat part that seven gases measured both cold and warm would need, without (open) and with the loss in the cold (filled)"""
+    # heat part that seven gases measured both cold and warm seem to need, without and with the loss (results/clean_heat.json, mooij)
     q = load("clean_heat.json")["mooij"]["heat needed by seven gases without a loss, with k = 0.73, with k = 0.88"]
     g = {n: v["g"] for n, v in load("spacer_series.json")["data"]["lowest resistance"].items()}
-    c.axhspan(0.8, 1.2, color="0.88", lw=0, gid="back")
-    c.axhline(1, color="0.5", lw=0.8, gid="back")
+    a.axhspan(0.8, 1.2, color="0.88", lw=0, gid="back")
+    a.axhline(1, color="0.5", lw=0.8, gid="back")
     for n in ("P1", "P2", "P3", "P4", "D", "E", "X1"):
-        c.plot(g[n], q[n][0], "o", mfc="white", mec="#D55E00", mew=0.9, ms=3.6)
-        c.plot(g[n], q[n][2], "o", color="#0072B2", ms=3.9, mew=0)
-    c.text(0.5, 1.42, "with the loss", color="#0072B2", fontsize=8, ha="left", va="center")
-    c.text(0.5, 0.08, "without the loss", color="#D55E00", fontsize=8, ha="left", va="center")
-    c.set_xlim(0.4, 2.6)
-    c.set_ylim(-0.05, 1.6)
-    c.set_xticks([1, 2])
-    c.set_yticks([0, 0.5, 1, 1.5])
-    c.set_yticklabels(["0", "0.5", "1", "1.5"])
-    c.set_xlabel("Largest conductance $g$")
-    c.set_ylabel("Heat part needed,\nover clean gases", labelpad=1)
-    c.set_title("(c)", loc="left", fontsize=10, fontweight="bold", x=-0.3)
+        a.plot(g[n], q[n][0], "o", mfc="white", mec="#D55E00", mew=0.9, ms=3.6)
+        a.plot(g[n], q[n][2], "o", color="#0072B2", ms=3.9, mew=0)
+    a.text(0.5, 1.42, "with the loss", color="#0072B2", fontsize=8, ha="left", va="center")
+    a.text(0.5, 0.08, "without the loss", color="#D55E00", fontsize=8, ha="left", va="center")
+    a.set_xlim(0.4, 2.6)
+    a.set_ylim(-0.05, 1.6)
+    a.set_xticks([1, 2])
+    a.set_yticks([0, 0.5, 1, 1.5])
+    a.set_yticklabels(["0", "0.5", "1", "1.5"])
+    a.set_xlabel("Largest conductance $g$")
+    a.set_ylabel("Heat part needed,\nover clean gases", labelpad=1)
+
+
+def figS9():
+    """what heat does: (a) scattering that heat adds to three clean gases and to holes in bulk GaN (data/gan_heat_curves.json, gan_bulk_mobility.json); (b) resistance that heat adds by 200 K to the seven GaN/AlN gases against their cold resistance, with the line (results/clean_heat.json, dense); (c) strength of this second part, 1 as in (b), in each gas alone against its number of holes (results/new_platforms.json, second; errors below 1)"""
+    d = load("clean_heat.json")["dense"]
+    fig, (c0, a, b) = plt.subplots(1, 3, figsize=(7.1, 2.05), gridspec_kw={"wspace": 0.4})
+    heat_part(c0)
+    q = d["200 K"]
+    x = np.array(q["points"]) / 1e3
+    a.plot([0, 10.8], [q["added in all gases (ohm)"][0] / 1e3 + q["added per ohm of cold resistance"][0] * v for v in (0, 10.8)], "-", color="0.45", lw=1.0)
+    a.plot(x[:, 0], x[:, 1], "o", color="#0072B2", ms=3.6, mew=0)
+    a.set_xlim(0, 10.8)
+    a.set_ylim(0, 8.4)
+    a.set_xticks([0, 5, 10])
+    a.set_yticks([0, 2, 4, 6, 8])
+    a.set_xlabel(r"Resistance when cold (k$\Omega$)")
+    a.set_ylabel(r"Added by heat, 200 K (k$\Omega$)")
+    a.text(0.5, 7.5, "GaN/AlN, no Mg", fontsize=TXT, va="center", ha="left", color="#0072B2")
+    G = load("new_platforms.json")["second"]["gases"]
+    for v in (0, 1):
+        b.axhline(v, color="0.6", lw=0.7, ls=(0, (4, 3)), gid="back")
+    for n, v in G.items():
+        if v["error"] < 1:
+            col = "#0072B2" if v["at AlN"] else "#D55E00"
+            b.errorbar([v["p (1e13)"] * {"ShA": 0.97, "ShB": 1.0, "G1": 0.94, "CA": 1.0, "CB": 1.05, "CC": 1.1, "G2": 0.9, "X2": 1.15}.get(n, 1.0)], [v["b"]], yerr=[v["error"]], fmt="o", color=col, mec=col, mfc=col if v["at AlN"] else "w", ms=3.6, mew=0.9, lw=0.8)
+    b.set_xscale("log")
+    b.set_xlim(0.22, 7.5)
+    b.set_ylim(-2.6, 3.0)
+    b.set_xticks([0.3, 1, 3])
+    b.set_xticklabels(["0.3", "1", "3"])
+    b.xaxis.set_minor_formatter(NullFormatter())
+    b.set_yticks([-2, -1, 0, 1, 2])
+    b.set_xlabel(r"Holes (10$^{13}$ cm$^{-2}$)")
+    b.set_ylabel("Strength of the second part", labelpad=2)
+    b.text(0.25, 2.55, "holes on AlGaN", fontsize=TXT, va="center", ha="left", color="#D55E00")
+    b.text(0.25, 2.0, "holes at AlN", fontsize=TXT, va="center", ha="left", color="#0072B2")
+    for q, lab in ((c0, "(a)"), (a, "(b)"), (b, "(c)")):
+        F.label(q, lab, x=-0.24)
     F.save(fig, "figS9", F.WIDE)
 
 
@@ -748,7 +780,7 @@ def materials(a):
         a.errorbar(x[-1, 0], x[-1, 1], yerr=0.28 * x[-1, 1], uplims=True, fmt="none", color=col, lw=0.9, capsize=1.8)
     q = np.array([[v["largest g"], v["calculated (K)"]] for v in load("clean_heat.json")["mose2"]["holes"].values()])
     a.plot(q[:, 0], q[:, 1], "o", mfc="none", mec="0.2", mew=0.7, ms=3.2, zorder=4)
-    for (n, (_, col)), x_, y_ in zip(ser.items(), (0.055, 0.12, 1.75, 0.66, 2.7), (30, 190, 26, 3.2, 190)):
+    for (n, (_, col)), x_, y_ in zip(ser.items(), (0.055, 0.12, 1.8, 2.75, 2.7), (30, 190, 33, 2.6, 190)):
         a.text(x_, y_, n, fontsize=8, color=col, ha="left", va="center")
     a.set_xscale("log")
     a.set_yscale("log")
@@ -805,42 +837,14 @@ def loss_of_each(a):
 
 
 def figS16():
-    """(a) loss of each gas (loss_of_each); second heat part of dense gases: (b) resistance that heat adds by 200 K to the seven GaN/AlN gases against their cold resistance, with the line (results/clean_heat.json, dense); (c) strength of this part, 1 as in (b), in each gas alone against its number of holes (results/new_platforms.json, second; errors below 1)"""
-    d = load("clean_heat.json")["dense"]
-    fig, (c0, a, b) = plt.subplots(1, 3, figsize=(7.1, 2.05), gridspec_kw={"wspace": 0.36, "width_ratios": [1.35, 1, 1]})
-    loss_of_each(c0)
-    q = d["200 K"]
-    x = np.array(q["points"]) / 1e3
-    a.plot([0, 10.8], [q["added in all gases (ohm)"][0] / 1e3 + q["added per ohm of cold resistance"][0] * v for v in (0, 10.8)], "-", color="0.45", lw=1.0)
-    a.plot(x[:, 0], x[:, 1], "o", color="#0072B2", ms=3.6, mew=0)
-    a.set_xlim(0, 10.8)
-    a.set_ylim(0, 8.4)
-    a.set_xticks([0, 5, 10])
-    a.set_yticks([0, 2, 4, 6, 8])
-    a.set_xlabel(r"Resistance when cold (k$\Omega$)")
-    a.set_ylabel(r"Added by heat, 200 K (k$\Omega$)")
-    a.text(0.5, 7.5, "GaN/AlN, no Mg", fontsize=TXT, va="center", ha="left", color="#0072B2")
-    G = load("new_platforms.json")["second"]["gases"]
-    for v in (0, 1):
-        b.axhline(v, color="0.6", lw=0.7, ls=(0, (4, 3)), gid="back")
-    for n, v in G.items():
-        if v["error"] < 1:
-            col = "#0072B2" if v["at AlN"] else "#D55E00"
-            b.errorbar([v["p (1e13)"] * {"ShA": 0.97, "ShB": 1.0, "G1": 0.94, "CA": 1.0, "CB": 1.05, "CC": 1.1, "G2": 0.9, "X2": 1.15}.get(n, 1.0)], [v["b"]], yerr=[v["error"]], fmt="o", color=col, mec=col, mfc=col if v["at AlN"] else "w", ms=3.6, mew=0.9, lw=0.8)
-    b.set_xscale("log")
-    b.set_xlim(0.22, 7.5)
-    b.set_ylim(-2.6, 3.0)
-    b.set_xticks([0.3, 1, 3])
-    b.set_xticklabels(["0.3", "1", "3"])
-    b.xaxis.set_minor_formatter(NullFormatter())
-    b.set_yticks([-2, -1, 0, 1, 2])
-    b.set_xlabel(r"Holes (10$^{13}$ cm$^{-2}$)")
-    b.set_ylabel("Strength of the second part", labelpad=2)
-    b.text(0.25, 2.55, "holes on AlGaN", fontsize=TXT, va="center", ha="left", color="#D55E00")
-    b.text(0.25, 2.0, "holes at AlN", fontsize=TXT, va="center", ha="left", color="#0072B2")
-    F.label(c0, "(a)", x=-0.17)
-    F.label(a, "(b)", x=-0.2)
-    F.label(b, "(c)", x=-0.2)
+    """(a) loss of each gas (loss_of_each); (b) heat part needed without and with the loss (heat_needed); (c) temperature of the lowest resistance against g in single samples of other materials (materials)"""
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.1, 2.05), gridspec_kw={"wspace": 0.42, "width_ratios": [1.3, 0.8, 1.2]})
+    loss_of_each(a)
+    heat_needed(b)
+    materials(c)
+    F.label(a, "(a)", x=-0.16)
+    F.label(b, "(b)", x=-0.36)
+    F.label(c, "(c)", x=-0.3)
     F.save(fig, "figS16", F.WIDE)
 
 
