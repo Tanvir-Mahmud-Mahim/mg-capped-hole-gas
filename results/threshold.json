@@ -909,5 +909,92 @@
   "cap 1e+18, barrier 2e+12": 1.62,
   "cap 2e+18, barrier 2e+12": 4.11,
   "cap 4e+18, barrier 2e+12": 9.21
+ },
+ "third": {
+  "5 nm GaN, 15 nm barrier, Mg in the barrier 0": [
+   -0.778,
+   -0.712
+  ],
+  "5 nm GaN, 15 nm barrier, Mg in the barrier 2e+12": [
+   -0.325,
+   -0.265
+  ],
+  "5 nm GaN, 15 nm barrier, Mg in the barrier 4e+12": [
+   0.135,
+   0.186
+  ],
+  "5 nm GaN, 15 nm barrier, Mg in the barrier 6e+12": [
+   0.606,
+   0.654
+  ],
+  "5 nm GaN, 15 nm barrier, Mg in the barrier 8e+12": [
+   1.1,
+   1.15
+  ],
+  "10 nm GaN, 15 nm barrier, Mg in the barrier 0": [
+   -0.34,
+   -0.276
+  ],
+  "10 nm GaN, 15 nm barrier, Mg in the barrier 2e+12": [
+   0.196,
+   0.254
+  ],
+  "10 nm GaN, 15 nm barrier, Mg in the barrier 4e+12": [
+   0.738,
+   0.792
+  ],
+  "10 nm GaN, 15 nm barrier, Mg in the barrier 6e+12": [
+   1.29,
+   1.35
+  ],
+  "10 nm GaN, 15 nm barrier, Mg in the barrier 8e+12": [
+   1.88,
+   1.93
+  ],
+  "10 nm GaN, 23 nm barrier, Mg in the barrier 0": [
+   0.652,
+   0.698
+  ],
+  "10 nm GaN, 23 nm barrier, Mg in the barrier 2e+12": [
+   1.19,
+   1.23
+  ],
+  "10 nm GaN, 23 nm barrier, Mg in the barrier 4e+12": [
+   1.73,
+   1.77
+  ],
+  "10 nm GaN, 23 nm barrier, Mg in the barrier 6e+12": [
+   2.27,
+   2.32
+  ],
+  "10 nm GaN, 23 nm barrier, Mg in the barrier 8e+12": [
+   2.83,
+   2.87
+  ]
+ },
+ "fourth": {
+  "measured slope between neighbours (V/nm)": [
+   0.906,
+   0.531,
+   0.469
+  ],
+  "charge of the interface, constants BFV": {
+   "sigma (1e13 cm^-2)": 1.54,
+   "slope from it alone (V/nm)": 0.269,
+   "charge in the GaN that gives the rest (1e18 cm^-3)": [
+    11.8,
+    5.4,
+    4.64
+   ]
+  },
+  "charge of the interface, constants HSE": {
+   "sigma (1e13 cm^-2)": 1.72,
+   "slope from it alone (V/nm)": 0.299,
+   "charge in the GaN that gives the rest (1e18 cm^-3)": [
+    11.2,
+    4.78,
+    3.95
+   ]
+  }
  }
 }
