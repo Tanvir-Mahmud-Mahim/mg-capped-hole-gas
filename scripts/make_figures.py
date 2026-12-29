@@ -257,8 +257,9 @@ def fig1():
 
 # ---------------------------------------------------------------- Fig. 2
 def lowest_resistance(a, calc=True):
-    """temperature of the lowest resistance against g for all gases with a minimum (spacer_series.json); arrows: still falling at the coldest point; open circles: from g and density alone with the balance of heat and loss (results/clean_heat.json, turning)"""
+    """temperature of the lowest resistance against g for all gases with a minimum (spacer_series.json); arrows: still falling at the coldest point; open circles: from g and density alone with the balance of heat and loss (results/clean_heat.json, turning; Wa with the second heat part of dense gases)"""
     d, tu = load("spacer_series.json")["data"]["lowest resistance"], load("clean_heat.json")["turning"]
+    dense = load("new_platforms.json")["turning"]["Wa, k = 0.88, b = 1"]["lowest resistance at (K)"]      # more than 1.45e13 holes: with the second heat part
     a.axvspan(G_LO, G_HI, color="0.86", lw=0, gid="back")
     tr = {**{lab: t for _, lab, t in SAMPLES}, "Wa": "I", "X1": "U"}
     lab = {"B": (0.50, 108, "right"), "C": (0.28, 150, "right"), "Wa": (0.75, 91, "left"), "X1": (0.73, 122, "left"), "D": (1.16, 68, "left"), "P2": (1.45, 44, "right"),
@@ -274,11 +275,12 @@ def lowest_resistance(a, calc=True):
                 a.errorbar(v["g"], y, yerr=9, lolims=True, fmt="none", color=COL[tr[n]], lw=0.8, capsize=1.8)
             a.errorbar(v["g"], y, yerr=[[y - lo], [hi - y]], fmt="o", color=COL[tr[n]], ms=2.8, mew=0, lw=0.8)
         if calc:
-            a.plot(v["g"], tu[n]["calculated, a = 1, k = 0.88"][0], "o", mfc="none", mec="0.25", mew=0.7, ms=4.4, zorder=5)
+            y = dense if n == "Wa" else tu[n]["calculated, a = 1, k = 0.88"][0]
+            a.plot(v["g"], y, "o", mfc="none", mec="0.25", mew=0.7, ms=4.4, zorder=5)
         a.text(x_, y_, n, fontsize=8.5, va="center", ha=ha, color=COL[tr[n]])
     a.text(G_HI + 0.06, 168, "crossover", fontsize=8, va="center", ha="left", color="0.3")
     if calc:
-        a.text(0.75, 167, "calculated", fontsize=8, va="center", ha="left", color="0.25")
+        a.text(0.47, 154, "calculated", fontsize=8, va="center", ha="left", color="0.25")
     a.text(0.18, 28, "more resistive\nwhen colder", fontsize=8, va="center", ha="left", color="0.35")
     a.set_xlim(0.10, 2.75)
     a.set_ylim(0, 180)
@@ -776,55 +778,9 @@ def figS12():
     F.save(fig, "figS12", 0.44 * F.WIDE)
 
 
-def figS16():
-    """heat and disorder where the holes touch AlN: (a) resistance that heat adds by 200 K to the seven GaN/AlN gases against their cold resistance, with the line; (b) X1 to X5 with the rule of these gases, one number per gas (results/clean_heat.json, dense and second)"""
-    import run_clean_heat as ch
-    from scipy.interpolate import PchipInterpolator
-    from scipy.optimize import least_squares
-    d = load("clean_heat.json")["dense"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(5.2, 2.05), gridspec_kw={"wspace": 0.42})
-    q = d["200 K"]
-    x = np.array(q["points"]) / 1e3
-    a.plot([0, 10.8], [q["added in all gases (ohm)"][0] / 1e3 + q["added per ohm of cold resistance"][0] * v for v in (0, 10.8)], "-", color="0.45", lw=1.0)
-    a.plot(x[:, 0], x[:, 1], "o", color="#0072B2", ms=3.6, mew=0)
-    a.set_xlim(0, 10.8)
-    a.set_ylim(0, 8.4)
-    a.set_xticks([0, 5, 10])
-    a.set_yticks([0, 2, 4, 6, 8])
-    a.set_xlabel(r"Resistance when cold (k$\Omega$)")
-    a.set_ylabel(r"Added by heat, 200 K (k$\Omega$)")
-    a.text(0.5, 7.5, "GaN/AlN, no Mg", fontsize=TXT, va="center", ha="left", color="#0072B2")
-    t = (60, 100, 150, 200, 260, 300)
-    A, B = (PchipInterpolator((10,) + t, [0] + [d["%d K" % T][k][0] for T in t]) for k in ("added in all gases (ohm)", "added per ohm of cold resistance"))
-    C = ch.curves()
-    for n, col, y in (("X1", "0.35", 45.4), ("X5", "#56B4E9", 28.5), ("X2", "#D55E00", 20.6), ("X4", "#0072B2", 16.9), ("X3", "#E69F00", 14.0)):
-        D, p = C[n][0], ch.HALL.get(n, C[n][1])
-        D = D[D[:, 0] <= 220]
-        f = lambda r, T: r * (1 + B(T)) + A(T) * 5e13 / p  # noqa: E731
-        r = least_squares(lambda r: np.log(f(r[0], D[:, 0]) / D[:, 1]), [0.7 * D[0, 1]]).x[0]
-        T = np.linspace(D[0, 0], D[-1, 0], 60)
-        b.plot(T, f(r, T) / 1e3, "--" if n == "X1" else "-", color=col, lw=1.0)
-        b.plot(D[:, 0], D[:, 1] / 1e3, "o", color=col, ms=2.6, mew=0)
-        b.text(204 if n != "X3" else 180, y, n, fontsize=8.5, va="center", ha="left", color=col)
-    b.text(88, 58, "X1, no AlN at the holes", fontsize=TXT, va="center", ha="left", color="0.35")
-    b.set_yscale("log")
-    b.set_xlim(80, 226)
-    b.set_ylim(9, 70)
-    b.set_yticks([10, 20, 50])
-    b.set_yticklabels(["10", "20", "50"])
-    b.yaxis.set_minor_formatter(NullFormatter())
-    b.set_xticks([100, 150, 200])
-    b.set_xlabel("Temperature (K)")
-    b.set_ylabel(r"Sheet resistance (k$\Omega$)", labelpad=1)
-    F.label(a, "(a)", x=-0.2)
-    F.label(b, "(b)", x=-0.2)
-    F.save(fig, "figS16", 0.74 * F.WIDE)
-
-
-def figS17():
+def loss_of_each(a):
     """size of the loss in the cold of ten gases and of three clean ones (results/clean_loss.json, all settings), each alone, with its error, in the order of their largest g; the common value and what the theory of a good metal expects (results/common_loss.json)"""
     d, low = load("common_loss.json"), load("spacer_series.json")["data"]["lowest resistance"]
-    fig, a = plt.subplots(figsize=(3.6, 2.15))
     n = sorted(d["data"]["logarithm"]["loss c"], key=lambda q: low[q]["g"])
     e = d["errors"]["logarithm"]
     c, s = e["common value, weighted, and its error"]
@@ -846,7 +802,47 @@ def figS17():
     a.tick_params(axis="x", length=0)
     a.set_xlabel("Gas, in the order of its conductance")
     a.set_ylabel("Size of the loss $k$")
-    F.save(fig, "figS17", 0.52 * F.WIDE)
+
+
+def figS16():
+    """(a) loss of each gas (loss_of_each); second heat part of dense gases: (b) resistance that heat adds by 200 K to the seven GaN/AlN gases against their cold resistance, with the line (results/clean_heat.json, dense); (c) strength of this part, 1 as in (b), in each gas alone against its number of holes (results/new_platforms.json, second; errors below 1)"""
+    d = load("clean_heat.json")["dense"]
+    fig, (c0, a, b) = plt.subplots(1, 3, figsize=(7.1, 2.05), gridspec_kw={"wspace": 0.36, "width_ratios": [1.35, 1, 1]})
+    loss_of_each(c0)
+    q = d["200 K"]
+    x = np.array(q["points"]) / 1e3
+    a.plot([0, 10.8], [q["added in all gases (ohm)"][0] / 1e3 + q["added per ohm of cold resistance"][0] * v for v in (0, 10.8)], "-", color="0.45", lw=1.0)
+    a.plot(x[:, 0], x[:, 1], "o", color="#0072B2", ms=3.6, mew=0)
+    a.set_xlim(0, 10.8)
+    a.set_ylim(0, 8.4)
+    a.set_xticks([0, 5, 10])
+    a.set_yticks([0, 2, 4, 6, 8])
+    a.set_xlabel(r"Resistance when cold (k$\Omega$)")
+    a.set_ylabel(r"Added by heat, 200 K (k$\Omega$)")
+    a.text(0.5, 7.5, "GaN/AlN, no Mg", fontsize=TXT, va="center", ha="left", color="#0072B2")
+    G = load("new_platforms.json")["second"]["gases"]
+    for v in (0, 1):
+        b.axhline(v, color="0.6", lw=0.7, ls=(0, (4, 3)), gid="back")
+    for n, v in G.items():
+        if v["error"] < 1:
+            col = "#0072B2" if v["at AlN"] else "#D55E00"
+            b.errorbar([v["p (1e13)"] * {"ShA": 0.97, "ShB": 1.0, "G1": 0.94, "CA": 1.0, "CB": 1.05, "CC": 1.1, "G2": 0.9, "X2": 1.15}.get(n, 1.0)], [v["b"]], yerr=[v["error"]], fmt="o", color=col, mec=col, mfc=col if v["at AlN"] else "w", ms=3.6, mew=0.9, lw=0.8)
+    b.set_xscale("log")
+    b.set_xlim(0.22, 7.5)
+    b.set_ylim(-2.6, 3.0)
+    b.set_xticks([0.3, 1, 3])
+    b.set_xticklabels(["0.3", "1", "3"])
+    b.xaxis.set_minor_formatter(NullFormatter())
+    b.set_yticks([-2, -1, 0, 1, 2])
+    b.set_xlabel(r"Holes (10$^{13}$ cm$^{-2}$)")
+    b.set_ylabel("Strength of the second part", labelpad=2)
+    b.text(0.25, 2.55, "holes on AlGaN", fontsize=TXT, va="center", ha="left", color="#D55E00")
+    b.text(0.25, 2.0, "holes at AlN", fontsize=TXT, va="center", ha="left", color="#0072B2")
+    F.label(c0, "(a)", x=-0.17)
+    F.label(a, "(b)", x=-0.2)
+    F.label(b, "(c)", x=-0.2)
+    F.save(fig, "figS16", F.WIDE)
+
 
 
 def figS8():
@@ -1095,8 +1091,7 @@ if __name__ == "__main__":
     figS10()
     figS12()
     figS16()
-    figS17()
-    bad = {n: F.CLASHES[n] for n in ("fig1", "fig2", "fig3", "fig4", "figS4", "figS8", "figS9", "figS10", "figS16", "figS17")}
+    bad = {n: F.CLASHES[n] for n in ("fig1", "fig2", "fig3", "fig4", "figS4", "figS8", "figS9", "figS10", "figS16")}
     json.dump(bad, open(os.path.join(R, "figure_clashes.json"), "w"), indent=1)
     print("clashes in the figures:", {n: v for n, v in bad.items() if v} or "none")
     print("figures written to", F.FIG)
