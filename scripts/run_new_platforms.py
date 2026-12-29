@@ -354,13 +354,15 @@ def real_holes():
     b = [least_squares(f, np.r_[z, np.log([0.3, 0.7, 1.3, 2, 2.8, 3.6])], bounds=(np.r_[-3, [-8] * 6], np.r_[3, [6] * 6])) for z in (-2, -1, 0.0, 1, 2)]
     b = min(b, key=lambda s: s.cost)
     o["two kinds with these numbers, rms (%), heat on light over heavy holes"] = [r3(100 * np.sqrt(np.mean(b.fun ** 2))), r3(np.exp(b.x[0]))]
-    # measured ratios of light to heavy mobility: 3.7 to 6.1 when cold (disorder), 2.9 when vibrations limit both (Dill et al., JAP 137, 025702 (2025), arXiv:2412.03818, Sec. III B; here 4.7), share of light holes 11 to 17 %
-    # largest factor by which heat can then act more strongly in a very dirty gas than in a clean one
+    # two gases of Dill et al., JAP 137, 025702 (2025), Fig. 3 and Supplement Fig. S2: light over heavy mobility 3.7 to 6.1 when cold (disorder), 2.9 to 4.0 at 50 to 170 K (vibrations), share of light holes 10 to 20 %
+    # range of the factor by which heat can then act more strongly in a very dirty gas than in a clean one
     m = lambda c, u, v: (c * v / u ** 2 + 1 - c) / (c / u + 1 - c) ** 2 * (c / v + 1 - c)  # noqa: E731
-    o["largest factor from two kinds, measured numbers, lowest and highest"] = [r3(m(c, u, 1 / 2.9))] + [r3(w([m(a, 1 / b, 1 / 2.9) for a in (0.11, 0.17) for b in (3.7, 4.7, 6.1)])) for w in (min, max)]
-    # outside check of the law: the gas of Dill et al., 0.33 kohm at 2 K, 5.1 kohm at room temperature, 3.9 to 4.5e13 holes
+    w = [m(a, 1 / b, 1 / z) for a in np.linspace(0.10, 0.20, 11) for b in np.linspace(3.7, 6.1, 25) for z in np.linspace(2.9, 4.0, 12)]
+    o["factor from two kinds, measured numbers, lowest and highest"] = [r3(min(w)), r3(max(w))]
+    # outside check of the law, nothing fitted: both gases, resistance read from the minima of Fig. 4 (iv) and S3 (iv) (within 1 ohm) and 5.1 kohm at room temperature (text), calculated numbers of holes 4.2 and 5.3e13 (Fig. 3(a), S2(b))
     A, Rs = factor()
-    o["gas of Dill et al. at 300 K (kohm), law with 4.5 and 3.9e13 holes, measured"] = [r3(0.33 + A(300) / 1e3 * 5 / n * (1 + 0.33e3 / Rs)) for n in (4.5, 3.9)] + [5.1]
+    for n, R0, P, h in (("first", 333.0, ((60, 703.0), (150, 1865.0), (295, 5100.0)), 4.2), ("with a Mg-doped cap", 191.5, ((50, 359.4), (130, 1073.3)), 5.3)):
+        o["%s gas of Dill et al., T (K), heat part measured (ohm), law over measured" % n] = [[T, r3(R - R0), r3(float(A(T)) * 5 / h * (1 + R0 / Rs) / (R - R0))] for T, R in P]
     G = ch.js("gan_heat_curves.json")["Chaudhuri 2021"]["A"]
     o["Chaudhuri 2021 A, Hall count at 20 K (1e13)"] = r3(1e-13 / (ch.QE * np.array(G["T, R"], float)[:, 1].min() * dict(map(tuple, G["T, mobility"]))[20]))
     return o
