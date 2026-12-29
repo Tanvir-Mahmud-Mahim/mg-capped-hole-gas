@@ -1950,15 +1950,38 @@
    15.8,
    7.95
   ],
-  "largest factor from two kinds, measured numbers, lowest and highest": [
-   1.06,
-   1.01,
+  "factor from two kinds, measured numbers, lowest and highest": [
+   1.0,
    1.14
   ],
-  "gas of Dill et al. at 300 K (kohm), law with 4.5 and 3.9e13 holes, measured": [
-   4.37,
-   4.99,
-   5.1
+  "first gas of Dill et al., T (K), heat part measured (ohm), law over measured": [
+   [
+    60,
+    370.0,
+    0.892
+   ],
+   [
+    150,
+    1530.0,
+    0.989
+   ],
+   [
+    295,
+    4770.0,
+    0.884
+   ]
+  ],
+  "with a Mg-doped cap gas of Dill et al., T (K), heat part measured (ohm), law over measured": [
+   [
+    50,
+    168.0,
+    1.12
+   ],
+   [
+    130,
+    882.0,
+    1.05
+   ]
   ],
   "Chaudhuri 2021 A, Hall count at 20 K (1e13)": 2.31
  }
