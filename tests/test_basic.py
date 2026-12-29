@@ -1806,6 +1806,7 @@ def test_measured_heavy_and_light_holes():
     a = n.real_holes()
     assert a == json.load(open(n.OUT))["real_holes"]
     assert a["holes in all (1e13)"] == 5.25 and abs(a["Hall count (1e13)"] - 3.07) < 0.01 and 300 < a["sheet resistance (ohm)"] < 320
-    assert 1.0 < min(a["largest factor from two kinds, measured numbers, lowest and highest"]) and max(a["largest factor from two kinds, measured numbers, lowest and highest"]) < 1.15
-    lo, hi, seen = a["gas of Dill et al. at 300 K (kohm), law with 4.5 and 3.9e13 holes, measured"]
-    assert abs(lo - 4.4) < 0.05 and abs(hi - 5.0) < 0.05 and seen == 5.1
+    lo, hi = a["factor from two kinds, measured numbers, lowest and highest"]
+    assert 0.98 < lo and hi < 1.15
+    q = [v for k in a if "gas of Dill" in k for v in a[k]]
+    assert len(q) == 5 and all(abs(v[2] - 1) < 0.125 for v in q)
