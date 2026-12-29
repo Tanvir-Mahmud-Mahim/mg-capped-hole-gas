@@ -1650,3 +1650,18 @@ def test_clean_gases_do_not_lose():
     q = {F: c.match(c.R[:, c.T <= 130], c.surfaces(F, t, c.R[:, c.T <= 130]), t)[0] for F in (-0.25, -0.33, -0.42, -0.47)}
     assert min(q, key=q.get) == -0.42 and q[-0.25] > 60 and abs(d["full"]["up to 130 K, same shape"]["F"] + 0.42) < 0.01
     assert abs(d["joint"]["t_int"]["F of the six gases, step by step"][-1] + 0.42) < 0.005
+
+
+def test_field_undoes_interference():
+    """run_field_test.py: a clean strip carries whole channels; the field raises g in every setting, the measured g falls"""
+    import json
+    import numpy as np
+    import run_field_test as f
+    assert abs(f.transmission(np.zeros((20, 20)), 0.52, 0) - 8) < 1e-9 and abs(f.transmission(np.zeros((21, 9)), 0.3, 0) % 2) < 1e-9
+    a, b = (f.sample((5, 25, 5.0, 0.52, (s,)))[0] for s in (15, -15))
+    assert abs(a / b - 1) < 1e-9
+    d = json.load(open(f.OUT))
+    assert d["data"] == f.data() and d["data"]["change of the conductance at 1, 5, 10, 15 T (%)"][-1] < -1.2
+    e = d["expected"]
+    assert all(min(v["change of ln g at 5 and 15 T"]) > 0 for v in e.values() if "typical g" in v)
+    assert e["typical g of 0.03 to 0.25"]["at 15 T (%)"][0] > 7 and e["and g of 0.5 or more in 16 nm"]["at 15 T (%)"][0] > 100
