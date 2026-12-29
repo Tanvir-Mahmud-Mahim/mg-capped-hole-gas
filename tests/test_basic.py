@@ -1765,3 +1765,21 @@ def test_strength_of_heat():
     assert d["GaN/AlN, one factor at all T"]["rms (%)"] < d["GaN/AlN, six slopes"]["rms (%)"] + 0.4 < d["GaN/AlN, defects, as T^2"]["rms (%)"]
     assert all(d["%s, one number, rms (%%)" % k] < 3.35 for k in ("X2", "X3", "X4", "X5", "Q1", "Q2")) and d["X1, one number, rms (%)"] > 10
     assert 85 <= d["Wa, lowest resistance at (K), k = 0.88"][0] <= 100
+
+
+def test_loss_without_mg():
+    """run_new_platforms.py no_mg and two_kinds: the numbers of the papers, calculated again"""
+    import json
+    import run_new_platforms as n
+    d = json.load(open(n.OUT))
+    a, s = n.no_mg(), d["no_mg"]
+    assert a["fits within 0.5 %"] == s["fits within 0.5 %"] and a["fits within 0.5 %"]["number"] == 22
+    lo, mid, hi = a["fits within 0.5 %"]["k, lowest, middle, highest"]
+    assert abs(lo) < 0.05 and 0.25 < mid < 0.35 and 0.55 < hi < 0.65
+    m, z, big = a["fits within 0.5 %"]["misfit, middle, own k, k = 0, k = 0.88"]
+    assert 2.5 < z / m < 3.5 and 6.3 < big / m < 7.5
+    t = a["theory"]
+    k = [t["%s holes, F = -0.414" % p]["k, 20 to 100 K"] for p in ("2.3e+13", "5e+13")]
+    assert 0.15 < min(k) and max(k) < 0.53 and 2.5 < a["g at 20 K"] < 2.7
+    w = d["two_kinds"]
+    assert w["rms (%), nine numbers"] > w["rms (%), one factor, seven numbers"] + 3
