@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.92.0 (2026-12)
+
+Two more published gases as an outside test. The second heat part seems to belong to dense gases, not to AlN.
+
+- NEW: run_new_platforms.py, data/gan_platforms_zhangxm2026.json (X. Zhang et al., ISPSD 2026, every plotted point). Q1, a plain stack without AlN at the holes, follows the rule of the seven GaN/AlN gases within 1.7 %, Q2 (AlN at the holes) within 3.1 %.
+- CORRECTED: 1.83.0 to 1.91.0 tied the second heat part to AlN at the holes. One gas at a time it is there in dense gases (more than about 1.5e13 holes per cm^2), on AlN or not, and absent in all with fewer. With it Wa turns at 90 K (measured 85 to 100) instead of 167 K.
+- LIMITS: this rests on Q1 and Wa, whose Hall densities are 2.3 and 1.5 times what the density model gives. With half the holes and no loss Q1 needs no second part. The limit was chosen after seeing the data. The cause is open.
+- NEW: run_threshold.py third, fourth. Two transistors with undoped GaN under the gate. One is within the unknown oxide charge. The other (Beckmann et al. 2023) acts as if its nominally undoped GaN held 4 to 5e18 charges per cm^3, so the prediction of 1.91.0 is still untested, and undoped growth alone may not be enough.
+- Letter rewritten in plainer words, Supplement cut from 13 to 10 pages. Figure of the loss and of the second heat part joined (figS16), figS17 removed.
+- Two new tests (92 in all).
+
 ## 1.91.0 (2026-12)
 
 Two checks of the field test of 1.90.0, and a gate on the density model.
