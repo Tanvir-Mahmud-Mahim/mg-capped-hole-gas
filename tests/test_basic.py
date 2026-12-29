@@ -1665,3 +1665,33 @@ def test_field_undoes_interference():
     e = d["expected"]
     assert all(min(v["change of ln g at 5 and 15 T"]) > 0 for v in e.values() if "typical g" in v)
     assert e["typical g of 0.03 to 0.25"]["at 15 T (%)"][0] > 7 and e["and g of 0.5 or more in 16 nm"]["at 15 T (%)"][0] > 100
+
+
+def test_field_on_locked_holes():
+    """run_field_repulsion.py: one flux quantum fits the size of the sheets; locked holes change by less than 10 %, interference alone would at least double g also with spins"""
+    import json
+    import run_field_repulsion as f
+    b, fl = f.fluxes("C", 18)
+    assert abs(b - 13.4) < 0.1 and fl == [1]
+    d = json.load(open(f.OUT))
+    assert set(d) == set(f.ALL)
+    last = [v["change of g (%), with the spins"][-1][0] for k, v in d.items() if "stopped" in k]
+    assert all(-10 < q < 0 for q in last)
+    s = json.load(open(os.path.join(HERE, "..", "results", "field_test.json")))["spins"]
+    assert all(min(v["g grows at 15 T by a factor of, g_s = 0, 2, 4"]) > 2 for v in s.values())
+
+
+def test_threshold_of_a_gate():
+    """run_threshold.py: field at the surface against Gauss' law, one point of the stored curves, and the statements of the papers"""
+    import json
+    import numpy as np
+    import run_threshold as t
+    V, p, near = t.point((15.0, 5e18, 4e12, 3.0, {}))
+    assert 1e10 < near < p < 1e14 and -5 < V < 5
+    d = json.load(open(t.OUT))
+    m = d["fit"]["cap 5e+18, barrier 4e+12"]["threshold (V), offset 0.2 V"]
+    assert max(abs(a - b) for a, b in zip(m, t.MEASURED.values())) < 0.4
+    assert d["fit"]["cap 3e+19, barrier 3e+12"]["steps (V), measured 3.0 and 3.0"][0] > 8.5
+    n = d["vary"]["as used, no Mg in the GaN"]
+    assert max(n) < -0.9 and n[2] - n[0] < 0.7 and m[2] - m[0] > 5
+    assert d["second"]["cap 1e+19, barrier 0"] > 10 and d["second"]["cap 2e+18, barrier 0"] < 0.2
