@@ -1,0 +1,581 @@
+{
+ "data": {
+  "g at room temperature": 0.645,
+  "g in the cold, R_xx per square, or raw (4.53 times more)": [
+   0.176,
+   0.0388
+  ],
+  "change of the conductance at 1, 5, 10, 15 T (%)": [
+   -0.0204,
+   -0.592,
+   -1.06,
+   -1.32
+  ]
+ },
+ "check": {
+  "clean strip": [
+   8.0,
+   8
+  ],
+  "15 T and -15 T": [
+   1.61,
+   1.61
+  ]
+ },
+ "expected": {
+  "p 1.3, W 4, L 16 nm": {
+   "typical g": 0.774,
+   "change of ln g at 5 and 15 T": [
+    0.0135,
+    0.0595
+   ],
+   "error": [
+    0.00307,
+    0.0163
+   ]
+  },
+  "p 1.3, W 4, L 24 nm": {
+   "typical g": 0.819,
+   "change of ln g at 5 and 15 T": [
+    0.0346,
+    0.11
+   ],
+   "error": [
+    0.00736,
+    0.0264
+   ]
+  },
+  "p 1.3, W 4, L 36 nm": {
+   "typical g": 0.689,
+   "change of ln g at 5 and 15 T": [
+    0.127,
+    0.274
+   ],
+   "error": [
+    0.0206,
+    0.0444
+   ]
+  },
+  "p 1.3, W 4, L 52 nm": {
+   "typical g": 0.629,
+   "change of ln g at 5 and 15 T": [
+    0.161,
+    0.243
+   ],
+   "error": [
+    0.0376,
+    0.0682
+   ]
+  },
+  "p 1.3, W 4, L 80 nm": {
+   "typical g": 0.43,
+   "change of ln g at 5 and 15 T": [
+    0.506,
+    0.573
+   ],
+   "error": [
+    0.103,
+    0.127
+   ]
+  },
+  "p 1.3, W 4, L 120 nm": {
+   "typical g": 0.297,
+   "change of ln g at 5 and 15 T": [
+    0.701,
+    0.914
+   ],
+   "error": [
+    0.127,
+    0.149
+   ]
+  },
+  "p 1.3, W 4.5, L 16 nm": {
+   "typical g": 0.519,
+   "change of ln g at 5 and 15 T": [
+    0.0161,
+    0.0649
+   ],
+   "error": [
+    0.00436,
+    0.0229
+   ]
+  },
+  "p 1.3, W 4.5, L 24 nm": {
+   "typical g": 0.556,
+   "change of ln g at 5 and 15 T": [
+    0.0434,
+    0.142
+   ],
+   "error": [
+    0.00847,
+    0.0285
+   ]
+  },
+  "p 1.3, W 4.5, L 36 nm": {
+   "typical g": 0.412,
+   "change of ln g at 5 and 15 T": [
+    0.0799,
+    0.327
+   ],
+   "error": [
+    0.0224,
+    0.0577
+   ]
+  },
+  "p 1.3, W 4.5, L 52 nm": {
+   "typical g": 0.263,
+   "change of ln g at 5 and 15 T": [
+    0.215,
+    0.5
+   ],
+   "error": [
+    0.042,
+    0.0793
+   ]
+  },
+  "p 1.3, W 4.5, L 80 nm": {
+   "typical g": 0.202,
+   "change of ln g at 5 and 15 T": [
+    0.401,
+    0.707
+   ],
+   "error": [
+    0.117,
+    0.173
+   ]
+  },
+  "p 1.3, W 4.5, L 120 nm": {
+   "typical g": 0.0858,
+   "change of ln g at 5 and 15 T": [
+    0.74,
+    0.982
+   ],
+   "error": [
+    0.178,
+    0.182
+   ]
+  },
+  "p 1.3, W 5, L 16 nm": {
+   "typical g": 0.302,
+   "change of ln g at 5 and 15 T": [
+    0.0306,
+    0.144
+   ],
+   "error": [
+    0.00528,
+    0.0217
+   ]
+  },
+  "p 1.3, W 5, L 24 nm": {
+   "typical g": 0.324,
+   "change of ln g at 5 and 15 T": [
+    0.0324,
+    0.132
+   ],
+   "error": [
+    0.00824,
+    0.0341
+   ]
+  },
+  "p 1.3, W 5, L 36 nm": {
+   "typical g": 0.245,
+   "change of ln g at 5 and 15 T": [
+    0.0787,
+    0.198
+   ],
+   "error": [
+    0.0252,
+    0.0717
+   ]
+  },
+  "p 1.3, W 5, L 52 nm": {
+   "typical g": 0.11,
+   "change of ln g at 5 and 15 T": [
+    0.241,
+    0.516
+   ],
+   "error": [
+    0.0481,
+    0.101
+   ]
+  },
+  "p 1.3, W 5, L 80 nm": {
+   "typical g": 0.042,
+   "change of ln g at 5 and 15 T": [
+    0.538,
+    0.918
+   ],
+   "error": [
+    0.147,
+    0.207
+   ]
+  },
+  "p 1.3, W 5, L 120 nm": {
+   "typical g": 0.011,
+   "change of ln g at 5 and 15 T": [
+    0.545,
+    1.07
+   ],
+   "error": [
+    0.207,
+    0.276
+   ]
+  },
+  "p 1.3, W 6, L 16 nm": {
+   "typical g": 0.0911,
+   "change of ln g at 5 and 15 T": [
+    0.0204,
+    0.0922
+   ],
+   "error": [
+    0.00502,
+    0.023
+   ]
+  },
+  "p 1.3, W 6, L 24 nm": {
+   "typical g": 0.0625,
+   "change of ln g at 5 and 15 T": [
+    0.0391,
+    0.138
+   ],
+   "error": [
+    0.0101,
+    0.0385
+   ]
+  },
+  "p 1.3, W 6, L 36 nm": {
+   "typical g": 0.0146,
+   "change of ln g at 5 and 15 T": [
+    0.107,
+    0.431
+   ],
+   "error": [
+    0.0218,
+    0.0716
+   ]
+  },
+  "p 1.3, W 6, L 52 nm": {
+   "typical g": 0.00618,
+   "change of ln g at 5 and 15 T": [
+    0.249,
+    0.517
+   ],
+   "error": [
+    0.0576,
+    0.107
+   ]
+  },
+  "p 1.3, W 6, L 80 nm": {
+   "typical g": 0.000543,
+   "change of ln g at 5 and 15 T": [
+    0.402,
+    1.12
+   ],
+   "error": [
+    0.157,
+    0.3
+   ]
+  },
+  "p 1.3, W 6, L 120 nm": {
+   "typical g": 2.04e-05,
+   "change of ln g at 5 and 15 T": [
+    0.894,
+    1.92
+   ],
+   "error": [
+    0.251,
+    0.348
+   ]
+  },
+  "p 1, W 4, L 16 nm": {
+   "typical g": 0.673,
+   "change of ln g at 5 and 15 T": [
+    0.0154,
+    0.068
+   ],
+   "error": [
+    0.00306,
+    0.017
+   ]
+  },
+  "p 1, W 4, L 24 nm": {
+   "typical g": 0.661,
+   "change of ln g at 5 and 15 T": [
+    0.0303,
+    0.142
+   ],
+   "error": [
+    0.00867,
+    0.0299
+   ]
+  },
+  "p 1, W 4, L 36 nm": {
+   "typical g": 0.48,
+   "change of ln g at 5 and 15 T": [
+    0.119,
+    0.317
+   ],
+   "error": [
+    0.0211,
+    0.0498
+   ]
+  },
+  "p 1, W 4, L 52 nm": {
+   "typical g": 0.469,
+   "change of ln g at 5 and 15 T": [
+    0.229,
+    0.324
+   ],
+   "error": [
+    0.0438,
+    0.0791
+   ]
+  },
+  "p 1, W 4, L 80 nm": {
+   "typical g": 0.292,
+   "change of ln g at 5 and 15 T": [
+    0.488,
+    0.622
+   ],
+   "error": [
+    0.102,
+    0.157
+   ]
+  },
+  "p 1, W 4, L 120 nm": {
+   "typical g": 0.172,
+   "change of ln g at 5 and 15 T": [
+    0.773,
+    1.01
+   ],
+   "error": [
+    0.135,
+    0.169
+   ]
+  },
+  "p 1, W 4.5, L 16 nm": {
+   "typical g": 0.433,
+   "change of ln g at 5 and 15 T": [
+    0.0163,
+    0.08
+   ],
+   "error": [
+    0.00369,
+    0.0185
+   ]
+  },
+  "p 1, W 4.5, L 24 nm": {
+   "typical g": 0.408,
+   "change of ln g at 5 and 15 T": [
+    0.0432,
+    0.169
+   ],
+   "error": [
+    0.0108,
+    0.0366
+   ]
+  },
+  "p 1, W 4.5, L 36 nm": {
+   "typical g": 0.292,
+   "change of ln g at 5 and 15 T": [
+    0.0903,
+    0.209
+   ],
+   "error": [
+    0.0234,
+    0.0615
+   ]
+  },
+  "p 1, W 4.5, L 52 nm": {
+   "typical g": 0.215,
+   "change of ln g at 5 and 15 T": [
+    0.195,
+    0.385
+   ],
+   "error": [
+    0.0536,
+    0.0959
+   ]
+  },
+  "p 1, W 4.5, L 80 nm": {
+   "typical g": 0.136,
+   "change of ln g at 5 and 15 T": [
+    0.318,
+    0.524
+   ],
+   "error": [
+    0.119,
+    0.152
+   ]
+  },
+  "p 1, W 4.5, L 120 nm": {
+   "typical g": 0.0486,
+   "change of ln g at 5 and 15 T": [
+    0.577,
+    1.01
+   ],
+   "error": [
+    0.222,
+    0.251
+   ]
+  },
+  "p 1, W 5, L 16 nm": {
+   "typical g": 0.27,
+   "change of ln g at 5 and 15 T": [
+    0.02,
+    0.0653
+   ],
+   "error": [
+    0.0067,
+    0.0263
+   ]
+  },
+  "p 1, W 5, L 24 nm": {
+   "typical g": 0.227,
+   "change of ln g at 5 and 15 T": [
+    0.0392,
+    0.159
+   ],
+   "error": [
+    0.0116,
+    0.0403
+   ]
+  },
+  "p 1, W 5, L 36 nm": {
+   "typical g": 0.133,
+   "change of ln g at 5 and 15 T": [
+    0.169,
+    0.361
+   ],
+   "error": [
+    0.0288,
+    0.0683
+   ]
+  },
+  "p 1, W 5, L 52 nm": {
+   "typical g": 0.0627,
+   "change of ln g at 5 and 15 T": [
+    0.247,
+    0.532
+   ],
+   "error": [
+    0.0467,
+    0.0989
+   ]
+  },
+  "p 1, W 5, L 80 nm": {
+   "typical g": 0.0276,
+   "change of ln g at 5 and 15 T": [
+    0.669,
+    0.758
+   ],
+   "error": [
+    0.14,
+    0.203
+   ]
+  },
+  "p 1, W 5, L 120 nm": {
+   "typical g": 0.00716,
+   "change of ln g at 5 and 15 T": [
+    0.903,
+    1.4
+   ],
+   "error": [
+    0.213,
+    0.279
+   ]
+  },
+  "p 1, W 6, L 16 nm": {
+   "typical g": 0.0658,
+   "change of ln g at 5 and 15 T": [
+    0.013,
+    0.0694
+   ],
+   "error": [
+    0.00325,
+    0.0194
+   ]
+  },
+  "p 1, W 6, L 24 nm": {
+   "typical g": 0.045,
+   "change of ln g at 5 and 15 T": [
+    0.0525,
+    0.178
+   ],
+   "error": [
+    0.0143,
+    0.0475
+   ]
+  },
+  "p 1, W 6, L 36 nm": {
+   "typical g": 0.0104,
+   "change of ln g at 5 and 15 T": [
+    0.165,
+    0.568
+   ],
+   "error": [
+    0.0263,
+    0.0826
+   ]
+  },
+  "p 1, W 6, L 52 nm": {
+   "typical g": 0.00356,
+   "change of ln g at 5 and 15 T": [
+    0.202,
+    0.525
+   ],
+   "error": [
+    0.0523,
+    0.117
+   ]
+  },
+  "p 1, W 6, L 80 nm": {
+   "typical g": 0.000202,
+   "change of ln g at 5 and 15 T": [
+    0.797,
+    1.27
+   ],
+   "error": [
+    0.15,
+    0.261
+   ]
+  },
+  "p 1, W 6, L 120 nm": {
+   "typical g": 1.48e-05,
+   "change of ln g at 5 and 15 T": [
+    0.906,
+    1.43
+   ],
+   "error": [
+    0.237,
+    0.348
+   ]
+  },
+  "typical g of 0.03 to 0.25": {
+   "settings": 16,
+   "change of the conductance at 5 T (%), least, median, most": [
+    1.31,
+    24.3,
+    117.0
+   ],
+   "at 15 T (%)": [
+    7.19,
+    56.9,
+    174.0
+   ]
+  },
+  "and g of 0.5 or more in 16 nm": {
+   "settings": 3,
+   "change of the conductance at 5 T (%), least, median, most": [
+    49.4,
+    110.0,
+    117.0
+   ],
+   "at 15 T (%)": [
+    103.0,
+    167.0,
+    174.0
+   ]
+  }
+ }
+}
