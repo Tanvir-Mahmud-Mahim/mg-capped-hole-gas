@@ -1743,3 +1743,25 @@ def test_threshold_of_a_gate():
     n = d["vary"]["as used, no Mg in the GaN"]
     assert max(n) < -0.9 and n[2] - n[0] < 0.7 and m[2] - m[0] > 5
     assert d["second"]["cap 1e+19, barrier 0"] > 10 and d["second"]["cap 2e+18, barrier 0"] < 0.2
+
+
+def test_strength_of_heat():
+    """run_new_platforms.py strength: the numbers of the papers, and the law of the dense gases fitted again"""
+    import json
+    import run_new_platforms as n
+    d = json.load(open(n.OUT))["strength"]
+    g = d["gases"]
+    f = {k: v["strength of the heat part"] for k, v in g.items()}
+    few = [k for k, v in g.items() if v["p (1e13)"] <= 1.46 and not k.startswith("Yu")]
+    assert len(f) == 28 and len(few) == 12
+    assert all(0.68 <= f[k] <= 1.23 for k in few if k != "B") and abs(f["B"] - 0.36) < 0.01
+    lo = [k for k, v in g.items() if v["p (1e13)"] > 1.46 and v["cold mobility (cm2/Vs)"] < 45]
+    hi = [k for k, v in g.items() if v["p (1e13)"] > 1.46 and v["cold mobility (cm2/Vs)"] >= 45]
+    assert len(lo) == 8 and all(1.5 < f[k] < 3.4 for k in lo) and len(hi) == 5 and all(0.52 < f[k] <= 1.3 for k in hi)
+    c = list(d["strength with the calculated density"].values())
+    assert 1.1 <= min(c) and max(c) <= 2.0
+    A, Rs = n.factor()
+    assert abs(Rs / 1e3 - d["R* (kohm)"]) < 0.02 and abs(A(300) - 3280) < 30
+    assert d["GaN/AlN, one factor at all T"]["rms (%)"] < d["GaN/AlN, six slopes"]["rms (%)"] + 0.4 < d["GaN/AlN, defects, as T^2"]["rms (%)"]
+    assert all(d["%s, one number, rms (%%)" % k] < 3.35 for k in ("X2", "X3", "X4", "X5", "Q1", "Q2")) and d["X1, one number, rms (%)"] > 10
+    assert 85 <= d["Wa, lowest resistance at (K), k = 0.88"][0] <= 100
