@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.96.0 (2026-12)
+
+What the one factor of dense, disordered gases can mean, checked against two papers read in full.
+
+- CORRECTED: 1.95.0 and its papers said that nobody has used terahertz light on GaN hole gases for this. Holes were seen in this way in a clean GaN/AlN gas (Wang et al. 2025) and in two samples with electrons and holes at room temperature (Condori Quispe et al. 2017). What is missing is a series with different disorder.
+- NEW: run_new_platforms.py light. The two samples of Condori Quispe et al. show 0.93 +- 0.20 and 1.4 +- 0.6 of the calculated number of moving holes. Fewer or heavier holes would give 0.79 and 0.54, so this does not decide. If only part of the area of Wa carried current, its loss in the cold would be twice that of the other gases, so patches are unlikely there.
+- The same script: PdCoO2 films (Barbalas et al., PRB 106, 115113, Table I) follow the same form of the law, with a heat part up to 1.2 times larger. The piezoelectric part of the theory (Sergeev, Reizer, Mitin, PRB 69, 075310, Eq. 1.2) is at most 0.006 R0 at 100 K. Eqs. (4.21) and (4.22) of the code were compared with the printed ones and agree.
+- Letter: the paragraphs on heat in dense gases, on the loss without Mg, on theory and on transistors are shorter and plainer.
+- One new test (96 in all).
+
 ## 1.95.0 (2026-12)
 
 Does the Mg cause the loss in the cold, and what the one factor of 1.94.0 can mean.
