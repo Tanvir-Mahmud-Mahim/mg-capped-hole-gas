@@ -1941,5 +1941,25 @@
    2.12,
    1.81
   ]
+ },
+ "real_holes": {
+  "holes in all (1e13)": 5.25,
+  "sheet resistance (ohm)": 310.0,
+  "Hall count (1e13)": 3.07,
+  "two kinds with these numbers, rms (%), heat on light over heavy holes": [
+   15.8,
+   7.95
+  ],
+  "largest factor from two kinds, measured numbers, lowest and highest": [
+   1.06,
+   1.01,
+   1.14
+  ],
+  "gas of Dill et al. at 300 K (kohm), law with 4.5 and 3.9e13 holes, measured": [
+   4.37,
+   4.99,
+   5.1
+  ],
+  "Chaudhuri 2021 A, Hall count at 20 K (1e13)": 2.31
  }
 }
