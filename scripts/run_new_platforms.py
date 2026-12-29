@@ -4,7 +4,7 @@ heat: R(T) from 100 K up to where the Hall density starts to rise (225 K), ONE n
 density: what the density model gives for both stacks with 0 to as much Mg in the barrier as in the cap.
 second: is the second heat part (in proportion to the cold resistance) tied to AlN at the holes or to many holes. All gases with readings from 60 to 226 K.
 turning: does it also explain why Wa turns at a lower temperature than the clean heat part says.
-usage: python3 scripts/run_new_platforms.py [heat density second turning] -> results/new_platforms.json"""
+usage: python3 scripts/run_new_platforms.py [heat density second turning strength] -> results/new_platforms.json"""
 import json
 import os
 import sys
@@ -30,6 +30,15 @@ def rule():
         A.append(a)
         B.append(b)
     return PchipInterpolator((10,) + t, A), PchipInterpolator((10,) + t, B)
+
+
+def factor():
+    """the simpler form of the rule, dR = A(T) (1 + R0 / R*) with one R* (ohm): A(T) in ohm at 5e13 holes, and R*"""
+    d, t = ch.dense(), (60, 100, 150, 200, 260, 300)
+    q = np.array([(x, y, i) for i, T in enumerate(t) for x, y in d["%d K" % T]["points"]])
+    i, s = q[:, 2].astype(int), None
+    s = least_squares(lambda v: v[:6][i] + np.log(1 + q[:, 0] / 1e3 * np.exp(v[6])) - np.log(q[:, 1] / 1e3), np.r_[np.log([0.6 * q[i == j, 1].mean() / 1e3 for j in range(6)]), -1.3])
+    return PchipInterpolator((10,) + t, np.r_[0, np.exp(s.x[:6]) * 1e3]), 1e3 * np.exp(-s.x[6])
 
 
 def heat():
@@ -153,13 +162,14 @@ def turning():
                 y = R(f)
                 w = T[y < 1.015 * y.min()]
                 o["%s, k = %.2g, b = %.2g" % (n, k, b)] = {"lowest resistance at (K)": float(T[y.argmin()]), "within 1.5 % (K)": [float(w[0]), float(w[-1])], "g there": r3(ch.H / y.min())}
-    # the eight turning points of run_clean_heat.py (turntest) again, Wa (more than 1.45e13 holes) with the second part
+    # the eight turning points of run_clean_heat.py (turntest) again, Wa (more than 1.45e13 holes, strongly disordered) with the rule of factor()
+    P, Rs = factor()
     from itertools import permutations
     d, N = json.load(open(os.path.join(HERE, "..", "results", "spacer_series.json")))["data"]["lowest resistance"], ("C", "B", "Wa", "X1", "D", "P2", "P4", "E")
     y = np.log([np.mean(d[n]["within 1.5 %"]) for n in N])
     for k in (0.757, 0.88):
         c = np.array([ch.turning_point(d[n]["g"], ch.PD[n], 1.0, k)[0] for n in N], float)
-        R = lambda x: ch.H / np.maximum(x + k / np.pi * np.log(T / 100), 0.02) * (1 + B(T)) + ch.resistance(1.5e13, T)  # noqa: B023
+        R = lambda x: ch.H / np.maximum(x + k / np.pi * np.log(T / 100), 0.02) * (1 + P(T) / Rs) + P(T) * 5e13 / 1.5e13  # noqa: B023
         c[2] = T[R(brentq(lambda x: ch.H / R(x).min() - d["Wa"]["g"], 0.3, 6)).argmin()]  # noqa: B023
         c = np.log(c)
         o["eight turning points, k = %g" % k] = {"over measured": dict(zip(N, [r3(v) for v in np.exp(c - y)])), "typical factor": r3(np.exp(np.sqrt(np.mean((c - y) ** 2)))), "within 25 %": int(np.sum(np.abs(np.exp(c - y) - 1) <= 0.25)),
@@ -174,8 +184,77 @@ def turning():
     return o
 
 
+def strength():
+    """a simpler form of the rule. dR = A(T) (1 + R0 / R*) with ONE number R* for all temperatures, against six slopes B(T), and against defects that scatter more in proportion to T or T^2.
+    With the density, R0 / R* = mu* / mu0 (mu0 mobility of the cold gas, mu* = 1 / (e 5e13 R*)): heat acts as in a clean gas times f0 (1 + mu* / mu0).
+    Then the strength f of the heat part of every gas alone (60 to 226 K, loss k = 0.88 +- 0.34, errors as in second), against 1 / mu0, and the five dense Mg-capped gases with the rule and one number each."""
+    d, X, Y, I, o = ch.dense(), [], [], [], {}
+    order, t = list(d["cold resistance (ohm)"]), (60, 100, 150, 200, 260, 300)
+    N = []
+    for i, T in enumerate(t):
+        here = [n for n in order if not ((T >= 260 and n == "G2") or (T >= 300 and n == "G3"))]
+        for n, (x, y) in zip(here, d["%d K" % T]["points"]):
+            X.append(x / 1e3), Y.append(y / 1e3), I.append(i), N.append(n)
+    X, Y, I, N, tt = np.array(X), np.array(Y), np.array(I), np.array(N), np.array(t) / 100.0
+    M = {"one factor at all T": (lambda q: np.exp(q[:6])[I] * (1 + X * np.exp(q[6])), [-1.3]), "six slopes": (lambda q: np.exp(q[:6])[I] + X * np.exp(q[6:])[I], [-3, -1.8, -1.1, -0.6, -0.2, 0.0]),
+         "defects, as T": (lambda q: np.exp(q[:6])[I] + X * np.exp(q[6]) * tt[I], [-1.2]), "defects, as T^2": (lambda q: np.exp(q[:6])[I] + X * np.exp(q[6]) * tt[I] ** 2, [-2.0]), "no effect of disorder": (lambda q: np.exp(q[:6])[I], [])}
+    A0 = [np.log(0.6 * Y[I == i].mean()) for i in range(6)]
+
+    def fit(m, w):
+        f, q0 = M[m]
+        return least_squares(lambda q: np.log(f(q) / Y)[w], A0 + q0)
+    a = np.ones(len(Y), bool)
+    for m in M:
+        s = fit(m, a)
+        o["GaN/AlN, " + m] = {"numbers": len(s.x), "readings": len(Y), "rms (%)": r3(100 * np.sqrt(np.mean(s.fun ** 2)))}
+    s = fit("one factor at all T", a)
+    A, Rs = np.exp(s.x[:6]), np.exp(-s.x[6])
+    left = {n: r3(np.exp(-fit("one factor at all T", N != n).x[6])) for n in order}
+    o["R* (kohm)"], o["R*, one gas left out"], o["mu* (cm2/Vs)"] = r3(Rs), left, r3(1 / (ch.QE * 5e13 * Rs * 1e3))
+    o["A (kohm) at 60, 100, 150, 200, 260, 300 K, over the clean heat part of the low density gases"] = [[r3(v) for v in A], [r3(v * 1e3 / ch.resistance(5e13, min(T, 290))) for v, T in zip(A, t)]]
+    P = PchipInterpolator((10,) + t, np.r_[0, A * 1e3])
+    G = all_gases()
+    for n in ("X2", "X3", "X4", "X5", "Q1", "Q2", "X1"):
+        T, R, p = G[n]
+        q = least_squares(lambda x: np.log((np.exp(x[0]) + P(T) * 5e13 / p * (1 + np.exp(x[0]) * p / 5e13 / Rs / 1e3)) / R), [np.log(0.7 * R[0])])  # noqa: B023
+        o["%s, one number, rms (%%)" % n] = r3(100 * np.sqrt(np.mean(q.fun ** 2)))
+    # the turn of the dense gas Wa (measured 85 to 100 K) with this rule and the loss, from its largest g and number of holes
+    from scipy.optimize import brentq
+    t2 = np.arange(12, 281, 1.0)
+    for k in (0.6, 0.88, 1.2):
+        R = lambda x: ch.H / np.maximum(x + k / np.pi * np.log(t2 / 100), 0.02) * (1 + P(t2) / Rs / 1e3) + P(t2) * 5e13 / 1.5e13  # noqa: B023
+        y = R(brentq(lambda x: ch.H / R(x).min() - 0.65, 0.3, 6))  # noqa: B023
+        w = t2[y < 1.015 * y.min()]
+        o["Wa, lowest resistance at (K), k = %g" % k] = [float(t2[y.argmin()]), float(w[0]), float(w[-1])]
+    rng = np.random.default_rng(2)
+
+    def one(T, R, p, k, i=None):
+        h = (ch.rate(T) if i is None else ch.rate(T, i)) / (ch.QE * p)
+        q = least_squares(lambda x: np.log(np.maximum(ch.H / np.maximum(x[0] + k / np.pi * np.log(T / 100), 0.02) + x[1] * h, 1) / R), [1.2 * ch.H / R.min(), 1.0])
+        return q.x[1], ch.QE * np.mean(p) * ch.H / q.x[0], 100 * np.sqrt(np.mean(q.fun ** 2))
+    g = {}
+    for n, (T, R, p) in G.items():
+        f, u, m = one(T, R, p, 0.88)
+        v = [one(T, R * (1 + 0.01 * rng.normal() * np.linspace(-1, 1, len(T))), p * np.exp(0.15 * rng.normal()), 0.88 + 0.34 * rng.normal(), rng.integers(3))[0] for _ in range(300)]
+        q = np.percentile(v, [16, 84])
+        g[n] = {"p (1e13)": r3(np.mean(p) / 1e13), "at AlN": n in AT_ALN, "cold mobility (cm2/Vs)": r3(1 / u), "strength of the heat part": r3(f), "error": r3((q[1] - q[0]) / 2), "misfit (%)": r3(m), "without a loss": r3(one(T, R, p, 0.0)[0])}
+        print(n, g[n], flush=True)
+    o["gases"] = g
+    # the strength is proportional to the density used: with the calculated instead of the Hall density (ratios of the density model, Supplement)
+    o["strength with the calculated density"] = {n: r3(g[n]["strength of the heat part"] / q) for n, q in (("X2", 2.7), ("X3", 2.2), ("Q1", 2.3), ("Q2", 1.5), ("Wa", 1.5))}
+    # what orders the strength: nothing, the cold mobility, or the cold mobility in dense gases and nothing in the others
+    f, e, mu, de = (np.array([v[k] for v in g.values()]) for k in ("strength of the heat part", "error", "cold mobility (cm2/Vs)", "p (1e13)"))
+    for lab, h, q0 in (("one strength for all", lambda q: q[0] + 0 * mu, [1.0]), ("f0 (1 + mu* / mu0) for all", lambda q: q[0] * (1 + q[1] / mu), [0.8, 20.0]), ("f0 (1 + mu* / mu0) above 1.46e13, one strength below", lambda q: np.where(de > 1.46, q[0] * (1 + q[1] / mu), q[2]), [0.7, 37.0, 1.0])):
+        q = least_squares(lambda x: (h(x) - f) / e, q0)  # noqa: B023
+        o["order of %d gases, %s" % (len(f), lab)] = {"sum of squared errors": r3(2 * q.cost), "fitted": [r3(v) for v in q.x]}
+    w = 1 / e ** 2
+    for lab, m in (("up to 1.46e13 holes", de <= 1.46), ("more holes, cold mobility below 45", (de > 1.46) & (mu < 45)), ("more holes, cold mobility above 45", (de > 1.46) & (mu >= 45)), ("up to 1.46e13 holes, cold mobility below 45", (de <= 1.46) & (mu < 45))):
+        o["mean strength, " + lab] = {"gases": int(m.sum()), "mean, error": [r3(np.sum((w * f)[m]) / w[m].sum()), r3(w[m].sum() ** -0.5)], "range": [r3(f[m].min()), r3(f[m].max())]}
+    return o
+
+
 if __name__ == "__main__":
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for part in sys.argv[1:] or ("heat", "density", "second", "turning"):
-        out[part] = {"heat": heat, "density": density, "second": second, "turning": turning}[part]()
+    for part in sys.argv[1:] or ("heat", "density", "second", "turning", "strength"):
+        out[part] = {"heat": heat, "density": density, "second": second, "turning": turning, "strength": strength}[part]()
         json.dump(out, open(OUT, "w"), indent=1)
