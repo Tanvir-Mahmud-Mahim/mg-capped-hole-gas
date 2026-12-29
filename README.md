@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.92.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.93.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -295,6 +295,7 @@ profiles used by the transport scripts.
 | Gate voltage at which a p-channel switches off, 9, 15 and 21 nm of GaN under the gate (Chowdhury et al. 2019, measured -1, 2, 5 V) | nominal Mg 3e19: first step 9 V or more, fails. 5e18 in the GaN and 4e12 per cm^2 in the barrier: -0.6, 1.8, 4.7 V. Steps near 3 V need 5 to 8e18 | `run_threshold.py map fit` |
 | The same model for a second transistor (Chowdhury et al. 2020, measured -0.5 V) | nominal Mg 1e19: 14 V, fails. About 2e18 or less comes close | `run_threshold.py second` |
 | Two devices near this case (X. Zhang et al. 2026, 5 nm undoped GaN, 2 nm AlN, -1.5 V; Beckmann et al. 2023, nominally undoped GaN on a relaxed AlGaN buffer, 3.8, 0.9, -0.8, -2.3 V at 21.2, 18.0, 14.8, 11.6 nm) | first: -0.8 V without Mg in the barrier, 0.1 V with 4e12, difference within the unknown oxide charge. Second: 0.5 V per nm below 18 nm, 0.27 from the interface charge alone, the rest asks for 4 to 5e18 negative charges per cm^3, so not free of Mg | `run_threshold.py third fourth` |
+| Undoped layers under the gate, 10, 7 and 5 nm left (X. Zhang et al., IEEE EDL 2026, measured 0.5, 0.4, -0.6 V) | 10 to 7 nm: 0.2 V calculated, 0.1 V measured, 0.5 V per nm in doped GaN. 7 to 5 nm, where the Al0.05GaN is gone: +0.07 or -0.83 V calculated from 5 to 7 nm, with or without the charge of its outer face, +1.0 V measured, not explained | `run_threshold.py fifth` |
 | No Mg in the GaN under the gate, 4e12 per cm^2 in the barrier (prediction) | -1.6, -1.3, -1.0 V, ten times less change with the etch depth; at 3e12 holes at least 84 % sit within 4 nm of the barrier | `run_threshold.py map vary` |
 | Is the second heat part tied to AlN or to many holes (23 gases, one at a time, 60 to 226 K; 1 = as in the GaN/AlN gases) | 11 gases on AlGaN with up to 1.45e13 holes -0.2 +- 0.2, Q1 and Wa (AlGaN, 2.0 and 1.5e13) 1.0 +- 0.3, 9 dense gases at AlN 1.0 +- 0.1, X5 (AlN, 0.8e13) 0.2 +- 0.6. Sum of squared errors 23 (density) against 38 (AlN). Caution: Q1 and Wa show 2.3 and 1.5 times the holes the density model gives | `run_new_platforms.py second` |
 | Two gases read afterwards (X. Zhang et al. 2026), one number each, 100 to 225 K | the rule of the GaN/AlN gases misses by 1.7 % (Q1, no AlN at the holes) and 3.1 % (Q2) | `run_new_platforms.py heat` |

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.93.0 (2026-12)
+
+A third device with undoped layers under the gate, and simpler papers.
+
+- NEW: run_threshold.py fifth. X. Zhang et al., IEEE Electron Device Lett. 47, 712 (2026): 10, 7 and 5 nm of undoped layers left, 0.5, 0.4 and -0.6 V. The first step (0.1 V in 3 nm) agrees with the prediction of 1.91.0 that the voltage hardly depends on the depth without Mg (calculated 0.2 V, 0.5 V per nm in doped GaN). The second step (1.0 V), where the Al0.05GaN top layer is etched away, is not explained by the model.
+- src/holegas/build.py: the top layer of a stack can now be AlGaN (x_pp).
+- Figures: figS9 now shows what heat does, figS16 the loss in the cold and the turning temperature in other materials. The Hall figure (fig4) moved to the Supplement.
+- Letter written again with three results, about 3,500 words, and one paragraph on what is not explained. Supplement (10 pages) in the order of the Letter.
+- One new test (93 in all).
+
 ## 1.92.0 (2026-12)
 
 Two more published gases as an outside test. The second heat part seems to belong to dense gases, not to AlN.
