@@ -1783,3 +1783,17 @@ def test_loss_without_mg():
     assert 0.15 < min(k) and max(k) < 0.53 and 2.5 < a["g at 20 K"] < 2.7
     w = d["two_kinds"]
     assert w["rms (%), nine numbers"] > w["rms (%), one factor, seven numbers"] + 3
+
+
+def test_what_one_factor_can_mean():
+    """run_new_platforms.py light: the numbers of the Supplement, calculated again"""
+    import json
+    import run_new_platforms as n
+    a = n.light()
+    assert a == json.load(open(n.OUT))["light"]
+    assert abs(a["PdCoO2, heat part at 250 K, most over least disordered film"] - 1.2) < 0.01
+    x, y = (a["%s, moving holes seen over calculated, error, expected with the factor" % q] for q in ("S1d", "S1c"))
+    assert [round(v, 1) for v in x] == [0.9, 0.2, 0.8] and [round(v, 1) for v in y] == [1.4, 0.6, 0.5]
+    assert a["piezo, 100 K"] < 0.01
+    k, e, f, t = a["Wa: k, error, strength of heat, k if only part of the area carried current"]
+    assert 2.0 < f < 2.2 and t - 0.92 > 3 * e * f
