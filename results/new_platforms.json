@@ -1262,22 +1262,22 @@
    "over measured": {
     "C": 0.986,
     "B": 0.545,
-    "Wa": 0.876,
+    "Wa": 0.919,
     "X1": 0.976,
     "D": 1.03,
     "P2": 0.75,
     "P4": 0.833,
     "E": 1.03
    },
-   "typical factor": 1.29,
+   "typical factor": 1.28,
    "within 25 %": 7,
-   "chance": 0.00134
+   "chance": 0.00159
   },
   "eight turning points, k = 0.88": {
    "over measured": {
     "C": 1.06,
     "B": 0.6,
-    "Wa": 0.973,
+    "Wa": 1.03,
     "X1": 1.03,
     "D": 1.14,
     "P2": 0.75,
@@ -1286,7 +1286,7 @@
    },
    "typical factor": 1.26,
    "within 25 %": 7,
-   "chance": 0.00159
+   "chance": 0.00164
   },
   "Wa, 20 to 216 K, b = 0, k = 0.83": {
    "rms (%)": 8.56,
@@ -1305,6 +1305,410 @@
    "fitted": [
     0.825,
     0.942
+   ]
+  }
+ },
+ "strength": {
+  "GaN/AlN, one factor at all T": {
+   "numbers": 7,
+   "readings": 39,
+   "rms (%)": 11.0
+  },
+  "GaN/AlN, six slopes": {
+   "numbers": 12,
+   "readings": 39,
+   "rms (%)": 10.8
+  },
+  "GaN/AlN, defects, as T": {
+   "numbers": 7,
+   "readings": 39,
+   "rms (%)": 16.7
+  },
+  "GaN/AlN, defects, as T^2": {
+   "numbers": 7,
+   "readings": 39,
+   "rms (%)": 12.8
+  },
+  "GaN/AlN, no effect of disorder": {
+   "numbers": 6,
+   "readings": 39,
+   "rms (%)": 43.1
+  },
+  "R* (kohm)": 3.03,
+  "R*, one gas left out": {
+   "Ch": 3.42,
+   "G1": 3.1,
+   "G2": 3.01,
+   "G3": 3.08,
+   "C21 A": 2.18,
+   "C21 B": 3.05,
+   "C21 C": 3.35
+  },
+  "mu* (cm2/Vs)": 41.1,
+  "A (kohm) at 60, 100, 150, 200, 260, 300 K, over the clean heat part of the low density gases": [
+   [
+    0.25,
+    0.607,
+    1.15,
+    1.79,
+    2.61,
+    3.28
+   ],
+   [
+    0.519,
+    0.638,
+    0.652,
+    0.628,
+    0.619,
+    0.685
+   ]
+  ],
+  "X2, one number, rms (%)": 0.937,
+  "X3, one number, rms (%)": 0.724,
+  "X4, one number, rms (%)": 0.992,
+  "X5, one number, rms (%)": 0.848,
+  "Q1, one number, rms (%)": 1.83,
+  "Q2, one number, rms (%)": 3.27,
+  "X1, one number, rms (%)": 12.0,
+  "Wa, lowest resistance at (K), k = 0.6": [
+   75.0,
+   60.0,
+   97.0
+  ],
+  "Wa, lowest resistance at (K), k = 0.88": [
+   96.0,
+   75.0,
+   122.0
+  ],
+  "Wa, lowest resistance at (K), k = 1.2": [
+   118.0,
+   96.0,
+   144.0
+  ],
+  "gases": {
+   "P1": {
+    "p (1e13)": 0.63,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 89.7,
+    "strength of the heat part": 1.08,
+    "error": 0.21,
+    "misfit (%)": 0.254,
+    "without a loss": 0.934
+   },
+   "P2": {
+    "p (1e13)": 0.64,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 75.7,
+    "strength of the heat part": 0.811,
+    "error": 0.143,
+    "misfit (%)": 0.38,
+    "without a loss": 0.615
+   },
+   "P4": {
+    "p (1e13)": 0.69,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 77.3,
+    "strength of the heat part": 0.986,
+    "error": 0.19,
+    "misfit (%)": 0.166,
+    "without a loss": 0.81
+   },
+   "D": {
+    "p (1e13)": 0.96,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 33.8,
+    "strength of the heat part": 1.2,
+    "error": 0.269,
+    "misfit (%)": 0.443,
+    "without a loss": 0.583
+   },
+   "X2": {
+    "p (1e13)": 5.2,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 10.6,
+    "strength of the heat part": 3.38,
+    "error": 0.556,
+    "misfit (%)": 1.01,
+    "without a loss": 2.84
+   },
+   "X3": {
+    "p (1e13)": 4.3,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 16.0,
+    "strength of the heat part": 2.97,
+    "error": 0.554,
+    "misfit (%)": 0.447,
+    "without a loss": 2.63
+   },
+   "X4": {
+    "p (1e13)": 2.12,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 38.8,
+    "strength of the heat part": 1.54,
+    "error": 0.258,
+    "misfit (%)": 0.691,
+    "without a loss": 1.44
+   },
+   "X5": {
+    "p (1e13)": 0.807,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 75.4,
+    "strength of the heat part": 1.05,
+    "error": 0.177,
+    "misfit (%)": 0.502,
+    "without a loss": 0.984
+   },
+   "P3": {
+    "p (1e13)": 0.85,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 73.0,
+    "strength of the heat part": 0.926,
+    "error": 0.184,
+    "misfit (%)": 0.28,
+    "without a loss": 0.767
+   },
+   "B": {
+    "p (1e13)": 0.29,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 54.9,
+    "strength of the heat part": 0.36,
+    "error": 0.232,
+    "misfit (%)": 2.07,
+    "without a loss": -0.395
+   },
+   "C": {
+    "p (1e13)": 0.47,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 19.9,
+    "strength of the heat part": 0.975,
+    "error": 0.688,
+    "misfit (%)": 0.183,
+    "without a loss": -2.79
+   },
+   "X1": {
+    "p (1e13)": 0.89,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 19.3,
+    "strength of the heat part": 1.04,
+    "error": 0.289,
+    "misfit (%)": 0.712,
+    "without a loss": 0.262
+   },
+   "Wa": {
+    "p (1e13)": 1.5,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 12.7,
+    "strength of the heat part": 2.13,
+    "error": 0.5,
+    "misfit (%)": 2.52,
+    "without a loss": 0.572
+   },
+   "ShA": {
+    "p (1e13)": 1.45,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 50.7,
+    "strength of the heat part": 0.683,
+    "error": 0.122,
+    "misfit (%)": 0.946,
+    "without a loss": 0.561
+   },
+   "ShB": {
+    "p (1e13)": 1.45,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 104.0,
+    "strength of the heat part": 0.689,
+    "error": 0.111,
+    "misfit (%)": 0.518,
+    "without a loss": 0.659
+   },
+   "E": {
+    "p (1e13)": 1.2,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 44.2,
+    "strength of the heat part": 1.23,
+    "error": 0.2,
+    "misfit (%)": 0.512,
+    "without a loss": 1.11
+   },
+   "Q1": {
+    "p (1e13)": 1.96,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 14.5,
+    "strength of the heat part": 2.56,
+    "error": 0.427,
+    "misfit (%)": 1.39,
+    "without a loss": 1.99
+   },
+   "Q2": {
+    "p (1e13)": 4.1,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 9.43,
+    "strength of the heat part": 2.99,
+    "error": 0.504,
+    "misfit (%)": 0.639,
+    "without a loss": 2.33
+   },
+   "Yu 46 nm": {
+    "p (1e13)": 1.03,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 222.0,
+    "strength of the heat part": 0.94,
+    "error": 0.151,
+    "misfit (%)": 0.476,
+    "without a loss": 0.932
+   },
+   "Yu 26 nm": {
+    "p (1e13)": 0.747,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 260.0,
+    "strength of the heat part": 1.06,
+    "error": 0.164,
+    "misfit (%)": 1.13,
+    "without a loss": 1.05
+   },
+   "Yu 16 nm": {
+    "p (1e13)": 0.528,
+    "at AlN": false,
+    "cold mobility (cm2/Vs)": 201.0,
+    "strength of the heat part": 1.04,
+    "error": 0.18,
+    "misfit (%)": 0.748,
+    "without a loss": 1.02
+   },
+   "Ch": {
+    "p (1e13)": 4.0,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 991.0,
+    "strength of the heat part": 0.53,
+    "error": 0.0907,
+    "misfit (%)": 2.56,
+    "without a loss": 0.53
+   },
+   "G1": {
+    "p (1e13)": 5.0,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 115.0,
+    "strength of the heat part": 0.925,
+    "error": 0.14,
+    "misfit (%)": 1.23,
+    "without a loss": 0.918
+   },
+   "G2": {
+    "p (1e13)": 5.0,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 73.0,
+    "strength of the heat part": 1.27,
+    "error": 0.215,
+    "misfit (%)": 1.37,
+    "without a loss": 1.25
+   },
+   "G3": {
+    "p (1e13)": 4.7,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 122.0,
+    "strength of the heat part": 0.7,
+    "error": 0.11,
+    "misfit (%)": 1.79,
+    "without a loss": 0.694
+   },
+   "CA": {
+    "p (1e13)": 5.0,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 13.8,
+    "strength of the heat part": 3.02,
+    "error": 0.517,
+    "misfit (%)": 1.84,
+    "without a loss": 2.61
+   },
+   "CB": {
+    "p (1e13)": 5.0,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 49.1,
+    "strength of the heat part": 1.3,
+    "error": 0.216,
+    "misfit (%)": 1.44,
+    "without a loss": 1.27
+   },
+   "CC": {
+    "p (1e13)": 5.0,
+    "at AlN": true,
+    "cold mobility (cm2/Vs)": 31.7,
+    "strength of the heat part": 1.64,
+    "error": 0.258,
+    "misfit (%)": 2.0,
+    "without a loss": 1.56
+   }
+  },
+  "strength with the calculated density": {
+   "X2": 1.25,
+   "X3": 1.35,
+   "Q1": 1.11,
+   "Q2": 1.99,
+   "Wa": 1.42
+  },
+  "order of 28 gases, one strength for all": {
+   "sum of squared errors": 150.0,
+   "fitted": [
+    0.917
+   ]
+  },
+  "order of 28 gases, f0 (1 + mu* / mu0) for all": {
+   "sum of squared errors": 57.3,
+   "fitted": [
+    0.61,
+    37.1
+   ]
+  },
+  "order of 28 gases, f0 (1 + mu* / mu0) above 1.46e13, one strength below": {
+   "sum of squared errors": 30.9,
+   "fitted": [
+    0.574,
+    50.4,
+    0.884
+   ]
+  },
+  "mean strength, up to 1.46e13 holes": {
+   "gases": 15,
+   "mean, error": [
+    0.884,
+    0.0451
+   ],
+   "range": [
+    0.36,
+    1.23
+   ]
+  },
+  "mean strength, more holes, cold mobility below 45": {
+   "gases": 8,
+   "mean, error": [
+    2.12,
+    0.136
+   ],
+   "range": [
+    1.54,
+    3.38
+   ]
+  },
+  "mean strength, more holes, cold mobility above 45": {
+   "gases": 5,
+   "mean, error": [
+    0.754,
+    0.0579
+   ],
+   "range": [
+    0.53,
+    1.3
+   ]
+  },
+  "mean strength, up to 1.46e13 holes, cold mobility below 45": {
+   "gases": 4,
+   "mean, error": [
+    1.17,
+    0.137
+   ],
+   "range": [
+    0.975,
+    1.23
    ]
   }
  }
