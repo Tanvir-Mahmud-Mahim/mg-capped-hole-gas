@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.94.0 (2026-12)
+
+A simpler rule for dense gases, and papers that are easier to follow.
+
+- NEW: run_new_platforms.py strength. In the seven GaN/AlN gases heat acts more strongly the more the cold gas resists, by one factor 1 + R0 / (3.0 kOhm) at all temperatures from 60 to 300 K (seven numbers instead of twelve, same misfit). This replaces the "second heat part" with its own temperature curve.
+- One strength of the heat part for each of 28 gases. It is about 1 unless many holes (above 1.46e13 per cm^2) and strong disorder (cold mobility below 45 cm^2/Vs) come together, then 1.5 to 3.4.
+- LIMITS: in X2, X3, Q1, Q2 and Wa the Hall density is 1.5 to 2.7 times the calculated one. With the calculated densities their strength would be 1.1 to 2.0. The limit of density was chosen after seeing the data. The cause is open.
+- Wa turns at 96 K with this rule (90 before, measured 85 to 100).
+- Figures: fig2 of the Letter has four panels in the order of the text, with one gas taken apart into heat and the rest. figS9(b, c) show the new rule and the strength. Clearer labels in fig3(c).
+- Supplement (10 pages) opens with a table of what each statement rests on and where it is weak.
+- One new test (94 in all).
+
 ## 1.93.0 (2026-12)
 
 A third device with undoped layers under the gate, and simpler papers.

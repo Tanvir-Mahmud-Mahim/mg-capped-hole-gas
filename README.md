@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.93.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.94.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -183,7 +183,7 @@ python3 scripts/run_missing_count.py        # fewest small centres that could fi
 python3 scripts/run_spacer_series.py        # five gases with 0 to 15 nm of undoped GaN (T. Zhang et al. 2025), and those of Shao and Pardon (about 1 h)
 python3 scripts/run_turning_predict.py      # turning point calculated from the other curves of the same material; B and C with the cooling slope of MoSe2 holes, ReS2 and WSe2 (about 1 min)
 python3 scripts/run_warm_gas.py              # is the loss in the cold only the warming of the holes, and is it a logarithm (rates about 15 min, the rest under 1 min)
-python3 scripts/run_new_platforms.py         # two more published gases as an outside test; does the second heat part come with AlN or with many holes (density 15 min, the rest under 1 min)
+python3 scripts/run_new_platforms.py         # two more published gases as an outside test; how strongly heat acts in 28 gases (density 15 min, the rest under 1 min)
 python3 scripts/run_threshold.py             # gate voltage at which the hole channel switches off, against Mg under the gate and etch depth (about 1 h)
 python3 scripts/run_field_repulsion.py       # what a magnetic field does to holes that repulsion locks in place (about 1 h)
 python3 scripts/run_field_test.py            # does interference stop the holes where g is below 1: a magnetic field should then help them (about 25 min)
@@ -299,7 +299,9 @@ profiles used by the transport scripts.
 | No Mg in the GaN under the gate, 4e12 per cm^2 in the barrier (prediction) | -1.6, -1.3, -1.0 V, ten times less change with the etch depth; at 3e12 holes at least 84 % sit within 4 nm of the barrier | `run_threshold.py map vary` |
 | Is the second heat part tied to AlN or to many holes (23 gases, one at a time, 60 to 226 K; 1 = as in the GaN/AlN gases) | 11 gases on AlGaN with up to 1.45e13 holes -0.2 +- 0.2, Q1 and Wa (AlGaN, 2.0 and 1.5e13) 1.0 +- 0.3, 9 dense gases at AlN 1.0 +- 0.1, X5 (AlN, 0.8e13) 0.2 +- 0.6. Sum of squared errors 23 (density) against 38 (AlN). Caution: Q1 and Wa show 2.3 and 1.5 times the holes the density model gives | `run_new_platforms.py second` |
 | Two gases read afterwards (X. Zhang et al. 2026), one number each, 100 to 225 K | the rule of the GaN/AlN gases misses by 1.7 % (Q1, no AlN at the holes) and 3.1 % (Q2) | `run_new_platforms.py heat` |
-| Turning point of Wa with the second heat part | 90 K (measured 85 to 100, 167 without it); seven of the eight turning points within 25 %, typical factor 1.26, 1.29 with the loss of P1 and P3 alone | `run_new_platforms.py turning` |
+| How strongly heat acts in 28 gases (1 = as in the clean gases of Yu et al., loss k = 0.88) | 11 of 12 Mg-capped gases with up to 1.45e13 holes 0.68 to 1.23 (B 0.36); 5 dense gases with cold mobility above 45 cm^2/Vs 0.53 to 1.3; 8 dense gases with lower cold mobility 1.5 to 3.4. With the calculated instead of the Hall densities X2, X3, Q1, Q2, Wa would have 1.1 to 2.0 | `run_new_platforms.py strength` |
+| Law of the seven GaN/AlN gases, dR = A(T) (1 + R0 / R*) | one R* = 3.0 kOhm for 60 to 300 K (2.2 to 3.4 with one gas left out), 11 % rms with 7 numbers, 10.8 % with six slopes (12 numbers); defects that scatter in proportion to T 17 %, to T^2 13 %; no effect of disorder 43 % | `run_new_platforms.py strength` |
+| Turning point of Wa with this law | 96 K (measured 85 to 100, 167 with the heat part of clean gases); seven of the eight turning points within 25 %, typical factor 1.26, 1.28 with the loss of P1 and P3 alone | `run_new_platforms.py strength turning` |
 | Second heat part, found in seven GaN/AlN gases, R = R0 + A(T) 5e13/p + B(T) R0, taken unchanged for X2 to X5 (AlN at the holes, Hall densities), one number per gas, 90 to 198 K | misfit 0.77, 0.81, 1.0 and 0.88 %, 1.6 % at most with one of the seven left out; X1 (no AlN at the holes) 11.9 %, or k = 1.6 instead of 0.84 | `run_clean_heat.py second` |
 | Is it there in P1 to P4, D, E (shared a, k and share b of the second part, 16 to 130 K) | b = -0.01 +- 0.17, a = 0.89, k = 0.73; D alone 0.23 +- 0.06 | `run_clean_heat.py second` |
 | Densities of X2 and X3, Hall (5.2, 4.3e13 cm^-2) or calculated (1.9, 2.0e13) | heat does not decide: with the second part the Hall densities fit within 0.8 %, with the clean heat part alone and no loss the calculated ones within 0.7 and 1.9 % (1.83.0 and 1.84.0 said that heat speaks for the calculated ones, this was wrong) | `run_clean_heat.py second` |
