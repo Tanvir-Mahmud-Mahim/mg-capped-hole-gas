@@ -1797,3 +1797,15 @@ def test_what_one_factor_can_mean():
     assert a["piezo, 100 K"] < 0.01
     k, e, f, t = a["Wa: k, error, strength of heat, k if only part of the area carried current"]
     assert 2.0 < f < 2.2 and t - 0.92 > 3 * e * f
+
+
+def test_measured_heavy_and_light_holes():
+    """run_new_platforms.py real_holes: the numbers of the papers, calculated again"""
+    import json
+    import run_new_platforms as n
+    a = n.real_holes()
+    assert a == json.load(open(n.OUT))["real_holes"]
+    assert a["holes in all (1e13)"] == 5.25 and abs(a["Hall count (1e13)"] - 3.07) < 0.01 and 300 < a["sheet resistance (ohm)"] < 320
+    assert 1.0 < min(a["largest factor from two kinds, measured numbers, lowest and highest"]) and max(a["largest factor from two kinds, measured numbers, lowest and highest"]) < 1.15
+    lo, hi, seen = a["gas of Dill et al. at 300 K (kohm), law with 4.5 and 3.9e13 holes, measured"]
+    assert abs(lo - 4.4) < 0.05 and abs(hi - 5.0) < 0.05 and seen == 5.1
