@@ -5,7 +5,8 @@ expected: conductance of squares of a gas of single holes among random obstacles
    The field enters as a phase of the hops. Strength of the obstacles W (in units of the hop) and size L of the square (the length over which a hole keeps its phase) are not known, so all pairs that give the measured typical g in the cold (0.03 to 0.25) are used, and of these the ones that
    start from g of 0.5 or more in small squares of 16 nm, as interference that does the whole job must. Densities 1.0 and 1.3e13 cm^-2 (oscillations, Hall); the mass drops out. Change of the mean of ln g with the field in the same obstacles. Left out: spins turned by the field, and repulsion between the holes.
 check: a clean strip must carry two units of g per open channel, and the result must not depend on the sign of the field.
-usage: python3 scripts/run_field_test.py [data check expected] -> results/field_test.json (about 25 min on two cores)"""
+spins: the same for the settings in which interference does the whole job, with the energy that the field gives to the spins (up and down holes shifted by half of g_s mu_B B each, g_s = 2 and 4, 1.74 and 3.5 meV at 15 T).
+usage: python3 scripts/run_field_test.py [data check expected spins] -> results/field_test.json (about 35 min on two cores)"""
 import json
 import os
 import sys
@@ -84,9 +85,27 @@ def expected(fields=(0, 5, 15)):
     return o
 
 
+def spin_job(a):
+    seed, L, W, E, B, shifts = a
+    eps = W * (np.random.default_rng(seed).random((L, L)) - 0.5)
+    return [transmission(eps, E, 0)] + [sum(transmission(eps, E * (1 + s * d), B * A * A / PHI0) for s in (1, -1)) / 2 for d in shifts]
+
+
+def spins(B=15, number=100):
+    o = {}
+    with Pool(2) as P:
+        for p, W, L in ((1.3, 4.5, 100), (1.3, 4.5, 150), (1.0, 4, 150)):
+            E, EF = 2 * np.pi * p * 0.1 * A ** 2, 2 * np.pi * 38.1 / 1.9 * p * 0.1            # over the hop; meV for a mass of 1.9
+            sh = [g * 0.0578838 * B / 2 / EF for g in (0, 2, 4)]
+            x = np.log(np.maximum(P.map(spin_job, [(s, L, W, E, B, sh) for s in range(number)]), 1e-30))
+            d = x[:, 1:] - x[:, :1]
+            o["p %g, W %g, L %g nm" % (p, W, L * A)] = {"g grows at 15 T by a factor of, g_s = 0, 2, 4": [r3(v) for v in np.exp(d.mean(0))], "error of the logarithm": [r3(v) for v in d.std(0) / number ** 0.5]}
+    return o
+
+
 if __name__ == "__main__":
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for part in sys.argv[1:] or ("data", "check", "expected"):
-        out[part] = {"data": data, "check": check, "expected": expected}[part]()
+    for part in sys.argv[1:] or ("data", "check", "expected", "spins"):
+        out[part] = {"data": data, "check": check, "expected": expected, "spins": spins}[part]()
         json.dump(out, open(OUT, "w"), indent=1)
         print(part, json.dumps(out[part], indent=0)[:9000], flush=True)
