@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.96.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.97.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -302,6 +302,8 @@ profiles used by the transport scripts.
 | How strongly heat acts in 28 gases (1 = as in the clean gases of Yu et al., loss k = 0.88) | 11 of 12 Mg-capped gases with up to 1.45e13 holes 0.68 to 1.23 (B 0.36); 5 dense gases with cold mobility above 45 cm^2/Vs 0.53 to 1.3; 8 dense gases with lower cold mobility 1.5 to 3.4. With the calculated instead of the Hall densities X2, X3, Q1, Q2, Wa would have 1.1 to 2.0 | `run_new_platforms.py strength` |
 | Law of the seven GaN/AlN gases, dR = A(T) (1 + R0 / R*) | one R* = 3.0 kOhm for 60 to 300 K (2.2 to 3.4 with one gas left out), 11 % rms with 7 numbers, 10.8 % with six slopes (12 numbers); defects that scatter in proportion to T 17 %, to T^2 13 %; no effect of disorder 43 % | `run_new_platforms.py strength` |
 | Could two kinds of holes sharing the current give this law | no, best fit 14.7 % rms with nine numbers against 11.0 % with one factor and seven | `run_new_platforms.py two_kinds` |
+| Heavy and light holes with their measured numbers (Wang et al. 2025, terahertz light; Dill et al. 2025, Hall data) | sharing the current raises the heat part of a dirty gas by a factor of 1.01 to 1.14 at most, against up to 4.3 found; a Hall voltage would show 3.1 instead of 5.25e13 holes in the clean gas | `run_new_platforms.py real_holes` |
+| Outside check of the law of the dense gases, gas of Dill et al. (0.33 kOhm at 2 K, 5.1 kOhm at room temperature) | 4.4 to 5.0 kOhm for 4.5 to 3.9e13 holes | `run_new_platforms.py real_holes` |
 | What the one factor can mean | vibrations and defects together 0.010 to 0.015 R0 at 100 K (piezoelectric part at most 0.006), measured 0.2; PdCoO2 films (Barbalas et al. 2022, Table I) follow the same form, heat part up to 1.2 times; holes seen by terahertz light at room temperature in two GaN samples 0.93 +- 0.20 and 1.4 +- 0.6 of the calculated number, where fewer or heavier holes would give 0.79 and 0.54; if only part of the area of Wa carried current its true loss would be k = 1.8, against 0.9 in the others | `run_new_platforms.py light`, `run_heat_origin.py theory` |
 | Loss in the cold of a poor gas without Mg (GaN/AlN with Si and O at the interface, Chaudhuri et al. 2021 A, g = 2.6) | k = 0.0 to 0.6, middle 0.3 (22 fits within 0.5 %, heat part from nine other gases); misfit 0.2 %, with k = 0 0.6 %, with k = 0.88 1.4 %. Theory with F = -0.414 of the Mg-capped gases: k = 0.17 to 0.51; with F from r_s 0.54 to 0.97 | `run_new_platforms.py no_mg` |
 | Turning point of Wa with this law | 96 K (measured 85 to 100, 167 with the heat part of clean gases); seven of the eight turning points within 25 %, typical factor 1.26, 1.28 with the loss of P1 and P3 alone | `run_new_platforms.py strength turning` |

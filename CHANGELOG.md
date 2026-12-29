@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.97.0 (2026-12)
+
+Measured heavy and light holes in place of fitted ones.
+
+- NEW: run_new_platforms.py real_holes. J. Wang et al., Appl. Phys. Lett. 126, 213102 (2025), read in full: 4.6e13 heavy and 0.65e13 light holes, mobilities 262 and 1242 cm^2/Vs at 8 K. With these and the ratios of Dill et al. (2025) the two kinds of holes, which share the current, can raise the heat part of a dirty gas by 14 % at most. Up to 4.3 times is found. This replaces the free fit of 1.95.0 (two_kinds) in the papers and rules this explanation out more firmly.
+- NEW: outside check of the law of the dense gases, the gas of Dill et al., 5.1 kOhm at room temperature, law 4.4 to 5.0.
+- Light holes make the Hall count too low (3.1 instead of 5.25e13 in the clean gas). So they cannot be the reason why five Mg-capped gases show more holes than calculated.
+- Supplement: all symbols explained on the first page.
+- One new test (97 in all).
+
 ## 1.96.0 (2026-12)
 
 What the one factor of dense, disordered gases can mean, checked against two papers read in full.
