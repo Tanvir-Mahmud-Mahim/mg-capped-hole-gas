@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.91.0 (2026-12)
+
+Two checks of the field test of 1.90.0, and a gate on the density model.
+
+- NEW: run_field_test.py spins. The energy that the field gives to the spins does not cancel the gain. With interference alone g still grows 2.1 to 4.0 times at 15 T, against -1.3 % measured.
+- NEW: run_field_repulsion.py. Holes of C and B that repulsion locks in place: g changes by -1.9 to -9 % at 13 to 17 T (10 and 20 K, with the spins). Same sign as measured in another gas, and small. Moving holes at 20 K change as little, so this is no proof of the locked state.
+- LIMIT FOUND: if the current includes the jumps that exchange allows, the locked state gives g = 0.09 to 0.14 (C) and 0.30 to 0.33 (B) at 20 K, two to four times the measured one, not 0.03 to 0.06 and 0.15 to 0.19. Moving holes give 0.6 to 0.7. Now in the Supplement.
+- NEW: run_threshold.py. Gate voltage at which the hole channel switches off. An etch series (Chowdhury et al. 2019) is followed only if the GaN under the gate acts as if it held 4 to 6 times less Mg than nominal. With the nominal Mg the model fails for this wafer and for a second transistor (2020, 14 V against -0.5 V). The voltage at the oxide is not known, so only differences are a test.
+- PREDICTION, not tested: without Mg in the GaN under the gate the voltage is 1 to 6 V lower and depends ten times less on the etch depth.
+- Letter rewritten so that it reads as one story. The rule of alloys is now in the Supplement only. New paragraph on transistors.
+- Supplement: every section starts with its result in plain words, new Sec. S5 on the gate, 13 pages.
+- Two new tests (90 in all).
+
 ## 1.90.0 (2026-12)
 
 Does interference stop the holes where g is below 1. Probably not.

@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.90.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.91.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -183,6 +183,8 @@ python3 scripts/run_missing_count.py        # fewest small centres that could fi
 python3 scripts/run_spacer_series.py        # five gases with 0 to 15 nm of undoped GaN (T. Zhang et al. 2025), and those of Shao and Pardon (about 1 h)
 python3 scripts/run_turning_predict.py      # turning point calculated from the other curves of the same material; B and C with the cooling slope of MoSe2 holes, ReS2 and WSe2 (about 1 min)
 python3 scripts/run_warm_gas.py              # is the loss in the cold only the warming of the holes, and is it a logarithm (rates about 15 min, the rest under 1 min)
+python3 scripts/run_threshold.py             # gate voltage at which the hole channel switches off, against Mg under the gate and etch depth (about 1 h)
+python3 scripts/run_field_repulsion.py       # what a magnetic field does to holes that repulsion locks in place (about 1 h)
 python3 scripts/run_field_test.py            # does interference stop the holes where g is below 1: a magnetic field should then help them (about 25 min)
 python3 scripts/run_clean_loss.py            # do clean gases lose conductance in the cold too, and does the same theory fit them (about 15 min)
 python3 scripts/run_common_loss.py           # is the loss in the cold the same in all gases, and what theory expects (about 20 min)
@@ -287,6 +289,11 @@ profiles used by the transport scripts.
 | Loss of three clean gases (g = 4 to 10), heat part free and the same in all three | k = -0.24 +- 0.26, -0.10 +- 0.28, 0.14 +- 0.33 (heat of the same shape, vibrations with 5000 and 7963 m/s); -0.8 to 0.7 in 27 settings, middle 0.0; k = 0.88: chance about 2 % at most | `run_clean_loss.py own chance` |
 | The full theory in the same three gases | F = -0.42 (-0.33 to -0.44), six Mg-capped gases -0.414; other reading of the formula -0.38 and -0.376. Without the most resistive clean gas F is not fixed; no quantum effects at all fit as well | `run_clean_loss.py full sets joint` |
 | A GaN hole gas with g = 0.65 at room temperature in a field of 15 T (sample P of Yamada et al. 2024, 1.6 to 5 K, g = 0.18 or 0.04) | g falls by 1.3 %. With interference alone it would grow in all 48 settings, by 7 % or more where g is 0.03 to 0.25, and 2.0 to 2.7 times where interference does the whole job. So interference is probably not what stops the holes | `run_field_test.py` |
+| The same with the energy that the field gives to the spins (g factor 2 and 4) | interference alone: g grows 2.1 to 4.0 times at 15 T in the three settings where it does the whole job | `run_field_test.py spins` |
+| Holes of C and B locked in place by repulsion, in a field of 13 to 17 T, 10 and 20 K | g changes by -1.9 to -9 % (errors 1 to 3 %), by -0.1 to +4.4 % without the spins; moving holes at 20 K +2.4 +- 3.1 and -0.6 +- 1.5 %, so the test does not tell the two states apart | `run_field_repulsion.py` |
+| Gate voltage at which a p-channel switches off, 9, 15 and 21 nm of GaN under the gate (Chowdhury et al. 2019, measured -1, 2, 5 V) | nominal Mg 3e19: first step 9 V or more, fails. 5e18 in the GaN and 4e12 per cm^2 in the barrier: -0.6, 1.8, 4.7 V. Steps near 3 V need 5 to 8e18 | `run_threshold.py map fit` |
+| The same model for a second transistor (Chowdhury et al. 2020, measured -0.5 V) | nominal Mg 1e19: 14 V, fails. About 2e18 or less comes close | `run_threshold.py second` |
+| No Mg in the GaN under the gate, 4e12 per cm^2 in the barrier (prediction) | -1.6, -1.3, -1.0 V, ten times less change with the etch depth; at 3e12 holes at least 84 % sit within 4 nm of the barrier | `run_threshold.py map vary` |
 | Second heat part, found in seven GaN/AlN gases, R = R0 + A(T) 5e13/p + B(T) R0, taken unchanged for X2 to X5 (AlN at the holes, Hall densities), one number per gas, 90 to 198 K | misfit 0.77, 0.81, 1.0 and 0.88 %, 1.6 % at most with one of the seven left out; X1 (no AlN at the holes) 11.9 %, or k = 1.6 instead of 0.84 | `run_clean_heat.py second` |
 | Is it there in P1 to P4, D, E (shared a, k and share b of the second part, 16 to 130 K) | b = -0.01 +- 0.17, a = 0.89, k = 0.73; D alone 0.23 +- 0.06 | `run_clean_heat.py second` |
 | Densities of X2 and X3, Hall (5.2, 4.3e13 cm^-2) or calculated (1.9, 2.0e13) | heat does not decide: with the second part the Hall densities fit within 0.8 %, with the clean heat part alone and no loss the calculated ones within 0.7 and 1.9 % (1.83.0 and 1.84.0 said that heat speaks for the calculated ones, this was wrong) | `run_clean_heat.py second` |
