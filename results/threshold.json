@@ -1,0 +1,913 @@
+{
+ "map": {
+  "cap 0 cm^-3, barrier 0 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -3.29,
+    -3.28,
+    -3.28
+   ],
+   "the same from 0.5 to 2e12": [
+    -3.25,
+    -3.24,
+    -3.22
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.106,
+    0.0212,
+    0.00691
+   ],
+   "most holes calculated (1e12)": [
+    52.5,
+    52.5,
+    59.3
+   ]
+  },
+  "cap 0 cm^-3, barrier 1e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -2.97,
+    -2.96,
+    -2.95
+   ],
+   "the same from 0.5 to 2e12": [
+    -2.88,
+    -2.86,
+    -2.84
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.303,
+    0.187,
+    0.154
+   ],
+   "most holes calculated (1e12)": [
+    53.4,
+    53.4,
+    60.2
+   ]
+  },
+  "cap 0 cm^-3, barrier 2e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -2.58,
+    -2.53,
+    -2.48
+   ],
+   "the same from 0.5 to 2e12": [
+    -2.46,
+    -2.34,
+    -2.22
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.502,
+    0.403,
+    0.368
+   ],
+   "most holes calculated (1e12)": [
+    54.3,
+    54.3,
+    61.1
+   ]
+  },
+  "cap 0 cm^-3, barrier 3e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -2.11,
+    -1.94,
+    -1.78
+   ],
+   "the same from 0.5 to 2e12": [
+    -2.0,
+    -1.75,
+    -1.5
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.687,
+    0.634,
+    0.622
+   ],
+   "most holes calculated (1e12)": [
+    55.2,
+    55.2,
+    62.0
+   ]
+  },
+  "cap 0 cm^-3, barrier 4e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -1.61,
+    -1.3,
+    -0.985
+   ],
+   "the same from 0.5 to 2e12": [
+    -1.53,
+    -1.18,
+    -0.834
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.855,
+    0.839,
+    0.839
+   ],
+   "most holes calculated (1e12)": [
+    56.2,
+    56.2,
+    63.0
+   ]
+  },
+  "cap 0 cm^-3, barrier 6e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -0.628,
+    -0.0802,
+    0.468
+   ],
+   "the same from 0.5 to 2e12": [
+    -0.594,
+    -0.0468,
+    0.502
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.913,
+    0.913,
+    0.913
+   ],
+   "most holes calculated (1e12)": [
+    58.1,
+    58.1,
+    64.9
+   ]
+  },
+  "cap 5e+18 cm^-3, barrier 0 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -3.33,
+    -3.27,
+    -3.21
+   ],
+   "the same from 0.5 to 2e12": [
+    -3.24,
+    -3.13,
+    -3.01
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.1,
+    0.0354,
+    0.0269
+   ],
+   "most holes calculated (1e12)": [
+    52.3,
+    52.4,
+    59.3
+   ]
+  },
+  "cap 5e+18 cm^-3, barrier 1e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -3.05,
+    -3.05,
+    -3.0
+   ],
+   "the same from 0.5 to 2e12": [
+    -2.89,
+    -2.83,
+    -2.54
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.277,
+    0.162,
+    0.134
+   ],
+   "most holes calculated (1e12)": [
+    53.1,
+    53.0,
+    59.8
+   ]
+  },
+  "cap 5e+18 cm^-3, barrier 2e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -2.64,
+    -2.37,
+    -1.37
+   ],
+   "the same from 0.5 to 2e12": [
+    -2.22,
+    -0.706,
+    1.57
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.48,
+    0.38,
+    0.348
+   ],
+   "most holes calculated (1e12)": [
+    54.0,
+    53.9,
+    60.6
+   ]
+  },
+  "cap 5e+18 cm^-3, barrier 3e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -1.79,
+    -0.0483,
+    2.37
+   ],
+   "the same from 0.5 to 2e12": [
+    -1.06,
+    1.08,
+    3.4
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.655,
+    0.583,
+    0.568
+   ],
+   "most holes calculated (1e12)": [
+    54.9,
+    54.8,
+    61.5
+   ]
+  },
+  "cap 5e+18 cm^-3, barrier 4e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -0.644,
+    1.76,
+    4.73
+   ],
+   "the same from 0.5 to 2e12": [
+    -0.297,
+    1.49,
+    3.56
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.836,
+    0.816,
+    0.813
+   ],
+   "most holes calculated (1e12)": [
+    55.9,
+    55.7,
+    62.4
+   ]
+  },
+  "cap 5e+18 cm^-3, barrier 6e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    0.892,
+    2.98,
+    null
+   ],
+   "the same from 0.5 to 2e12": [
+    0.708,
+    2.69,
+    null
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.913,
+    0.914,
+    0.914
+   ],
+   "most holes calculated (1e12)": [
+    57.8,
+    57.6,
+    64.3
+   ]
+  },
+  "cap 8e+18 cm^-3, barrier 0 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -3.35,
+    -3.29,
+    -3.22
+   ],
+   "the same from 0.5 to 2e12": [
+    -3.25,
+    -3.11,
+    -2.96
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.0975,
+    0.0397,
+    0.0324
+   ],
+   "most holes calculated (1e12)": [
+    52.1,
+    52.3,
+    59.2
+   ]
+  },
+  "cap 8e+18 cm^-3, barrier 1e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -3.1,
+    -3.1,
+    -3.04
+   ],
+   "the same from 0.5 to 2e12": [
+    -2.91,
+    -2.83,
+    -2.39
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.261,
+    0.149,
+    0.126
+   ],
+   "most holes calculated (1e12)": [
+    52.9,
+    52.8,
+    59.6
+   ]
+  },
+  "cap 8e+18 cm^-3, barrier 2e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -2.67,
+    -2.36,
+    -0.811
+   ],
+   "the same from 0.5 to 2e12": [
+    -2.11,
+    0.281,
+    3.83
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.466,
+    0.365,
+    0.335
+   ],
+   "most holes calculated (1e12)": [
+    53.8,
+    53.6,
+    60.3
+   ]
+  },
+  "cap 8e+18 cm^-3, barrier 3e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -1.62,
+    1.11,
+    4.87
+   ],
+   "the same from 0.5 to 2e12": [
+    -0.499,
+    2.88,
+    6.63
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.636,
+    0.557,
+    0.533
+   ],
+   "most holes calculated (1e12)": [
+    54.8,
+    54.5,
+    61.2
+   ]
+  },
+  "cap 8e+18 cm^-3, barrier 4e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -0.0595,
+    3.63,
+    null
+   ],
+   "the same from 0.5 to 2e12": [
+    0.459,
+    3.11,
+    null
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.824,
+    0.799,
+    0.793
+   ],
+   "most holes calculated (1e12)": [
+    55.7,
+    55.5,
+    62.1
+   ]
+  },
+  "cap 8e+18 cm^-3, barrier 6e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    1.83,
+    4.86,
+    null
+   ],
+   "the same from 0.5 to 2e12": [
+    1.49,
+    4.34,
+    null
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.914,
+    0.914,
+    0.914
+   ],
+   "most holes calculated (1e12)": [
+    57.6,
+    57.4,
+    64.0
+   ]
+  },
+  "cap 1.2e+19 cm^-3, barrier 0 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -3.37,
+    -3.31,
+    -3.23
+   ],
+   "the same from 0.5 to 2e12": [
+    -3.27,
+    -3.09,
+    -2.92
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.0948,
+    0.0438,
+    0.0377
+   ],
+   "most holes calculated (1e12)": [
+    52.0,
+    52.2,
+    59.1
+   ]
+  },
+  "cap 1.2e+19 cm^-3, barrier 1e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -3.16,
+    -3.16,
+    -3.08
+   ],
+   "the same from 0.5 to 2e12": [
+    -2.93,
+    -2.83,
+    -2.23
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.242,
+    0.136,
+    0.117
+   ],
+   "most holes calculated (1e12)": [
+    52.7,
+    52.6,
+    59.4
+   ]
+  },
+  "cap 1.2e+19 cm^-3, barrier 2e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -2.73,
+    -2.49,
+    -0.598
+   ],
+   "the same from 0.5 to 2e12": [
+    -2.01,
+    1.52,
+    6.71
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.448,
+    0.345,
+    0.317
+   ],
+   "most holes calculated (1e12)": [
+    53.6,
+    53.3,
+    60.0
+   ]
+  },
+  "cap 1.2e+19 cm^-3, barrier 3e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    -1.43,
+    2.58,
+    8.05
+   ],
+   "the same from 0.5 to 2e12": [
+    0.239,
+    5.3,
+    null
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.623,
+    0.543,
+    0.511
+   ],
+   "most holes calculated (1e12)": [
+    54.5,
+    54.2,
+    60.9
+   ]
+  },
+  "cap 1.2e+19 cm^-3, barrier 4e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    0.701,
+    6.05,
+    null
+   ],
+   "the same from 0.5 to 2e12": [
+    1.49,
+    5.31,
+    null
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.806,
+    0.773,
+    0.764
+   ],
+   "most holes calculated (1e12)": [
+    55.5,
+    55.1,
+    61.8
+   ]
+  },
+  "cap 1.2e+19 cm^-3, barrier 6e+12 cm^-2": {
+   "threshold (V) for 9, 15, 21 nm": [
+    3.11,
+    null,
+    null
+   ],
+   "the same from 0.5 to 2e12": [
+    2.53,
+    null,
+    null
+   ],
+   "share of the holes within 4 nm of the barrier at 3e12": [
+    0.914,
+    0.914,
+    0.912
+   ],
+   "most holes calculated (1e12)": [
+    57.4,
+    57.0,
+    63.7
+   ]
+  }
+ },
+ "fit": {
+  "cap 3e+18, barrier 3e+12": {
+   "threshold (V), offset 0.2 V": [
+    -1.92,
+    -0.829,
+    0.689
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    1.09,
+    1.52
+   ],
+   "best offset (V)": 2.89,
+   "rms with it (V)": 1.39
+  },
+  "cap 3e+18, barrier 4e+12": {
+   "threshold (V), offset 0.2 V": [
+    -1.04,
+    0.529,
+    2.42
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    1.56,
+    1.89
+   ],
+   "best offset (V)": 1.56,
+   "rms with it (V)": 1.04
+  },
+  "cap 3e+18, barrier 5e+12": {
+   "threshold (V), offset 0.2 V": [
+    -0.269,
+    1.41,
+    3.23
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    1.68,
+    1.82
+   ],
+   "best offset (V)": 0.744,
+   "rms with it (V)": 1.02
+  },
+  "cap 3e+18, barrier 6e+12": {
+   "threshold (V), offset 0.2 V": [
+    0.279,
+    1.75,
+    3.37
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    1.47,
+    1.63
+   ],
+   "best offset (V)": 0.4,
+   "rms with it (V)": 1.19
+  },
+  "cap 5e+18, barrier 3e+12": {
+   "threshold (V), offset 0.2 V": [
+    -1.8,
+    -0.0498,
+    2.37
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    1.75,
+    2.42
+   ],
+   "best offset (V)": 2.02,
+   "rms with it (V)": 0.765
+  },
+  "cap 5e+18, barrier 4e+12": {
+   "threshold (V), offset 0.2 V": [
+    -0.646,
+    1.76,
+    4.73
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    2.41,
+    2.97
+   ],
+   "best offset (V)": 0.252,
+   "rms with it (V)": 0.287
+  },
+  "cap 5e+18, barrier 5e+12": {
+   "threshold (V), offset 0.2 V": [
+    0.299,
+    2.85,
+    5.68
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    2.55,
+    2.83
+   ],
+   "best offset (V)": -0.742,
+   "rms with it (V)": 0.262
+  },
+  "cap 5e+18, barrier 6e+12": {
+   "threshold (V), offset 0.2 V": [
+    0.894,
+    2.98,
+    5.33
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    2.09,
+    2.35
+   ],
+   "best offset (V)": -0.869,
+   "rms with it (V)": 0.641
+  },
+  "cap 6.5e+18, barrier 3e+12": {
+   "threshold (V), offset 0.2 V": [
+    -1.71,
+    0.534,
+    3.62
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    2.24,
+    3.09
+   ],
+   "best offset (V)": 1.38,
+   "rms with it (V)": 0.338
+  },
+  "cap 6.5e+18, barrier 4e+12": {
+   "threshold (V), offset 0.2 V": [
+    -0.353,
+    2.69,
+    6.46
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    3.04,
+    3.77
+   ],
+   "best offset (V)": -0.731,
+   "rms with it (V)": 0.372
+  },
+  "cap 6.5e+18, barrier 5e+12": {
+   "threshold (V), offset 0.2 V": [
+    0.727,
+    3.94,
+    7.59
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    3.21,
+    3.65
+   ],
+   "best offset (V)": -1.88,
+   "rms with it (V)": 0.366
+  },
+  "cap 6.5e+18, barrier 6e+12": {
+   "threshold (V), offset 0.2 V": [
+    1.36,
+    3.92,
+    6.81
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    2.56,
+    2.89
+   ],
+   "best offset (V)": -1.83,
+   "rms with it (V)": 0.237
+  },
+  "cap 8e+18, barrier 3e+12": {
+   "threshold (V), offset 0.2 V": [
+    -1.62,
+    1.11,
+    4.86
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    2.73,
+    3.75
+   ],
+   "best offset (V)": 0.75,
+   "rms with it (V)": 0.312
+  },
+  "cap 8e+18, barrier 4e+12": {
+   "threshold (V), offset 0.2 V": [
+    -0.0594,
+    3.62,
+    8.19
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    3.68,
+    4.57
+   ],
+   "best offset (V)": -1.72,
+   "rms with it (V)": 0.943
+  },
+  "cap 8e+18, barrier 5e+12": {
+   "threshold (V), offset 0.2 V": [
+    1.16,
+    5.04,
+    9.57
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    3.89,
+    4.53
+   ],
+   "best offset (V)": -3.06,
+   "rms with it (V)": 0.997
+  },
+  "cap 8e+18, barrier 6e+12": {
+   "threshold (V), offset 0.2 V": [
+    1.83,
+    4.86,
+    null
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    3.03,
+    null
+   ],
+   "best offset (V)": null,
+   "rms with it (V)": null
+  },
+  "cap 1e+19, barrier 3e+12": {
+   "threshold (V), offset 0.2 V": [
+    -1.52,
+    1.85,
+    6.5
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    3.38,
+    4.64
+   ],
+   "best offset (V)": -0.0768,
+   "rms with it (V)": 0.877
+  },
+  "cap 1e+19, barrier 4e+12": {
+   "threshold (V), offset 0.2 V": [
+    0.323,
+    4.85,
+    10.5
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    4.53,
+    5.63
+   ],
+   "best offset (V)": -3.02,
+   "rms with it (V)": 1.72
+  },
+  "cap 1e+19, barrier 5e+12": {
+   "threshold (V), offset 0.2 V": [
+    1.73,
+    6.54,
+    null
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    4.81,
+    null
+   ],
+   "best offset (V)": null,
+   "rms with it (V)": null
+  },
+  "cap 1e+19, barrier 6e+12": {
+   "threshold (V), offset 0.2 V": [
+    2.47,
+    6.14,
+    null
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    3.67,
+    null
+   ],
+   "best offset (V)": null,
+   "rms with it (V)": null
+  },
+  "cap 3e+19, barrier 3e+12": {
+   "threshold (V), offset 0.2 V": [
+    -1.54,
+    7.39,
+    null
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    8.93,
+    null
+   ],
+   "best offset (V)": null,
+   "rms with it (V)": null
+  },
+  "cap 3e+19, barrier 4e+12": {
+   "threshold (V), offset 0.2 V": [
+    3.79,
+    16.3,
+    null
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    12.5,
+    null
+   ],
+   "best offset (V)": null,
+   "rms with it (V)": null
+  },
+  "cap 3e+19, barrier 5e+12": {
+   "threshold (V), offset 0.2 V": [
+    7.29,
+    null,
+    null
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    null,
+    null
+   ],
+   "best offset (V)": null,
+   "rms with it (V)": null
+  },
+  "cap 3e+19, barrier 6e+12": {
+   "threshold (V), offset 0.2 V": [
+    9.29,
+    null,
+    null
+   ],
+   "steps (V), measured 3.0 and 3.0": [
+    null,
+    null
+   ],
+   "best offset (V)": null,
+   "rms with it (V)": null
+  }
+ },
+ "vary": {
+  "as used, cap 5e18": [
+   -0.646,
+   1.76,
+   4.73
+  ],
+  "as used, no Mg in the GaN": [
+   -1.61,
+   -1.3,
+   -0.985
+  ],
+  "Al 0.18, cap 5e18": [
+   -0.734,
+   1.64,
+   4.57
+  ],
+  "Al 0.18, no Mg in the GaN": [
+   -1.66,
+   -1.36,
+   -1.06
+  ],
+  "Al 0.22, cap 5e18": [
+   -0.512,
+   1.95,
+   4.93
+  ],
+  "Al 0.22, no Mg in the GaN": [
+   -1.55,
+   -1.22,
+   -0.879
+  ],
+  "oxide 8, cap 5e18": [
+   -0.395,
+   2.21,
+   5.39
+  ],
+  "oxide 8, no Mg in the GaN": [
+   -1.47,
+   -1.16,
+   -0.843
+  ],
+  "other polarization constants, cap 5e18": [
+   -0.504,
+   1.96,
+   4.95
+  ],
+  "other polarization constants, no Mg in the GaN": [
+   -1.55,
+   -1.22,
+   -0.877
+  ]
+ },
+ "second": {
+  "cap 0, barrier 0": -2.31,
+  "cap 1e+18, barrier 0": -1.38,
+  "cap 2e+18, barrier 0": -0.0884,
+  "cap 4e+18, barrier 0": 3.11,
+  "cap 1e+19, barrier 0": 14.0,
+  "cap 0, barrier 1e+12": -1.64,
+  "cap 1e+18, barrier 1e+12": 0.288,
+  "cap 2e+18, barrier 1e+12": 2.42,
+  "cap 4e+18, barrier 1e+12": 6.88,
+  "cap 0, barrier 2e+12": -0.738,
+  "cap 1e+18, barrier 2e+12": 1.62,
+  "cap 2e+18, barrier 2e+12": 4.11,
+  "cap 4e+18, barrier 2e+12": 9.21
+ }
+}

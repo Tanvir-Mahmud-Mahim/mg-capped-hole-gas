@@ -577,5 +577,43 @@
     174.0
    ]
   }
+ },
+ "spins": {
+  "p 1.3, W 4.5, L 80 nm": {
+   "g grows at 15 T by a factor of, g_s = 0, 2, 4": [
+    2.03,
+    2.3,
+    2.14
+   ],
+   "error of the logarithm": [
+    0.173,
+    0.183,
+    0.177
+   ]
+  },
+  "p 1.3, W 4.5, L 120 nm": {
+   "g grows at 15 T by a factor of, g_s = 0, 2, 4": [
+    2.67,
+    4.0,
+    3.7
+   ],
+   "error of the logarithm": [
+    0.182,
+    0.184,
+    0.212
+   ]
+  },
+  "p 1, W 4, L 120 nm": {
+   "g grows at 15 T by a factor of, g_s = 0, 2, 4": [
+    2.74,
+    3.42,
+    3.26
+   ],
+   "error of the logarithm": [
+    0.169,
+    0.171,
+    0.161
+   ]
+  }
  }
 }

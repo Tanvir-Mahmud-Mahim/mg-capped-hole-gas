@@ -1,0 +1,249 @@
+{
+ "C:130:stopped:18:12:20": {
+  "field (T)": [
+   13.4
+  ],
+  "g without field, damping 0.3 and 1 k_B T": [
+   0.0878,
+   0.125
+  ],
+  "change of g (%), phase of the hops only": [
+   [
+    -0.13,
+    0.995
+   ]
+  ],
+  "change of g (%), with the spins": [
+   [
+    -3.05,
+    0.953
+   ]
+  ],
+  "the same with damping 1 k_B T": [
+   [
+    0.0505
+   ],
+   [
+    -2.33
+   ]
+  ]
+ },
+ "B:50:stopped:18:12:20": {
+  "field (T)": [
+   8.28,
+   16.6
+  ],
+  "g without field, damping 0.3 and 1 k_B T": [
+   0.297,
+   0.326
+  ],
+  "change of g (%), phase of the hops only": [
+   [
+    0.556,
+    1.66
+   ],
+   [
+    1.21,
+    2.46
+   ]
+  ],
+  "change of g (%), with the spins": [
+   [
+    -0.519,
+    1.54
+   ],
+   [
+    -2.79,
+    2.26
+   ]
+  ],
+  "the same with damping 1 k_B T": [
+   [
+    -0.227,
+    -0.776
+   ],
+   [
+    -1.04,
+    -3.79
+   ]
+  ]
+ },
+ "C:130:screened:18:12:20": {
+  "field (T)": [
+   13.4
+  ],
+  "g without field, damping 0.3 and 1 k_B T": [
+   0.66,
+   0.668
+  ],
+  "change of g (%), phase of the hops only": [
+   [
+    4.72,
+    3.12
+   ]
+  ],
+  "change of g (%), with the spins": [
+   [
+    2.4,
+    3.07
+   ]
+  ],
+  "the same with damping 1 k_B T": [
+   [
+    0.204
+   ],
+   [
+    -1.7
+   ]
+  ]
+ },
+ "B:50:screened:18:12:20": {
+  "field (T)": [
+   8.28,
+   16.6
+  ],
+  "g without field, damping 0.3 and 1 k_B T": [
+   0.583,
+   0.573
+  ],
+  "change of g (%), phase of the hops only": [
+   [
+    1.96,
+    1.73
+   ],
+   [
+    2.53,
+    1.63
+   ]
+  ],
+  "change of g (%), with the spins": [
+   [
+    1.12,
+    1.7
+   ],
+   [
+    -0.634,
+    1.47
+   ]
+  ],
+  "the same with damping 1 k_B T": [
+   [
+    -0.265,
+    -0.981
+   ],
+   [
+    -0.939,
+    -3.55
+   ]
+  ]
+ },
+ "C:130:stopped:18:12:10": {
+  "field (T)": [
+   13.4
+  ],
+  "g without field, damping 0.3 and 1 k_B T": [
+   0.016,
+   0.0377
+  ],
+  "change of g (%), phase of the hops only": [
+   [
+    1.53,
+    0.678
+   ]
+  ],
+  "change of g (%), with the spins": [
+   [
+    -4.9,
+    2.99
+   ]
+  ],
+  "the same with damping 1 k_B T": [
+   [
+    0.624
+   ],
+   [
+    -4.03
+   ]
+  ]
+ },
+ "B:50:stopped:18:12:10": {
+  "field (T)": [
+   8.28,
+   16.6
+  ],
+  "g without field, damping 0.3 and 1 k_B T": [
+   0.0286,
+   0.0622
+  ],
+  "change of g (%), phase of the hops only": [
+   [
+    2.56,
+    1.55
+   ],
+   [
+    4.43,
+    2.36
+   ]
+  ],
+  "change of g (%), with the spins": [
+   [
+    -1.42,
+    1.64
+   ],
+   [
+    -9.09,
+    2.11
+   ]
+  ],
+  "the same with damping 1 k_B T": [
+   [
+    0.459,
+    0.485
+   ],
+   [
+    -2.63,
+    -9.75
+   ]
+  ]
+ },
+ "C:130:stopped:24:4:20": {
+  "field (T)": [
+   7.55,
+   15.1
+  ],
+  "g without field, damping 0.3 and 1 k_B T": [
+   0.0879,
+   0.137
+  ],
+  "change of g (%), phase of the hops only": [
+   [
+    0.825,
+    0.43
+   ],
+   [
+    1.78,
+    0.678
+   ]
+  ],
+  "change of g (%), with the spins": [
+   [
+    -0.257,
+    0.685
+   ],
+   [
+    -1.93,
+    1.25
+   ]
+  ],
+  "the same with damping 1 k_B T": [
+   [
+    -0.00786,
+    -0.0398
+   ],
+   [
+    -0.831,
+    -3.02
+   ]
+  ]
+ }
+}
