@@ -996,5 +996,36 @@
     3.95
    ]
   }
+ },
+ "fifth": {
+  "measured (V) at 5, 7, 10 nm": [
+   -0.6,
+   0.4,
+   0.5
+  ],
+  "Al 0.2, Mg in the barrier 0": [
+   -0.367,
+   -1.2,
+   -0.983
+  ],
+  "Al 0.2, Mg in the barrier 4e+12": [
+   0.422,
+   -0.342,
+   -0.0266
+  ],
+  "Al 0.25, Mg in the barrier 0": [
+   0.647,
+   -0.101,
+   0.243
+  ],
+  "Al 0.2, Al0.05GaN taken as GaN, Mg in the barrier 0": [
+   -0.367,
+   -0.132,
+   0.223
+  ],
+  "charge of the outer face of Al0.05GaN (1e12 cm^-2), shift (V)": [
+   2.67,
+   0.905
+  ]
  }
 }
