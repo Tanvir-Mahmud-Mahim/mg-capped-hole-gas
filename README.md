@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.94.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.95.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -301,6 +301,8 @@ profiles used by the transport scripts.
 | Two gases read afterwards (X. Zhang et al. 2026), one number each, 100 to 225 K | the rule of the GaN/AlN gases misses by 1.7 % (Q1, no AlN at the holes) and 3.1 % (Q2) | `run_new_platforms.py heat` |
 | How strongly heat acts in 28 gases (1 = as in the clean gases of Yu et al., loss k = 0.88) | 11 of 12 Mg-capped gases with up to 1.45e13 holes 0.68 to 1.23 (B 0.36); 5 dense gases with cold mobility above 45 cm^2/Vs 0.53 to 1.3; 8 dense gases with lower cold mobility 1.5 to 3.4. With the calculated instead of the Hall densities X2, X3, Q1, Q2, Wa would have 1.1 to 2.0 | `run_new_platforms.py strength` |
 | Law of the seven GaN/AlN gases, dR = A(T) (1 + R0 / R*) | one R* = 3.0 kOhm for 60 to 300 K (2.2 to 3.4 with one gas left out), 11 % rms with 7 numbers, 10.8 % with six slopes (12 numbers); defects that scatter in proportion to T 17 %, to T^2 13 %; no effect of disorder 43 % | `run_new_platforms.py strength` |
+| Could two kinds of holes sharing the current give this law | no, best fit 14.7 % rms with nine numbers against 11.0 % with one factor and seven | `run_new_platforms.py two_kinds` |
+| Loss in the cold of a poor gas without Mg (GaN/AlN with Si and O at the interface, Chaudhuri et al. 2021 A, g = 2.6) | k = 0.0 to 0.6, middle 0.3 (22 fits within 0.5 %, heat part from nine other gases); misfit 0.2 %, with k = 0 0.6 %, with k = 0.88 1.4 %. Theory with F = -0.414 of the Mg-capped gases: k = 0.17 to 0.51; with F from r_s 0.54 to 0.97 | `run_new_platforms.py no_mg` |
 | Turning point of Wa with this law | 96 K (measured 85 to 100, 167 with the heat part of clean gases); seven of the eight turning points within 25 %, typical factor 1.26, 1.28 with the loss of P1 and P3 alone | `run_new_platforms.py strength turning` |
 | Second heat part, found in seven GaN/AlN gases, R = R0 + A(T) 5e13/p + B(T) R0, taken unchanged for X2 to X5 (AlN at the holes, Hall densities), one number per gas, 90 to 198 K | misfit 0.77, 0.81, 1.0 and 0.88 %, 1.6 % at most with one of the seven left out; X1 (no AlN at the holes) 11.9 %, or k = 1.6 instead of 0.84 | `run_clean_heat.py second` |
 | Is it there in P1 to P4, D, E (shared a, k and share b of the second part, 16 to 130 K) | b = -0.01 +- 0.17, a = 0.89, k = 0.73; D alone 0.23 +- 0.06 | `run_clean_heat.py second` |

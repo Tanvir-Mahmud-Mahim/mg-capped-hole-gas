@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.95.0 (2026-12)
+
+Does the Mg cause the loss in the cold, and what the one factor of 1.94.0 can mean.
+
+- NEW: run_new_platforms.py no_mg. A gas without Mg that conducts almost as poorly as the best Mg-capped ones (GaN/AlN with Si and O at the interface, g = 2.6) loses less conductance in the cold than the poor Mg-capped gases, k = 0.3 (0.0 to 0.6). The theory with the F of the Mg-capped gases, not fitted to this gas, expects 0.2 to 0.5. With the ten Mg-capped and three clean gases: k = 0.9 (poorer seven), 0.5 (best three), 0.3 (this one), 0.0 (clean). So the loss seems to fade as gases conduct better, with or without Mg. A hint only: one gas, and it holds for a logarithm as the shape of the loss.
+- NEW: run_new_platforms.py two_kinds. Two kinds of holes that share the current do not give the one factor by which heat acts more strongly in dense, disordered gases (14.7 against 11.0 % rms).
+- CORRECTED: 1.94.0 read the one factor as a stronger scattering by heat itself. Resistance alone cannot tell this from a current carried by fewer or heavier holes than the Hall voltage shows, as found in PdCoO2 films (Barbalas et al. 2022). The interference of vibrations and defects (Sergeev and Mitin 2000, read in full; Sergeev, Reizer, Mitin 2004) gives less than a tenth of what is measured.
+- Figure figS16(a) shows the gas without Mg.
+- One new test (95 in all).
+
 ## 1.94.0 (2026-12)
 
 A simpler rule for dense gases, and papers that are easier to follow.
