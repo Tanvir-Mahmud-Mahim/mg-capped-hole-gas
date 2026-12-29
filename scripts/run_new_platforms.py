@@ -5,8 +5,8 @@ density: what the density model gives for both stacks with 0 to as much Mg in th
 second: is the second heat part (in proportion to the cold resistance) tied to AlN at the holes or to many holes. All gases with readings from 60 to 226 K.
 turning: does it also explain why Wa turns at a lower temperature than the clean heat part says.
 strength: the simpler rule with one factor at all temperatures, and the strength of the heat part in 28 gases.
-two_kinds: could two kinds of holes sharing the current give this rule. no_mg: does a poor gas without Mg lose conductance in the cold.
-usage: python3 scripts/run_new_platforms.py [heat density second turning strength two_kinds no_mg] -> results/new_platforms.json"""
+two_kinds: could two kinds of holes sharing the current give this rule. no_mg: does a poor gas without Mg lose conductance in the cold. light: checks of what the one factor can mean (PdCoO2, terahertz light, piezoelectric vibrations, part of the area).
+usage: python3 scripts/run_new_platforms.py [heat density second turning strength two_kinds no_mg light] -> results/new_platforms.json"""
 import json
 import os
 import sys
@@ -310,8 +310,34 @@ def no_mg():
     return o
 
 
+def light():
+    """checks of what the one factor of strength can mean.
+    PdCoO2: resistivity at 250 and 5 K of six films (Barbalas et al., PRB 106, 115113 (2022), Table I, micro-ohm cm): heat part against the cold resistivity.
+    GaN: holes seen by terahertz light at room temperature in two AlN/GaN/AlN samples (Condori Quispe et al., arXiv:1708.04752: hole conductivity 0.11 +- 0.05 and 0.19 +- 0.04 mS; heavy and light holes 5.51 +- 2.41 and 1.07 +- 0.38, 3.67 +- 0.79 and 0.71 +- 0.15e13; their calculated 4.0 and 0.7e13).
+       If the current were carried by fewer or heavier holes, light would see 1 / factor of the calculated number, factor = 1 + R0 / R*, R0 from the resistance with the law of the dense gases at 300 K.
+    piezo: vibrations acting through the piezoelectric field together with defects, Sergeev, Reizer, Mitin, PRB 69, 075310 (2004), Eq. (1.2), 1 C/m^2, transverse 4130 m/s, 5e13 holes, over the cold resistance at 100 K (upper estimate)
+    area: loss k of Wa with the strength of its heat part fitted at the same time (results/common_loss.json). If only a part 1 / a of the area carried current, k would shrink by the same factor, so that the true k were a k."""
+    o, r = {}, np.array([[8.24, 6.56, 4.8, 4.75, 4.52, 4.34], [3.88, 2.40, 1.07, 0.95, 0.87, 0.70]])
+    d = r[0] - r[1]
+    q = np.polyfit(r[1], d, 1)
+    o["PdCoO2, heat part at 250 K, most over least disordered film"] = r3(d[0] / d[-1])
+    o["PdCoO2, A, resistivity that doubles it, misfit (micro-ohm cm)"] = [r3(q[1]), r3(q[1] / q[0]), r3(np.std(d - np.polyval(q, r[1]), ddof=2))]
+    A, Rs = factor()
+    for n, G, p, e in (("S1c", 0.11e-3, 5.51 + 1.07, 2.41 + 0.38), ("S1d", 0.19e-3, 3.67 + 0.71, 0.79 + 0.15)):
+        a = A(300) * 5e13 / 4.7e13
+        R0 = max((1 / G - a) / (1 + a / Rs), 0)
+        o["%s, moving holes seen over calculated, error, expected with the factor" % n] = [r3(p / 4.7), r3(e / 4.7), r3(1 / (1 + R0 / Rs))]
+    hb, kb, m = 1.054571817e-34, 1.380649e-23, 1.9 * 9.1093837e-31
+    vF = hb * np.sqrt(2 * np.pi * 5e17) / m
+    o["piezo, 100 K"] = r3((ch.QE / (8.8541878e-12 * 9.5)) ** 2 * (kb * 100) ** 2 / (4 * 6150 * 4130.0 ** 3 * (2 / 0.29e-9 * vF) ** 2 * hb ** 3))
+    c = json.load(open(os.path.join(HERE, "..", "results", "common_loss.json")))
+    k, a, e = c["data"]["logarithm"]["loss c"]["Wa"], c["data"]["logarithm"]["heat part a"]["Wa"], c["errors"]["logarithm"]["error of single gases (half of 16 to 84 %)"]["Wa"]
+    o["Wa: k, error, strength of heat, k if only part of the area carried current"] = [k, e, a, r3(k * a)]
+    return o
+
+
 if __name__ == "__main__":
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for part in sys.argv[1:] or ("heat", "density", "second", "turning", "strength", "two_kinds", "no_mg"):
-        out[part] = {"heat": heat, "density": density, "second": second, "turning": turning, "strength": strength, "two_kinds": two_kinds, "no_mg": no_mg}[part]()
+    for part in sys.argv[1:] or ("heat", "density", "second", "turning", "strength", "two_kinds", "no_mg", "light"):
+        out[part] = {"heat": heat, "density": density, "second": second, "turning": turning, "strength": strength, "two_kinds": two_kinds, "no_mg": no_mg, "light": light}[part]()
         json.dump(out, open(OUT, "w"), indent=1)
