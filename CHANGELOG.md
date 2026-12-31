@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 (2026-12)
+
+- NEW: run_spin_link.py. P1 to P4 are fitted down to 4.4 K with the link between spin and motion free. A strong link explains why the loss stops in P2, but not all of the gain of P3 (0.21 at most against 0.23 in g). Also: F of the six gases if the repulsion term is smaller than theory says, as measured for holes in InGaAs.
+- Figure S16 has two panels instead of three (the heat part needed with and without the loss is no longer shown). The numbers stay in clean_heat.json.
+- The Supplement has a new order of figures: S1 = figS17, S2 = figS9, S3 = figS16, S4 = figS4, S5 = fig4.
+- One new test (102 in all).
+
 ## 2.0.0 (2026-12)
 
 A correction of the data. Statements that changed are listed here.

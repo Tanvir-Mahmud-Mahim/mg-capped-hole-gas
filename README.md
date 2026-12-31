@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 2.0.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 2.1.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -184,6 +184,7 @@ python3 scripts/run_spacer_series.py        # five gases with 0 to 15 nm of undo
 python3 scripts/run_turning_predict.py      # turning point calculated from the other curves of the same material; B and C with the cooling slope of MoSe2 holes, ReS2 and WSe2 (about 1 min)
 python3 scripts/run_warm_gas.py              # is the loss in the cold only the warming of the holes, and is it a logarithm (rates about 15 min, the rest under 1 min)
 python3 scripts/run_new_platforms.py         # two more published gases as an outside test; how strongly heat acts in 28 gases (density 15 min, the rest under 1 min)
+python3 scripts/run_spin_link.py             # can a strong link between spin and motion explain P2 and P3 below 16 K, and how well is F known (about 3 min)
 python3 scripts/run_data_checks.py           # is all Mg active, and how far may the Hall counts be wrong (about 8 min)
 python3 scripts/run_threshold.py             # gate voltage at which the hole channel switches off, against Mg under the gate and etch depth (about 1 h)
 python3 scripts/run_field_repulsion.py       # what a magnetic field does to holes that repulsion locks in place (about 1 h)
@@ -300,6 +301,8 @@ profiles used by the transport scripts.
 | No Mg in the GaN under the gate, 4e12 per cm^2 in the barrier (prediction) | -1.6, -1.3, -1.0 V, ten times less change with the etch depth; at 3e12 holes at least 84 % sit within 4 nm of the barrier | `run_threshold.py map vary` |
 | Is the second heat part tied to AlN or to many holes (23 gases, one at a time, 60 to 226 K; 1 = as in the GaN/AlN gases) | 11 gases on AlGaN with up to 1.45e13 holes -0.2 +- 0.2, Q1 and Wa (AlGaN, 2.0 and 1.5e13) 1.0 +- 0.3, 9 dense gases at AlN 1.0 +- 0.1, X5 (AlN, 0.8e13) 0.2 +- 0.6. Sum of squared errors 23 (density) against 38 (AlN). Caution: Q1 and Wa show 2.3 and 1.5 times the holes the density model gives | `run_new_platforms.py second` |
 | Holes from the Hall voltage per Mg atom in the barrier (SIMS, 30 %), B, C, D, E | 0.80, 0.88, 0.96, 0.92 at 100 K; 1.12, 1.56, 1.53, 0.92 at 20 K | `make_figures.py` (figS17) |
+| P1 to P4 down to 4.4 K with the link between spin and motion free | alpha = 0.74 meV nm (largest calculated 0.26), rms 2.3 % (3.4 % with 0.26). Change of g from 16 to 4.4 K, measured / calculated: P2 -0.06 / -0.04, P3 +0.23 / 0.00. The strongest link could add 0.21 at most. In a field at 4.4 K g of P3 should first fall by 0.02 near 2 T with the strong link, and rise with the weak one | `run_spin_link.py` |
+| Whole repulsion term made smaller, as Minkov et al. (2007) found for holes in InGaAs at similar conductance | F = -0.414, -0.445, -0.502 for 1, 0.75, 0.5 times the term, rms 2.2, 2.1, 1.9 %. So F is known to about 0.1. Measured in InGaAs: -0.40 and -0.43 | `run_spin_link.py` |
 | What the papers report about their contacts | separate contacts for current and voltage in 10 of 11 groups of samples, Hall voltage against field in 4, contacts tested in the cold in 1 (Chang et al., clean) | `data/contact_checks.json` |
 | Active share of the Mg in the caps of A to E, from the fit of Zhang et al. 2026, Fig. 4(b) | 79 to 83 % | `run_data_checks.py fit` |
 | Holes in B to E with 80 % of the Mg active (cap and barrier) | 68 to 90 % of the measured ones (94 to 106 % with all active); all of them need 93 to 106 % active, or 72 to 81 % if SIMS reads 30 % too low | `run_data_checks.py density` |
@@ -328,7 +331,7 @@ profiles used by the transport scripts.
 | Heat part of MoSe2 holes, 8 to 19 K, 2.1 to 2.3e12 against 6.2e12 cm^-2 | 2 to 5 times larger, so not the same at all densities | `run_clean_heat.py mose2` |
 | Heat part of two MoS2 samples at four Hall densities each (Baugher et al. 2013) | two layers, 0.7 to 1.3e13 cm^-2: the same within 10, 5, 1 % at 100, 200, 300 K; one layer, 1.3 to 1.9e13: within 24, 6, 6 % | `run_clean_heat.py mos2` |
 | Turning points there from the best curve and k = 0.82 | 0.44 and 1.1 times the measured ones (two layers), 2.4 times (one layer) | `run_clean_heat.py mos2` |
-| P1 to P4, D, E from 16 to 130 K with two numbers for all | heat 0.96 +- 0.02 of the clean gases, loss k ln(T)/pi with k = 0.77 +- 0.04, misfit 1.2 to 2.7 %; k = 0.82 +- 0.02 with the full heat part. Below 16 K P2 loses 0.06 and P3 gains 0.24 in g, where the logarithm asks for a loss of 0.34. P1 alone would also fit T^2 without a loss | `run_clean_heat.py cold` |
+| P1 to P4, D, E from 16 to 130 K with two numbers for all | heat 0.96 +- 0.02 of the clean gases, loss k ln(T)/pi with k = 0.77 +- 0.04, misfit 1.2 to 2.7 %; k = 0.82 +- 0.02 with the full heat part. Below 16 K P2 loses 0.06 and P3 gains 0.23 in g, where the logarithm asks for a loss of 0.34. P1 alone would also fit T^2 without a loss | `run_clean_heat.py cold` |
 | Seven GaN/AlN gases without Mg at the holes, about 5e13 cm^-2: added resistance against the cold one | 0.69 kOhm + 0.17 R0 (100 K), 1.95 + 0.54 R0 (200 K), 3.6 + 0.97 R0 (300 K) | `run_clean_heat.py dense` |
 | Scattering at 100, 200, 300 K over cold, calculated at 5e13 cm^-2 | charges at the interface 0.99, 0.89, 0.78; small neutral defects that the holes hide 1.12, 1.24, 1.40 | `run_clean_heat.py hiding` |
 | Turning points of ten gases from their largest g and density alone, one heat part and one loss for all (a = 1, k = 0.82), nothing fitted to single gases | C 144 K (measured 140 or more), X1 129 (126), D 77 (60 to 80), E 43 (20 to 60), P2 30 (24 to 40), P4 30 (24 to 48); misses: Wa 160 (85 to 100), B 63 (100 to 120), P1 27 (below 16), P3 26 (below 4.4) | `run_clean_heat.py turning` |
