@@ -1863,7 +1863,7 @@ def test_shifted_table_of_patelli():
 
 
 def test_holes_per_mg_and_hydrogen():
-    """Fig. S4: holes per Mg atom in the barrier, and what heating the wafer of Patelli et al. changes"""
+    """Fig. S1: holes per Mg atom in the barrier, and what heating the wafer of Patelli et al. changes"""
     import json
     import numpy as np
     S = json.load(open(os.path.join(HERE, "..", "data", "samples.json")))
@@ -1875,3 +1875,24 @@ def test_holes_per_mg_and_hydrogen():
     assert all(0.89 < 1 - h[n] / h["P1"] < 0.945 for n in ("P2", "P3", "P4"))
     R = lambda n, t: float(np.interp(t, *np.array(sorted((q[0], q[1]) for q in d["tables"][n] if q[1])).T))  # noqa: E731
     assert all(2.2 < R("P1", 489) / R(n, 489) < 2.6 for n in ("P2", "P4"))
+
+
+def test_link_between_spin_and_motion():
+    """run_spin_link.py: numbers of the papers; limits of the interference term"""
+    import numpy as np
+    import run_wal_check as wc
+    d = json_of("spin_link")
+    a, b = d["alpha = 0.26"], d["alpha free"]
+    assert 0.70 < b["alpha (meV nm)"] < 0.78 and b["rms (%)"] < 0.75 * a["rms (%)"]
+    m, c = b["P2, change of g from 16 to 4.4 K, measured and calculated"]
+    assert abs(m - c) < 0.03 and b["P3, change of g from 16 to 4.4 K, measured and calculated"][1] < 0.05 < 0.2 < b["P3, change of g from 16 to 4.4 K, measured and calculated"][0]
+    # strongest link: only the singlet part is left, and it raises g by (1 / 2 pi) ln(T1 / T2) when the phase breaking goes as T
+    f = lambda x: -(1 / np.pi) * (1.5 * np.log1p(1 / (x + 4 * 1e6 / 3)) - 0.5 * np.log1p(1 / x))  # noqa: E731
+    assert abs((f(1e-6) - f(1e-6 * 16 / 4.4)) - np.log(16 / 4.4) / (2 * np.pi)) < 1e-4
+    assert abs(d["largest gain by interference, 16 to 4.4, 16 to 8, 8 to 4.4 K"][0] - np.log(16 / 4.4) / (2 * np.pi)) < 1e-3 and d["measured gain, same steps"]["P3"] == [0.234, 0.07, 0.164]
+    q = d["repulsion term made smaller, six gases, alpha = 0.26"]
+    assert abs(q["1"]["F"] + 0.414) < 0.002 and abs(q["0.5"]["F"] + 0.50) < 0.01 and q["0.5"]["rms (%)"] < q["1"]["rms (%)"]
+    # a small field lowers g with the strong link and raises it with the weak one
+    k = "P3, magnetic field at 4.4 K"
+    assert b[k]["change there"] < -0.015 and 1.5 < b[k]["g lowest at (T)"] < 2.1 and min(a[k]["change of g at 0.1, 0.3, 1, 3, 9 T"]) > 0
+    assert wc.dg_curve([1e-3], 0.02, 0.0, 0.0)[0] > 0
