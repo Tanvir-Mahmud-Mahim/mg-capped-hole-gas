@@ -967,7 +967,7 @@ def test_figures_do_not_clash():
     """no text of the printed figures touches another text, a symbol, a line, a coloured area, a tick or the frame, and no symbol is cut (figstyle.clashes, written by make_figures.py)"""
     import json
     c = json.load(open(os.path.join(HERE, "..", "results", "figure_clashes.json")))
-    assert len(c) == 10 and not any(c.values())
+    assert len(c) == 12 and not any(c.values())
 
 
 def test_turning_point_from_the_other_curves():
@@ -1896,3 +1896,32 @@ def test_link_between_spin_and_motion():
     k = "P3, magnetic field at 4.4 K"
     assert b[k]["change there"] < -0.015 and 1.5 < b[k]["g lowest at (T)"] < 2.1 and min(a[k]["change of g at 0.1, 0.3, 1, 3, 9 T"]) > 0
     assert wc.dg_curve([1e-3], 0.02, 0.0, 0.0)[0] > 0
+
+
+def test_collisions_turn_the_spin():
+    """run_spin_mixing.py, run_spin_theory.py, run_spin_tests.py: the check against Golub and Pedersen (2002), limits, numbers of the papers"""
+    import numpy as np
+    import run_spin_mixing as sm
+    import run_spin_theory as st
+    # hard-wall well of their Fig. 1 at p a^2 = 0.8: 0.13 in the plane, 0.19 along the axis; the number of holes is kept
+    psi, z = sm.luttinger(0.8, nz=61, N=16)
+    v = sm.rates(psi, np.ones(len(z))).real
+    assert abs(v[0]) < 1e-9 and abs(v[1] - 0.13) < 0.01 and abs(v[2] - v[1]) < 1e-6 and abs(v[3] - 0.19) < 0.012
+    # another choice of the two states at each angle changes nothing
+    rng = np.random.default_rng(1)
+    U = [np.linalg.qr(rng.standard_normal((2, 2)) + 1j * rng.standard_normal((2, 2)))[0] for _ in psi]
+    w = sm.rates(np.array([np.tensordot(u, q, 1) for u, q in zip(U, psi)]), np.ones(len(z))).real
+    assert np.allclose(v[:4], w[:4], atol=1e-8)
+    m, t, c = json_of("spin_mixing"), json_of("spin_theory"), json_of("spin_tests")
+    inp = [m[n]["all depths"]["three spin rates, collisions only"][1] for n in ("D", "E", "P1", "P2", "P3", "P4")]
+    assert 0.028 < min(inp) < 0.030 and 0.079 < max(inp) < 0.081
+    a, b = t["six gases, no link"], t["six gases, computed"]
+    assert abs(a["F"] + 0.418) < 0.002 and abs(b["F"] + 0.398) < 0.002 and abs(a["rms (%)"] - 2.43) < 0.02 and abs(b["rms (%)"] - 1.69) < 0.02
+    better = [k for k, q in c["vary"].items() if isinstance(q, dict) and q["rms (%)"][1] < q["rms (%)"][0]]
+    assert len([q for q in c["vary"].values() if isinstance(q, dict)]) - len(better) == 1 and "mass 2.6" not in better
+    f = c["field"]
+    assert abs(f["six gases, no link, P2"]["change of g at 0.3, 1, 3, 9 T"][2] - 0.168) < 0.003 and abs(f["six gases, computed, P2"]["change of g at 0.3, 1, 3, 9 T"][2] - 0.011) < 0.002
+    # without turning the interference term is the textbook one, ln(tau_phi / tau) / pi; with fast turning in the plane it no longer depends on tau_phi
+    g = lambda x, w: -(np.sum(np.log1p(1 / (x + np.array(w)))) - np.log1p(1 / x)) / 2 / np.pi  # noqa: E731
+    assert abs((g(1e-6, [0, 0, 0]) - g(1e-5, [0, 0, 0])) + np.log(10) / np.pi) < 1e-4 and abs(g(1e-6, [0, 0.5, 0.5]) - g(1e-5, [0, 0.5, 0.5])) < 1e-4
+    assert st.spin_rates("P2", 2.64)[1] > 20 * st.spin_rates("P2", 2.64)[0]
