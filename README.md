@@ -188,6 +188,7 @@ python3 scripts/run_spin_link.py             # older fit with a free link betwee
 python3 scripts/run_spin_mixing.py           # how much of its spin a hole loses per collision, six-band states, check against Golub and Pedersen 2002 (about 5 min)
 python3 scripts/run_spin_theory.py           # theory of the loss with these spin rates, nothing fitted for the spin (about 1 min)
 python3 scripts/run_spin_tests.py            # variations, clean gases, density, turning points, test in a field (about 15 min)
+python3 scripts/run_repulsion_law.py         # repulsion weakened at low conductance as measured in InGaAs hole gases; does F grow on cooling (about 3 min)
 python3 scripts/run_data_checks.py           # is all Mg active, and how far may the Hall counts be wrong (about 8 min)
 python3 scripts/run_threshold.py             # gate voltage at which the hole channel switches off, against Mg under the gate and etch depth (about 1 h)
 python3 scripts/run_field_repulsion.py       # what a magnetic field does to holes that repulsion locks in place (about 1 h)
@@ -305,11 +306,13 @@ profiles used by the transport scripts.
 | Is the second heat part tied to AlN or to many holes (23 gases, one at a time, 60 to 226 K; 1 = as in the GaN/AlN gases) | 11 gases on AlGaN with up to 1.45e13 holes -0.2 +- 0.2, Q1 and Wa (AlGaN, 2.0 and 1.5e13) 1.0 +- 0.3, 9 dense gases at AlN 1.0 +- 0.1, X5 (AlN, 0.8e13) 0.2 +- 0.6. Sum of squared errors 23 (density) against 38 (AlN). Caution: Q1 and Wa show 2.3 and 1.5 times the holes the density model gives | `run_new_platforms.py second` |
 | Holes from the Hall voltage per Mg atom in the barrier (SIMS, 30 %), B, C, D, E | 0.80, 0.88, 0.96, 0.92 at 100 K; 1.12, 1.56, 1.53, 0.92 at 20 K | `make_figures.py` (figS17) |
 | Share of its spin that a hole loses per collision (mixing of the hole bands) | in the plane 2.9 % (E), 4.4 (D), 4.7 (P3), 6.9 (P4), 7.6 (P2), 8.0 (P1); along the axis 0.2 %; largest, 20 %, near 4e12 cm^-2; 0.2 % at 5e13. Spin-orbit energy 12 to 22 meV instead of 17: x 0.5 to 1.5; charges instead of points: x 1.2 to 1.5 | `run_spin_mixing.py`, `run_spin_tests.py` |
-| Six gases above g = 1 with these rates, nothing fitted for the spin | F = -0.398, rms 1.69 % (without turning -0.418, 2.43 %; P2 only from 16 K: 1.70 against 1.88 %). Variations F = -0.36 to -0.42. Three clean gases alone F = -0.41 (-0.32 to -0.43) | `run_spin_theory.py`, `run_spin_tests.py` |
-| Change of g from 16 to 4.4 K, measured / with turning / without | P2 -0.06 / -0.12 (-0.05 to -0.15) / -0.25; P3 +0.23 / -0.13 (-0.08 to -0.15) / -0.24, so P3 is not explained | `run_spin_theory.py` |
+| Six gases above g = 1 with these rates and the repulsion weakened as in InGaAs, nothing fitted for either | F = -0.384, rms 1.68 % (spins fixed -0.414, 2.30 %; P2 only from 16 K: 1.64 against 1.78 %). Variations F = -0.35 to -0.42. Three clean gases alone F = -0.40 (-0.30 to -0.43). Repulsion not weakened: F = -0.398, rms 1.69 % | `run_spin_theory.py`, `run_spin_tests.py` |
+| P1 at 8 K, not used in any fit: g(8 K) - g(16 K) | measured -0.018 +- 0.014, with turning spins -0.016, without -0.077 | `run_spin_tests.py p1` |
+| F and strength of the repulsion in InGaAs at the g_D of our gases (Minkov et al. 2007) | factor 0.35 (D) to 0.59 (P3), F = -0.44 to -0.47. Taking over F as well: rms 7.4 % | `run_repulsion_law.py` |
+| F that grows on cooling (first order, from 56 K) | g from 16 to 4.4 K: P3 +0.11 to +0.14, P2 +0.16 to +0.20 (measured +0.23 and -0.06) | `run_repulsion_law.py` |
+| Change of g from 16 to 4.4 K, measured / with turning / without | P2 -0.06 / -0.06 (-0.03 to -0.12) / -0.24; P3 +0.23 / -0.10 / -0.23, so P3 is not explained | `run_spin_theory.py`, `run_repulsion_law.py` |
 | Change of g at 4.4 K in 3 T, interference only, without / with turning | P2 +0.17 / +0.01, P3 +0.21 / +0.04 | `run_spin_tests.py` |
 | Older fit with a free link (2.1.0; repulsion not cut by the turning, so replaced) | alpha = 0.74 meV nm (largest calculated 0.26), rms 2.3 % (3.4 % with 0.26) | `run_spin_link.py` |
-| Whole repulsion term made smaller, as Minkov et al. (2007) found for holes in InGaAs at similar conductance | F = -0.398, -0.421, -0.463 for 1, 0.75, 0.5 times the term, rms 1.7, 1.6, 1.6 %. So F is known to about 0.1. Measured in InGaAs: -0.40 and -0.43 | `run_spin_tests.py` |
 | What the papers report about their contacts | separate contacts for current and voltage in 10 of 11 groups of samples, Hall voltage against field in 4, contacts tested in the cold in 1 (Chang et al., clean) | `data/contact_checks.json` |
 | Active share of the Mg in the caps of A to E, from the fit of Zhang et al. 2026, Fig. 4(b) | 79 to 83 % | `run_data_checks.py fit` |
 | Holes in B to E with 80 % of the Mg active (cap and barrier) | 68 to 90 % of the measured ones (94 to 106 % with all active); all of them need 93 to 106 % active, or 72 to 81 % if SIMS reads 30 % too low | `run_data_checks.py density` |

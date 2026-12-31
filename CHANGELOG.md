@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.0 (2026-12)
+
+- NEW: the logarithm of the repulsion gets the factor 1 - 4/(pi g_D) that Minkov et al., Phys. Rev. B 76, 165314 (2007), measured in InGaAs hole gases of the same conductance (run_repulsion_law.py, data/ingaas_minkov2007.json, now part of run_spin_theory.py). No number is fitted for it. P2 then loses 0.064 in g from 16 to 4.4 K, 0.062 is measured (0.12 without the factor). F = -0.38.
+- NEW CHECK: P1 at 8 K, from its Hall table and not used in any fit. Change of g from 16 to 8 K: measured -0.018 +- 0.014, theory -0.016 with turning spins, -0.077 without.
+- P3 below 16 K: a repulsion that grows on cooling would lift P2 more than P3, which is not seen.
+- CORRECTED: 2.1.0 and 2.2.0 quoted F of InGaAs as -0.40 to -0.43. The full paper gives -0.38 in good conductors and -0.44 to -0.47 at the conductance of our gases.
+- fig3(a) takes the Drude g from the new theory (bars change by up to 3 % of the resistance). fig_spin is less tall.
+- One new test (104 in all).
+
 ## 2.2.0 (2026-12)
 
 - NEW: collisions turn the spin of the holes. run_spin_mixing.py computes how much of its spin a hole loses per collision, from the mixing of the hole bands (as Golub and Pedersen, Phys. Rev. B 65, 245311 (2002), for GaAs; their Fig. 1 is reproduced). 3 to 8 % in the plane, 0.2 % along the axis in the six gases above g = 1.
