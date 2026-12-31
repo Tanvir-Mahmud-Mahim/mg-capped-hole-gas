@@ -2,7 +2,7 @@
 
 data: each of the ten gases alone, R = (h/e^2) / (g_1 + c f(T)) + a heat / (e p), with g_1, c and a free, for three shapes of the loss f = ln(T/100 K) / pi (then c = k), sqrt(T/10 K) - sqrt(10), and (T - 100 K) / 50 K.
 errors: the scatter of c that errors alone give. Artificial sets of the ten gases with the same loss and the same heat part in all, the measured temperatures, and errors that we ASSUME (one standard deviation):
-   readings at random 1 % (printed tables of P1, P2, P4; X1), 2 % (P3, where the printed numbers differ by up to 8 %), 3 % (B to E, Wa, read from figures), a slope of 1 % over the range, heat part 10 % and the curve of any one of the three clean gases, density 15 %, size of the device 10 %.
+   readings at random 1 % (printed tables of P1 to P4; X1), 3 % (B to E, Wa, read from figures), a slope of 1 % over the range, heat part 10 % and the curve of any one of the three clean gases, density 15 %, size of the device 10 %.
    "1 % everywhere" repeats the assumption of run_clean_heat.py errors, which is too small for the curves read from figures.
 true: the same with a true scatter of k added (logarithm). How much can hide in the data, and how much is excluded.
 weighted: as errors, but each gas weighted with its own error, sum of ((c - common) / error)^2. This is the stricter test, since E and P3, which are badly known, no longer hide the others.
@@ -27,7 +27,7 @@ import run_clean_heat as ch  # noqa: E402
 OUT = os.path.join(HERE, "..", "results", "common_loss.json")
 r3, H, QE = ch.r3, ch.H, ch.QE
 N = ("P1", "P2", "P3", "P4", "D", "E", "X1", "Wa", "B", "C")
-READ = {"P1": 0.01, "P2": 0.01, "P3": 0.02, "P4": 0.01, "D": 0.03, "E": 0.03, "X1": 0.01, "Wa": 0.03, "B": 0.03, "C": 0.03}
+READ = {"P1": 0.01, "P2": 0.01, "P3": 0.01, "P4": 0.01, "D": 0.03, "E": 0.03, "X1": 0.01, "Wa": 0.03, "B": 0.03, "C": 0.03}
 SHAPE = {"logarithm": lambda T: np.log(T / 100) / np.pi, "square root": lambda T: np.sqrt(T / 10) - np.sqrt(10), "straight line": lambda T: (T - 100) / 50}
 
 

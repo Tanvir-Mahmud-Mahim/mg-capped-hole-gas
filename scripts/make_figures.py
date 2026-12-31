@@ -259,11 +259,11 @@ def fig1():
 def lowest_resistance(a, calc=True):
     """temperature of the lowest resistance against g for all gases with a minimum (spacer_series.json); arrows: still falling at the coldest point; open circles: from g and density alone with the balance of heat and loss (results/clean_heat.json, turning; Wa with the stronger heat part of dense, disordered gases)"""
     d, tu = load("spacer_series.json")["data"]["lowest resistance"], load("clean_heat.json")["turning"]
-    dense = load("new_platforms.json")["strength"]["Wa, lowest resistance at (K), k = 0.88"][0]      # many holes and strong disorder: heat acts more strongly
+    dense = load("new_platforms.json")["strength"]["Wa, lowest resistance at (K), k = 0.82"][0]      # many holes and strong disorder: heat acts more strongly
     a.axvspan(G_LO, G_HI, color="0.86", lw=0, gid="back")
     tr = {**{lab: t for _, lab, t in SAMPLES}, "Wa": "I", "X1": "U"}
     lab = {"B": (0.50, 108, "right"), "C": (0.28, 150, "right"), "Wa": (0.75, 91, "left"), "X1": (0.73, 122, "left"), "D": (1.16, 68, "left"), "P2": (1.45, 44, "right"),
-           "P4": (1.55, 19, "right"), "E": (1.80, 53, "left"), "P1": (2.02, 12, "left"), "P3": (2.36, 25, "left")}
+           "P4": (1.655, 11, "center"), "E": (1.80, 53, "left"), "P1": (1.99, 13, "left"), "P3": (2.36, 12, "left")}
     for n, (x_, y_, ha) in lab.items():
         v = d[n]
         if v["still falling"]:
@@ -275,15 +275,15 @@ def lowest_resistance(a, calc=True):
                 a.errorbar(v["g"], y, yerr=9, lolims=True, fmt="none", color=COL[tr[n]], lw=0.8, capsize=1.8)
             a.errorbar(v["g"], y, yerr=[[y - lo], [hi - y]], fmt="o", color=COL[tr[n]], ms=2.8, mew=0, lw=0.8)
         if calc:
-            y = dense if n == "Wa" else tu[n]["calculated, a = 1, k = 0.88"][0]
+            y = dense if n == "Wa" else tu[n]["calculated, a = 1, k = 0.82"][0]
             a.plot(v["g"], y, "o", mfc="none", mec="0.25", mew=0.7, ms=4.4, zorder=5)
         a.text(x_, y_, n, fontsize=8.5, va="center", ha=ha, color=COL[tr[n]])
-    a.text(G_HI + 0.06, 168, "crossover", fontsize=8, va="center", ha="left", color="0.3")
+    a.text(G_HI + 0.06, 164, "crossover", fontsize=8, va="center", ha="left", color="0.3")
     if calc:
         a.text(0.47, 154, "calculated", fontsize=8, va="center", ha="left", color="0.25")
     a.text(0.18, 28, "more resistive\nwhen colder", fontsize=8, va="center", ha="left", color="0.35")
     a.set_xlim(0.10, 2.75)
-    a.set_ylim(0, 180)
+    a.set_ylim(-10, 180)
     a.set_yticks([0, 40, 80, 120, 160])
     a.set_xlabel("Largest conductance $g$")
     a.set_ylabel("Temperature at which\na gas conducts best (K)", linespacing=1.05)
@@ -298,7 +298,7 @@ def curves_of_g(b):
         b.plot(arr[:, 0], g, "o", color=COL[tr], ms=2.4, mew=0)
     wt = load("wang_check.json")["trace_20_100K"]
     b.plot(wt[0], H_E2 / np.array(wt[1]), ls=(0, (1, 1.2)), color=COL["I"], lw=1.1)
-    for lab, x_, y_ in (("P3", 24, 2.40), ("P1", 11, 2.02), ("P2", 6, 1.31), ("P4", 88, 1.46), ("E", 107, 1.60),
+    for lab, x_, y_ in (("P3", 28, 2.11), ("P1", 10.5, 1.83), ("P2", 6, 1.31), ("P4", 88, 1.46), ("E", 107, 1.60),
                         ("D", 107, 1.02), ("Wa", 107, 0.79), ("B", 107, 0.56), ("C", 107, 0.33)):
         b.text(x_, y_, lab, fontsize=9, va="center", ha="center", color=COL[{**{q: t for _, q, t in SAMPLES}, "Wa": "I"}[lab]])
     b.set_xlim(0, 114)
@@ -340,20 +340,20 @@ def fig2():
 
 
 def without_heat(c):
-    """g of the six gases above g = 1 when the heat part of clean gases of the same density is taken out, against the logarithm of the temperature, each from its own value at 100 K. Line: one slope for all, 0.88 ln(T) / pi (results/clean_heat.json, a = 1)"""
+    """g of the six gases above g = 1 when the heat part of clean gases of the same density is taken out, against the logarithm of the temperature, each from its own value at 100 K. Line: one slope for all, 0.82 ln(T) / pi (results/clean_heat.json, a = 1)"""
     d = load("clean_heat.json")["cold"]
     k, g1, tr = d["a = 1"]["k"][0], d["a = 1"]["g at 100 K without heat"], {q: t for _, q, t in SAMPLES}
     T = np.array([14, 150.0])
     c.plot(T, k / np.pi * np.log(T / 100), "-", color="0.45", lw=1.0, gid="back")
     for n, m in (("P3", "o"), ("P1", "s"), ("E", "D"), ("P4", "o"), ("P2", "s"), ("D", "^")):
-        v = np.array([q for q in d["g without heat"][n] if q[0] >= 12])
+        v = np.array([q for q in d["g without heat"][n]])
         c.plot(v[:, 0], v[:, 1] - g1[n], m, color=COL[tr[n]], ms={"^": 3.6, "D": 2.8}.get(m, 3.0), mew=0, label=n)
     c.set_xscale("log")
-    c.set_xlim(13, 160)
+    c.set_xlim(3.8, 165)
     c.set_ylim(-0.68, 0.32)
-    c.xaxis.set_major_locator(FixedLocator([20, 50, 100]))
-    c.xaxis.set_major_formatter(FixedFormatter(["20", "50", "100"]))
-    c.xaxis.set_minor_locator(FixedLocator([30, 40, 60, 70, 80, 90]))
+    c.xaxis.set_major_locator(FixedLocator([5, 10, 20, 50, 100]))
+    c.xaxis.set_major_formatter(FixedFormatter(["5", "10", "20", "50", "100"]))
+    c.xaxis.set_minor_locator(FixedLocator([4, 6, 7, 8, 9, 30, 40, 60, 70, 80, 90]))
     c.xaxis.set_minor_formatter(NullFormatter())
     c.set_yticks([-0.6, -0.4, -0.2, 0, 0.2])
     c.set_xlabel("Temperature (K)")
@@ -703,7 +703,7 @@ def scale(ax):
 def heat_needed(a):
     """heat part that seven gases measured both cold and warm would need, without (open) and with the loss in the cold (filled)"""
     # heat part that seven gases measured both cold and warm seem to need, without and with the loss (results/clean_heat.json, mooij)
-    q = load("clean_heat.json")["mooij"]["heat needed by seven gases without a loss, with k = 0.73, with k = 0.88"]
+    q = load("clean_heat.json")["mooij"]["heat needed by seven gases without a loss, with k = 0.77, with k = 0.82"]
     g = {n: v["g"] for n, v in load("spacer_series.json")["data"]["lowest resistance"].items()}
     a.axhspan(0.8, 1.2, color="0.88", lw=0, gid="back")
     a.axhline(1, color="0.5", lw=0.8, gid="back")
@@ -869,55 +869,51 @@ def figS16():
 
 
 def figS17():
-    """What the papers report about their contacts (a), and how far all Hall counts may be off before a statement of the paper fails (b)."""
-    d = json.load(open(os.path.join(F.ROOT, "data", "contact_checks.json")))
-    fig = plt.figure(figsize=(3.4, 2.95))
-    a, b = fig.add_axes([0.255, 0.44, 0.735, 0.41]), fig.add_axes([0.39, 0.125, 0.58, 0.215])
-    checks(a, d["sources"])
-    limits(b)
-    F.label(a, "(a)", x=-0.34, y=1.24)
-    F.label(b, "(b)", x=-0.67, y=1.02)
+    """Two checks of the data. (a) Holes counted with the Hall effect over the Mg atoms in the barrier (B to E). (b) Holes in the four pieces of one wafer, as grown (much hydrogen) and heated (little)."""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.28), gridspec_kw={"wspace": 0.42})
+    holes_per_mg(a)
+    hydrogen(b)
+    F.label(a, "(a)", x=-0.3)
+    F.label(b, "(b)", x=-0.26)
     F.save(fig, "figS17", F.COLUMN)
 
 
-def checks(a, src, size=8.0, ms=5.2, heads=("Separate\ncurrent and\nvoltage", "Hall voltage\nagainst\nfield", "Contacts\ntested in\nthe cold")):
-    """one dot per question and source: filled, reported; open, not reported; dash, paper not read in full"""
-    blue, n = "#0072B2", len(src)
-    for i, s in enumerate(src):
-        y = n - 1 - i
-        if i % 2 == 0:
-            a.axhspan(y - 0.5, y + 0.5, color="0.94", lw=0, gid="back")
-        a.text(-0.62, y, s["label"], fontsize=size, ha="right", va="center_baseline")
-        for j, c in enumerate(s["checks"]):
-            if c is None:
-                a.plot([j - 0.07, j + 0.07], [y, y], "-", color="0.45", lw=1.0)
-            else:
-                a.plot(j, y, "o", ms=ms, mfc=blue if c else "white", mec=blue if c else "0.45", mew=0.8)
-    for j, h in enumerate(heads):
-        a.text(j, n - 0.35, h, fontsize=size, ha="center", va="bottom", linespacing=0.95)
-    a.set_xlim(-0.55, 2.5)
-    a.set_ylim(-0.5, n - 0.5)
-    a.axis("off")
-
-
-def limits(b, size=8.0):
-    q, blue = load("data_checks.json")["limits"], "#0072B2"
-    rows = (("Order of the turns", None), ("Loss in the cold", None), ("Calculated turns", q["seven of eight turning temperatures within 25 %"]), ("Heat as in clean gases", q["heat as in clean gases, mean strength 0.75 to 1.25"]), ("Calculated number", q["calculated number of holes in B to E within 25 %"]))
-    for i, (lab, r) in enumerate(rows):
-        y = len(rows) - 1 - i
-        if r is None:
-            b.barh(y, np.log2(2.0) - np.log2(0.5), left=-1, height=0.5, color=blue, lw=0)
+def holes_per_mg(a, size=8.0, ms=3.2, lw=1.0):
+    d, mg = load("hall_patches.json")["Hall_density_cm2"], {n: S[k]["nMg_bar"] for n, k in (("B", "Zheng B"), ("C", "Zheng C"), ("D", "Zheng D"), ("E", "Zheng E / Ng"))}
+    a.axhspan(1, 2, color="0.92", lw=0, gid="back")
+    a.axhline(1, color="0.35", lw=0.8 * lw, gid="back")
+    a.text(75, 1.62, "more holes than\nMg atoms", fontsize=size, ha="center", va="center", color="0.25", linespacing=1.05)
+    for n, co in (("B", "#D55E00"), ("C", "#D55E00"), ("D", "#E69F00"), ("E", "#0072B2")):
+        t = sorted((float(q), v / mg[n]) for q, v in d[n].items())
+        a.plot(*zip(*t), "o-", color=co, ms=ms, lw=lw, mew=0)
+        if n == "C":
+            a.text(t[0][0] + 1, t[0][1] + 0.095, n, fontsize=size + 0.5, ha="center", va="center", color=co)
         else:
-            b.barh(y, np.log2(r[1] / r[0]), left=np.log2(r[0]), height=0.5, color=blue, alpha=0.45, lw=0)
-    b.axvline(0, color="k", lw=0.7)
-    b.set_yticks(range(len(rows)))
-    b.set_yticklabels([r[0] for r in rows][::-1], fontsize=size)
-    b.set_xlim(-1, 1)
-    b.set_ylim(-0.55, len(rows) - 0.45)
-    b.set_xticks(np.log2([0.5, 0.7, 1, 1.4, 2]))
-    b.set_xticklabels(["0.5", "0.7", "1", "1.4", "2"], fontsize=size)
-    b.set_xlabel("Error of all Hall counts (factor)", labelpad=2)
-    b.tick_params(axis="y", left=False, right=False)
+            a.text(t[0][0] - 5, t[0][1] - 0.05 * (n == "D"), n, fontsize=size + 0.5, ha="right", va="center_baseline", color=co)
+    a.set_xlim(0, 150)
+    a.set_ylim(0.6, 1.8)
+    a.set_xticks([0, 50, 100])
+    a.set_yticks([0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8])
+    a.set_xlabel("Temperature (K)")
+    a.set_ylabel("Holes per Mg atom")
+
+
+def hydrogen(b, size=8.0, lw=1.1):
+    t = json.load(open(os.path.join(F.ROOT, "data", "gan_anneal_patelli2026.json")))["tables"]
+    for n, co in (("P2", "#0072B2"), ("P3", "#0072B2"), ("P4", "#0072B2"), ("P1", "#D55E00")):
+        v = np.array(sorted((r[0], r[3] * 1e-18) for r in t[n] if r[3] and 20 <= r[0] <= 500))
+        g = np.arange(24, 500.1, 12.0)
+        y = np.array([np.median(v[np.abs(v[:, 0] - q) < 9, 1]) if (np.abs(v[:, 0] - q) < 9).any() else np.nan for q in g])
+        k = np.isfinite(y)
+        b.plot(g[k], y[k], color=co, lw=lw)
+    b.text(300, 2.75, "heated,\nlittle hydrogen", fontsize=size, ha="right", va="center", color="#0072B2", linespacing=1.05)
+    b.text(490, 0.43, "as grown,\nmuch hydrogen", fontsize=size, ha="right", va="center", color="#D55E00", linespacing=1.05)
+    b.set_xlim(0, 510)
+    b.set_ylim(0, 4)
+    b.set_xticks([0, 200, 400])
+    b.set_yticks([0, 1, 2, 3, 4])
+    b.set_xlabel("Temperature (K)")
+    b.set_ylabel("Holes ($10^{13}$ cm$^{-2}$)", labelpad=3)
 
 
 def figS8():
@@ -1082,25 +1078,26 @@ def fig_two_effects():
 
 
 def figS4():
-    """(a) The six gases above g = 1 with the theory (results/flat_line_test.json); (b) B and C with
+    """(a) The six gases above g = 1 with the theory (results/clean_heat.json); (b) B and C with
     their low-energy holes unable to move (results/mobility_edge.json); (c) four gases at 20 K, measured and in the two states calculated with exchange."""
     import run_full_interaction as rf
     import run_clean_heat as ch
     import phonons
     import run_mobility_edge as me
     rf.HEAT = lambda n, T: ch.resistance(ch.PD[n], T)
-    ft = load("flat_line_test.json")
     fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.0), gridspec_kw={"wspace": 0.36})
     cur = low_t_curves(120.0, 80.0)
-    # (a) the six gases above g = 1 with the theory (results/flat_line_test.json, run_flat_line_test.py)
-    th = load("flat_line_test.json")["theory"]["theory, t integral"]
+    # (a) the six gases above g = 1 with the theory (results/clean_heat.json, theory); P3 is fitted from 16 K, its two colder readings are open
+    th = load("clean_heat.json")["theory"]["alpha = 0.26"]
     for i, lab in enumerate(["D", "P2", "P4", "E", "P1", "P3"]):
         arr, tr = cur[lab]
         arr = arr[arr[:, 0] <= (56 if lab[0] == "P" else 70)]
         up = 0.38 * i
         T = np.linspace(arr[0, 0], arr[-1, 0], 40)
-        a.plot(T, H_E2 / rf.model_R(lab, T, th["g_D"][lab], th["F"], th["alpha_meV_nm"], mode="full") + up, "-", color="0.2", lw=0.8, zorder=1)
-        mark(a, arr[:, 0], H_E2 / arr[:, 1] + up, tr, ms=3, zorder=2)
+        a.plot(T, H_E2 / rf.model_R(lab, T, th["g_D"][lab], th["F"], th["alpha"], mode="full") + up, "-", color="0.2", lw=0.8, zorder=1)
+        cold = (arr[:, 0] < 12) & (lab == "P3")
+        mark(a, arr[~cold, 0], H_E2 / arr[~cold, 1] + up, tr, ms=3, zorder=2)
+        a.plot(arr[cold, 0], H_E2 / arr[cold, 1] + up, "o", color=COL[tr], mfc="white", ms=2.8, mew=0.8, zorder=2)
         a.text(74, H_E2 / arr[-1, 1] + up, lab, fontsize=8, va="center", ha="left")
     a.set_xlim(0, 88)
     a.set_ylim(0.6, 4.35)

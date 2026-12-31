@@ -87,7 +87,7 @@ def warm():
         w, s = warming(n, T, old)
         gd = float(np.mean(load("budget_xc.json")["D, AlN below" if n == "D" else n]["g_Drude"]))
         o[n] = {"Fermi temperature (K)": r3(np.pi * HB ** 2 * ch.PD[n] * 1e4 / M / KB), "shares: neutral Mg, charges, the same at every energy": s, "conductance at 16, 30, 60, 100, 130 K over that at 0 K": [[r3(x) for x in v] for v in w],
-                "change of g from 16 to 130 K by warming": [r3(gd * (v[-1] - v[0])) for v in w], "by the loss, k = 0.88": r3(0.88 / np.pi * np.log(130 / 16))}
+                "change of g from 16 to 130 K by warming": [r3(gd * (v[-1] - v[0])) for v in w], "by the loss, k = 0.82": r3(0.82 / np.pi * np.log(130 / 16))}
         F[n] = warming(n, D[n][:, 0], old)[0].mean(0) / warming(n, 100.0, old)[0].mean(0)
 
     def res(q):

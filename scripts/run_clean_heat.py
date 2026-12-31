@@ -2,26 +2,26 @@
 
 yu: three clean gases without Mg (Yu et al. 2024; data/gan_heat_curves.json) with p = 0.5 to 1.0e13 cm^-2 and cold resistances of 2.6 to 6.6 kOhm. Scattering that heat adds, e p (R(T) - R(10 K)) as 1/mobility, is the same in all three.
    rate(T) is their mean; resistance(p, T) = rate(T) / (e p) is what the same scattering adds to a gas of density p. Nothing is fitted.
-amount: how much of this heat part each other gas of low density needs, a in R = (h/e^2) / (g_1 + k ln(T/100 K) / pi) + a rate / (e p), g_1 and a free, with k = 0, 0.73 and 0.88 (see cold).
+amount: how much of this heat part each other gas of low density needs, a in R = (h/e^2) / (g_1 + k ln(T/100 K) / pi) + a rate / (e p), g_1 and a free, with k = 0, 0.77 and 0.82 (see cold).
    If heat added scattering in proportion to disorder, a would grow with the scattering of the cold gas, by a factor of ten over these gases.
    ten gases one by one: a and k of P1 to P4, D, E, X1, Wa, B, C, each over all its readings. The scatter of k/a says how far off a turning point is when one a and one k are used for all.
 cold: six gases with g > 1 (P1 to P4, D, E) from 16 to 130 K with TWO numbers for all, a and k, and one g_1 per gas. Then each gas alone, one gas left out, each of the three clean curves in place of the mean, a = 1 fixed, and other shapes of the heat part.
-   k = 1 is what interference of the holes alone gives in the simplest theory. P3 by density times mobility (its printed resistances do not agree with these).
+   k = 1 is what interference of the holes alone gives in the simplest theory. P2 and P3 with the resistances at their right temperatures (since 2.0.0, see Patelli_SI_correction in data/samples.json).
 dense: seven GaN/AlN gases without Mg at the holes and with nearly the same high density. R(T) - R(cold) against R(cold): straight line at each temperature (a part common to all and a part in proportion to the disorder).
 turning: temperature of the lowest resistance of ten gases from their largest g and their density alone, with the clean heat part and one k for all (a, k from cold), nothing fitted to single gases. C, X1, B and Wa were not used to find k. Below 30 K the heat part is continued as T^1.7.
    Near the minimum (h/e^2) k / (pi g^2) = T dR_heat/dT, so the turning point falls with g and grows with the density.
 turntest: is the agreement of these turning points a product of the fit of k. k from P1 and P3 alone, the two gases that do not turn (also other ranges and each of them), and for each gas k from the others; then the eight turning points again.
    Next to simpler rules (one temperature for all, A/g, a power of g, density alone; each gas predicted from the other seven), one density for all, and chance (the measured points given to the gases in all 40320 orders).
 second: the part of the heat that grows with the disorder, found in the seven GaN/AlN gases without Mg (dense): R(T) = R0 + A(T) (5e13 / p) + b B(T) R0, b = 1 there. Is it present in the other gases.
-   (1) P1 to P4, D, E (and X1) together with shared k, a and b. (2) Each gas from 75 K up with ONE number of its own, by the clean heat part (loss 0 or 0.88) or by the rule of the GaN/AlN gases taken unchanged (its small loss is contained in it). X2 to X5 have AlN right at the holes like the GaN/AlN gases, X1 of the same series has not.
+   (1) P1 to P4, D, E (and X1) together with shared k, a and b. (2) Each gas from 75 K up with ONE number of its own, by the clean heat part (loss 0 or 0.82) or by the rule of the GaN/AlN gases taken unchanged (its small loss is contained in it). X2 to X5 have AlN right at the holes like the GaN/AlN gases, X1 of the same series has not.
    (3) the rule from six of the seven GaN/AlN gases. (4) X2 and X3 with their Hall densities or ours, and what Al (results/measured_al.json) then gives of the scattering that is needed.
    This corrects 1.83.0, which took the heat part of X2 and X3 as a sign against their Hall densities.
 mooij: in disordered metals the resistance rises less with heat the more resistive the metal is (Mooij, Phys. Status Solidi A 17, 521 (1973)). His rule is for disordered alloys, mostly of transition metals, with a coefficient measured near room temperature and data up to 1100 K. Proposed reasons: the free path reaches a lower limit (Mooij himself; here as a limit in parallel, 1/R = 1/(R0 + heat) + 1/Rmax), disorder weakens the heat part itself (Ciuchi et al., npj Quantum Mater. 3, 44 (2018)), or a loss from interference hides it (Gantmakher, JETP Lett. 94, 626 (2011)).
-   coefficient: his plot for our gases, (1/R) dR/dT at 100 K against R, straight lines in ln T through the readings from 69 to 145 K, no model; and the R at which the balance (a = 1, k = 0.88) gives zero, for three densities.
+   coefficient: his plot for our gases, (1/R) dR/dT at 100 K against R, straight lines in ln T through the readings from 69 to 145 K, no model; and the R at which the balance (a = 1, k = 0.82) gives zero, for three densities.
    Ten gases over all their readings, two numbers per gas each: heat part x a without a loss (it can only rise or fall with T, never turn), or the full clean heat part with a loss k. Then how much heat the seven gases measured both cold and warm seem to need without and with a loss (from amount).
-errors: how much of the gas-to-gas scatter of a and k do errors alone give. 200 artificial sets of the ten gases with a = 1 and k = 0.88 for all, the same temperatures, and errors that we ASSUME (one standard deviation): readings 1 % at random and 1 % as a slope over the whole range,
+errors: how much of the gas-to-gas scatter of a and k do errors alone give. 200 artificial sets of the ten gases with a = 1 and k = 0.82 for all, the same temperatures, and errors that we ASSUME (one standard deviation): readings 1 % at random and 1 % as a slope over the whole range,
    heat part 10 % and the curve of any one of the three clean gases, density 15 %, size of the device 10 %. Fitted like the data. Then the loss that the theory of run_full_interaction.py (F and g_D from theory) gives for each of the six gases, as a straight line of g against ln T from 16 to 60 K, next to the data without the heat part.
-mose2: the balance in another material. One gated MoSe2 sample (Kim et al. 2026, data/mose2_kim2026.json), the only one of our gated samples with printed densities. Heat part from the best curve (holes 6.22, electrons 2.57e12 cm^-2, without its own loss), scaled with 1/density; loss k = 0.88 from GaN; nothing fitted.
+mose2: the balance in another material. One gated MoSe2 sample (Kim et al. 2026, data/mose2_kim2026.json), the only one of our gated samples with printed densities. Heat part from the best curve (holes 6.22, electrons 2.57e12 cm^-2, without its own loss), scaled with 1/density; loss k = 0.82 from GaN; nothing fitted.
    Also the heat part of the six curves above the crossover on its own, e p (R(T) - R(cold)): is it the same at each density.
 mos2: the same two questions in two MoS2 samples with Hall densities (Baugher et al. 2013, data/mos2_baugher2013.json), M1 (one layer) and B2 (two layers). Density linear in the gate voltage, line through the values at 5 K for 0, 25 and 50 V, continued to the other voltages (0.10, 0.30 and 0.50e13 cm^-2 for B2 at -75, -50 and -25 V are such continued values).
 bulk: is the heat part as strong as that of holes in bulk GaN? Mobility of lightly doped p-GaN, 86, 31 cm^2/Vs at 200, 300 K (Horita et al., Jpn. J. Appl. Phys. 56, 031001 (2017), data/gan_bulk_mobility.json; Hall), and of the first-principles calculation, 168, 85, 44 at 100, 200, 300 K (Ponce et al., Phys. Rev. B 100, 085204 (2019), Table II, drift).
@@ -70,13 +70,10 @@ def resistance(p, T, a=1.0):
 
 
 def curves():
-    """name: (T, R), density; P3 by density times mobility"""
+    """name: (T, R), density; P2 and P3 with the resistances at their right temperatures (Patelli_SI_correction in samples.json)"""
     import run_heat_law as hl
-    import run_scaling_theory as st
     G = hl.gases()
-    o = {k: (np.array(G[k][0], float), PD[k]) for k in ("P1", "P2", "P4", "D", "E", "X2", "X3", "X4", "X5")}
-    o["P3"] = (np.array([[r[0], 1 / (QE * r[3] * 1e-5 * r[2])] for r in st.SAMP["Patelli_SI_hall_vs_T"]["860C"] if r[2] and r[3]]), PD["P3"])
-    o["P3, printed resistance"] = (np.array(G["P3"][0], float), PD["P3"])
+    o = {k: (np.array(G[k][0], float), PD[k]) for k in ("P1", "P2", "P3", "P4", "D", "E", "X2", "X3", "X4", "X5")}
     for k, v in hl.edge_gases().items():
         o[k] = (np.array(v[0], float), PD[k])
     h = js("samples.json")["Wang 2026"]["Hall_T_p_mu"]                          # Wa above 100 K from density and mobility
@@ -132,24 +129,24 @@ def amount():
     C, o = curves(), {}
     for n in ("P1", "P2", "P3", "P4", "D", "E", "E, warm", "X1", "Wa", "X2", "X3", "X4", "X5", "ShA", "ShB"):
         a, p = C[n]
-        r = [fit(C, (n,), 40 if n[0] in "PDE" else 80, 216, k=k) for k in (0.0, 0.73, 0.88)]
+        r = [fit(C, (n,), 40 if n[0] in "PDE" else 80, 216, k=k) for k in (0.0, 0.77, 0.82)]
         g1 = r[1]["g at 100 K without heat"][n]
-        o[n] = {"a (k = 0, 0.73, 0.88)": [v["a"][0] for v in r], "rms (%)": [v["rms (%)"][n] for v in r], "scattering without heat (1e-3 V s/cm^2)": r3(1e3 * QE * np.mean(p) * H / g1)}
+        o[n] = {"a (k = 0, 0.77, 0.82)": [v["a"][0] for v in r], "rms (%)": [v["rms (%)"][n] for v in r], "scattering without heat (1e-3 V s/cm^2)": r3(1e3 * QE * np.mean(p) * H / g1)}
     for n in "BC":                                                           # g < 1: fitted from 40 to 140 K
-        r = [fit(C, (n,), 40, 140, k=k) for k in (0.73, 0.88, 1.2)]
-        o["g < 1, " + n] = {"a with k = 0.73, 0.88, 1.2": [v["a"][0] for v in r], "rms (%)": [v["rms (%)"][n] for v in r]}
+        r = [fit(C, (n,), 40, 140, k=k) for k in (0.77, 0.82, 1.2)]
+        o["g < 1, " + n] = {"a with k = 0.77, 0.82, 1.2": [v["a"][0] for v in r], "rms (%)": [v["rms (%)"][n] for v in r]}
     a, p = C["Pa"]                                                           # two readings only, 77 and 300 K (rate to 290 K, 3 % more at 300 K)
-    q = [(a[-1, 1] - H / (H / a[0, 1] * 1.13 + k / np.pi * np.log(300 / 77))) * QE * p / (1.03 * rate(290)) for k in (0.0, 0.73, 0.88)]
-    o["Pa"] = {"a (k = 0, 0.73, 0.88)": [r3(v) for v in q], "scattering without heat (1e-3 V s/cm^2)": r3(1e3 * QE * p * a[0, 1] / 1.13)}
+    q = [(a[-1, 1] - H / (H / a[0, 1] * 1.13 + k / np.pi * np.log(300 / 77))) * QE * p / (1.03 * rate(290)) for k in (0.0, 0.77, 0.82)]
+    o["Pa"] = {"a (k = 0, 0.77, 0.82)": [r3(v) for v in q], "scattering without heat (1e-3 V s/cm^2)": r3(1e3 * QE * p * a[0, 1] / 1.13)}
     for i, n in enumerate(NAMES):
         s = (TY >= 90) & (TY <= 200)
-        o["Yu " + n] = {"a (k = 0, 0.73, 0.88)": [r3(np.mean(ADD[i][s] / MEAN[s]))] * 3, "scattering without heat (1e-3 V s/cm^2)": r3(1e3 * QE * _y[n]["p"][0] * 1e13 * _y[n]["R_ohm"][0])}
+        o["Yu " + n] = {"a (k = 0, 0.77, 0.82)": [r3(np.mean(ADD[i][s] / MEAN[s]))] * 3, "scattering without heat (1e-3 V s/cm^2)": r3(1e3 * QE * _y[n]["p"][0] * 1e13 * _y[n]["R_ohm"][0])}
     for n, ph in (("X2", 5.2e13), ("X3", 4.3e13)):                            # with the Hall density in place of the calculated one (PD)
-        o["g with Hall density, " + n] = {"a, k = 0.73": fit({n: (C[n][0], ph)}, (n,), 80, 216, k=0.73)["a"][0]}
-    v = np.array([d["a (k = 0, 0.73, 0.88)"][1] for m, d in o.items() if m[:2] not in ("Yu", "E", "g ") + ALN])
+        o["g with Hall density, " + n] = {"a, k = 0.77": fit({n: (C[n][0], ph)}, (n,), 80, 216, k=0.77)["a"][0]}
+    v = np.array([d["a (k = 0, 0.77, 0.82)"][1] for m, d in o.items() if m[:2] not in ("Yu", "E", "g ") + ALN])
     x = np.array([d["scattering without heat (1e-3 V s/cm^2)"] for m, d in o.items() if m[:2] not in ("Yu", "E", "g ") + ALN])
     o["Mg-capped gases"] = {"which": "all but X2 to X5", "number": len(v), "mean, scatter, smallest, largest": [r3(v.mean()), r3(v.std(ddof=1)), r3(v.min()), r3(v.max())], "scattering without heat, smallest, largest": [r3(x.min()), r3(x.max())]}
-    al = [(d["scattering without heat (1e-3 V s/cm^2)"], d["a (k = 0, 0.73, 0.88)"][1]) for m, d in o.items() if m not in ("E", "Mg-capped gases") and m[:2] != "g "]
+    al = [(d["scattering without heat (1e-3 V s/cm^2)"], d["a (k = 0, 0.77, 0.82)"][1]) for m, d in o.items() if m not in ("E", "Mg-capped gases") and m[:2] != "g "]
     s, c = np.polyfit(*np.log(np.array(al)).T, 1, cov=True)
     o["power of a against the scattering without heat, all gases of low density"] = [r3(s[0]), r3(np.sqrt(c[0, 0]))]
     return o
@@ -165,7 +162,7 @@ def cold():
     o["no loss in the cold (k = 0)"] = fit(C, SIX, 16, 130, k=0.0)
     o["one gas left out"] = {n: {q: v for q, v in fit(C, [m for m in SIX if m != n], 16, 130).items() if q in "ak"} for n in SIX}
     o["one clean gas instead of the mean"] = {m: {q: v for q, v in fit(C, SIX, 16, 130, f=lambda T, i=i: rate(T, i)).items() if q in "ak"} for i, m in enumerate(NAMES)}
-    o["each gas alone"] = {n: fit(C, (n,), 16, 130) for n in SIX + ("P3, printed resistance",)}
+    o["each gas alone"] = {n: fit(C, (n,), 16, 130) for n in SIX}
     r = rate(100.0)
     sh = {"T^1.5": lambda T: r * (T / 100) ** 1.5, "T^2": lambda T: r * (T / 100) ** 2, "vibrations (Bloch-Grueneisen)": lambda T: r * np.array([phonons.bg(7e12, t) * t for t in np.atleast_1d(T)]) / (100 * phonons.bg(7e12, 100.0))}
     W = WINDOW
@@ -202,7 +199,7 @@ def coefficient(T0=100.0, lo=69, hi=145):
     from scipy.optimize import brentq
     from scipy.stats import spearmanr
     C, o = curves(), {}
-    d = {n: (a[:, 0], a[:, 1]) for n, (a, _) in C.items() if n not in ("P3, printed resistance", "E, warm")}
+    d = {n: (a[:, 0], a[:, 1]) for n, (a, _) in C.items() if n != "E, warm"}
     d.update({"Yu " + n: (TY, np.array(_y[n]["R_ohm"], float)) for n in NAMES})
     for n, (T, Rs) in d.items():
         m = (T >= lo) & (T <= hi)
@@ -213,7 +210,7 @@ def coefficient(T0=100.0, lo=69, hi=145):
     x = np.log(np.linspace(lo, hi, 9) / T0)
 
     def zero(p):
-        slope = lambda g: np.polyfit(x, H / (g + 0.88 / np.pi * x) + resistance(p, T0 * np.exp(x)), 1)  # noqa: E731
+        slope = lambda g: np.polyfit(x, H / (g + 0.82 / np.pi * x) + resistance(p, T0 * np.exp(x)), 1)  # noqa: E731
         return r3(slope(brentq(lambda g: slope(g)[0], 0.3, 5))[1] / 1e3)
     return {"resistance (kohm), coefficient (% per K)": dict(sorted(o.items(), key=lambda q: q[1][0])), "number": len(v), "rank correlation": r3(spearmanr(*v.T)[0]),
             "most resistive gas with a positive, least resistive with a negative one (kohm)": [float(v[v[:, 1] > 0, 0].max()), float(v[v[:, 1] < 0, 0].min())],
@@ -223,25 +220,25 @@ def coefficient(T0=100.0, lo=69, hi=145):
 def mooij():
     C, o = curves(), {}
     for n, w in WINDOW.items():
-        a, b, c = fit(C, (n,), *w, k=0.0), fit(C, (n,), *w, a=1.0), fit(C, (n,), *w, a=1.0, k=0.88)
-        o[n] = {"weakened heat, no loss: a, rms (%)": [a["a"][0], a["rms (%)"][n]], "full heat, loss: k, rms (%)": [b["k"][0], b["rms (%)"][n]], "full heat, k = 0.88: rms (%)": c["rms (%)"][n], "lower limit of the free path: rms (%)": limit(C, n, *w)}
+        a, b, c = fit(C, (n,), *w, k=0.0), fit(C, (n,), *w, a=1.0), fit(C, (n,), *w, a=1.0, k=0.82)
+        o[n] = {"weakened heat, no loss: a, rms (%)": [a["a"][0], a["rms (%)"][n]], "full heat, loss: k, rms (%)": [b["k"][0], b["rms (%)"][n]], "full heat, k = 0.82: rms (%)": c["rms (%)"][n], "lower limit of the free path: rms (%)": limit(C, n, *w)}
     m = json.load(open(OUT))["amount"]
     s = [n for n in ("P1", "P2", "P3", "P4", "D", "E", "X1")]
-    v = np.array([m[n]["a (k = 0, 0.73, 0.88)"] for n in s])
+    v = np.array([m[n]["a (k = 0, 0.77, 0.82)"] for n in s])
     q = np.array([[d["weakened heat, no loss: a, rms (%)"][1], d["full heat, loss: k, rms (%)"][1]] for d in o.values()])
     o["rms over the ten gases (%), weakened heat and loss"] = [r3(x) for x in np.sqrt((q ** 2).mean(0))]
     u = np.array([o[n]["lower limit of the free path: rms (%)"] for n in WINDOW])
     o["rms with a lower limit of the free path (%), ten gases and the six with g > 1"] = [r3(np.sqrt(np.mean(u ** 2))), r3(np.sqrt(np.mean([o[n]["lower limit of the free path: rms (%)"] ** 2 for n in SIX])))]
     o["temperature coefficient at 100 K"] = coefficient()
     o["loss fits better in"] = [n for n, x in zip(WINDOW, q) if x[1] < x[0]]
-    o["heat needed by seven gases without a loss, with k = 0.73, with k = 0.88"] = {**{n: list(x) for n, x in zip(s, v)}, "mean": [r3(x) for x in v.mean(0)], "scatter": [r3(x) for x in v.std(0, ddof=1)]}
+    o["heat needed by seven gases without a loss, with k = 0.77, with k = 0.82"] = {**{n: list(x) for n, x in zip(s, v)}, "mean": [r3(x) for x in v.mean(0)], "scatter": [r3(x) for x in v.std(0, ddof=1)]}
     return o
 
 
 def errors(sets=200, seed=1):
     import run_full_interaction as rf
     C, rng, rows = curves(), np.random.default_rng(seed), []
-    one = {n: fit(C, (n,), *w, a=1.0, k=0.88)["g at 100 K without heat"][n] for n, w in WINDOW.items()}
+    one = {n: fit(C, (n,), *w, a=1.0, k=0.82)["g at 100 K without heat"][n] for n, w in WINDOW.items()}
     for _ in range(sets):
         q = []
         for n, (lo, hi) in WINDOW.items():
@@ -250,7 +247,7 @@ def errors(sets=200, seed=1):
             T, pp = x[m, 0], p if np.ndim(p) == 0 else p[m]
             heat = np.exp(0.1 * rng.normal()) * rate(T, int(rng.integers(3))) / (QE * pp * np.exp(0.15 * rng.normal()))
             u = np.log(T / T.min()) / np.log(T.max() / T.min())
-            Rs = (H / np.maximum(one[n] + 0.88 / np.pi * np.log(T / 100), 0.02) + heat) * np.exp(0.1 * rng.normal() + 0.01 * rng.normal(size=len(T)) + 0.01 * rng.normal() * (2 * u - 1))
+            Rs = (H / np.maximum(one[n] + 0.82 / np.pi * np.log(T / 100), 0.02) + heat) * np.exp(0.1 * rng.normal() + 0.01 * rng.normal(size=len(T)) + 0.01 * rng.normal() * (2 * u - 1))
             f = fit({n: (np.c_[T, Rs], pp)}, (n,), 0, 400)
             q.append([f["a"][0], f["k"][0]])
         rows.append(q)
@@ -281,7 +278,7 @@ def errors(sets=200, seed=1):
     return o
 
 
-def predict(ref, pr, curves_, dens, k=0.88):
+def predict(ref, pr, curves_, dens, k=0.82):
     """turning points of the curves {name: [[T, R], ...]} (ohm) from the heat part of ref (density pr), scaled with 1/density, and one loss k; nothing fitted"""
     from scipy.interpolate import PchipInterpolator
     c, rows = np.array(ref, float), {}
@@ -319,7 +316,7 @@ def own_heat(curves_, dens, at):
     return {"T (K)": list(at), **o, "scatter (%)": [r3(x) for x in 100 * m.std(0, ddof=1) / m.mean(0)]}
 
 
-def mose2(k=0.88):
+def mose2(k=0.82):
     d, o = js("mose2_kim2026.json"), {}
     kohm = lambda c: {n: [[T, 1e3 * v] for T, v in q] for n, q in c.items()}  # noqa: E731
     short = lambda r: (lambda q: [len(q), r3(min(q)), r3(max(q)), r3(np.exp(np.mean(np.log(q))))] if q else None)([v["ratio"] for v in r.values() if "ratio" in v])  # noqa: E731
@@ -341,7 +338,7 @@ def mose2(k=0.88):
     return o
 
 
-def mos2(k=0.88):
+def mos2(k=0.82):
     d, o = js("mos2_baugher2013.json"), {}
     for s, c, ok in (("B2, two layers", d["two layers"], ("0", "25", "50", "75")), ("M1, one layer", {n: v for n, v in d["one layer, M1"].items() if n != "source"}, ("-25", "0", "25", "50"))):
         q = d["density"][s[:2]]
@@ -416,7 +413,7 @@ def second():
         return {**{f: [r3(s_.x[i]), r3(np.sqrt(c[i, i]))] for i, f in enumerate(free)}, "rms (%)": r3(100 * np.sqrt(2 * s_.cost / len(names)))}
     for lab, names, hi in (("six gases, 16 to 130 K", SIX, 130), ("six gases and X1, all readings", SIX + ("X1",), 216)):
         o[lab] = {"k, a, b free": shared(names, 16, hi, ("k", "a", "b"), {}), "k, b free": shared(names, 16, hi, ("k", "b"), {"a": 1.0}), "k free": shared(names, 16, hi, ("k",), {"a": 1.0, "b": 0.0})}
-    o["D alone, k = 0.88, b free"] = shared(("D",), 16, 150, ("b",), {"k": 0.88, "a": 1.0})
+    o["D alone, k = 0.82, b free"] = shared(("D",), 16, 150, ("b",), {"k": 0.82, "a": 1.0})
 
     # (2) one number per gas
     def one(D, p, way, k=0.0, ab=(A0, B0)):
@@ -433,7 +430,7 @@ def second():
     q = {}
     for n, (D, p) in L.items():
         D = D[(D[:, 0] >= 75) & (D[:, 0] <= 220)]
-        q[n] = {"p (cm^-2)": p, "T (K)": [r3(D[0, 0]), r3(D[-1, 0])], "clean heat part, loss 0.88": one(D, p, "clean", 0.88)[0], "clean heat part, no loss": one(D, p, "clean")[0], "rule of the GaN/AlN gases": one(D, p, "AlN")[0], "the same with a loss 0.88": one(D, p, "AlN", 0.88)[0]}
+        q[n] = {"p (cm^-2)": p, "T (K)": [r3(D[0, 0]), r3(D[-1, 0])], "clean heat part, loss 0.82": one(D, p, "clean", 0.82)[0], "clean heat part, no loss": one(D, p, "clean")[0], "rule of the GaN/AlN gases": one(D, p, "AlN")[0], "the same with a loss 0.82": one(D, p, "AlN", 0.82)[0]}
     o["misfit (%), one number per gas, from 75 K up"] = q
     # (2b) two numbers per gas, the second one its own loss k (a negative k is a gain in the cold, the opposite of a loss)
     q = {}
@@ -462,7 +459,7 @@ def second():
     return o
 
 
-def turning_point(g, p, a=1.0, k=0.88):
+def turning_point(g, p, a=1.0, k=0.82):
     """temperature of the lowest resistance (K) and the range within 1.5 % of it, for a gas whose largest g is g"""
     from scipy.optimize import brentq
     T = np.arange(3, 281, 1.0)
@@ -480,9 +477,9 @@ def turning():
     d, o = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"], {}
     for n in ("C", "B", "Wa", "X1", "D", "P2", "P4", "E", "P1", "P3"):
         v = d[n]
-        o[n] = {"largest g": r3(v["g"]), "p (cm^-2)": PD[n], "calculated, a = 1, k = 0.88": [r3(x) for x in turning_point(v["g"], PD[n])], "calculated, a = 0.89, k = 0.73": [r3(x) for x in turning_point(v["g"], PD[n], 0.89, 0.73)],
+        o[n] = {"largest g": r3(v["g"]), "p (cm^-2)": PD[n], "calculated, a = 1, k = 0.82": [r3(x) for x in turning_point(v["g"], PD[n])], "calculated, a = 0.96, k = 0.77": [r3(x) for x in turning_point(v["g"], PD[n], 0.96, 0.77)],
                 "measured": "below %g" % v["coldest point"] if v["still falling"] else [r3(x) for x in v["within 1.5 %"]]}
-    q = {n: np.log(v["calculated, a = 1, k = 0.88"][0] / np.mean(v["measured"])) for n, v in o.items() if not isinstance(v["measured"], str)}
+    q = {n: np.log(v["calculated, a = 1, k = 0.82"][0] / np.mean(v["measured"])) for n, v in o.items() if not isinstance(v["measured"], str)}
     o["calculated over measured"] = {n: r3(np.exp(v)) for n, v in q.items()}
     w = {n: v["largest g"] * np.mean(v["measured"]) for n, v in o.items() if n in q}
     o["measured turning point times g (K)"] = {**{n: r3(v) for n, v in w.items()}, "geometric mean": r3(np.exp(np.mean(np.log(list(w.values()))))), "scatter factor": r3(np.exp(np.std(np.log(list(w.values())), ddof=1)))}
@@ -519,17 +516,17 @@ def turntest():
     for n in ("P1", "P3"):
         k1 = K((n,))[0]
         o["k from %s alone" % n] = {"k": k1, **show(calc(k1))}
-    o["k from the six gases, 0.88"] = {**show(calc(0.88)), "chance": chance(calc(0.88))}
+    o["k from the six gases, 0.82"] = {**show(calc(0.82)), "chance": chance(calc(0.82))}
     c = []
     for i, n in enumerate(N):
         c.append(calc(K(tuple(m for m in S if m != n))[0])[i])
     o["k without the gas itself"] = show(np.array(c))
     e = np.ones(8)
     o["simpler rules, each gas from the other seven, typical factor"] = {"one temperature for all": others(np.c_[e]), "A / g": F([(y + g)[i] - np.delete(y + g, i).mean() for i in range(8)]), "A g^-n": others(np.c_[e, g]), "density alone": others(np.c_[e, p])}
-    o["one density for all, k = 0.88"] = show(calc(0.88, float(np.exp(p.mean()))))
+    o["one density for all, k = 0.82"] = show(calc(0.82, float(np.exp(p.mean()))))
     j = [i for i, n in enumerate(N) if n not in ("B", "Wa")]
     q = float(np.exp(p[j].mean()))
-    o["without B and Wa, k = 0.88, typical factor"] = {"own density": F((calc(0.88) - y)[j]), "one density for all": F((calc(0.88, q) - y)[j])}
+    o["without B and Wa, k = 0.82, typical factor"] = {"own density": F((calc(0.82) - y)[j]), "one density for all": F((calc(0.82, q) - y)[j])}
     return o
 
 
@@ -625,7 +622,8 @@ def theory():
     import run_microscopic as rm
     import run_scaling_theory as st
     cur, C, o = {k: v.copy() for k, v in st.curves().items()}, curves(), {}
-    cur["P3"] = C["P3"][0][C["P3"][0][:, 0] <= 56]
+    p3 = C["P3"][0]
+    cur["P3"] = p3[(p3[:, 0] <= 56) & (p3[:, 0] >= 12)]            # below 16 K the resistance of P3 falls by 12 %, which no version follows; the fit with these two readings is given as well
     EF, q = dict(rf.EF), {"a": 1.0}
     rf.HEAT = lambda n, T: resistance(PD[n], T, q["a"])
 
@@ -640,6 +638,9 @@ def theory():
         return {"F": f["F"], "alpha": f["alpha_meV_nm"], "rms": f["rms_lnR"], "g_D": f["g_D"], "change of g on cooling (%), calculated and measured": ch}
     try:
         o["alpha = 0.26"], o["alpha free"], o["other reading of the formula"] = one(alpha=0.26, mode="full"), one(mode="full"), one(alpha=0.26, mode="full", tvar="t_f")
+        warm, cur["P3"] = cur["P3"], p3[p3[:, 0] <= 56]
+        o["with P3 at 4.4 and 8 K, alpha = 0.26"], o["with P3 at 4.4 and 8 K, alpha free"] = one(alpha=0.26, mode="full"), one(mode="full")
+        cur["P3"] = warm
         o["interference alone"], o["interference alone, alpha free"] = one(alpha=0.26, mode="none", F=-0.1), one(mode="none", F=-0.1)
         fl = [np.log(cur[n][:, 1]) - np.log(cur[n][:, 1]).mean() for n in rm.MET]
         o["flat line per gas, rms"] = r3(np.sqrt(np.mean(np.concatenate(fl) ** 2)))

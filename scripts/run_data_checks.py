@@ -93,7 +93,7 @@ def scatter():
     known = lambda n, a: np.array(o[n]["by active share"]["%g" % a]["g of the known centres"]) / S[{"P1": "Patelli pristine", "P2": "Patelli 780C", "P3": "Patelli 860C", "P4": "Patelli 900C"}[n]]["p2DHG"]  # noqa: E731
     hot = np.mean([known(n, 0.8) for n in ("P2", "P3", "P4")], 0)
     o["P1, not annealed"] = {"mobility over that of the annealed pieces, measured": r3(mob("P1") / np.mean([mob(n) for n in ("P2", "P3", "P4")])),
-                             "the same at 80 K as printed": r3(60 / np.mean([56, 53, 54])), "calculated, share in P1": {"%g" % a: [r3(v) for v in known("P1", a) / hot] for a in (1.0, 0.8, 0.5, 0.3)}}
+                             "the same at 80 K, corrected table": r3(59.7 / np.mean([55.3, 50.0, 53.7])), "calculated, share in P1": {"%g" % a: [r3(v) for v in known("P1", a) / hot] for a in (1.0, 0.8, 0.5, 0.3)}}
     return o
 
 

@@ -20,11 +20,11 @@ SAMP = json.load(open(os.path.join(HERE, "..", "data", "samples.json")))
 
 def profile(name, below=False, p_target=None, mg_in_il=False):
     s = SAMP[name]
-    if name == "Patelli 860C":             # no barrier SIMS: uniform barrier Mg set to give the measured p
+    if name == "Patelli 860C":             # cap Mg near the barrier from SIMS (data/samples.json); uniform barrier Mg set to give the measured p
         lo, hi = 1e18, 2e19
         for _ in range(18):
             nb = np.sqrt(lo * hi)
-            st = B.stack(x_bar=0.2, t_bar=18.0, t_p=100.0, Na_p=2e19, Na_bar=nb, T=150.0, t_buf=250.0)
+            st = B.stack(x_bar=0.2, t_bar=18.0, t_p=100.0, Na_p=2e19, Na_bar=nb, T=150.0, t_buf=250.0, t_pint=10.0, Na_pint=s["N_Mg_interface"])
             r = st.solve(tol=1e-5, max_outer=400, hook=B.field_lowered_levels(st))
             p = B.sheets(st, r)["p2DHG"]
             pt = p_target or s["p2DHG"]

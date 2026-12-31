@@ -3,9 +3,9 @@
 own: three clean gases of Yu et al. 2024 (g = 3.9, 8.4, 9.8 at 10 K; data/gan_heat_curves.json). A loss changes the resistance by about -(k/pi) R^2 ln T e^2/h, seven times more at the same scattering in the most resistive gas than in the best one, while heat adds the same scattering to each.
    So their three curves together fix k, without any input from the Mg-capped gases: R = (h/e^2) / (g_10 + (k/pi) ln(T/10 K)) + s H(T) w(T, p) / (e p), H free at each T, k the same in all three.
    s: 10 % for errors of density and size (one standard deviation, 5 and 30 % too); readings 1 %; w: heat part of the same shape in all (1), or with the share of vibrations that the holes can use when cold (phonons.bg, depends on the density; published sound velocity, 7963 m/s, and 5000 m/s).
-chance: the same fit for 300 artificial sets made with k = 0, 0.47 and 0.88, 1 % random errors and 10 % scale errors: how often does a true 0.88 give a k as low as the measured one.
+chance: the same fit for 300 artificial sets made with k = 0, 0.47 and 0.82, 1 % random errors and 10 % scale errors: how often does a true 0.82 give a k as low as the measured one.
 aln: seven GaN/AlN gases, R(T) - R(cold) = A(T) + B(T) R(cold) - (k/pi) R(cold)^2 ln(T/T_cold) e^2/h: is there a bend against R(cold), and which k does it ask for. Only the gas with Si and O (R = 9.9 kOhm) tells.
-back: what a loss in the clean gases themselves (k = 0, 0.44, 0.88) would do to the heat part and with it to the k of the six Mg-capped gases with g > 1.
+back: what a loss in the clean gases themselves (k = 0, 0.44, 0.82) would do to the heat part and with it to the k of the six Mg-capped gases with g > 1.
 theory: loss that interference and repulsion give (run_full_interaction.g_full, F = -0.35 to -0.45) between 10 and 130 K in the three clean gases, as a straight line of g against ln T, and k_B T tau / hbar in them and in P1.
 full: the full theory (interference with spin-orbit coupling 0.26 meV nm, repulsion with one constant F) in place of the logarithm, for the three clean gases alone: which F do they ask for. The heat part stays free at each T and the same in all three.
    Other settings: T up to 50, 90, 130 K, vibrations, the other reading of the formula, scale errors 5 and 30 %, density at each T, hole masses, one gas left out. The six Mg-capped gases give F = -0.414 (-0.376 with the other reading; run_clean_heat.py theory).
@@ -61,7 +61,7 @@ def own():
         for hi in (90, 130, 170):
             for sc in (0.05, 0.10, 0.30):
                 k, e, c = fit(R, hi, v, scale=sc)
-                o["%s, up to %d K, scale %g %%" % (lab, hi, 100 * sc)] = {"k": [r3(k), r3(e)], "chi2": r3(c), "more for k = 0, 0.47, 0.88": [r3(fit(R, hi, v, q, sc)[2] - c) for q in (0, 0.47, 0.88)]}
+                o["%s, up to %d K, scale %g %%" % (lab, hi, 100 * sc)] = {"k": [r3(k), r3(e)], "chi2": r3(c), "more for k = 0, 0.47, 0.82": [r3(fit(R, hi, v, q, sc)[2] - c) for q in (0, 0.47, 0.82)]}
     a = [w["k"][0] for q, w in o.items() if "scale" in q]
     o["k over all"] = [r3(min(a)), r3(np.median(a)), r3(max(a))]
     o["k without one gas (up to 130 K)"] = {lab: {n: [r3(x) for x in fit(R, 130, v, keep=[j for j in range(3) if j != i])[:2]] for i, n in enumerate(NAMES)} for lab, v in VAR.items()}
@@ -73,7 +73,7 @@ def chance(sets=300, seed=1):
     for lab, v in VAR.items():
         real = fit(R, 130, v)[0]
         base = ch.MEAN * 1e3                                                   # heat part (1e-3 V s/cm^2)
-        for k in (0, 0.47, 0.88):
+        for k in (0, 0.47, 0.82):
             got = []
             for _ in range(sets):
                 q = H / (H / R[:, :1] + k / np.pi * np.log(T / 10)) + np.exp(0.10 * rng.standard_normal((3, 1))) * shape(T, v) * base * 1e-3 / (ch.QE * P0[:, None] * 1e13)
@@ -111,7 +111,7 @@ def aln():
 def back():
     C, was, o = ch.curves(), ch.MEAN.copy(), {}
     try:
-        for k in (0, 0.44, 0.88):
+        for k in (0, 0.44, 0.82):
             add = [ch.QE * q * 1e13 * (r - H / (H / r[0] + k / np.pi * np.log(T / 10))) for q, r in zip(P0, R)]
             ch.MEAN[:] = np.mean(add, 0)
             o["clean gases with k = %g" % k] = {"heat part at 50, 90, 130 K over the one used": [r3(ch.MEAN[i] / was[i]) for i in (2, 4, 6)],
@@ -200,7 +200,7 @@ def full():
     x = match(R[:, T <= 130], surfaces(-0.414, T[T <= 130], R[:, T <= 130]), T[T <= 130])
     o["F = -0.414"] = {"chi2": r3(x[0]), "scale": [r3(q) for q in np.exp(x[1][3:6])], "heat part over the one used, 30 to 130 K": [r3(q) for q in x[2][1:] / ch.MEAN[1:7]]}
     o["no loss and no repulsion at all, chi2"] = r3(fit(R, 130, None, 0.0)[2])
-    o["k = 0.88, chi2"] = r3(fit(R, 130, None, 0.88)[2])
+    o["k = 0.82, chi2"] = r3(fit(R, 130, None, 0.82)[2])
     return o
 
 

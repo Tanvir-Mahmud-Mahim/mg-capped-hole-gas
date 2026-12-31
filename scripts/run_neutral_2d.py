@@ -14,7 +14,7 @@ three-dimensional formula.
    cross section obeys the 2D unitarity limit, so a strong centre cannot exceed 4/k for m = 0.
 4. Rate per band 1/tau = v_k sum_z0 N0(z0) dz sigma_tr(z0); conductance with the six-band shares.
    Compared with Erginsoy (s = 1) for N0 = N_int - N_D as used in run_budget.py.
-usage: python3 scripts/run_neutral_2d.py -> results/neutral_2d.json"""
+usage: python3 scripts/run_neutral_2d.py ["Patelli 860C"] -> results/neutral_2d.json"""
 import json
 import os
 import sys
@@ -70,6 +70,9 @@ if __name__ == "__main__":
     out = {}
     cases = [("Zheng B", False), ("Zheng C", False), ("Zheng D", False), ("Zheng D", True), ("Zheng E / Ng", False),
              ("Patelli 860C", False)]
+    if len(sys.argv) > 1:                       # only the gases named, the others stay as they are
+        out = json.load(open(os.path.join(R, "neutral_2d.json")))
+        cases = [c for c in cases if c[0] in sys.argv[1:]]
     for name, below in cases:
         key = name + (" AlN below" if below else "")
         pr = profile(name, below)
@@ -79,9 +82,9 @@ if __name__ == "__main__":
         sh = SH[name]
         lh = sh["light_share"]
         bands = [((1 - lh) * p, sh["m_heavy"])] + ([(lh * p, sh["m_light"])] if lh > 1e-3 else [])
-        # Patelli et al. find the Mg falling sharply in the AlGaN (no calibrated barrier SIMS), so for
-        # P3 only the cap Mg counts; the barrier Mg used to reach the measured density is not counted
-        sel = (n0 > 1e-6) & (z > (0.0 if name == "Patelli 860C" else -6)) & (z < 8)
+        # P3: its SIMS profile shows Mg well into the AlGaN, so both sides count, as in the other gases
+        # (up to 1.99.0 only the cap Mg counted for P3, at the full nominal doping)
+        sel = (n0 > 1e-6) & (z > -6) & (z < 8)
         zs = z[sel][::2]
         ns = n0[sel][::2]
         step = 2 * dz

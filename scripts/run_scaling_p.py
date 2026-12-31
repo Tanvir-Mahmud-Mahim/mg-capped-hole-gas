@@ -1,5 +1,5 @@
 """How each short-range scatterer makes the mobility depend on the hole density, for the stack of
-the annealed wafer of Patelli et al. (100 nm p-GaN, Mg 2e19 / 18 nm Al0.2Ga0.8N / GaN). The density
+the annealed wafer of Patelli et al. (100 nm p-GaN, Mg 2e19, 1.25e19 near the barrier / 18 nm Al0.2Ga0.8N / GaN). The density
 is set from 6 to 9.5e12 cm^-2 through the barrier Mg (as Mg activation does in the anneals); for
 each, the self-consistent profile (gas_profiles.py) gives the heavy-hole rate from neutral cap Mg
 (exact 2D partial waves, run_neutral_2d.py) and from alloy disorder (U = 0.7 eV). mu ~ p^k is fitted.
@@ -27,7 +27,7 @@ for pt in (6.0e12, 7.0e12, 8.0e12, 9.5e12):
     ph = 0.91 * p                                     # heavy holes (six-band share of P3)
     k = S2.fermi_wavevector(ph)
     mk = 1.85 * M0
-    sel = (n0 > 1e-6) & (z > 0) & (z < 8)             # cap Mg only (see run_neutral_2d.py)
+    sel = (n0 > 1e-6) & (z > -6) & (z < 8)            # both sides (see run_neutral_2d.py)
     zs, ns = z[sel][::2], n0[sel][::2]
     out["p"].append(p)
     for lab, a in A_STAR.items():
