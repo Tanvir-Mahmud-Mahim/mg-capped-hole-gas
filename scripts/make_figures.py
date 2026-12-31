@@ -868,6 +868,58 @@ def figS16():
 
 
 
+def figS17():
+    """What the papers report about their contacts (a), and how far all Hall counts may be off before a statement of the paper fails (b)."""
+    d = json.load(open(os.path.join(F.ROOT, "data", "contact_checks.json")))
+    fig = plt.figure(figsize=(3.4, 2.95))
+    a, b = fig.add_axes([0.255, 0.44, 0.735, 0.41]), fig.add_axes([0.39, 0.125, 0.58, 0.215])
+    checks(a, d["sources"])
+    limits(b)
+    F.label(a, "(a)", x=-0.34, y=1.24)
+    F.label(b, "(b)", x=-0.67, y=1.02)
+    F.save(fig, "figS17", F.COLUMN)
+
+
+def checks(a, src, size=8.0, ms=5.2, heads=("Separate\ncurrent and\nvoltage", "Hall voltage\nagainst\nfield", "Contacts\ntested in\nthe cold")):
+    """one dot per question and source: filled, reported; open, not reported; dash, paper not read in full"""
+    blue, n = "#0072B2", len(src)
+    for i, s in enumerate(src):
+        y = n - 1 - i
+        if i % 2 == 0:
+            a.axhspan(y - 0.5, y + 0.5, color="0.94", lw=0, gid="back")
+        a.text(-0.62, y, s["label"], fontsize=size, ha="right", va="center_baseline")
+        for j, c in enumerate(s["checks"]):
+            if c is None:
+                a.plot([j - 0.07, j + 0.07], [y, y], "-", color="0.45", lw=1.0)
+            else:
+                a.plot(j, y, "o", ms=ms, mfc=blue if c else "white", mec=blue if c else "0.45", mew=0.8)
+    for j, h in enumerate(heads):
+        a.text(j, n - 0.35, h, fontsize=size, ha="center", va="bottom", linespacing=0.95)
+    a.set_xlim(-0.55, 2.5)
+    a.set_ylim(-0.5, n - 0.5)
+    a.axis("off")
+
+
+def limits(b, size=8.0):
+    q, blue = load("data_checks.json")["limits"], "#0072B2"
+    rows = (("Order of the turns", None), ("Loss in the cold", None), ("Calculated turns", q["seven of eight turning temperatures within 25 %"]), ("Heat as in clean gases", q["heat as in clean gases, mean strength 0.75 to 1.25"]), ("Calculated number", q["calculated number of holes in B to E within 25 %"]))
+    for i, (lab, r) in enumerate(rows):
+        y = len(rows) - 1 - i
+        if r is None:
+            b.barh(y, np.log2(2.0) - np.log2(0.5), left=-1, height=0.5, color=blue, lw=0)
+        else:
+            b.barh(y, np.log2(r[1] / r[0]), left=np.log2(r[0]), height=0.5, color=blue, alpha=0.45, lw=0)
+    b.axvline(0, color="k", lw=0.7)
+    b.set_yticks(range(len(rows)))
+    b.set_yticklabels([r[0] for r in rows][::-1], fontsize=size)
+    b.set_xlim(-1, 1)
+    b.set_ylim(-0.55, len(rows) - 0.45)
+    b.set_xticks(np.log2([0.5, 0.7, 1, 1.4, 2]))
+    b.set_xticklabels(["0.5", "0.7", "1", "1.4", "2"], fontsize=size)
+    b.set_xlabel("Error of all Hall counts (factor)", labelpad=2)
+    b.tick_params(axis="y", left=False, right=False)
+
+
 def figS8():
     """Holes of C that repel each other above random Mg (run_phase_breaking.py), with the known centres only and with the disorder made strong enough to give the measured g at 100 K:
     (a) share of unpaired spins, (b) g on cooling, with the measured g. Bands: both ways to put in the thickness of the gas and dampings of 0.05 to 1 k_B T."""
@@ -1114,7 +1166,8 @@ if __name__ == "__main__":
     figS10()
     figS12()
     figS16()
-    bad = {n: F.CLASHES[n] for n in ("fig1", "fig2", "fig3", "fig4", "figS4", "figS8", "figS9", "figS10", "figS16")}
+    figS17()
+    bad = {n: F.CLASHES[n] for n in ("fig1", "fig2", "fig3", "fig4", "figS4", "figS8", "figS9", "figS10", "figS16", "figS17")}
     json.dump(bad, open(os.path.join(R, "figure_clashes.json"), "w"), indent=1)
     print("clashes in the figures:", {n: v for n, v in bad.items() if v} or "none")
     print("figures written to", F.FIG)
