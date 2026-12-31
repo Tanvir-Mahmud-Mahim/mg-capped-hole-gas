@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.0 (2026-12)
+
+A correction of the data. Statements that changed are listed here.
+
+- CORRECTED: in the supplementary table of Patelli et al. (2026) the resistances of P2 (780 C) and P3 (860 C) stand one and three rows too high in temperature. Their Fig. 5(a) and their second table show the right rows. data/samples.json now has the corrected values, the printed ones are kept.
+- CORRECTED: the Mg of P1 to P4 falls to 1.25e19 per cm^3 at the barrier, read from their depth profile. We had used the nominal 2e19.
+- NEW: data/gan_anneal_patelli2026.json, the full tables of P1 to P4 up to 560 K, the hydrogen in the caps and the depth profiles.
+- WHAT CHANGED: the loss in the cold is k = 0.82 +- 0.02 (was 0.88), and the six gases follow it more closely. The three best gases lose 0.59 +- 0.10 (was 0.47), so the hint that the loss fades is weaker. P3 was measured down to 4.4 K and still improves there, although the balance and the theory put its turn at 26 and 13 K. Known atoms explain B and P1 within the uncertainty and P2 to P4 up to 10 %.
+- WHAT DID NOT: the order of the turning temperatures, seven of eight within 25 %, F = -0.41, and everything on B to E.
+- Heating drives nine tenths of the hydrogen out of P2 to P4, but in the cold it hardly changes the sheet.
+- Wang et al. (2026) and the supplement of Chaudhuri et al. (2019) read in full, contact_checks.json updated.
+- Figure S17 (Fig. S4 of the Supplement) redrawn from measured data. Older scripts that the papers do not use were not run again; their results still rest on the printed table. Two new tests (101 in all).
+
 ## 1.99.0 (2026-12)
 
 Two questions of a reader: is all the Mg active, and can the Hall data be trusted.
