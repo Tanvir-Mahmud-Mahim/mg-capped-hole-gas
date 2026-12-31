@@ -8,7 +8,7 @@ p-channel of GaN complementary electronics). The paper is in preparation and
 is not in this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/mg-capped-hole-gas
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.98.0)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24816268 (all versions; this release is version 1.99.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026), https://doi.org/10.1103/zn44-nmx8;
   code at https://doi.org/10.5281/zenodo.21791358
@@ -33,7 +33,7 @@ The code here
    barrier by mass spectrometry (SIMS) and the lower Mg that SIMS shows in the
    last 10 nm of the cap. The Mg level in the barrier is lowered by the local
    field (Poole-Frenkel), self-consistently (a damped update of the levels inside
-   the Schroedinger-Poisson loop). The computed hole densities are 86 to 104 per
+   the Schroedinger-Poisson loop). If all Mg is active, the computed hole densities are 86 to 104 per
    cent of the measured ones (94 to 106 per cent with the barrier Mg fully
    ionized). The barrier Mg within about 1.5 nm of the interface, where the
    field is weakest, stays neutral;
@@ -184,6 +184,7 @@ python3 scripts/run_spacer_series.py        # five gases with 0 to 15 nm of undo
 python3 scripts/run_turning_predict.py      # turning point calculated from the other curves of the same material; B and C with the cooling slope of MoSe2 holes, ReS2 and WSe2 (about 1 min)
 python3 scripts/run_warm_gas.py              # is the loss in the cold only the warming of the holes, and is it a logarithm (rates about 15 min, the rest under 1 min)
 python3 scripts/run_new_platforms.py         # two more published gases as an outside test; how strongly heat acts in 28 gases (density 15 min, the rest under 1 min)
+python3 scripts/run_data_checks.py           # is all Mg active, and how far may the Hall counts be wrong (about 8 min)
 python3 scripts/run_threshold.py             # gate voltage at which the hole channel switches off, against Mg under the gate and etch depth (about 1 h)
 python3 scripts/run_field_repulsion.py       # what a magnetic field does to holes that repulsion locks in place (about 1 h)
 python3 scripts/run_field_test.py            # does interference stop the holes where g is below 1: a magnetic field should then help them (about 25 min)
@@ -298,6 +299,11 @@ profiles used by the transport scripts.
 | Undoped layers under the gate, 10, 7 and 5 nm left (X. Zhang et al., IEEE EDL 2026, measured 0.5, 0.4, -0.6 V) | 10 to 7 nm: 0.2 V calculated, 0.1 V measured, 0.5 V per nm in doped GaN. 7 to 5 nm, where the Al0.05GaN is gone: +0.07 or -0.83 V calculated from 5 to 7 nm, with or without the charge of its outer face, +1.0 V measured, not explained | `run_threshold.py fifth` |
 | No Mg in the GaN under the gate, 4e12 per cm^2 in the barrier (prediction) | -1.6, -1.3, -1.0 V, ten times less change with the etch depth; at 3e12 holes at least 84 % sit within 4 nm of the barrier | `run_threshold.py map vary` |
 | Is the second heat part tied to AlN or to many holes (23 gases, one at a time, 60 to 226 K; 1 = as in the GaN/AlN gases) | 11 gases on AlGaN with up to 1.45e13 holes -0.2 +- 0.2, Q1 and Wa (AlGaN, 2.0 and 1.5e13) 1.0 +- 0.3, 9 dense gases at AlN 1.0 +- 0.1, X5 (AlN, 0.8e13) 0.2 +- 0.6. Sum of squared errors 23 (density) against 38 (AlN). Caution: Q1 and Wa show 2.3 and 1.5 times the holes the density model gives | `run_new_platforms.py second` |
+| What the papers report about their contacts | separate contacts for current and voltage in 9 of 11 groups of samples, Hall voltage against field in 4, contacts tested in the cold in 1 (Chang et al., clean) | `data/contact_checks.json` |
+| Active share of the Mg in the caps of A to E, from the fit of Zhang et al. 2026, Fig. 4(b) | 79 to 83 % | `run_data_checks.py fit` |
+| Holes in B to E with 80 % of the Mg active (cap and barrier) | 68 to 90 % of the measured ones (94 to 106 % with all active); all of them need 93 to 106 % active, or 72 to 81 % if SIMS reads 30 % too low | `run_data_checks.py density` |
+| What scatters the holes with 80 % of the Mg active, the rest not scattering at all | known centres over Drude g 0.86 to 2.3 (B, P1 to P4), 1.5 to 6.6 (C, D, E); neutral atoms scatter more than charged ones in C only above a share of 81 %, in D, E, P1 to P4 down to 45 % or less | `run_data_checks.py scatter` |
+| All Hall counts of the Mg-capped gases wrong by one factor | order of the turning points and the loss (heat part free) do not change; seven of eight turning points stay within 25 % from 0.76 to 1.41; heat strength within 25 % from 0.77 to 1.29; calculated holes within 25 % from 0.85 to 1.25 | `run_data_checks.py limits` |
 | Two gases read afterwards (X. Zhang et al. 2026), one number each, 100 to 225 K | the rule of the GaN/AlN gases misses by 1.7 % (Q1, no AlN at the holes) and 3.1 % (Q2) | `run_new_platforms.py heat` |
 | How strongly heat acts in 28 gases (1 = as in the clean gases of Yu et al., loss k = 0.88) | 11 of 12 Mg-capped gases with up to 1.45e13 holes 0.68 to 1.23 (B 0.36); 5 dense gases with cold mobility above 45 cm^2/Vs 0.53 to 1.3; 8 dense gases with lower cold mobility 1.5 to 3.4. With the calculated instead of the Hall densities X2, X3, Q1, Q2, Wa would have 1.1 to 2.0 | `run_new_platforms.py strength` |
 | Law of the seven GaN/AlN gases, dR = A(T) (1 + R0 / R*) | one R* = 3.0 kOhm for 60 to 300 K (2.2 to 3.4 with one gas left out), 11 % rms with 7 numbers, 10.8 % with six slopes (12 numbers); defects that scatter in proportion to T 17 %, to T^2 13 %; no effect of disorder 43 % | `run_new_platforms.py strength` |

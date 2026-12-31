@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.99.0 (2026-12)
+
+Two questions of a reader: is all the Mg active, and can the Hall data be trusted.
+
+- NEW: data/contact_checks.json. What each source reports about its contacts, with the place in the paper, and the active Mg in the caps of Zhang et al. (2026), read from their Fig. 4(b).
+- NEW: run_data_checks.py. Density and scattering with part of the Mg inactive (blocked by hydrogen, for example), and the main results with all Hall counts wrong by one factor.
+- CHANGED STATEMENTS: the calculated numbers of holes (86 to 104 % of the measured ones) hold if all Mg is active. With 80 %, the share that Zhang et al. find in their caps, it is 68 to 90 %. That neutral atoms scatter more than charged ones is safe in six of eight gases, not seven (C is even at 80 %).
+- What does not need the Hall counts: the order of the turning temperatures, and the loss in the cold when the heat part of each gas is free.
+- New figure S17 (Fig. S4 of the Supplement). Two new tests (99 in all).
+
 ## 1.98.0 (2026-12)
 
 The law of the dense gases checked on two gases that were not used for it.
