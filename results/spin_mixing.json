@@ -1,0 +1,682 @@
+{
+ "check, hard-wall well of Golub and Pedersen, against p a^2": {
+  "0.01": {
+   "rates": [
+    5.69e-18,
+    8.92e-08,
+    8.92e-08,
+    1.24e-07,
+    1.0
+   ]
+  },
+  "0.02": {
+   "rates": [
+    3.66e-17,
+    6.15e-07,
+    6.15e-07,
+    1.01e-06,
+    1.0
+   ]
+  },
+  "0.04": {
+   "rates": [
+    2.53e-17,
+    4.64e-06,
+    4.64e-06,
+    8.35e-06,
+    0.999
+   ]
+  },
+  "0.1": {
+   "rates": [
+    -1.56e-17,
+    7.62e-05,
+    7.62e-05,
+    0.000145,
+    0.998
+   ]
+  },
+  "0.2": {
+   "rates": [
+    -1.03e-16,
+    0.000725,
+    0.000725,
+    0.00139,
+    0.992
+   ]
+  },
+  "0.4": {
+   "rates": [
+    3.37e-17,
+    0.00856,
+    0.00856,
+    0.0158,
+    0.953
+   ]
+  },
+  "0.8": {
+   "rates": [
+    5.78e-17,
+    0.13,
+    0.13,
+    0.188,
+    0.675
+   ]
+  },
+  "1.2": {
+   "rates": [
+    -8.35e-17,
+    0.358,
+    0.358,
+    0.395,
+    0.415
+   ]
+  }
+ },
+ "D": {
+  "all depths": {
+   "three spin rates, collisions only": [
+    0.00205,
+    0.044,
+    0.044
+   ],
+   "with the splitting": [
+    0.00251,
+    0.0442,
+    0.0442
+   ],
+   "splitting (meV)": 0.222,
+   "next subband above the top one at k_F (meV)": 40.0,
+   "hbar/tau (meV)": 10.3,
+   "share of the z orbital": 0.00838
+  },
+  "cap": {
+   "three spin rates, collisions only": [
+    0.00155,
+    0.044,
+    0.044
+   ],
+   "with the splitting": [
+    0.00202,
+    0.0443,
+    0.0443
+   ],
+   "splitting (meV)": 0.222,
+   "next subband above the top one at k_F (meV)": 40.0,
+   "hbar/tau (meV)": 10.3,
+   "share of the z orbital": 0.00838
+  },
+  "barrier": {
+   "three spin rates, collisions only": [
+    0.00693,
+    0.0434,
+    0.0434
+   ],
+   "with the splitting": [
+    0.0074,
+    0.0436,
+    0.0436
+   ],
+   "splitting (meV)": 0.222,
+   "next subband above the top one at k_F (meV)": 40.0,
+   "hbar/tau (meV)": 10.3,
+   "share of the z orbital": 0.00838
+  },
+  "interface": {
+   "three spin rates, collisions only": [
+    0.00503,
+    0.045,
+    0.045
+   ],
+   "with the splitting": [
+    0.00549,
+    0.0452,
+    0.0452
+   ],
+   "splitting (meV)": 0.222,
+   "next subband above the top one at k_F (meV)": 40.0,
+   "hbar/tau (meV)": 10.3,
+   "share of the z orbital": 0.00838
+  }
+ },
+ "E": {
+  "all depths": {
+   "three spin rates, collisions only": [
+    0.00197,
+    0.0292,
+    0.0292
+   ],
+   "with the splitting": [
+    0.00234,
+    0.0294,
+    0.0294
+   ],
+   "splitting (meV)": 0.177,
+   "next subband above the top one at k_F (meV)": 40.9,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00957
+  },
+  "cap": {
+   "three spin rates, collisions only": [
+    0.00142,
+    0.0292,
+    0.0292
+   ],
+   "with the splitting": [
+    0.00178,
+    0.0294,
+    0.0294
+   ],
+   "splitting (meV)": 0.177,
+   "next subband above the top one at k_F (meV)": 40.9,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00957
+  },
+  "barrier": {
+   "three spin rates, collisions only": [
+    0.00659,
+    0.0291,
+    0.0291
+   ],
+   "with the splitting": [
+    0.00696,
+    0.0293,
+    0.0293
+   ],
+   "splitting (meV)": 0.177,
+   "next subband above the top one at k_F (meV)": 40.9,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00957
+  },
+  "interface": {
+   "three spin rates, collisions only": [
+    0.00447,
+    0.0302,
+    0.0302
+   ],
+   "with the splitting": [
+    0.00484,
+    0.0304,
+    0.0304
+   ],
+   "splitting (meV)": 0.177,
+   "next subband above the top one at k_F (meV)": 40.9,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00957
+  }
+ },
+ "P1": {
+  "all depths": {
+   "three spin rates, collisions only": [
+    0.00222,
+    0.0799,
+    0.0799
+   ],
+   "with the splitting": [
+    0.0039,
+    0.0808,
+    0.0808
+   ],
+   "splitting (meV)": 0.222,
+   "next subband above the top one at k_F (meV)": 34.0,
+   "hbar/tau (meV)": 5.44,
+   "share of the z orbital": 0.00979
+  },
+  "cap": {
+   "three spin rates, collisions only": [
+    0.00165,
+    0.0802,
+    0.0802
+   ],
+   "with the splitting": [
+    0.00332,
+    0.0811,
+    0.0811
+   ],
+   "splitting (meV)": 0.222,
+   "next subband above the top one at k_F (meV)": 34.0,
+   "hbar/tau (meV)": 5.44,
+   "share of the z orbital": 0.00979
+  },
+  "barrier": {
+   "three spin rates, collisions only": [
+    0.00747,
+    0.0773,
+    0.0773
+   ],
+   "with the splitting": [
+    0.00916,
+    0.0782,
+    0.0782
+   ],
+   "splitting (meV)": 0.222,
+   "next subband above the top one at k_F (meV)": 34.0,
+   "hbar/tau (meV)": 5.44,
+   "share of the z orbital": 0.00979
+  },
+  "interface": {
+   "three spin rates, collisions only": [
+    0.00514,
+    0.0806,
+    0.0806
+   ],
+   "with the splitting": [
+    0.00681,
+    0.0815,
+    0.0815
+   ],
+   "splitting (meV)": 0.222,
+   "next subband above the top one at k_F (meV)": 34.0,
+   "hbar/tau (meV)": 5.44,
+   "share of the z orbital": 0.00979
+  }
+ },
+ "P2": {
+  "all depths": {
+   "three spin rates, collisions only": [
+    0.00219,
+    0.076,
+    0.076
+   ],
+   "with the splitting": [
+    0.0033,
+    0.0766,
+    0.0766
+   ],
+   "splitting (meV)": 0.21,
+   "next subband above the top one at k_F (meV)": 34.4,
+   "hbar/tau (meV)": 6.28,
+   "share of the z orbital": 0.00997
+  },
+  "cap": {
+   "three spin rates, collisions only": [
+    0.0016,
+    0.0763,
+    0.0763
+   ],
+   "with the splitting": [
+    0.00272,
+    0.0769,
+    0.0769
+   ],
+   "splitting (meV)": 0.21,
+   "next subband above the top one at k_F (meV)": 34.4,
+   "hbar/tau (meV)": 6.28,
+   "share of the z orbital": 0.00997
+  },
+  "barrier": {
+   "three spin rates, collisions only": [
+    0.00729,
+    0.0735,
+    0.0735
+   ],
+   "with the splitting": [
+    0.00841,
+    0.0741,
+    0.0741
+   ],
+   "splitting (meV)": 0.21,
+   "next subband above the top one at k_F (meV)": 34.4,
+   "hbar/tau (meV)": 6.28,
+   "share of the z orbital": 0.00997
+  },
+  "interface": {
+   "three spin rates, collisions only": [
+    0.0049,
+    0.0768,
+    0.0768
+   ],
+   "with the splitting": [
+    0.00603,
+    0.0774,
+    0.0774
+   ],
+   "splitting (meV)": 0.21,
+   "next subband above the top one at k_F (meV)": 34.4,
+   "hbar/tau (meV)": 6.28,
+   "share of the z orbital": 0.00997
+  }
+ },
+ "P3": {
+  "all depths": {
+   "three spin rates, collisions only": [
+    0.002,
+    0.0474,
+    0.0474
+   ],
+   "with the splitting": [
+    0.00219,
+    0.0475,
+    0.0475
+   ],
+   "splitting (meV)": 0.0928,
+   "next subband above the top one at k_F (meV)": 36.2,
+   "hbar/tau (meV)": 6.75,
+   "share of the z orbital": 0.0127
+  },
+  "cap": {
+   "three spin rates, collisions only": [
+    0.00134,
+    0.0477,
+    0.0477
+   ],
+   "with the splitting": [
+    0.00153,
+    0.0478,
+    0.0478
+   ],
+   "splitting (meV)": 0.0928,
+   "next subband above the top one at k_F (meV)": 36.2,
+   "hbar/tau (meV)": 6.75,
+   "share of the z orbital": 0.0127
+  },
+  "barrier": {
+   "three spin rates, collisions only": [
+    0.00588,
+    0.0455,
+    0.0455
+   ],
+   "with the splitting": [
+    0.00607,
+    0.0456,
+    0.0456
+   ],
+   "splitting (meV)": 0.0928,
+   "next subband above the top one at k_F (meV)": 36.2,
+   "hbar/tau (meV)": 6.75,
+   "share of the z orbital": 0.0127
+  },
+  "interface": {
+   "three spin rates, collisions only": [
+    0.00308,
+    0.0483,
+    0.0483
+   ],
+   "with the splitting": [
+    0.00327,
+    0.0484,
+    0.0484
+   ],
+   "splitting (meV)": 0.0928,
+   "next subband above the top one at k_F (meV)": 36.2,
+   "hbar/tau (meV)": 6.75,
+   "share of the z orbital": 0.0127
+  }
+ },
+ "P4": {
+  "all depths": {
+   "three spin rates, collisions only": [
+    0.00218,
+    0.0689,
+    0.0689
+   ],
+   "with the splitting": [
+    0.00316,
+    0.0694,
+    0.0694
+   ],
+   "splitting (meV)": 0.196,
+   "next subband above the top one at k_F (meV)": 35.0,
+   "hbar/tau (meV)": 6.26,
+   "share of the z orbital": 0.0103
+  },
+  "cap": {
+   "three spin rates, collisions only": [
+    0.00157,
+    0.0691,
+    0.0691
+   ],
+   "with the splitting": [
+    0.00256,
+    0.0696,
+    0.0696
+   ],
+   "splitting (meV)": 0.196,
+   "next subband above the top one at k_F (meV)": 35.0,
+   "hbar/tau (meV)": 6.26,
+   "share of the z orbital": 0.0103
+  },
+  "barrier": {
+   "three spin rates, collisions only": [
+    0.0072,
+    0.0666,
+    0.0666
+   ],
+   "with the splitting": [
+    0.0082,
+    0.0672,
+    0.0672
+   ],
+   "splitting (meV)": 0.196,
+   "next subband above the top one at k_F (meV)": 35.0,
+   "hbar/tau (meV)": 6.26,
+   "share of the z orbital": 0.0103
+  },
+  "interface": {
+   "three spin rates, collisions only": [
+    0.00474,
+    0.0697,
+    0.0697
+   ],
+   "with the splitting": [
+    0.00573,
+    0.0702,
+    0.0702
+   ],
+   "splitting (meV)": 0.196,
+   "next subband above the top one at k_F (meV)": 35.0,
+   "hbar/tau (meV)": 6.26,
+   "share of the z orbital": 0.0103
+  }
+ },
+ "E, variants, all depths": {
+  "dz 0.05": {
+   "three spin rates, collisions only": [
+    0.00201,
+    0.0293,
+    0.0293
+   ],
+   "with the splitting": [
+    0.00238,
+    0.0295,
+    0.0295
+   ],
+   "splitting (meV)": 0.178,
+   "next subband above the top one at k_F (meV)": 40.6,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00971
+  },
+  "24 directions": {
+   "three spin rates, collisions only": [
+    0.00197,
+    0.0292,
+    0.0292
+   ],
+   "with the splitting": [
+    0.00234,
+    0.0294,
+    0.0294
+   ],
+   "splitting (meV)": 0.177,
+   "next subband above the top one at k_F (meV)": 40.9,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00957
+  },
+  "A7 = +0.046 eV A": {
+   "three spin rates, collisions only": [
+    0.00174,
+    0.0286,
+    0.0286
+   ],
+   "with the splitting": [
+    0.00184,
+    0.0287,
+    0.0287
+   ],
+   "splitting (meV)": 0.0946,
+   "next subband above the top one at k_F (meV)": 41.8,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00954
+  },
+  "A7 = -0.046 eV A": {
+   "three spin rates, collisions only": [
+    0.00231,
+    0.03,
+    0.03
+   ],
+   "with the splitting": [
+    0.00312,
+    0.0305,
+    0.0305
+   ],
+   "splitting (meV)": 0.262,
+   "next subband above the top one at k_F (meV)": 39.6,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00977
+  },
+  "A7 = -0.19 eV A": {
+   "three spin rates, collisions only": [
+    0.00438,
+    0.0354,
+    0.0354
+   ],
+   "with the splitting": [
+    0.00811,
+    0.0373,
+    0.0373
+   ],
+   "splitting (meV)": 0.562,
+   "next subband above the top one at k_F (meV)": 33.4,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.0117
+  },
+  "spin-orbit 0.012 eV": {
+   "three spin rates, collisions only": [
+    0.00102,
+    0.0159,
+    0.0159
+   ],
+   "with the splitting": [
+    0.00111,
+    0.0159,
+    0.0159
+   ],
+   "splitting (meV)": 0.0918,
+   "next subband above the top one at k_F (meV)": 41.3,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00501
+  },
+  "spin-orbit 0.022 eV": {
+   "three spin rates, collisions only": [
+    0.00316,
+    0.0445,
+    0.0445
+   ],
+   "with the splitting": [
+    0.00411,
+    0.045,
+    0.045
+   ],
+   "splitting (meV)": 0.284,
+   "next subband above the top one at k_F (meV)": 40.4,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.0152
+  },
+  "crystal field 0.022 eV": {
+   "three spin rates, collisions only": [
+    0.00136,
+    0.0288,
+    0.0288
+   ],
+   "with the splitting": [
+    0.00157,
+    0.0289,
+    0.0289
+   ],
+   "splitting (meV)": 0.132,
+   "next subband above the top one at k_F (meV)": 48.2,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00648
+  },
+  "crystal field 0.005 eV": {
+   "three spin rates, collisions only": [
+    0.00236,
+    0.0292,
+    0.0292
+   ],
+   "with the splitting": [
+    0.00285,
+    0.0294,
+    0.0294
+   ],
+   "splitting (meV)": 0.204,
+   "next subband above the top one at k_F (meV)": 37.4,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.0116
+  },
+  "barrier with the masses of Al0.25Ga0.75N": {
+   "three spin rates, collisions only": [
+    0.00299,
+    0.0286,
+    0.0286
+   ],
+   "with the splitting": [
+    0.00337,
+    0.0288,
+    0.0288
+   ],
+   "splitting (meV)": 0.18,
+   "next subband above the top one at k_F (meV)": 35.5,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.0134
+  },
+  "k_F x 0.5": {
+   "three spin rates, collisions only": [
+    0.000763,
+    0.141,
+    0.141
+   ],
+   "with the splitting": [
+    0.00131,
+    0.142,
+    0.142
+   ],
+   "splitting (meV)": 0.216,
+   "next subband above the top one at k_F (meV)": 22.3,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00645
+  },
+  "k_F x 0.75": {
+   "three spin rates, collisions only": [
+    0.00166,
+    0.0837,
+    0.0837
+   ],
+   "with the splitting": [
+    0.00216,
+    0.084,
+    0.084
+   ],
+   "splitting (meV)": 0.206,
+   "next subband above the top one at k_F (meV)": 36.2,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.00802
+  },
+  "k_F x 1.25": {
+   "three spin rates, collisions only": [
+    0.00197,
+    0.0124,
+    0.0124
+   ],
+   "with the splitting": [
+    0.00224,
+    0.0126,
+    0.0126
+   ],
+   "splitting (meV)": 0.15,
+   "next subband above the top one at k_F (meV)": 41.4,
+   "hbar/tau (meV)": 9.24,
+   "share of the z orbital": 0.011
+  }
+ }
+}

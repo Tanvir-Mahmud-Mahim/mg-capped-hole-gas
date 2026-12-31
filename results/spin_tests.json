@@ -1,0 +1,750 @@
+{
+ "well": {
+  "samples: simple well, full profile": {
+   "D": [
+    [
+     0.00394,
+     0.0415,
+     0.0415
+    ],
+    [
+     0.00205,
+     0.044,
+     0.044
+    ]
+   ],
+   "E": [
+    [
+     0.00318,
+     0.0274,
+     0.0274
+    ],
+    [
+     0.00197,
+     0.0292,
+     0.0292
+    ]
+   ],
+   "P1": [
+    [
+     0.00533,
+     0.0761,
+     0.0761
+    ],
+    [
+     0.00222,
+     0.0799,
+     0.0799
+    ]
+   ],
+   "P2": [
+    [
+     0.00521,
+     0.0725,
+     0.0725
+    ],
+    [
+     0.00219,
+     0.076,
+     0.076
+    ]
+   ],
+   "P3": [
+    [
+     0.00414,
+     0.0457,
+     0.0457
+    ],
+    [
+     0.002,
+     0.0474,
+     0.0474
+    ]
+   ],
+   "P4": [
+    [
+     0.00498,
+     0.0659,
+     0.0659
+    ],
+    [
+     0.00218,
+     0.0689,
+     0.0689
+    ]
+   ]
+  },
+  "against density (1e13)": {
+   "0.1": [
+    0.00256,
+    0.0228,
+    0.0228,
+    0.513
+   ],
+   "0.15": [
+    0.00409,
+    0.0566,
+    0.0566,
+    0.632
+   ],
+   "0.2": [
+    0.00548,
+    0.0955,
+    0.0955,
+    0.665
+   ],
+   "0.25": [
+    0.00643,
+    0.133,
+    0.133,
+    0.659
+   ],
+   "0.3": [
+    0.00691,
+    0.167,
+    0.167,
+    0.635
+   ],
+   "0.35": [
+    0.00705,
+    0.196,
+    0.196,
+    0.604
+   ],
+   "0.4": [
+    0.00697,
+    0.176,
+    0.176,
+    0.57
+   ],
+   "0.5": [
+    0.00647,
+    0.126,
+    0.126,
+    0.503
+   ],
+   "0.6": [
+    0.00583,
+    0.0938,
+    0.0938,
+    0.442
+   ],
+   "0.75": [
+    0.00492,
+    0.0644,
+    0.0644,
+    0.364
+   ],
+   "0.9": [
+    0.00418,
+    0.0467,
+    0.0467,
+    0.299
+   ],
+   "1": [
+    0.00379,
+    0.0385,
+    0.0385,
+    0.262
+   ],
+   "1.25": [
+    0.00306,
+    0.0253,
+    0.0253,
+    0.186
+   ],
+   "1.5": [
+    0.00262,
+    0.0176,
+    0.0176,
+    0.128
+   ],
+   "2": [
+    0.00221,
+    0.00963,
+    0.00963,
+    0.0467
+   ],
+   "3": [
+    0.0021,
+    0.00381,
+    0.00381,
+    0.0404
+   ],
+   "5": [
+    0.0017,
+    0.0017,
+    0.00222,
+    0.0923
+   ]
+  },
+  "clean 46 nm": {
+   "p (1e13)": 1.035,
+   "rates": [
+    0.00381,
+    0.0373,
+    0.0373
+   ],
+   "splitting (meV)": 0.308
+  },
+  "clean 26 nm": {
+   "p (1e13)": 0.747,
+   "rates": [
+    0.00516,
+    0.0661,
+    0.0661
+   ],
+   "splitting (meV)": 0.42
+  },
+  "clean 16 nm": {
+   "p (1e13)": 0.528,
+   "rates": [
+    0.00653,
+    0.117,
+    0.117
+   ],
+   "splitting (meV)": 0.536
+  },
+  "GaN on AlN, 2.3": {
+   "p (1e13)": 2.3,
+   "rates": [
+    0.00212,
+    0.0101,
+    0.0101
+   ],
+   "splitting (meV)": 0.32
+  },
+  "GaN on AlN, 5": {
+   "p (1e13)": 5.0,
+   "rates": [
+    0.000755,
+    0.00244,
+    0.00244
+   ],
+   "splitting (meV)": 0.165
+  }
+ },
+ "transport": {
+  "E": {
+   "points": {
+    "transport over all collisions": 0.999,
+    "spin rates over transport rate": [
+     0.00197,
+     0.0292,
+     0.0292
+    ]
+   },
+   "charges, hidden over 1 / nm": {
+    "transport over all collisions": 0.43,
+    "spin rates over transport rate": [
+     0.00239,
+     0.0422,
+     0.0422
+    ]
+   },
+   "charges, hidden over 3 / nm": {
+    "transport over all collisions": 0.711,
+    "spin rates over transport rate": [
+     0.0022,
+     0.0354,
+     0.0354
+    ]
+   }
+  },
+  "P2": {
+   "points": {
+    "transport over all collisions": 0.999,
+    "spin rates over transport rate": [
+     0.00219,
+     0.0761,
+     0.0761
+    ]
+   },
+   "charges, hidden over 1 / nm": {
+    "transport over all collisions": 0.509,
+    "spin rates over transport rate": [
+     0.0026,
+     0.105,
+     0.105
+    ]
+   },
+   "charges, hidden over 3 / nm": {
+    "transport over all collisions": 0.768,
+    "spin rates over transport rate": [
+     0.0024,
+     0.0891,
+     0.0891
+    ]
+   }
+  },
+  "P3": {
+   "points": {
+    "transport over all collisions": 0.999,
+    "spin rates over transport rate": [
+     0.002,
+     0.0475,
+     0.0475
+    ]
+   },
+   "charges, hidden over 1 / nm": {
+    "transport over all collisions": 0.47,
+    "spin rates over transport rate": [
+     0.0024,
+     0.0671,
+     0.0671
+    ]
+   },
+   "charges, hidden over 3 / nm": {
+    "transport over all collisions": 0.741,
+    "spin rates over transport rate": [
+     0.00222,
+     0.0566,
+     0.0566
+    ]
+   }
+  }
+ },
+ "turn": {
+  "six gases, no link, P1, lowest resistance at (K)": 12.0,
+  "six gases, no link, P3, lowest resistance at (K)": 14.0,
+  "six gases, no link, P2, lowest resistance at (K)": 17.0,
+  "six gases, no link, P4, lowest resistance at (K)": 15.0,
+  "six gases, no link, E, lowest resistance at (K)": 24.0,
+  "six gases, no link, D, lowest resistance at (K)": 59.0,
+  "six gases, computed, P1, lowest resistance at (K)": 10.0,
+  "six gases, computed, P3, lowest resistance at (K)": 11.0,
+  "six gases, computed, P2, lowest resistance at (K)": 12.0,
+  "six gases, computed, P4, lowest resistance at (K)": 11.0,
+  "six gases, computed, E, lowest resistance at (K)": 24.0,
+  "six gases, computed, D, lowest resistance at (K)": 59.0
+ },
+ "field": {
+  "six gases, no link, P2": {
+   "tau/tau_phi": 0.025,
+   "spin rates": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "field of the lowest g (T)": null,
+   "change there": 0.0,
+   "change of g at 0.3, 1, 3, 9 T": [
+    0.00556,
+    0.0435,
+    0.168,
+    0.399
+   ]
+  },
+  "six gases, no link, P3": {
+   "tau/tau_phi": 0.0209,
+   "spin rates": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "field of the lowest g (T)": null,
+   "change there": 0.0,
+   "change of g at 0.3, 1, 3, 9 T": [
+    0.00857,
+    0.0607,
+    0.209,
+    0.459
+   ]
+  },
+  "six gases, computed, P2": {
+   "tau/tau_phi": 0.0229,
+   "spin rates": [
+    0.00332,
+    0.0766,
+    0.0766
+   ],
+   "field of the lowest g (T)": 0.825,
+   "change there": -0.00088,
+   "change of g at 0.3, 1, 3, 9 T": [
+    -0.000291,
+    -0.000794,
+    0.0114,
+    0.0874
+   ]
+  },
+  "six gases, computed, P3": {
+   "tau/tau_phi": 0.0198,
+   "spin rates": [
+    0.00219,
+    0.0475,
+    0.0475
+   ],
+   "field of the lowest g (T)": null,
+   "change there": -9.87e-06,
+   "change of g at 0.3, 1, 3, 9 T": [
+    4.38e-05,
+    0.00375,
+    0.039,
+    0.165
+   ]
+  }
+ },
+ "poor": {
+  "F": -0.398,
+  "2.3, without spin turning": {
+   "Drude g": 3.96,
+   "k, 20 to 100 K": 0.122
+  },
+  "2.3, with spin turning": {
+   "Drude g": 3.92,
+   "k, 20 to 100 K": 0.248
+  },
+  "5, without spin turning": {
+   "Drude g": 4.13,
+   "k, 20 to 100 K": 0.483
+  },
+  "5, with spin turning": {
+   "Drude g": 4.14,
+   "k, 20 to 100 K": 0.559
+  }
+ },
+ "clean": {
+  "without spin turning, up to 50 K": {
+   "F": -0.402,
+   "range": [
+    -0.445,
+    -0.355
+   ],
+   "chi2 and degrees of freedom": [
+    7.24,
+    4
+   ]
+  },
+  "without spin turning, up to 90 K": {
+   "F": -0.414,
+   "range": [
+    -0.425,
+    -0.415
+   ],
+   "chi2 and degrees of freedom": [
+    15.8,
+    8
+   ]
+  },
+  "without spin turning, up to 130 K": {
+   "F": -0.417,
+   "range": [
+    -0.425,
+    -0.415
+   ],
+   "chi2 and degrees of freedom": [
+    20.5,
+    12
+   ]
+  },
+  "with spin turning, up to 50 K": {
+   "F": -0.369,
+   "range": [
+    -0.405,
+    -0.315
+   ],
+   "chi2 and degrees of freedom": [
+    6.95,
+    4
+   ]
+  },
+  "with spin turning, up to 90 K": {
+   "F": -0.402,
+   "range": [
+    -0.405,
+    -0.395
+   ],
+   "chi2 and degrees of freedom": [
+    15.4,
+    8
+   ]
+  },
+  "with spin turning, up to 130 K": {
+   "F": -0.406,
+   "range": [
+    -0.425,
+    -0.395
+   ],
+   "chi2 and degrees of freedom": [
+    19.6,
+    12
+   ]
+  }
+ },
+ "vary": {
+  "as in the papers": {
+   "F": [
+    -0.418,
+    -0.398
+   ],
+   "rms (%)": [
+    2.43,
+    1.69
+   ]
+  },
+  "without D": {
+   "F": [
+    -0.416,
+    -0.395
+   ],
+   "rms (%)": [
+    2.45,
+    1.66
+   ]
+  },
+  "without E": {
+   "F": [
+    -0.421,
+    -0.399
+   ],
+   "rms (%)": [
+    2.44,
+    1.75
+   ]
+  },
+  "without P1": {
+   "F": [
+    -0.417,
+    -0.395
+   ],
+   "rms (%)": [
+    2.62,
+    1.51
+   ]
+  },
+  "without P2": {
+   "F": [
+    -0.413,
+    -0.399
+   ],
+   "rms (%)": [
+    1.98,
+    1.69
+   ]
+  },
+  "without P3": {
+   "F": [
+    -0.42,
+    -0.399
+   ],
+   "rms (%)": [
+    2.39,
+    1.68
+   ]
+  },
+  "without P4": {
+   "F": [
+    -0.42,
+    -0.398
+   ],
+   "rms (%)": [
+    2.49,
+    1.76
+   ]
+  },
+  "P2 from 16 K": {
+   "F": [
+    -0.412,
+    -0.397
+   ],
+   "rms (%)": [
+    1.88,
+    1.7
+   ]
+  },
+  "heat x 0.75": {
+   "F": [
+    -0.43,
+    -0.411
+   ],
+   "rms (%)": [
+    2.2,
+    1.83
+   ]
+  },
+  "heat x 1.25": {
+   "F": [
+    -0.406,
+    -0.383
+   ],
+   "rms (%)": [
+    2.82,
+    1.8
+   ]
+  },
+  "mass 1.61": {
+   "F": [
+    -0.413,
+    -0.386
+   ],
+   "rms (%)": [
+    2.79,
+    1.65
+   ]
+  },
+  "mass 2.6": {
+   "F": [
+    -0.435,
+    -0.423
+   ],
+   "rms (%)": [
+    2.54,
+    2.64
+   ]
+  },
+  "other reading of the formula": {
+   "F": [
+    -0.379,
+    -0.362
+   ],
+   "rms (%)": [
+    3.04,
+    1.89
+   ]
+  },
+  "scatterers in the cap": {
+   "F": [
+    -0.418,
+    -0.398
+   ],
+   "rms (%)": [
+    2.43,
+    1.69
+   ]
+  },
+  "scatterers in the barrier": {
+   "F": [
+    -0.418,
+    -0.396
+   ],
+   "rms (%)": [
+    2.43,
+    1.68
+   ]
+  },
+  "scatterers in the interface": {
+   "F": [
+    -0.418,
+    -0.397
+   ],
+   "rms (%)": [
+    2.43,
+    1.68
+   ]
+  },
+  "repulsion term x 0.75": {
+   "F": [
+    -0.45,
+    -0.421
+   ],
+   "rms (%)": [
+    2.28,
+    1.64
+   ]
+  },
+  "repulsion term x 0.5": {
+   "F": [
+    -0.508,
+    -0.463
+   ],
+   "rms (%)": [
+    2.16,
+    1.63
+   ]
+  },
+  "F with spin turning, lowest and highest, whole repulsion term": [
+   -0.423,
+   -0.362
+  ]
+ },
+ "fade": {
+  "six gases, no link": {
+   "D": {
+    "g at 40 K": 1.03,
+    "k": 1.16
+   },
+   "P2": {
+    "g at 40 K": 1.77,
+    "k": 0.729
+   },
+   "P4": {
+    "g at 40 K": 1.87,
+    "k": 0.61
+   },
+   "P1": {
+    "g at 40 K": 2.04,
+    "k": 0.689
+   },
+   "E": {
+    "g at 40 K": 1.82,
+    "k": 0.328
+   },
+   "P3": {
+    "g at 40 K": 2.17,
+    "k": 0.285
+   },
+   "poor, no Mg": {
+    "g at 40 K": 2.68,
+    "k": 0.673
+   },
+   "16 nm": {
+    "g at 40 K": 3.88,
+    "k": 0.551
+   },
+   "26 nm": {
+    "g at 40 K": 8.41,
+    "k": -3.1
+   },
+   "46 nm": {
+    "g at 40 K": 9.78,
+    "k": -3.62
+   }
+  },
+  "six gases, no link, rank correlation of k with g": -0.77,
+  "six gases, no link, rank correlation with the fitted k of six gases": 0.2,
+  "six gases, computed": {
+   "D": {
+    "g at 40 K": 1.03,
+    "k": 0.954
+   },
+   "P2": {
+    "g at 40 K": 1.77,
+    "k": 0.86
+   },
+   "P4": {
+    "g at 40 K": 1.87,
+    "k": 0.754
+   },
+   "P1": {
+    "g at 40 K": 2.04,
+    "k": 0.876
+   },
+   "E": {
+    "g at 40 K": 1.82,
+    "k": 0.405
+   },
+   "P3": {
+    "g at 40 K": 2.17,
+    "k": 0.442
+   },
+   "poor, no Mg": {
+    "g at 40 K": 2.68,
+    "k": 0.705
+   },
+   "16 nm": {
+    "g at 40 K": 3.88,
+    "k": 1.17
+   },
+   "26 nm": {
+    "g at 40 K": 8.41,
+    "k": -1.64
+   },
+   "46 nm": {
+    "g at 40 K": 9.78,
+    "k": -2.46
+   }
+  },
+  "six gases, computed, rank correlation of k with g": -0.479,
+  "six gases, computed, rank correlation with the fitted k of six gases": 0.314
+ }
+}

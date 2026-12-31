@@ -1,0 +1,252 @@
+{
+ "six gases, no link": {
+  "F": -0.418,
+  "error of F": 0.00323,
+  "m": 0.0,
+  "rms (%)": 2.43,
+  "points": 35,
+  "g_D": {
+   "D": 2.19,
+   "E": 3.0,
+   "P1": 3.14,
+   "P2": 2.84,
+   "P3": 3.33,
+   "P4": 2.96
+  },
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.247
+  ]
+ },
+ "six gases, computed": {
+  "F": -0.398,
+  "error of F": 0.00263,
+  "m": 1.0,
+  "rms (%)": 1.69,
+  "points": 35,
+  "g_D": {
+   "D": 2.07,
+   "E": 2.9,
+   "P1": 2.96,
+   "P2": 2.64,
+   "P3": 3.19,
+   "P4": 2.8
+  },
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.12
+  ]
+ },
+ "six gases, computed, repulsion not cut": {
+  "F": -0.389,
+  "error of F": 0.0028,
+  "m": 1.0,
+  "rms (%)": 1.77,
+  "points": 35,
+  "g_D": {
+   "D": 2.03,
+   "E": 2.86,
+   "P1": 2.9,
+   "P2": 2.56,
+   "P3": 3.15,
+   "P4": 2.74
+  },
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.049
+  ]
+ },
+ "six gases, computed, cut at half T": {
+  "F": -0.403,
+  "error of F": 0.00271,
+  "m": 1.0,
+  "rms (%)": 1.77,
+  "points": 35,
+  "g_D": {
+   "D": 2.11,
+   "E": 2.93,
+   "P1": 3.01,
+   "P2": 2.7,
+   "P3": 3.23,
+   "P4": 2.85
+  },
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.148
+  ]
+ },
+ "six gases, half the rates": {
+  "F": -0.405,
+  "error of F": 0.00259,
+  "m": 0.5,
+  "rms (%)": 1.78,
+  "points": 35,
+  "g_D": {
+   "D": 2.12,
+   "E": 2.94,
+   "P1": 3.03,
+   "P2": 2.71,
+   "P3": 3.25,
+   "P4": 2.86
+  },
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.143
+  ]
+ },
+ "six gases, twice the rates": {
+  "F": -0.389,
+  "error of F": 0.00282,
+  "m": 2.0,
+  "rms (%)": 1.68,
+  "points": 35,
+  "g_D": {
+   "D": 2.0,
+   "E": 2.84,
+   "P1": 2.88,
+   "P2": 2.56,
+   "P3": 3.12,
+   "P4": 2.72
+  },
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.112
+  ]
+ },
+ "six gases, m free": {
+  "F": -0.388,
+  "error of F": 0.00289,
+  "m": 2.1,
+  "rms (%)": 1.68,
+  "points": 35,
+  "g_D": {
+   "D": 1.99,
+   "E": 2.83,
+   "P1": 2.87,
+   "P2": 2.56,
+   "P3": 3.12,
+   "P4": 2.71
+  },
+  "m, one sigma": [
+   1.91,
+   2.31
+  ],
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.112
+  ]
+ },
+ "P1 to P4 to 4.4 K, no link": {
+  "F": -0.426,
+  "error of F": 0.00544,
+  "m": 0.0,
+  "rms (%)": 3.92,
+  "points": 27,
+  "g_D": {
+   "P1": 3.18,
+   "P2": 2.85,
+   "P3": 3.44,
+   "P4": 3.0
+  },
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.22
+  ],
+  "P3, g(4.4 K) - g(16 K), measured, calculated": [
+   0.234,
+   -0.207
+  ]
+ },
+ "P1 to P4 to 4.4 K, computed": {
+  "F": -0.404,
+  "error of F": 0.00485,
+  "m": 1.0,
+  "rms (%)": 2.96,
+  "points": 27,
+  "g_D": {
+   "P1": 2.99,
+   "P2": 2.65,
+   "P3": 3.27,
+   "P4": 2.83
+  },
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.103
+  ],
+  "P3, g(4.4 K) - g(16 K), measured, calculated": [
+   0.234,
+   -0.108
+  ]
+ },
+ "P1 to P4 to 4.4 K, computed, repulsion not cut": {
+  "F": -0.394,
+  "error of F": 0.0048,
+  "m": 1.0,
+  "rms (%)": 2.84,
+  "points": 27,
+  "g_D": {
+   "P1": 2.92,
+   "P2": 2.57,
+   "P3": 3.21,
+   "P4": 2.76
+  },
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.0347
+  ],
+  "P3, g(4.4 K) - g(16 K), measured, calculated": [
+   0.234,
+   -0.064
+  ]
+ },
+ "P1 to P4 to 4.4 K, m free": {
+  "F": -0.386,
+  "error of F": 0.00862,
+  "m": 6.5,
+  "rms (%)": 2.84,
+  "points": 27,
+  "g_D": {
+   "P1": 2.77,
+   "P2": 2.44,
+   "P3": 3.05,
+   "P4": 2.61
+  },
+  "m, one sigma": [
+   2.89,
+   14.6
+  ],
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.088
+  ],
+  "P3, g(4.4 K) - g(16 K), measured, calculated": [
+   0.234,
+   -0.0821
+  ]
+ },
+ "P1 to P4 to 4.4 K, m free, repulsion not cut": {
+  "F": -0.39,
+  "error of F": 0.0157,
+  "m": 1.17,
+  "rms (%)": 2.84,
+  "points": 27,
+  "g_D": {
+   "P1": 2.89,
+   "P2": 2.54,
+   "P3": 3.19,
+   "P4": 2.73
+  },
+  "m, one sigma": [
+   0.576,
+   2.36
+  ],
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.0268
+  ],
+  "P3, g(4.4 K) - g(16 K), measured, calculated": [
+   0.234,
+   -0.0554
+  ]
+ }
+}
