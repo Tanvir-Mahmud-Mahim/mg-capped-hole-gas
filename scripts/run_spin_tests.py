@@ -3,13 +3,14 @@
 well: spin rates against the density of the gas, from a simple self-consistent well (field e p / epsilon at a barrier of 0.17 eV, weaker inside the gas as the holes hide it), checked against the rates from the full profiles
    of the samples; then for the three clean gases of Yu et al. and the poor gas without Mg (GaN on AlN, step 0.8 eV, 5e13 or 2.3e13 holes).
 transport: the collision rate of the model against the rate that enters the resistance (1 - cos of the turn), for point scatterers and for charges.
-vary: F and misfit of the six gases, without and with spin turning: one gas left out, 0.75 and 1.25 times the heat, masses 1.61 and 2.6, the other reading of the repulsion formula, the repulsion halved, P2 only from 16 K.
+vary: F and misfit of the six gases, without and with spin turning: one gas left out, 0.75 and 1.25 times the heat, masses 1.61 and 2.6, the other reading of the repulsion formula , the repulsion not weaker at low conductance, P2 only from 16 K.
 clean: which F the three clean gases ask for (as run_clean_loss.py full), with spin turning.
 poor: the loss k of the poor gas without Mg.
 fade: does the theory expect a smaller loss in better conductors.
 turn: where the theory puts the turns of P1 and P3.
+p1: P1 at 8 K, from its printed Hall mobility and density, a reading that no fit used.
 field: change of g in a field at 4.4 K in P2 and P3.
-usage: python3 scripts/run_spin_tests.py [well transport vary clean poor fade turn field] -> results/spin_tests.json"""
+usage: python3 scripts/run_spin_tests.py [well transport vary clean poor fade turn p1 field] -> results/spin_tests.json"""
 import json
 import os
 import sys
@@ -129,15 +130,14 @@ def vary():
             t.W.update({n: np.array(t.MIX[n][lab]["three spin rates, collisions only"]) for n in rm.MET})
             two("scatterers in the " + lab)
         t.W.update(W0)
-        for c in (0.75, 0.5):
-            t.REP = c
-            two("repulsion term x %g" % c)
+        t.LAW = False
+        two("logarithm of the repulsion not weaker")
     finally:
-        ch.MEAN[:], z.delta_g, t.REP = was, z0, 1.0
+        ch.MEAN[:], z.delta_g, t.LAW = was, z0, True
         rm.EF.update(ef)
         t.W.update(W0)
-    b = [v["F"][1] for k, v in o.items() if "term" not in k]
-    o["F with spin turning, lowest and highest, whole repulsion term"] = [min(b), max(b)]
+    b = [v["F"][1] for k, v in o.items() if "not weaker" not in k]
+    o["F with spin turning, lowest and highest"] = [min(b), max(b)]
     return o
 
 
@@ -180,11 +180,12 @@ def poor():
     d = json.load(open(OUT))["well"]
     G = np.array(ch.js("gan_heat_curves.json")["Chaudhuri 2021"]["A"]["T, R"], float)
     G = G[np.argsort(G[:, 0])]
-    F6 = json.load(open(os.path.join(HERE, "..", "results", "spin_theory.json")))["six gases, computed"]["F"]
+    q = json.load(open(os.path.join(HERE, "..", "results", "spin_theory.json")))
+    F6, F0 = q["six gases, computed"]["F"], q["six gases, no link"]["F"]
     o, TT = {"F": F6}, np.array([20, 30, 40, 60, 80, 100.0])
     for p in (2.3, 5.0):
         e = ef_of(p)
-        for lab, on, F in (("without", 0, -0.418), ("with", 1, F6)):
+        for lab, on, F in (("without", 0, F0), ("with", 1, F6)):
             f = lambda gd, x: t.g_theory(x, e, gd, F, on * rates_for(d, "GaN on AlN, %g" % p, e, gd))[0]  # noqa: B023,E731
             gd = brentq(lambda g: f(g, 20.0) - H_OVER / G[0, 1], 1.3, 9)  # noqa: B023
             o["%g, %s spin turning" % (p, lab)] = {"Drude g": r3(gd), "k, 20 to 100 K": r3(np.pi * np.polyfit(np.log(TT), [f(gd, x) for x in TT], 1)[0])}
@@ -235,6 +236,21 @@ def turn():
     return o
 
 
+def p1():
+    """g without heat at 8 K less that at 16 K. The 8 K resistance is 1/(e p mu) of their Hall table, which gives the printed resistance within 0.1 % at the other temperatures (run_spin_limit.py)"""
+    import run_spin_limit as sl
+    a = json.load(open(os.path.join(HERE, "..", "results", "spin_theory.json")))
+    d = sl.data()["P1"]
+    g = [ch.H / (np.interp(T, *d.T) - ch.resistance(ch.PD["P1"], T)) for T in (8.0, 16.0)]
+    o = {"measured": r3(g[0] - g[1]), "error if each reading is known to 0.5 %": r3(0.005 * np.sqrt(2) * g[1])}
+    for lab in ("six gases, no link", "six gases, computed"):
+        f = a[lab]
+        w = t.spin_rates("P1", f["g_D"]["P1"], f["m"]) * (1.0 if f["m"] else 0.0)
+        h = [t.g_theory(T, rm.EF["P1"], f["g_D"]["P1"], f["F"], w)[0] for T in (8.0, 16.0)]
+        o[lab] = r3(h[0] - h[1])
+    return o
+
+
 def field():
     a = json.load(open(os.path.join(HERE, "..", "results", "spin_theory.json")))
     o = {}
@@ -257,7 +273,7 @@ def field():
 
 if __name__ == "__main__":
     out = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for part in sys.argv[1:] or ("well", "transport", "vary", "clean", "poor", "fade", "turn", "field"):
+    for part in sys.argv[1:] or ("well", "transport", "vary", "clean", "poor", "fade", "turn", "p1", "field"):
         out[part] = globals()[part]()
         json.dump(out, open(OUT, "w"), indent=1)
         print(part, json.dumps(out[part], indent=0)[:3500], flush=True)

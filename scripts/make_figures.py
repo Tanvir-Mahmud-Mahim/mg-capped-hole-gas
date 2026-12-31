@@ -391,10 +391,11 @@ def fig3():
     X = load("budget_xc.json")
     names = [(["P4"], "P4"), (["P3"], "P3"), (["P2"], "P2"), (["P1"], "P1"), (["E"], "E"), (["D, AlN below", "D, AlN on top"], "D"), (["C"], "C"), (["B"], "B")]
     cols = ["#009E73", "#CC79A7", "#E69F00", "#999999", "#56B4E9"]
-    # heat part of clean gases at the temperature at which g is read, and the Drude g (results/clean_heat.json, run_clean_heat.py share)
+    # heat part of clean gases at the temperature at which g is read, and the Drude g of B and C (results/clean_heat.json, run_clean_heat.py share)
     hs = load("clean_heat.json")["share"]
     heat = lambda k, n: hs[n]["share of heat"]  # noqa: E731
-    drude = lambda k, n: np.mean([X[k]["g_measured"] / v for v in np.atleast_1d(hs[n]["Drude g"])])  # noqa: E731
+    gD = dict({n: hs[n]["Drude g"] for n in "BC"}, **load("spin_theory.json")["six gases, computed"]["g_D"])                # B and C estimated, the others from the theory with turning spins
+    drude = lambda k, n: np.mean([X[k]["g_measured"] / v for v in np.atleast_1d(gD[n])])  # noqa: E731
     for i, (keys, lab) in enumerate(names):
         w = np.mean([[np.mean(X[k]["shares_of_measured_R"][q]) for q in ("neutral", "charged", "alloy")]
                      + [heat(k, lab), 1 - heat(k, lab) - drude(k, lab)] for k in keys], 0) * 100
@@ -880,7 +881,7 @@ def fig_spin():
     with and without this turning (results/spin_theory.json, fit of the six gases)."""
     import run_microscopic as rm
     import run_spin_theory as st
-    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.1), gridspec_kw={"wspace": 0.42})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 1.8), gridspec_kw={"wspace": 0.42})
     d = load("spin_tests.json")["well"]["against density (1e13)"]
     p = np.array([float(k) for k in d])
     v = np.array([d[k][:3] for k in d])

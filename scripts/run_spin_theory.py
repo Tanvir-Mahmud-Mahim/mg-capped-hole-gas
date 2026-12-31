@@ -4,6 +4,7 @@ Interference: delta g = -(1/2 pi)[sum over the three spin directions of ln(1 + 1
 plus (splitting tau/hbar)^2 times 1/2, 1/2, 1.
 Repulsion: Zala, Narozhny and Aleiner (zna_full.py). A turning spin stops the part of the logarithm that belongs to that spin direction once k T falls below hbar/tau_spin (Altshuler and Aronov 1983; Minkov et
 al., Phys. Rev. B 75, 193311 (2007), text at their Eq. (5)). So ln(E_F/kT) of direction i becomes ln[E_F/(k T + c hbar w_i/tau)], c = 1 (0 and 2 as checks). The linear part is not cut (same place).
+Low conductance: the whole logarithm of the repulsion gets the factor 1 - 4/(pi g_D) that Minkov et al., Phys. Rev. B 76, 165314 (2007), Eq. (5), measured in InGaAs hole gases for g_D above 1.1 (LAW = True; False: factor 1 as in version 2.2.0). See run_repulsion_law.py.
 Cases: the six gases above g = 1 as in the papers (P3 from 16 K), F free; P1 to P4 down to 4.4 K; with F held. The m that fits best is found as a test of the computed rates.
 usage: python3 scripts/run_spin_theory.py -> results/spin_theory.json"""
 import json
@@ -24,6 +25,7 @@ import zna_full as z  # noqa: E402
 
 R = os.path.join(HERE, "..", "results")
 KB, r3 = rm.KB, rf.r3
+LAW = True                                                    # factor on the logarithm of the repulsion, measured in InGaAs
 REP = 1.0                                                     # factor on the whole repulsion term (run_spin_tests.py)
 MIX = json.load(open(os.path.join(R, "spin_mixing.json")))
 W = {n: np.array(MIX[n]["all depths"]["three spin rates, collisions only"]) for n in rm.MET}
@@ -36,6 +38,10 @@ def spin_rates(n, gd, m=1.0):
     return m * W[n] + y * np.array([1.0, 0.5, 0.5])
 
 
+def weaker(gd):
+    return float(np.clip(1 - 4 / (np.pi * gd), 0, 1))
+
+
 def g_theory(T, ef, gd, F, w, c=1.0, n_it=80):
     kT = KB * T
     S = rf.SHAPE(kT / ef)
@@ -45,7 +51,9 @@ def g_theory(T, ef, gd, F, w, c=1.0, n_it=80):
     mdf = np.exp(q) / (kT * (1 + np.exp(q)) ** 2)
     mdf /= np.trapezoid(mdf, E)
     g0E = gd * E / ef
-    dint = z.delta_g(kT, ef, gd, F, S=S) + (1 / np.pi) * (1 - np.log1p(F) / F) * np.sum(np.log1p(c * w * 2 * ef / gd / kT))
+    lin = z.delta_g(kT, ef, gd, F, S=S, log=False)
+    lg = z.delta_g(kT, ef, gd, F, S=S) - lin + (1 / np.pi) * (1 - np.log1p(F) / F) * np.sum(np.log1p(c * w * 2 * ef / gd / kT))
+    dint = lin + (weaker(gd) if LAW else 1.0) * lg
     dint *= REP
     g, tpt = gd, 1.0
     for _ in range(n_it):
@@ -111,12 +119,18 @@ def curves():
 def main():
     six, low = curves()
     out = {}
+    global LAW
     for lab, cur, kw in (("six gases, no link", six, dict(m=0.0)), ("six gases, computed", six, {}), ("six gases, computed, repulsion not cut", six, dict(c=0.0)), ("six gases, computed, cut at half T", six, dict(c=2.0)),
                          ("six gases, half the rates", six, dict(m=0.5)), ("six gases, twice the rates", six, dict(m=2.0)), ("six gases, m free", six, dict(m=None)),
                          ("P1 to P4 to 4.4 K, no link", low, dict(m=0.0)), ("P1 to P4 to 4.4 K, computed", low, {}), ("P1 to P4 to 4.4 K, computed, repulsion not cut", low, dict(c=0.0)),
                          ("P1 to P4 to 4.4 K, m free", low, dict(m=None)), ("P1 to P4 to 4.4 K, m free, repulsion not cut", low, dict(m=None, c=0.0))):
         out[lab] = fit(cur, [n for n in rm.MET if n in cur], **kw)
         print(lab, json.dumps(out[lab]), flush=True)
+    LAW = False
+    for lab, m in (("six gases, no link, repulsion not weaker", 0.0), ("six gases, computed, repulsion not weaker", 1.0)):
+        out[lab] = fit(six, rm.MET, m=m)
+        print(lab, json.dumps(out[lab]), flush=True)
+    LAW = True
     json.dump(out, open(os.path.join(R, "spin_theory.json"), "w"), indent=1)
 
 
