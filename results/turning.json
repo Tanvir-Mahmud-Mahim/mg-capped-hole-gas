@@ -1,8 +1,8 @@
 {
  "order": {
   "gases": 10,
-  "rank correlation": -0.963,
-  "random orders that do as well": "3 of 200000",
+  "rank correlation": -0.936,
+  "random orders that do as well": "16 of 200000",
   "rank correlation, the five below g = 1.1": -0.9
  },
  "measured (K)": {
@@ -27,12 +27,12 @@
    16.0
   ],
   "P2": [
-   32.0,
-   48.0
+   24.0,
+   40.0
   ],
   "P3": [
-   24.0,
-   24.0
+   4.4,
+   4.4
   ],
   "P4": [
    24.0,
@@ -1054,8 +1054,8 @@
    "Wa": 5.03,
    "X1": 6.53
   },
-  "rank correlation of the turning temperature with the density": -0.146,
-  "chance of a random order this far from zero": 0.688
+  "rank correlation of the turning temperature with the density": -0.152,
+  "chance of a random order this far from zero": 0.676
  },
  "rise of the resistance down to a quarter of the turning temperature": {
   "B": {
@@ -1247,18 +1247,18 @@
     48,
     80
    ],
-   "measured (ohm)": 1200.0,
+   "measured (ohm)": 1210.0,
    "vibrations (ohm)": 894.0,
-   "ratio": 1.34
+   "ratio": 1.35
   },
   "P3": {
    "from, to (K)": [
     48,
     80
    ],
-   "measured (ohm)": 584.0,
+   "measured (ohm)": 1450.0,
    "vibrations (ohm)": 763.0,
-   "ratio": 0.766
+   "ratio": 1.9
   },
   "P4": {
    "from, to (K)": [
@@ -1307,11 +1307,11 @@
  },
  "scale of the turning temperature": {
   "GaN": {
-   "P3, R at 80 K over its lowest": 1.21,
+   "P3, R at 80 K over its lowest": 1.31,
    "turning temperature at 0.3, 0.5, 0.7 g_c, line through seven gases": [
     118.0,
-    71.6,
-    51.6
+    68.8,
+    48.2
    ],
    "gases without Mg at the interface: g, temperatures at which R has risen to 1.25, 1.5, 2 times": {
     "A": [
@@ -1362,8 +1362,8 @@
    ],
    "GaN": [
     118.0,
-    71.6,
-    51.6
+    68.8,
+    48.2
    ]
   },
   "best curve, risen to 1.25 times": {
@@ -1378,7 +1378,7 @@
    "rank correlation with the turning temperature at 0.3, 0.5, 0.7 g_c": [
     0.943,
     0.943,
-    0.886
+    0.943
    ]
   },
   "best curve, risen to 1.5 times": {
@@ -1393,7 +1393,7 @@
    "rank correlation with the turning temperature at 0.3, 0.5, 0.7 g_c": [
     1.0,
     1.0,
-    0.943
+    1.0
    ]
   },
   "best curve, risen to 2 times": {
@@ -1408,7 +1408,7 @@
    "rank correlation with the turning temperature at 0.3, 0.5, 0.7 g_c": [
     1.0,
     1.0,
-    0.9
+    1.0
    ]
   },
   "first curve above g_c, risen to 1.25 times": {
@@ -1423,7 +1423,7 @@
    "rank correlation with the turning temperature at 0.3, 0.5, 0.7 g_c": [
     0.943,
     0.943,
-    0.886
+    0.943
    ]
   },
   "first curve above g_c, risen to 1.5 times": {
@@ -1438,7 +1438,7 @@
    "rank correlation with the turning temperature at 0.3, 0.5, 0.7 g_c": [
     1.0,
     1.0,
-    0.943
+    1.0
    ]
   },
   "first curve above g_c, risen to 2 times": {
@@ -1453,7 +1453,7 @@
    "rank correlation with the turning temperature at 0.3, 0.5, 0.7 g_c": [
     0.9,
     0.9,
-    0.7
+    0.9
    ]
   },
   "best curves of MoSe2, 46 and 50 in g": {
@@ -1538,25 +1538,25 @@
   "power of T": {
    "curves": 29,
    "median, calculated over measured": 1.47,
-   "typical factor off (rms)": 2.61,
+   "typical factor off (rms)": 2.59,
    "within a factor of 1.5": 9
   },
   "exp(E/T)": {
    "curves": 29,
-   "median, calculated over measured": 0.622,
-   "typical factor off (rms)": 2.64,
+   "median, calculated over measured": 0.647,
+   "typical factor off (rms)": 2.62,
    "within a factor of 1.5": 13
   },
   "ln T in g": {
    "curves": 29,
-   "median, calculated over measured": 0.541,
-   "typical factor off (rms)": 2.04,
+   "median, calculated over measured": 0.6,
+   "typical factor off (rms)": 2.02,
    "within a factor of 1.5": 12
   },
   "exp((E/T)^(1/3))": {
    "curves": 29,
    "median, calculated over measured": 0.964,
-   "typical factor off (rms)": 2.4,
+   "typical factor off (rms)": 2.38,
    "within a factor of 1.5": 12
   }
  }

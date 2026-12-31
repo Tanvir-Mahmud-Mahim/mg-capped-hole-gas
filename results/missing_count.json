@@ -29,100 +29,100 @@
  },
  "D, AlN below": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   1.83,
-   6.72
+   1.8,
+   6.91
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    1.87,
    2.32
   ],
   "missing over neutral Mg": [
-   0.788,
-   3.6
+   0.774,
+   3.7
   ]
  },
  "D, AlN on top": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   4.34,
-   7.66
+   4.31,
+   7.85
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    1.84,
    2.26
   ],
   "missing over neutral Mg": [
-   1.92,
-   4.16
+   1.91,
+   4.26
   ]
  },
  "E": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   2.53,
-   5.71
+   2.51,
+   5.84
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
    1.75,
    2.25
   ],
   "missing over neutral Mg": [
-   1.12,
-   3.27
+   1.11,
+   3.35
   ]
  },
  "P1": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
    0.0,
-   1.53
+   2.36
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
-   2.19,
-   2.8
+   1.49,
+   1.92
   ],
   "missing over neutral Mg": [
    0.0,
-   0.697
+   1.58
   ]
  },
  "P2": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   0.0,
-   2.33
+   0.362,
+   3.12
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
-   2.19,
-   2.78
+   1.53,
+   1.97
   ],
   "missing over neutral Mg": [
-   0.0,
-   1.06
+   0.183,
+   2.04
   ]
  },
  "P3": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   0.0,
-   2.32
+   0.0252,
+   2.92
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
-   2.12,
-   2.66
+   1.96,
+   2.58
   ],
   "missing over neutral Mg": [
-   0.0,
-   1.09
+   0.00977,
+   1.49
   ]
  },
  "P4": {
   "missing small centres at the quantum limit (1e12 cm^-2)": [
-   0.0,
-   2.23
+   0.289,
+   2.99
   ],
   "neutral Mg, as centres at the limit (1e12 cm^-2)": [
-   2.17,
-   2.75
+   1.61,
+   2.09
   ],
   "missing over neutral Mg": [
-   0.0,
-   1.03
+   0.138,
+   1.85
   ]
  },
  "near and far from Mg": {
@@ -132,16 +132,16 @@
     6.74
    ],
    "D, AlN below": [
-    1.83,
-    6.72
+    1.8,
+    6.91
    ],
    "D, AlN on top": [
-    4.34,
-    7.66
+    4.31,
+    7.85
    ],
    "E": [
-    2.53,
-    5.71
+    2.51,
+    5.84
    ]
   },
   "10 to 20 nm from the doped cap": {
@@ -184,16 +184,16 @@
     2.7
    ],
    "D, AlN below": [
-    0.682,
-    2.69
+    0.671,
+    2.77
    ],
    "D, AlN on top": [
-    1.62,
-    3.07
+    1.61,
+    3.15
    ],
    "E": [
-    0.943,
-    2.29
+    0.936,
+    2.34
    ],
    "X4": [
     3.36,
@@ -228,32 +228,32 @@
     12.1
    ],
    "D, AlN below": [
-    5.68,
-    8.91
+    5.82,
+    9.13
    ],
    "D, AlN on top": [
-    24.6,
-    35.0
+    25.2,
+    35.8
    ],
    "E": [
-    19.5,
-    28.7
+    19.9,
+    29.4
    ],
    "P1": [
-    3.93,
-    5.11
+    5.1,
+    7.15
    ],
    "P2": [
-    6.15,
-    7.68
+    6.96,
+    9.25
    ],
    "P3": [
-    13.2,
-    14.8
+    17.8,
+    20.5
    ],
    "P4": [
-    5.66,
-    6.82
+    7.8,
+    10.0
    ]
   },
   "smallest factor that fills the gap": {
@@ -266,32 +266,32 @@
     5.28
    ],
    "D, AlN below": [
-    2.44,
-    3.83
+    2.42,
+    3.8
    ],
    "D, AlN on top": [
-    11.4,
-    15.4
+    11.3,
+    15.3
    ],
    "E": [
-    9.54,
-    13.0
+    9.49,
+    12.9
    ],
    "P1": [
-    0.936,
-    1.23
+    1.92,
+    2.71
    ],
    "P2": [
-    1.92,
-    2.48
+    2.74,
+    3.68
    ],
    "P3": [
-    4.69,
-    5.38
+    6.21,
+    7.72
    ],
    "P4": [
-    1.89,
-    2.36
+    3.05,
+    4.05
    ]
   }
  },

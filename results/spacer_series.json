@@ -53,22 +53,22 @@
    },
    "P2": {
     "g": 1.56,
-    "T_K": 40.0,
+    "T_K": 32.0,
     "within 1.5 %": [
-     32.0,
-     48.0
+     24.0,
+     40.0
     ],
-    "coldest point": 4.437,
+    "coldest point": 4.4,
     "still falling": false
    },
    "P3": {
     "g": 2.26,
-    "T_K": 24.0,
+    "T_K": 4.4,
     "within 1.5 %": [
-     24.0,
-     24.0
+     4.4,
+     4.4
     ],
-    "coldest point": 24.0,
+    "coldest point": 4.4,
     "still falling": true
    },
    "P4": {

@@ -104,7 +104,7 @@
     0.0414,
     8.12e-05
    ],
-   "by the loss, k = 0.88": 0.587
+   "by the loss, k = 0.82": 0.547
   },
   "P1": {
    "Fermi temperature (K)": 93.6,
@@ -133,7 +133,7 @@
     0.128,
     0.121
    ],
-   "by the loss, k = 0.88": 0.587
+   "by the loss, k = 0.82": 0.547
   },
   "E": {
    "Fermi temperature (K)": 178.0,
@@ -154,7 +154,7 @@
    "change of g from 16 to 130 K by warming": [
     0.0316
    ],
-   "by the loss, k = 0.88": 0.587
+   "by the loss, k = 0.82": 0.547
   },
   "P4": {
    "Fermi temperature (K)": 103.0,
@@ -183,7 +183,7 @@
     0.103,
     0.0875
    ],
-   "by the loss, k = 0.88": 0.587
+   "by the loss, k = 0.82": 0.547
   },
   "P2": {
    "Fermi temperature (K)": 95.1,
@@ -212,7 +212,7 @@
     0.0807,
     0.0744
    ],
-   "by the loss, k = 0.88": 0.587
+   "by the loss, k = 0.82": 0.547
   },
   "D": {
    "Fermi temperature (K)": 143.0,
@@ -233,21 +233,21 @@
    "change of g from 16 to 130 K by warming": [
     0.109
    ],
-   "by the loss, k = 0.88": 0.587
+   "by the loss, k = 0.82": 0.547
   },
   "loss k with the warming taken into account, rms (%)": [
-   0.78,
-   0.0348,
-   2.69
+   0.725,
+   0.0244,
+   1.95
   ],
   "loss k below 0.5 of the Fermi temperature, no warming": {
    "k": [
-    0.767,
-    0.0499
+    0.762,
+    0.0419
    ],
-   "rms (%)": 1.72,
+   "rms (%)": 1.52,
    "readings": {
-    "P3": 5,
+    "P3": 6,
     "P1": 4,
     "E": 8,
     "P4": 4,
@@ -259,57 +259,57 @@
  "shapes": {
   "ln T": {
    "rms (%), six gases, 16 to 130, 16 to 60, 40 to 130 K": [
-    2.63,
-    1.89,
-    1.89
+    1.94,
+    1.58,
+    1.38
    ],
    "the same with the size of the heat part free": [
-    2.33,
-    1.86,
-    1.71
+    1.89,
+    1.57,
+    1.38
    ],
    "loss from six gases": {
-    "c": 0.28,
+    "c": 0.261,
     "turning points over measured": {
-     "C": 1.06,
-     "B": 0.595,
-     "Wa": 1.8,
-     "X1": 1.03,
-     "D": 1.15,
-     "P2": 0.75,
+     "C": 1.02,
+     "B": 0.573,
+     "Wa": 1.73,
+     "X1": 1.02,
+     "D": 1.09,
+     "P2": 0.938,
      "P4": 0.833,
-     "E": 1.14
+     "E": 1.09
     },
-    "typical factor": 1.36,
+    "typical factor": 1.33,
     "within 25 %": 6,
     "P1 and P3 turn at (K)": [
-     28.0,
-     27.0
+     27.0,
+     26.0
     ]
    },
    "loss from P1 and P3 alone": {
-    "c": 0.241,
+    "c": 0.195,
     "turning points over measured": {
-     "C": 0.986,
-     "B": 0.545,
-     "Wa": 1.65,
-     "X1": 0.972,
-     "D": 1.04,
-     "P2": 0.75,
-     "P4": 0.833,
-     "E": 1.01
+     "C": 0.929,
+     "B": 0.477,
+     "Wa": 1.55,
+     "X1": 0.873,
+     "D": 0.871,
+     "P2": 0.906,
+     "P4": 0.792,
+     "E": 0.863
     },
-    "typical factor": 1.35,
+    "typical factor": 1.39,
     "within 25 %": 6,
     "P1 and P3 turn at (K)": [
-     25.5,
-     25.0
+     23.0,
+     22.5
     ]
    },
    "each of ten gases alone, heat part free, c": {
     "P1": 0.145,
-    "P2": 0.244,
-    "P3": 0.205,
+    "P2": 0.228,
+    "P3": 0.237,
     "P4": 0.396,
     "D": 0.272,
     "E": 0.122,
@@ -321,57 +321,57 @@
   },
   "sqrt T": {
    "rms (%), six gases, 16 to 130, 16 to 60, 40 to 130 K": [
-    2.51,
-    1.62,
-    1.98
+    1.94,
+    1.25,
+    1.53
    ],
    "the same with the size of the heat part free": [
-    2.41,
-    1.61,
-    1.85
+    1.94,
+    1.25,
+    1.53
    ],
    "loss from six gases": {
-    "c": 0.258,
+    "c": 0.24,
     "turning points over measured": {
-     "C": 1.27,
-     "B": 0.691,
-     "Wa": 2.57,
-     "X1": 1.24,
+     "C": 1.24,
+     "B": 0.655,
+     "Wa": 2.39,
+     "X1": 1.19,
      "D": 1.29,
-     "P2": 0.75,
-     "P4": 0.833,
-     "E": 1.12
+     "P2": 0.922,
+     "P4": 0.806,
+     "E": 1.02
     },
-    "typical factor": 1.5,
-    "within 25 %": 4,
+    "typical factor": 1.46,
+    "within 25 %": 5,
     "P1 and P3 turn at (K)": [
-     23.0,
-     22.5
+     22.0,
+     21.0
     ]
    },
    "loss from P1 and P3 alone": {
-    "c": 0.224,
+    "c": 0.179,
     "turning points over measured": {
-     "C": 1.21,
-     "B": 0.609,
-     "Wa": 2.3,
-     "X1": 1.19,
-     "D": 1.29,
-     "P2": 0.7,
-     "P4": 0.764,
-     "E": 0.925
+     "C": 1.12,
+     "B": 0.505,
+     "Wa": 2.05,
+     "X1": 1.04,
+     "D": 1.04,
+     "P2": 0.75,
+     "P4": 0.653,
+     "E": 0.75
     },
-    "typical factor": 1.49,
-    "within 25 %": 4,
+    "typical factor": 1.51,
+    "within 25 %": 5,
     "P1 and P3 turn at (K)": [
-     21.0,
-     20.0
+     17.5,
+     17.0
     ]
    },
    "each of ten gases alone, heat part free, c": {
     "P1": 0.211,
-    "P2": 0.333,
-    "P3": 0.278,
+    "P2": 0.309,
+    "P3": 0.335,
     "P4": 0.477,
     "D": 0.328,
     "E": 0.181,
@@ -383,57 +383,57 @@
   },
   "T": {
    "rms (%), six gases, 16 to 130, 16 to 60, 40 to 130 K": [
-    2.84,
-    1.49,
-    2.14
+    2.45,
+    1.09,
+    1.75
    ],
    "the same with the size of the heat part free": [
-    2.82,
-    1.49,
-    2.04
+    2.43,
+    1.09,
+    1.75
    ],
    "loss from six gases": {
-    "c": 0.273,
+    "c": 0.253,
     "turning points over measured": {
-     "C": 1.58,
-     "B": 0.805,
+     "C": 1.54,
+     "B": 0.75,
      "Wa": 3.03,
-     "X1": 1.57,
-     "D": 1.57,
-     "P2": 0.562,
-     "P4": 0.597,
+     "X1": 1.51,
+     "D": 1.53,
+     "P2": 0.641,
+     "P4": 0.542,
      "E": 0.75
     },
-    "typical factor": 1.76,
+    "typical factor": 1.75,
     "within 25 %": 2,
     "P1 and P3 turn at (K)": [
-     13.5,
-     12.5
+     12.0,
+     11.5
     ]
    },
    "loss from P1 and P3 alone": {
-    "c": 0.235,
+    "c": 0.186,
     "turning points over measured": {
-     "C": 1.5,
-     "B": 0.695,
+     "C": 1.37,
+     "B": 0.482,
      "Wa": 3.03,
-     "X1": 1.48,
-     "D": 1.39,
-     "P2": 0.475,
-     "P4": 0.5,
-     "E": 0.75
+     "X1": 1.35,
+     "D": 1.29,
+     "P2": 0.438,
+     "P4": 0.375,
+     "E": 0.65
     },
-    "typical factor": 1.83,
-    "within 25 %": 1,
+    "typical factor": 2.0,
+    "within 25 %": 0,
     "P1 and P3 turn at (K)": [
-     11.0,
-     10.5
+     8.0,
+     7.5
     ]
    },
    "each of ten gases alone, heat part free, c": {
     "P1": 0.4,
-    "P2": 0.562,
-    "P3": 0.49,
+    "P2": 0.523,
+    "P3": 0.598,
     "P4": 0.719,
     "D": 0.482,
     "E": 0.369,

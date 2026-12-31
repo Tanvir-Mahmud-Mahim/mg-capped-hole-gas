@@ -308,11 +308,11 @@
      ],
      "over the Drude g": [
       1.35,
-      3.23
+      3.3
      ],
      "missing centres (1e12 cm^-2)": [
-      1.83,
-      6.72
+      1.8,
+      6.91
      ],
      "neutral over charged": 1.92
     },
@@ -323,11 +323,11 @@
      ],
      "over the Drude g": [
       1.5,
-      3.75
+      3.83
      ],
      "missing centres (1e12 cm^-2)": [
-      2.35,
-      7.14
+      2.32,
+      7.33
      ],
      "neutral over charged": 1.58
     },
@@ -337,12 +337,12 @@
       7.66
      ],
      "over the Drude g": [
-      1.8,
-      4.94
+      1.79,
+      5.04
      ],
      "missing centres (1e12 cm^-2)": [
-      3.12,
-      7.76
+      3.09,
+      7.95
      ],
      "neutral over charged": 1.09
     },
@@ -352,12 +352,12 @@
       9.7
      ],
      "over the Drude g": [
-      2.08,
-      6.26
+      2.07,
+      6.38
      ],
      "missing centres (1e12 cm^-2)": [
-      3.64,
-      8.17
+      3.61,
+      8.37
      ],
      "neutral over charged": 0.755
     }
@@ -372,12 +372,12 @@
       7.3
      ],
      "over the Drude g": [
-      2.62,
-      4.71
+      2.61,
+      4.8
      ],
      "missing centres (1e12 cm^-2)": [
-      4.34,
-      7.66
+      4.31,
+      7.85
      ],
      "neutral over charged": 6.38
     },
@@ -387,12 +387,12 @@
       9.1
      ],
      "over the Drude g": [
-      3.23,
-      5.87
+      3.21,
+      5.99
      ],
      "missing centres (1e12 cm^-2)": [
-      4.84,
-      8.07
+      4.81,
+      8.26
      ],
      "neutral over charged": 4.97
     },
@@ -402,12 +402,12 @@
       14.4
      ],
      "over the Drude g": [
-      4.94,
-      9.32
+      4.92,
+      9.51
      ],
      "missing centres (1e12 cm^-2)": [
-      5.59,
-      8.69
+      5.56,
+      8.88
      ],
      "neutral over charged": 2.84
     },
@@ -417,12 +417,12 @@
       23.8
      ],
      "over the Drude g": [
-      7.64,
-      15.3
+      7.6,
+      15.6
      ],
      "missing centres (1e12 cm^-2)": [
-      6.1,
-      9.09
+      6.06,
+      9.29
      ],
      "neutral over charged": 1.42
     }
@@ -437,12 +437,12 @@
       8.16
      ],
      "over the Drude g": [
-      1.66,
-      3.47
+      1.65,
+      3.53
      ],
      "missing centres (1e12 cm^-2)": [
-      2.53,
-      5.71
+      2.5,
+      5.85
      ],
      "neutral over charged": 8.47
     },
@@ -452,12 +452,12 @@
       9.84
      ],
      "over the Drude g": [
-      1.91,
-      4.19
+      1.9,
+      4.26
      ],
      "missing centres (1e12 cm^-2)": [
-      3.04,
-      6.11
+      3.01,
+      6.24
      ],
      "neutral over charged": 7.08
     },
@@ -467,12 +467,12 @@
       14.3
      ],
      "over the Drude g": [
-      2.48,
-      6.07
+      2.47,
+      6.17
      ],
      "missing centres (1e12 cm^-2)": [
-      3.8,
-      6.7
+      3.78,
+      6.84
      ],
      "neutral over charged": 4.98
     },
@@ -482,12 +482,12 @@
       20.3
      ],
      "over the Drude g": [
-      3.1,
-      8.65
+      3.09,
+      8.8
      ],
      "missing centres (1e12 cm^-2)": [
-      4.31,
-      7.09
+      4.29,
+      7.23
      ],
      "neutral over charged": 3.59
     }
@@ -498,193 +498,193 @@
    "by active share": {
     "1": {
      "g of the known centres": [
-      2.41,
-      3.75
+      3.0,
+      5.03
      ],
      "over the Drude g": [
-      0.778,
-      1.54
+      0.966,
+      2.11
      ],
      "missing centres (1e12 cm^-2)": [
       0.0,
-      1.53
+      2.36
      ],
-     "neutral over charged": 5.49
+     "neutral over charged": 3.69
     },
     "0.8": {
      "g of the known centres": [
-      2.79,
-      4.5
+      3.42,
+      5.98
      ],
      "over the Drude g": [
-      0.901,
-      1.84
+      1.1,
+      2.51
      ],
      "missing centres (1e12 cm^-2)": [
-      0.0,
-      2.0
+      0.31,
+      2.7
      ],
-     "neutral over charged": 4.53
+     "neutral over charged": 3.06
     },
     "0.5": {
      "g of the known centres": [
-      3.65,
-      6.4
+      4.31,
+      8.33
      ],
      "over the Drude g": [
-      1.18,
-      2.62
+      1.39,
+      3.5
      ],
      "missing centres (1e12 cm^-2)": [
-      0.522,
-      2.71
+      0.958,
+      3.21
      ],
-     "neutral over charged": 3.1
+     "neutral over charged": 2.11
     },
     "0.3": {
      "g of the known centres": [
-      4.6,
-      8.92
+      5.22,
+      11.3
      ],
      "over the Drude g": [
-      1.48,
-      3.66
+      1.68,
+      4.75
      ],
      "missing centres (1e12 cm^-2)": [
-      1.12,
-      3.18
+      1.39,
+      3.54
      ],
-     "neutral over charged": 2.14
+     "neutral over charged": 1.47
     }
    },
-   "neutral atoms scatter more than charged ones down to a share of": 0.0
+   "neutral atoms scatter more than charged ones down to a share of": 0.152
   },
   "P2": {
    "by active share": {
     "1": {
      "g of the known centres": [
-      2.52,
-      3.91
+      3.06,
+      5.08
      ],
      "over the Drude g": [
-      0.906,
-      1.83
+      1.1,
+      2.44
      ],
      "missing centres (1e12 cm^-2)": [
-      0.0,
-      2.33
+      0.364,
+      3.12
      ],
-     "neutral over charged": 6.18
+     "neutral over charged": 4.1
     },
     "0.8": {
      "g of the known centres": [
-      2.92,
-      4.7
+      3.49,
+      6.05
      ],
      "over the Drude g": [
-      1.05,
-      2.19
+      1.26,
+      2.91
      ],
      "missing centres (1e12 cm^-2)": [
-      0.188,
-      2.8
+      0.808,
+      3.47
      ],
-     "neutral over charged": 5.12
+     "neutral over charged": 3.4
     },
     "0.5": {
      "g of the known centres": [
-      3.83,
-      6.72
+      4.43,
+      8.46
      ],
      "over the Drude g": [
-      1.38,
-      3.14
+      1.59,
+      4.07
      ],
      "missing centres (1e12 cm^-2)": [
-      1.08,
-      3.5
+      1.48,
+      3.99
      ],
-     "neutral over charged": 3.51
+     "neutral over charged": 2.35
     },
     "0.3": {
      "g of the known centres": [
-      4.84,
-      9.43
+      5.4,
+      11.5
      ],
      "over the Drude g": [
-      1.74,
-      4.4
+      1.94,
+      5.54
      ],
      "missing centres (1e12 cm^-2)": [
-      1.68,
-      3.97
+      1.92,
+      4.33
      ],
-     "neutral over charged": 2.44
+     "neutral over charged": 1.65
     }
    },
-   "neutral atoms scatter more than charged ones down to a share of": 0.0
+   "neutral atoms scatter more than charged ones down to a share of": 0.115
   },
   "P3": {
    "by active share": {
     "1": {
      "g of the known centres": [
-      3.22,
-      5.23
+      3.38,
+      5.69
      ],
      "over the Drude g": [
-      0.921,
-      1.85
+      1.0,
+      2.16
      ],
      "missing centres (1e12 cm^-2)": [
-      0.0,
-      2.32
+      0.0207,
+      2.92
      ],
-     "neutral over charged": 13.2
+     "neutral over charged": 14.3
     },
     "0.8": {
      "g of the known centres": [
-      3.69,
-      6.29
+      3.91,
+      6.9
      ],
      "over the Drude g": [
-      1.06,
-      2.22
+      1.16,
+      2.62
      ],
      "missing centres (1e12 cm^-2)": [
-      0.222,
-      2.78
+      0.601,
+      3.36
      ],
-     "neutral over charged": 11.2
+     "neutral over charged": 12.0
     },
     "0.5": {
      "g of the known centres": [
-      4.74,
-      8.99
+      5.14,
+      10.1
      ],
      "over the Drude g": [
-      1.36,
-      3.18
+      1.53,
+      3.85
      ],
      "missing centres (1e12 cm^-2)": [
-      1.08,
-      3.46
+      1.47,
+      4.02
      ],
-     "neutral over charged": 8.14
+     "neutral over charged": 8.54
     },
     "0.3": {
      "g of the known centres": [
-      5.85,
-      12.6
+      6.49,
+      14.7
      ],
      "over the Drude g": [
-      1.68,
-      4.46
+      1.93,
+      5.59
      ],
      "missing centres (1e12 cm^-2)": [
-      1.65,
-      3.92
+      2.05,
+      4.46
      ],
-     "neutral over charged": 6.1
+     "neutral over charged": 6.22
     }
    },
    "neutral atoms scatter more than charged ones down to a share of": 0.0
@@ -693,132 +693,132 @@
    "by active share": {
     "1": {
      "g of the known centres": [
-      2.6,
-      4.05
+      3.16,
+      5.23
      ],
      "over the Drude g": [
-      0.891,
-      1.78
+      1.08,
+      2.34
      ],
      "missing centres (1e12 cm^-2)": [
-      0.0,
-      2.23
+      0.285,
+      2.99
      ],
-     "neutral over charged": 5.81
+     "neutral over charged": 5.06
     },
     "0.8": {
      "g of the known centres": [
-      3.0,
-      4.84
+      3.62,
+      6.25
      ],
      "over the Drude g": [
-      1.03,
-      2.12
+      1.24,
+      2.8
      ],
      "missing centres (1e12 cm^-2)": [
-      0.103,
-      2.7
+      0.756,
+      3.35
      ],
-     "neutral over charged": 4.82
+     "neutral over charged": 4.2
     },
     "0.5": {
      "g of the known centres": [
-      3.89,
-      6.83
+      4.64,
+      8.84
      ],
      "over the Drude g": [
-      1.33,
-      3.0
+      1.58,
+      3.96
      ],
      "missing centres (1e12 cm^-2)": [
-      0.991,
-      3.4
+      1.46,
+      3.9
      ],
-     "neutral over charged": 3.35
+     "neutral over charged": 2.92
     },
     "0.3": {
      "g of the known centres": [
-      4.85,
-      9.41
+      5.71,
+      12.2
      ],
      "over the Drude g": [
-      1.66,
-      4.13
+      1.95,
+      5.48
      ],
      "missing centres (1e12 cm^-2)": [
-      1.58,
-      3.86
+      1.93,
+      4.26
      ],
-     "neutral over charged": 2.37
+     "neutral over charged": 2.06
     }
    },
    "neutral atoms scatter more than charged ones down to a share of": 0.0
   },
   "P1, not annealed": {
-   "mobility over that of the annealed pieces, measured": 1.16,
-   "the same at 80 K as printed": 1.1,
+   "mobility over that of the annealed pieces, measured": 1.18,
+   "the same at 80 K, corrected table": 1.13,
    "calculated, share in P1": {
     "1": [
-     0.866,
-     0.82
+     0.934,
+     0.899
     ],
     "0.8": [
-     1.0,
-     0.984
+     1.06,
+     1.07
     ],
     "0.5": [
-     1.31,
-     1.4
+     1.34,
+     1.49
     ],
     "0.3": [
-     1.65,
-     1.95
+     1.62,
+     2.02
     ]
    }
   }
  },
  "counts": {
   "strength of the heat part as measured": {
-   "P1": 1.08,
-   "P2": 0.811,
-   "P4": 0.986,
-   "D": 1.2,
+   "P1": 1.07,
+   "P2": 0.878,
+   "P3": 1.09,
+   "P4": 0.976,
+   "D": 1.17,
    "X5": 1.05,
-   "P3": 0.926,
-   "B": 0.36,
-   "C": 0.975,
-   "X1": 1.04,
-   "ShA": 0.683,
-   "ShB": 0.689,
-   "E": 1.23
+   "B": 0.327,
+   "C": 0.843,
+   "X1": 1.0,
+   "ShA": 0.676,
+   "ShB": 0.687,
+   "E": 1.22
   },
   "0.5": {
    "k of six gases, heat part 1": [
-    2.44,
-    0.272
+    2.38,
+    0.24
    ],
    "rms of these fits (%)": {
-    "P3": 15.4,
-    "P1": 13.4,
-    "E": 5.01,
-    "P4": 14.7,
-    "P2": 17.3,
-    "D": 13.1
+    "P3": 11.3,
+    "P1": 13.5,
+    "E": 4.87,
+    "P4": 14.9,
+    "P2": 15.4,
+    "D": 12.4
    },
    "k and heat part, both free": [
     [
-     0.73,
-     0.0462
+     0.766,
+     0.0377
     ],
     [
-     0.445,
-     0.0131
+     0.48,
+     0.0107
     ]
    ],
    "k of each gas, heat part 1": {
     "P1": 4.02,
-    "P2": 4.12,
-    "P3": 6.12,
+    "P2": 3.83,
+    "P3": 3.67,
     "P4": 5.58,
     "D": 1.57,
     "E": 2.12,
@@ -829,8 +829,8 @@
    },
    "k of each gas, heat part free": {
     "P1": 0.456,
-    "P2": 0.767,
-    "P3": 0.643,
+    "P2": 0.717,
+    "P3": 0.744,
     "P4": 1.24,
     "D": 0.855,
     "E": 0.384,
@@ -841,48 +841,48 @@
    },
    "gases with a loss": 10,
    "strength of the heat part, all but B": [
-    0.342,
-    0.615
+    0.338,
+    0.61
    ],
    "turning temperature over measured": {
     "C": 0.929,
-    "B": 0.536,
-    "Wa": 1.52,
-    "X1": 0.968,
-    "D": 1.11,
-    "P2": 0.825,
+    "B": 0.527,
+    "Wa": 1.5,
+    "X1": 0.96,
+    "D": 1.1,
+    "P2": 1.0,
     "P4": 0.889,
-    "E": 1.23
+    "E": 1.2
    },
    "within 25 %": 6
   },
   "0.6": {
    "k of six gases, heat part 1": [
-    1.87,
-    0.163
+    1.81,
+    0.139
    ],
    "rms of these fits (%)": {
-    "P3": 10.8,
-    "P1": 8.18,
-    "E": 3.7,
-    "P4": 10.0,
-    "P2": 12.6,
-    "D": 9.6
+    "P3": 7.11,
+    "P1": 8.34,
+    "E": 3.55,
+    "P4": 10.3,
+    "P2": 10.8,
+    "D": 8.83
    },
    "k and heat part, both free": [
     [
-     0.73,
-     0.0462
+     0.766,
+     0.0377
     ],
     [
-     0.534,
-     0.0157
+     0.576,
+     0.0128
     ]
    ],
    "k of each gas, heat part 1": {
     "P1": 2.66,
-    "P2": 3.07,
-    "P3": 4.14,
+    "P2": 2.8,
+    "P3": 2.55,
     "P4": 3.79,
     "D": 1.28,
     "E": 1.63,
@@ -893,8 +893,8 @@
    },
    "k of each gas, heat part free": {
     "P1": 0.456,
-    "P2": 0.767,
-    "P3": 0.643,
+    "P2": 0.717,
+    "P3": 0.744,
     "P4": 1.24,
     "D": 0.855,
     "E": 0.384,
@@ -905,48 +905,48 @@
    },
    "gases with a loss": 10,
    "strength of the heat part, all but B": [
-    0.41,
-    0.738
+    0.406,
+    0.732
    ],
    "turning temperature over measured": {
-    "C": 0.964,
+    "C": 0.957,
     "B": 0.555,
-    "Wa": 1.42,
-    "X1": 1.01,
-    "D": 1.14,
-    "P2": 0.825,
-    "P4": 0.889,
-    "E": 1.23
+    "Wa": 1.39,
+    "X1": 1.0,
+    "D": 1.11,
+    "P2": 1.0,
+    "P4": 0.861,
+    "E": 1.2
    },
    "within 25 %": 6
   },
   "0.7": {
    "k of six gases, heat part 1": [
-    1.5,
-    0.103
+    1.44,
+    0.0847
    ],
    "rms of these fits (%)": {
-    "P3": 7.68,
-    "P1": 4.67,
-    "E": 2.85,
-    "P4": 6.84,
-    "P2": 9.42,
-    "D": 6.93
+    "P3": 4.29,
+    "P1": 4.82,
+    "E": 2.68,
+    "P4": 7.09,
+    "P2": 7.71,
+    "D": 6.08
    },
    "k and heat part, both free": [
     [
-     0.73,
-     0.0462
+     0.766,
+     0.0377
     ],
     [
-     0.624,
-     0.0183
+     0.672,
+     0.0149
     ]
    ],
    "k of each gas, heat part 1": {
     "P1": 1.8,
-    "P2": 2.38,
-    "P3": 2.95,
+    "P2": 2.13,
+    "P3": 1.83,
     "P4": 2.71,
     "D": 1.08,
     "E": 1.32,
@@ -957,8 +957,8 @@
    },
    "k of each gas, heat part free": {
     "P1": 0.456,
-    "P2": 0.767,
-    "P3": 0.643,
+    "P2": 0.717,
+    "P3": 0.744,
     "P4": 1.24,
     "D": 0.855,
     "E": 0.384,
@@ -969,48 +969,48 @@
    },
    "gases with a loss": 10,
    "strength of the heat part, all but B": [
-    0.478,
-    0.861
+    0.473,
+    0.854
    ],
    "turning temperature over measured": {
-    "C": 1.01,
-    "B": 0.573,
-    "Wa": 1.32,
-    "X1": 1.03,
-    "D": 1.16,
-    "P2": 0.8,
+    "C": 0.986,
+    "B": 0.564,
+    "Wa": 1.29,
+    "X1": 1.02,
+    "D": 1.13,
+    "P2": 0.969,
     "P4": 0.861,
-    "E": 1.23
+    "E": 1.18
    },
    "within 25 %": 6
   },
   "0.77": {
    "k of six gases, heat part 1": [
-    1.3,
-    0.0769
+    1.24,
+    0.0604
    ],
    "rms of these fits (%)": {
-    "P3": 6.03,
-    "P1": 3.01,
-    "E": 2.4,
-    "P4": 5.17,
-    "P2": 7.73,
-    "D": 5.4
+    "P3": 2.87,
+    "P1": 3.09,
+    "E": 2.23,
+    "P4": 5.45,
+    "P2": 6.08,
+    "D": 4.53
    },
    "k and heat part, both free": [
     [
-     0.73,
-     0.0462
+     0.766,
+     0.0377
     ],
     [
-     0.686,
-     0.0202
+     0.739,
+     0.0164
     ]
    ],
    "k of each gas, heat part 1": {
     "P1": 1.38,
-    "P2": 2.03,
-    "P3": 2.37,
+    "P2": 1.79,
+    "P3": 1.47,
     "P4": 2.19,
     "D": 0.981,
     "E": 1.16,
@@ -1021,8 +1021,8 @@
    },
    "k of each gas, heat part free": {
     "P1": 0.456,
-    "P2": 0.767,
-    "P3": 0.643,
+    "P2": 0.717,
+    "P3": 0.744,
     "P4": 1.24,
     "D": 0.855,
     "E": 0.384,
@@ -1033,48 +1033,48 @@
    },
    "gases with a loss": 10,
    "strength of the heat part, all but B": [
-    0.526,
-    0.947
+    0.521,
+    0.939
    ],
    "turning temperature over measured": {
-    "C": 1.02,
-    "B": 0.582,
-    "Wa": 1.25,
-    "X1": 1.03,
-    "D": 1.16,
-    "P2": 0.8,
-    "P4": 0.861,
-    "E": 1.2
+    "C": 1.0,
+    "B": 0.573,
+    "Wa": 1.21,
+    "X1": 1.02,
+    "D": 1.13,
+    "P2": 0.969,
+    "P4": 0.833,
+    "E": 1.15
    },
    "within 25 %": 7
   },
   "0.85": {
    "k of six gases, heat part 1": [
-    1.13,
-    0.0559
+    1.07,
+    0.0414
    ],
    "rms of these fits (%)": {
-    "P3": 4.56,
-    "P1": 2.01,
-    "E": 1.98,
-    "P4": 3.69,
-    "P2": 6.22,
-    "D": 3.95
+    "P3": 1.72,
+    "P1": 1.89,
+    "E": 1.83,
+    "P4": 4.0,
+    "P2": 4.61,
+    "D": 3.06
    },
    "k and heat part, both free": [
     [
-     0.73,
-     0.0462
+     0.766,
+     0.0377
     ],
     [
-     0.757,
-     0.0223
+     0.816,
+     0.0182
     ]
    ],
    "k of each gas, heat part 1": {
     "P1": 1.01,
-    "P2": 1.71,
-    "P3": 1.87,
+    "P2": 1.48,
+    "P3": 1.15,
     "P4": 1.75,
     "D": 0.889,
     "E": 1.01,
@@ -1085,8 +1085,8 @@
    },
    "k of each gas, heat part free": {
     "P1": 0.456,
-    "P2": 0.767,
-    "P3": 0.643,
+    "P2": 0.717,
+    "P3": 0.744,
     "P4": 1.24,
     "D": 0.855,
     "E": 0.384,
@@ -1097,48 +1097,48 @@
    },
    "gases with a loss": 10,
    "strength of the heat part, all but B": [
-    0.581,
-    1.05
+    0.575,
+    1.04
    ],
    "turning temperature over measured": {
-    "C": 1.04,
-    "B": 0.591,
-    "Wa": 1.18,
+    "C": 1.02,
+    "B": 0.573,
+    "Wa": 1.15,
     "X1": 1.03,
-    "D": 1.17,
-    "P2": 0.775,
+    "D": 1.13,
+    "P2": 0.938,
     "P4": 0.833,
-    "E": 1.2
+    "E": 1.15
    },
    "within 25 %": 7
   },
   "1": {
    "k of six gases, heat part 1": [
-    0.88,
-    0.0344
+    0.821,
+    0.0245
    ],
    "rms of these fits (%)": {
-    "P3": 2.65,
-    "P1": 2.72,
-    "E": 1.42,
-    "P4": 1.87,
-    "P2": 4.22,
-    "D": 1.94
+    "P3": 1.31,
+    "P1": 2.31,
+    "E": 1.31,
+    "P4": 2.22,
+    "P2": 2.67,
+    "D": 1.29
    },
    "k and heat part, both free": [
     [
-     0.73,
-     0.0462
+     0.766,
+     0.0377
     ],
     [
-     0.891,
-     0.0262
+     0.96,
+     0.0214
     ]
    ],
    "k of each gas, heat part 1": {
     "P1": 0.518,
-    "P2": 1.29,
-    "P3": 1.23,
+    "P2": 1.07,
+    "P3": 0.714,
     "P4": 1.17,
     "D": 0.762,
     "E": 0.815,
@@ -1149,8 +1149,8 @@
    },
    "k of each gas, heat part free": {
     "P1": 0.456,
-    "P2": 0.767,
-    "P3": 0.643,
+    "P2": 0.717,
+    "P3": 0.744,
     "P4": 1.24,
     "D": 0.855,
     "E": 0.384,
@@ -1161,48 +1161,48 @@
    },
    "gases with a loss": 10,
    "strength of the heat part, all but B": [
-    0.683,
-    1.23
+    0.676,
+    1.22
    ],
    "turning temperature over measured": {
-    "C": 1.06,
-    "B": 0.6,
-    "Wa": 1.03,
-    "X1": 1.03,
-    "D": 1.14,
-    "P2": 0.75,
+    "C": 1.03,
+    "B": 0.573,
+    "Wa": 0.973,
+    "X1": 1.02,
+    "D": 1.1,
+    "P2": 0.938,
     "P4": 0.833,
-    "E": 1.15
+    "E": 1.07
    },
    "within 25 %": 7
   },
   "1.15": {
    "k of six gases, heat part 1": [
-    0.702,
-    0.0293
+    0.643,
+    0.0257
    ],
    "rms of these fits (%)": {
-    "P3": 1.68,
-    "P1": 4.07,
-    "E": 1.05,
-    "P4": 1.33,
-    "P2": 2.96,
-    "D": 1.36
+    "P3": 2.21,
+    "P1": 3.63,
+    "E": 1.06,
+    "P4": 1.54,
+    "P2": 1.5,
+    "D": 1.75
    },
    "k and heat part, both free": [
     [
-     0.73,
-     0.0462
+     0.766,
+     0.0377
     ],
     [
-     1.02,
-     0.0301
+     1.1,
+     0.0246
     ]
    ],
    "k of each gas, heat part 1": {
     "P1": 0.195,
-    "P2": 0.997,
-    "P3": 0.808,
+    "P2": 0.795,
+    "P3": 0.421,
     "P4": 0.792,
     "D": 0.671,
     "E": 0.676,
@@ -1213,8 +1213,8 @@
    },
    "k of each gas, heat part free": {
     "P1": 0.456,
-    "P2": 0.767,
-    "P3": 0.643,
+    "P2": 0.717,
+    "P3": 0.744,
     "P4": 1.24,
     "D": 0.855,
     "E": 0.384,
@@ -1225,48 +1225,48 @@
    },
    "gases with a loss": 10,
    "strength of the heat part, all but B": [
-    0.785,
-    1.41
+    0.777,
+    1.4
    ],
    "turning temperature over measured": {
-    "C": 1.06,
-    "B": 0.591,
-    "Wa": 0.897,
-    "X1": 1.03,
-    "D": 1.11,
-    "P2": 0.75,
+    "C": 1.01,
+    "B": 0.555,
+    "Wa": 0.854,
+    "X1": 0.992,
+    "D": 1.04,
+    "P2": 0.938,
     "P4": 0.833,
-    "E": 1.1
+    "E": 1.02
    },
    "within 25 %": 7
   },
   "1.3": {
    "k of six gases, heat part 1": [
-    0.567,
-    0.0324
+    0.51,
+    0.0323
    ],
    "rms of these fits (%)": {
-    "P3": 1.6,
-    "P1": 5.16,
-    "E": 0.847,
-    "P4": 1.77,
-    "P2": 2.24,
-    "D": 2.18
+    "P3": 3.02,
+    "P1": 4.72,
+    "E": 1.0,
+    "P4": 1.76,
+    "P2": 1.07,
+    "D": 2.93
    },
    "k and heat part, both free": [
     [
-     0.73,
-     0.0462
+     0.766,
+     0.0377
     ],
     [
-     1.16,
-     0.034
+     1.25,
+     0.0278
     ]
    ],
    "k of each gas, heat part 1": {
     "P1": -0.0337,
-    "P2": 0.786,
-    "P3": 0.511,
+    "P2": 0.594,
+    "P3": 0.211,
     "P4": 0.528,
     "D": 0.604,
     "E": 0.573,
@@ -1277,8 +1277,8 @@
    },
    "k of each gas, heat part free": {
     "P1": 0.456,
-    "P2": 0.767,
-    "P3": 0.643,
+    "P2": 0.717,
+    "P3": 0.744,
     "P4": 1.24,
     "D": 0.855,
     "E": 0.384,
@@ -1289,48 +1289,48 @@
    },
    "gases with a loss": 9,
    "strength of the heat part, all but B": [
-    0.888,
-    1.6
+    0.879,
+    1.59
    ],
    "turning temperature over measured": {
-    "C": 1.05,
-    "B": 0.573,
-    "Wa": 0.811,
-    "X1": 1.02,
-    "D": 1.07,
-    "P2": 0.75,
+    "C": 0.986,
+    "B": 0.536,
+    "Wa": 0.768,
+    "X1": 0.952,
+    "D": 0.957,
+    "P2": 0.938,
     "P4": 0.833,
-    "E": 1.02
+    "E": 0.925
    },
    "within 25 %": 7
   },
   "1.5": {
    "k of six gases, heat part 1": [
-    0.432,
-    0.039
+    0.376,
+    0.0404
    ],
    "rms of these fits (%)": {
-    "P3": 2.13,
-    "P1": 6.24,
-    "E": 0.804,
-    "P4": 2.55,
-    "P2": 1.89,
-    "D": 3.44
+    "P3": 3.85,
+    "P1": 5.78,
+    "E": 1.11,
+    "P4": 2.4,
+    "P2": 1.4,
+    "D": 4.29
    },
    "k and heat part, both free": [
     [
-     0.73,
-     0.0462
+     0.766,
+     0.0377
     ],
     [
-     1.34,
-     0.0393
+     1.44,
+     0.032
     ]
    ],
    "k of each gas, heat part 1": {
     "P1": -0.249,
-    "P2": 0.582,
-    "P3": 0.233,
+    "P2": 0.4,
+    "P3": 0.00842,
     "P4": 0.28,
     "D": 0.537,
     "E": 0.472,
@@ -1341,8 +1341,8 @@
    },
    "k of each gas, heat part free": {
     "P1": 0.456,
-    "P2": 0.767,
-    "P3": 0.643,
+    "P2": 0.717,
+    "P3": 0.744,
     "P4": 1.24,
     "D": 0.855,
     "E": 0.384,
@@ -1353,48 +1353,48 @@
    },
    "gases with a loss": 9,
    "strength of the heat part, all but B": [
-    1.02,
-    1.84
+    1.01,
+    1.83
    ],
    "turning temperature over measured": {
-    "C": 1.01,
-    "B": 0.545,
-    "Wa": 0.724,
-    "X1": 0.96,
-    "D": 0.971,
-    "P2": 0.75,
-    "P4": 0.833,
-    "E": 0.925
+    "C": 0.929,
+    "B": 0.491,
+    "Wa": 0.692,
+    "X1": 0.873,
+    "D": 0.857,
+    "P2": 0.875,
+    "P4": 0.778,
+    "E": 0.825
    },
    "within 25 %": 6
   },
   "1.75": {
    "k of six gases, heat part 1": [
-    0.31,
-    0.0461
+    0.254,
+    0.048
    ],
    "rms of these fits (%)": {
-    "P3": 2.84,
-    "P1": 7.18,
-    "E": 0.941,
-    "P4": 3.31,
-    "P2": 2.01,
-    "D": 4.72
+    "P3": 4.57,
+    "P1": 6.72,
+    "E": 1.33,
+    "P4": 3.1,
+    "P2": 2.02,
+    "D": 5.59
    },
    "k and heat part, both free": [
     [
-     0.73,
-     0.0462
+     0.766,
+     0.0377
     ],
     [
-     1.56,
-     0.0458
+     1.68,
+     0.0374
     ]
    ],
    "k of each gas, heat part 1": {
     "P1": -0.433,
-    "P2": 0.403,
-    "P3": -0.00499,
+    "P2": 0.23,
+    "P3": -0.168,
     "P4": 0.0689,
     "D": 0.477,
     "E": 0.381,
@@ -1405,8 +1405,8 @@
    },
    "k of each gas, heat part free": {
     "P1": 0.456,
-    "P2": 0.767,
-    "P3": 0.643,
+    "P2": 0.717,
+    "P3": 0.744,
     "P4": 1.24,
     "D": 0.855,
     "E": 0.384,
@@ -1417,48 +1417,48 @@
    },
    "gases with a loss": 8,
    "strength of the heat part, all but B": [
-    1.2,
-    2.15
+    1.18,
+    2.13
    ],
    "turning temperature over measured": {
-    "C": 0.929,
-    "B": 0.491,
-    "Wa": 0.649,
-    "X1": 0.873,
-    "D": 0.843,
-    "P2": 0.7,
-    "P4": 0.75,
-    "E": 0.8
+    "C": 0.921,
+    "B": 0.427,
+    "Wa": 0.562,
+    "X1": 0.817,
+    "D": 0.714,
+    "P2": 0.781,
+    "P4": 0.667,
+    "E": 0.75
    },
-   "within 25 %": 5
+   "within 25 %": 4
   },
   "2": {
    "k of six gases, heat part 1": [
-    0.219,
-    0.0515
+    0.165,
+    0.0535
    ],
    "rms of these fits (%)": {
-    "P3": 3.4,
-    "P1": 7.84,
-    "E": 1.13,
-    "P4": 3.87,
-    "P2": 2.31,
-    "D": 5.71
+    "P3": 5.09,
+    "P1": 7.37,
+    "E": 1.54,
+    "P4": 3.62,
+    "P2": 2.52,
+    "D": 6.58
    },
    "k and heat part, both free": [
     [
-     0.73,
-     0.0462
+     0.766,
+     0.0377
     ],
     [
-     1.78,
-     0.0524
+     1.92,
+     0.0427
     ]
    ],
    "k of each gas, heat part 1": {
     "P1": -0.561,
-    "P2": 0.276,
-    "P3": -0.171,
+    "P2": 0.11,
+    "P3": -0.293,
     "P4": -0.078,
     "D": 0.433,
     "E": 0.315,
@@ -1469,8 +1469,8 @@
    },
    "k of each gas, heat part free": {
     "P1": 0.456,
-    "P2": 0.767,
-    "P3": 0.643,
+    "P2": 0.717,
+    "P3": 0.744,
     "P4": 1.24,
     "D": 0.855,
     "E": 0.384,
@@ -1481,28 +1481,28 @@
    },
    "gases with a loss": 7,
    "strength of the heat part, all but B": [
-    1.37,
-    2.46
+    1.35,
+    2.44
    ],
    "turning temperature over measured": {
-    "C": 0.929,
-    "B": 0.427,
-    "Wa": 0.508,
-    "X1": 0.817,
-    "D": 0.714,
-    "P2": 0.625,
-    "P4": 0.667,
-    "E": 0.75
+    "C": 0.786,
+    "B": 0.336,
+    "Wa": 0.422,
+    "X1": 0.714,
+    "D": 0.571,
+    "P2": 0.656,
+    "P4": 0.583,
+    "E": 0.7
    },
-   "within 25 %": 3
+   "within 25 %": 1
   }
  },
  "limits": {
   "order of the turning temperatures": "no Hall count used",
   "loss in the cold, heat part free for each gas": "no Hall count used",
   "seven of eight turning temperatures within 25 %": [
-   0.762,
-   1.414
+   0.743,
+   1.313
   ],
   "turning temperatures within 25 %, by factor": {
    "0.5": 6,
@@ -1521,7 +1521,7 @@
    "0.69": 6,
    "0.707": 6,
    "0.725": 6,
-   "0.743": 6,
+   "0.743": 7,
    "0.762": 7,
    "0.781": 7,
    "0.8": 7,
@@ -1545,9 +1545,9 @@
    "1.25": 7,
    "1.281": 7,
    "1.313": 7,
-   "1.346": 7,
-   "1.38": 7,
-   "1.414": 7,
+   "1.346": 6,
+   "1.38": 6,
+   "1.414": 6,
    "1.45": 6,
    "1.486": 6,
    "1.523": 6,
@@ -1555,19 +1555,19 @@
    "1.601": 5,
    "1.641": 5,
    "1.682": 5,
-   "1.724": 5,
-   "1.767": 5,
-   "1.811": 5,
-   "1.857": 4,
-   "1.903": 4,
-   "1.951": 3,
-   "2.0": 3
+   "1.724": 4,
+   "1.767": 4,
+   "1.811": 4,
+   "1.857": 2,
+   "1.903": 2,
+   "1.951": 1,
+   "2.0": 1
   },
   "heat as in clean gases, mean strength 0.75 to 1.25": [
-   0.773,
+   0.774,
    1.29
   ],
-  "mean strength": 0.97,
+  "mean strength": 0.969,
   "calculated number of holes in B to E within 25 %": [
    0.848,
    1.25
@@ -1576,9 +1576,9 @@
  "random": {
   "error put on each count": 0.3,
   "k of six gases, 5, 50, 95 %": [
-   0.63,
-   0.874,
-   1.15
+   0.572,
+   0.814,
+   1.08
   ],
   "gases with a loss (of ten), 5, 50, 95 %": [
    9.0,
@@ -1588,11 +1588,11 @@
   "turning temperatures within 25 % (of eight), 5, 50, 95 %": [
    4.0,
    6.0,
-   7.0
+   7.05
   ],
-  "spread of the heat strength in the data (log)": 0.199,
+  "spread of the heat strength in the data (log)": 0.198,
   "number of gases in it": 11,
-  "the same with B": 0.339,
+  "the same with B": 0.362,
   "spread that a 30 % error alone would give, 5, 50, 95 %": [
    0.2,
    0.291,
