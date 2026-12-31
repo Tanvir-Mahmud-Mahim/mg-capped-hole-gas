@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.0 (2026-12)
+
+- NEW: collisions turn the spin of the holes. run_spin_mixing.py computes how much of its spin a hole loses per collision, from the mixing of the hole bands (as Golub and Pedersen, Phys. Rev. B 65, 245311 (2002), for GaAs; their Fig. 1 is reproduced). 3 to 8 % in the plane, 0.2 % along the axis in the six gases above g = 1.
+- NEW: run_spin_theory.py puts these rates into the theory of the loss, with no number fitted for the spin. Misfit of the six gases 1.7 % (2.4 % without), F = -0.40.
+- CORRECTED: a turning spin also cuts part of the repulsion term at low temperature (Minkov et al., Phys. Rev. B 75, 193311 (2007)). run_spin_link.py (2.1.0) left this out. Its fit with a free link and its field test (a first fall of g near 2 T in P3) are replaced by run_spin_theory.py and run_spin_tests.py.
+- NEW: run_spin_tests.py. Variations of the inputs, the clean gases, density dependence, turning points, and a test in a magnetic field (P2 at 4.4 K and 3 T, +0.17 without turning, +0.01 with it).
+- New figure fig_spin (Fig. 3 of the Letter; the budget, fig3, is now its Fig. 4) and fig_spin_slide. figS4(a) uses the new theory.
+- One new test (103 in all).
+
 ## 2.1.0 (2026-12)
 
 - NEW: run_spin_link.py. P1 to P4 are fitted down to 4.4 K with the link between spin and motion free. A strong link explains why the loss stops in P2, but not all of the gain of P3 (0.21 at most against 0.23 in g). Also: F of the six gases if the repulsion term is smaller than theory says, as measured for holes in InGaAs.
