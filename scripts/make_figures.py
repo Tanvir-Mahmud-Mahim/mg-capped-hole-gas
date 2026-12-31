@@ -842,7 +842,7 @@ def loss_of_each(a):
     q = load("new_platforms.json")["no_mg"]["fits within 0.5 %"]["k, lowest, middle, highest"]              # GaN/AlN with Si and O, g = 2.6
     a.errorbar([10.5], [q[1]], yerr=[[q[1] - q[0]], [q[2] - q[1]]], fmt="o", mfc="w", mec="k", color="k", ms=4.2, mew=0.9, lw=0.9)
     a.axhline(0, color="0.6", lw=0.6, ls=(0, (4, 3)), gid="back")
-    a.text(12.6, 1.32, "good metal", fontsize=TXT, color="#D55E00", ha="right", va="center")
+    a.text(12.6, 1.32, "theory", fontsize=TXT, color="#D55E00", ha="right", va="center")
     a.text(-0.3, 0.55, "one loss for all", fontsize=TXT, color="#0072B2", ha="left", va="center")
     a.text(4.6, 1.68, "each gas alone", fontsize=TXT, color="k", ha="center", va="center")
     a.set_xlim(-0.6, 12.8)
@@ -856,16 +856,13 @@ def loss_of_each(a):
 
 
 def figS16():
-    """(a) loss of each gas (loss_of_each); (b) heat part needed without and with the loss (heat_needed); (c) temperature of the lowest resistance against g in single samples of other materials (materials)"""
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.1, 2.05), gridspec_kw={"wspace": 0.42, "width_ratios": [1.5, 0.75, 1.15]})
+    """(a) loss of each gas (loss_of_each); (b) temperature of the lowest resistance against g in single samples of other materials (materials)"""
+    fig, (a, c) = plt.subplots(1, 2, figsize=(7.1, 2.25), gridspec_kw={"wspace": 0.27, "width_ratios": [1.35, 1.0]})
     loss_of_each(a)
-    heat_needed(b)
     materials(c)
-    F.label(a, "(a)", x=-0.16)
-    F.label(b, "(b)", x=-0.36)
-    F.label(c, "(c)", x=-0.3)
+    F.label(a, "(a)", x=-0.125)
+    F.label(c, "(b)", x=-0.19)
     F.save(fig, "figS16", F.WIDE)
-
 
 
 def figS17():
