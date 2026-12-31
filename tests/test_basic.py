@@ -1916,12 +1916,34 @@ def test_collisions_turn_the_spin():
     inp = [m[n]["all depths"]["three spin rates, collisions only"][1] for n in ("D", "E", "P1", "P2", "P3", "P4")]
     assert 0.028 < min(inp) < 0.030 and 0.079 < max(inp) < 0.081
     a, b = t["six gases, no link"], t["six gases, computed"]
-    assert abs(a["F"] + 0.418) < 0.002 and abs(b["F"] + 0.398) < 0.002 and abs(a["rms (%)"] - 2.43) < 0.02 and abs(b["rms (%)"] - 1.69) < 0.02
+    assert abs(a["F"] + 0.414) < 0.002 and abs(b["F"] + 0.384) < 0.002 and abs(a["rms (%)"] - 2.30) < 0.02 and abs(b["rms (%)"] - 1.68) < 0.02
     better = [k for k, q in c["vary"].items() if isinstance(q, dict) and q["rms (%)"][1] < q["rms (%)"][0]]
     assert len([q for q in c["vary"].values() if isinstance(q, dict)]) - len(better) == 1 and "mass 2.6" not in better
     f = c["field"]
-    assert abs(f["six gases, no link, P2"]["change of g at 0.3, 1, 3, 9 T"][2] - 0.168) < 0.003 and abs(f["six gases, computed, P2"]["change of g at 0.3, 1, 3, 9 T"][2] - 0.011) < 0.002
+    assert abs(f["six gases, no link, P2"]["change of g at 0.3, 1, 3, 9 T"][2] - 0.166) < 0.003 and abs(f["six gases, computed, P2"]["change of g at 0.3, 1, 3, 9 T"][2] - 0.009) < 0.002
     # without turning the interference term is the textbook one, ln(tau_phi / tau) / pi; with fast turning in the plane it no longer depends on tau_phi
     g = lambda x, w: -(np.sum(np.log1p(1 / (x + np.array(w)))) - np.log1p(1 / x)) / 2 / np.pi  # noqa: E731
     assert abs((g(1e-6, [0, 0, 0]) - g(1e-5, [0, 0, 0])) + np.log(10) / np.pi) < 1e-4 and abs(g(1e-6, [0, 0.5, 0.5]) - g(1e-5, [0, 0.5, 0.5])) < 1e-4
     assert st.spin_rates("P2", 2.64)[1] > 20 * st.spin_rates("P2", 2.64)[0]
+
+
+def test_repulsion_at_low_conductance():
+    """run_repulsion_law.py and the reading of P1 at 8 K: rule of Minkov et al. (2007), numbers of the papers, same theory in both scripts"""
+    import numpy as np
+    import run_microscopic as rm
+    import run_repulsion_law as rl
+    import run_spin_theory as st
+    assert abs(st.weaker(2.0) - (1 - 2 / np.pi)) < 1e-12 and st.weaker(1.0) == 0 and st.weaker(1e6) > 0.999 and st.LAW
+    w = st.spin_rates("P2", 2.53)
+    assert abs(st.g_theory(8.0, rm.EF["P2"], 2.53, -0.384, w)[0] - rl.g_law(8.0, rm.EF["P2"], 2.53, -0.384, w, rl.alpha_i(2.53))) < 1e-6
+    r, t, c = json_of("repulsion_law"), json_of("spin_theory"), json_of("spin_tests")
+    q = r["law, spins turn"]
+    assert abs(q["F or shift"] - t["six gases, computed"]["F"]) < 0.001 and min(q["alpha_i"].values()) > 0.34 and max(q["alpha_i"].values()) < 0.60
+    assert all(-0.475 < v < -0.435 for v in q["F of InGaAs at the same conductance"].values()) and r["all, spins turn"]["rms (%)"] > 7
+    m, k = q["P2, g(4.4 K) - g(16 K), measured, calculated"]
+    assert abs(m - k) < 0.005 and r["law, spins fixed"]["P2, g(4.4 K) - g(16 K), measured, calculated"][1] < -0.22
+    for h in ("full", "law"):                                  # F that grows on cooling lifts P2 more than P3
+        f = r["F flows on cooling, %s, six gases with P3 to 4.4 K" % h]
+        assert f["P2, g(4.4 K) - g(16 K), measured, calculated"][1] > f["P3, g(4.4 K) - g(16 K), measured, calculated"][1] > 0.1
+    p = c["p1"]
+    assert abs(p["measured"] - p["six gases, computed"]) < 0.005 and abs(p["measured"] - p["six gases, no link"]) > 3 * p["error if each reading is known to 0.5 %"]
