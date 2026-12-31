@@ -875,6 +875,78 @@ def figS17():
     F.save(fig, "figS17", F.COLUMN)
 
 
+def fig_spin():
+    """How collisions turn the spin of a hole. (a) Share of its spin that a hole loses per collision, against the number of holes (results/spin_tests.json, spin_mixing.json). (b) g of P2 and P3 without the heat part, and the theory
+    with and without this turning (results/spin_theory.json, fit of the six gases)."""
+    import run_microscopic as rm
+    import run_spin_theory as st
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.1), gridspec_kw={"wspace": 0.42})
+    d = load("spin_tests.json")["well"]["against density (1e13)"]
+    p = np.array([float(k) for k in d])
+    v = np.array([d[k][:3] for k in d])
+    x = np.geomspace(0.1, 5, 200)
+    a.plot(x, 100 * PchipInterpolator(np.log(p), v[:, 1])(np.log(x)), "-", color="0.25", lw=1.1)
+    a.plot(x, 100 * PchipInterpolator(np.log(p), v[:, 0])(np.log(x)), "--", color="0.5", lw=0.9)
+    tr = {lab: t for _, lab, t in SAMPLES}
+    for n in rm.MET:
+        mark(a, rm.PDEN[n] * 1e-13, 100 * st.W[n][1], tr[n], ms=3, zorder=3)
+    a.text(0.92, 9.6, "P1 to P4", fontsize=8, ha="left", va="center")
+    a.text(1.42, 4.0, "D, E", fontsize=8, ha="left", va="center")
+    a.text(0.62, 18.5, "in the\nplane", fontsize=8, ha="left", va="center", color="0.2", linespacing=1.0)
+    a.text(0.35, 2.75, "along\nthe axis", fontsize=8, ha="center", va="center", color="0.4", linespacing=1.0)
+    a.set_xscale("log")
+    a.set_xlim(0.1, 6)
+    a.set_ylim(0, 23)
+    a.set_yticks([0, 5, 10, 15, 20])
+    a.set_xticks([0.2, 1, 5])
+    a.set_xticklabels(["0.2", "1", "5"])
+    a.xaxis.set_minor_formatter(NullFormatter())
+    a.set_xlabel(r"Holes (10$^{13}$ cm$^{-2}$)")
+    a.set_ylabel("Spin lost per collision (%)")
+    spin_curves(b)
+    F.label(a, "(a)", x=-0.26)
+    F.label(b, "(b)", x=-0.28)
+    F.save(fig, "fig_spin", F.COLUMN)
+
+
+def spin_curves(b, ms=3, size=8.5, lw=0.9):
+    """g of P2 and P3 without heat, and the theory with (full) and without (dashed) spins that turn in collisions"""
+    import run_clean_heat as ch
+    import run_microscopic as rm
+    import run_spin_theory as st
+    tr = {lab: t for _, lab, t in SAMPLES}
+    f, (_, low) = load("spin_theory.json"), st.curves()
+    T = np.geomspace(4.2, 58, 40)
+    for n in ("P2", "P3"):
+        t, r = low[n].T
+        cold = (t < 12) & (n == "P3")
+        g = ch.H / (r - ch.resistance(ch.PD[n], t))
+        for lab, ls in (("six gases, no link", (0, (2.5, 1.5))), ("six gases, computed", "-")):
+            q = f[lab]
+            b.plot(T, [st.g_theory(u, rm.EF[n], q["g_D"][n], q["F"], st.spin_rates(n, q["g_D"][n]) if q["m"] else np.zeros(3))[0] for u in T], ls=ls, color="0.25", lw=lw, zorder=1)
+        mark(b, t[~cold], g[~cold], tr[n], ms=ms, zorder=3)
+        b.plot(t[cold], g[cold], "o", color=COL[tr[n]], mfc="white", ms=ms, mew=1.0, zorder=3)
+    b.text(23, 2.42, "P3", fontsize=size, ha="center", va="center")
+    b.text(23, 1.44, "P2", fontsize=size, ha="center", va="center")
+    b.set_xscale("log")
+    b.set_xlim(3.6, 70)
+    b.set_ylim(1.3, 2.55)
+    b.set_yticks([1.4, 1.6, 1.8, 2.0, 2.2, 2.4])
+    b.set_xticks([5, 10, 50])
+    b.set_xticklabels(["5", "10", "50"])
+    b.xaxis.set_minor_formatter(NullFormatter())
+    b.set_xlabel("Temperature (K)")
+    b.set_ylabel("$g$ without heat")
+
+
+def fig_spin_slide():
+    """panel (b) of fig_spin alone, larger, for the slides"""
+    fig, b = plt.subplots(figsize=(3.3, 2.5))
+    spin_curves(b, ms=4.2, size=10, lw=1.2)
+    b.text(8.2, 1.85, "full line: spins turn\ndashed: they do not", fontsize=9, ha="left", va="center", color="0.25", linespacing=1.2)
+    F.save(fig, "fig_spin_slide", 3.3)
+
+
 def holes_per_mg(a, size=8.0, ms=3.2, lw=1.0):
     d, mg = load("hall_patches.json")["Hall_density_cm2"], {n: S[k]["nMg_bar"] for n, k in (("B", "Zheng B"), ("C", "Zheng C"), ("D", "Zheng D"), ("E", "Zheng E / Ng"))}
     a.axhspan(1, 2, color="0.92", lw=0, gid="back")
@@ -1075,23 +1147,23 @@ def fig_two_effects():
 
 
 def figS4():
-    """(a) The six gases above g = 1 with the theory (results/clean_heat.json); (b) B and C with
+    """(a) The six gases above g = 1 with the theory (results/spin_theory.json); (b) B and C with
     their low-energy holes unable to move (results/mobility_edge.json); (c) four gases at 20 K, measured and in the two states calculated with exchange."""
-    import run_full_interaction as rf
     import run_clean_heat as ch
     import phonons
     import run_mobility_edge as me
-    rf.HEAT = lambda n, T: ch.resistance(ch.PD[n], T)
+    import run_microscopic as rm
+    import run_spin_theory as st
     fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.0), gridspec_kw={"wspace": 0.36})
     cur = low_t_curves(120.0, 80.0)
-    # (a) the six gases above g = 1 with the theory (results/clean_heat.json, theory); P3 is fitted from 16 K, its two colder readings are open
-    th = load("clean_heat.json")["theory"]["alpha = 0.26"]
+    # (a) the six gases above g = 1 with the theory and the computed spin rates (results/spin_theory.json); P3 is fitted from 16 K, its two colder readings are open
+    th = load("spin_theory.json")["six gases, computed"]
     for i, lab in enumerate(["D", "P2", "P4", "E", "P1", "P3"]):
         arr, tr = cur[lab]
         arr = arr[arr[:, 0] <= (56 if lab[0] == "P" else 70)]
         up = 0.38 * i
         T = np.linspace(arr[0, 0], arr[-1, 0], 40)
-        a.plot(T, H_E2 / rf.model_R(lab, T, th["g_D"][lab], th["F"], th["alpha"], mode="full") + up, "-", color="0.2", lw=0.8, zorder=1)
+        a.plot(T, [H_E2 / (H_E2 / st.g_theory(t, rm.EF[lab], th["g_D"][lab], th["F"], st.spin_rates(lab, th["g_D"][lab]))[0] + ch.resistance(ch.PD[lab], t)) + up for t in T], "-", color="0.2", lw=0.8, zorder=1)
         cold = (arr[:, 0] < 12) & (lab == "P3")
         mark(a, arr[~cold, 0], H_E2 / arr[~cold, 1] + up, tr, ms=3, zorder=2)
         a.plot(arr[cold, 0], H_E2 / arr[cold, 1] + up, "o", color=COL[tr], mfc="white", ms=2.8, mew=0.8, zorder=2)
@@ -1143,6 +1215,8 @@ if __name__ == "__main__":
     fig1()
     fig2()
     fig3()
+    fig_spin()
+    fig_spin_slide()
     fig_neutral()
     fig_pairs()
     fig_two_effects()
@@ -1161,7 +1235,7 @@ if __name__ == "__main__":
     figS12()
     figS16()
     figS17()
-    bad = {n: F.CLASHES[n] for n in ("fig1", "fig2", "fig3", "fig4", "figS4", "figS8", "figS9", "figS10", "figS16", "figS17")}
+    bad = {n: F.CLASHES[n] for n in ("fig1", "fig2", "fig3", "fig4", "figS4", "figS8", "figS9", "figS10", "figS16", "figS17", "fig_spin", "fig_spin_slide")}
     json.dump(bad, open(os.path.join(R, "figure_clashes.json"), "w"), indent=1)
     print("clashes in the figures:", {n: v for n, v in bad.items() if v} or "none")
     print("figures written to", F.FIG)
