@@ -967,7 +967,7 @@ def test_figures_do_not_clash():
     """no text of the printed figures touches another text, a symbol, a line, a coloured area, a tick or the frame, and no symbol is cut (figstyle.clashes, written by make_figures.py)"""
     import json
     c = json.load(open(os.path.join(HERE, "..", "results", "figure_clashes.json")))
-    assert len(c) == 9 and not any(c.values())
+    assert len(c) == 10 and not any(c.values())
 
 
 def test_turning_point_from_the_other_curves():
@@ -1810,3 +1810,36 @@ def test_measured_heavy_and_light_holes():
     assert 0.98 < lo and hi < 1.15
     q = [v for k in a if "gas of Dill" in k for v in a[k]]
     assert len(q) == 5 and all(abs(v[2] - 1) < 0.125 for v in q)
+
+
+def test_active_share_of_the_mg():
+    """run_data_checks.py: what changes if part of the Mg is blocked, the numbers of the papers"""
+    import json
+    import run_data_checks as c
+    d = json.load(open(c.OUT))
+    f, s = c.fit(), c.scatter()
+    assert f == d["fit"] and s == d["scatter"]
+    assert all(0.785 < v["share"] < 0.83 for v in f.values())
+    h = [v[k]["holes over measured, by active share"] for v in d["density"].values() for k in ("BFV", "HSE")]
+    assert 0.67 < min(v["0.8"] for v in h) and max(v["0.8"] for v in h) < 0.90 and 0.93 < min(v["1"] for v in h) and max(v["1"] for v in h) < 1.07
+    n = [v[k]["needed if SIMS is 30 % too low"] for v in d["density"].values() for k in ("BFV", "HSE")]
+    assert 0.71 < min(n) and max(n) < 0.82
+    g = {k: s[k]["by active share"]["0.8"]["over the Drude g"] for k in s if k != "P1, not annealed"}
+    assert all(g[k][0] < 1.065 and g[k][1] < 2.33 for k in ("B", "P1", "P2", "P3", "P4")) and 1.49 < min(g[k][0] for k in ("C", "D, AlN below", "D, AlN on top", "E"))
+    w = {k: s[k]["neutral atoms scatter more than charged ones down to a share of"] for k in g}
+    assert w["B"] is None and abs(w["C"] - 0.81) < 0.01 and all(w[k] < 0.451 for k in w if k not in ("B", "C"))
+
+
+def test_wrong_hall_counts():
+    """run_data_checks.py counts and limits: the loss with a free heat part does not depend on the count; the limits of Fig. S4(b)"""
+    import json
+    import run_clean_heat as ch
+    import run_data_checks as c
+    d = json.load(open(c.OUT))
+    k = [ch.fit(c.scaled(s), ch.SIX, 16, 130)["k"][0] for s in (0.6, 1.0, 1.7)]
+    assert max(k) - min(k) < 0.003 and all(v["gases with a loss"] >= 7 for q, v in d["counts"].items() if q[0].isdigit())
+    assert all(min(v["k of each gas, heat part free"].values()) > 0.3 for q, v in d["counts"].items() if q[0].isdigit())
+    q = d["limits"]
+    assert q["seven of eight turning temperatures within 25 %"] == [0.762, 1.414] and q["heat as in clean gases, mean strength 0.75 to 1.25"] == [0.773, 1.29]
+    s = json.load(open(os.path.join(HERE, "..", "data", "contact_checks.json")))["sources"]
+    assert len(s) == 11 and [sum(v["checks"][i] == 1 for v in s) for i in range(3)] == [9, 4, 1]
