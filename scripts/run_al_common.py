@@ -51,5 +51,12 @@ if __name__ == "__main__":
     out["difference between a gas and the wafer of P1 to P4, same assumptions: smallest, middle, largest"] = {n: [am.r3(v) for v in ((need[n] - wafer).min(), (need[n] - wafer)[10, 10], (need[n] - wafer).max())] for n in need if n not in PIECES}
     ok = wafer > 0
     out["ratio to the wafer of P1 to P4 where that needs any: smallest, middle"] = {n: [am.r3((need[n][ok] / wafer[ok]).min()), am.r3(need[n][10, 10] / wafer[10, 10])] for n in need if n not in PIECES}
+    room = mix["room in B and P1 (1e12 cm^-2)"]                                  # how long a tail each gas asks for in the middle of the ranges, at the strongest scattering of the Al
+    wide = {n: (room[n] if n in room else mix[n]) for n in ("B", "P1", "C", "D, AlN below", "D, AlN on top", "E")}
+    out["length of the tail (nm) asked for in the middle of the ranges; share of the gap that 2 nm fill"] = {}
+    for n, v in wide.items():
+        N = [0.0] + [(v["tail %s nm" % w] if n in room else v["tail %s nm" % w]["centres added (1e12 cm^-2), U = 0.6 eV hidden, 0.6, 0.8"])[2] for w in ("0.5", "1", "2")]
+        mid = need[n][10, 10] * out["tail 1 nm"][n][2] if n != "P1" else wafer[10, 10] * out["tail 1 nm"]["P1"][2]
+        out["length of the tail (nm) asked for in the middle of the ranges; share of the gap that 2 nm fill"][n] = [am.r3(np.interp(mid, N, [0, 0.5, 1, 2])) if mid <= N[-1] else "more than 2", am.r3(N[-1] / mid)]
     json.dump(out, open(f, "w"), indent=1)
     print(json.dumps(out, indent=1))
