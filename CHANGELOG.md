@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.0 (2027-01)
+
+- NEW TEST: a Mg-capped gas measured down to 2 K (T. Li et al., Appl. Phys. Lett. 129, 263507 (2026); run_cold_logic.py, data/gan_cold_logic_lit2026.json), called L and not used for any rule. Heat acts on it as on clean gases (1.1 times) and from 150 to 50 K it loses 0.29 in g, as the logarithm asks.
+- NOT EXPLAINED: L (g = 1.36) does not turn. 65 K / g and the balance put its turn near 50 K, but it improves down to 2 K. From 50 to 2 K its g without heat falls by 0.05, the theory with turning spins asks for 0.31. fig2(b) shows it.
+- NEW CHECK (run_al_common.py): one and the same spread of Al does not fit all wafers. With the same assumptions for all gases, D and E need about 2 times (at least 1.4) and C about 5 times (at least 3.8) the Al of P1 to P4, which would all fit one tail of 1 nm.
+- Two new tests (110 in all).
+
 ## 2.8.0 (2027-01)
 
 - fig2(d) shows Y1 and Y2 (Wang et al. 2023), which are not fitted, beside the six fitted gases, from 4 to 225 K.
