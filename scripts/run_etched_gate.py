@@ -21,6 +21,9 @@ def main():
     heat = ch.resistance(1e13, 290) / 1e3
     o = {"channel under the gate, 25 C (MOhm per square)": [r3(x / 1e3) for x in v], "over the layers not etched": [r3(x / d["sheet resistance not etched (kOhm)"]["25"]) for x in v],
          "heat part of 1e13 holes, 290 K (kOhm)": r3(heat), "channel over this heat part": [r3(x / heat) for x in v]}
+    w = json.load(open(os.path.join(HERE, "..", "data", "gan_cold_pfet_wangyj2023.json")))["transistor with AlN, 300 K"]
+    c = (w["on-resistance at -12 V (Ohm mm)"] - 2 * w["contact (Ohm mm)"] - w["source and drain sides (um)"] * 1e-3 * w["sheet resistance (Ohm)"]) / (w["gate length (um)"] * 1e-3)
+    o["transistor of Wang et al. (2023), channel (MOhm per square), over the layers not etched"] = [r3(c / 1e6), r3(c / w["sheet resistance (Ohm)"])]
     json.dump(o, open(os.path.join(HERE, "..", "results", "etched_gate.json"), "w"), indent=1)
     return o
 

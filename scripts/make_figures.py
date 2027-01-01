@@ -215,7 +215,7 @@ def device(ax, aspect=1.0):
 
 
 def fig1():
-    fig = plt.figure(figsize=(7.0, 2.62))
+    fig = plt.figure(figsize=(7.0, 2.5))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.95, 1.0], wspace=0.36, left=0.0, right=0.93, bottom=0.17, top=0.95)
     a = fig.add_subplot(gs[0])
     pos = a.get_position()
@@ -386,7 +386,7 @@ def figS10():
 
 # ---------------------------------------------------------------- Fig. 3
 def fig3():
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.45), gridspec_kw={"width_ratios": [1.5, 0.95, 0.95], "wspace": 0.36})
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.35), gridspec_kw={"width_ratios": [1.5, 0.95, 0.95], "wspace": 0.36})
     # (a) what makes up the measured resistance: middle of the ranges in results/budget_xc.json (run_budget_xc.py); D, mean of both AlN placements.
     X = load("budget_xc.json")
     names = [(["P4"], "P4"), (["P3"], "P3"), (["P2"], "P2"), (["P1"], "P1"), (["E"], "E"), (["D, AlN below", "D, AlN on top"], "D"), (["C"], "C"), (["B"], "B")]
@@ -726,7 +726,7 @@ def figS9():
     """what heat does: (a) scattering that heat adds to three clean gases and to holes in bulk GaN (data/gan_heat_curves.json, gan_bulk_mobility.json); (b) resistance that heat adds to seven dense gases without Mg against their cold resistance at three temperatures (results/clean_heat.json, dense), lines: A(T) (1 + R0 / R*) with one R* (results/new_platforms.json, strength);
     (c) strength of the heat part in every gas alone, 1 = as in the clean gases, against the mobility of the cold gas; line, f0 (1 + mu* / mu0) for the dense gases (the same file)"""
     d, q = load("clean_heat.json")["dense"], load("new_platforms.json")["strength"]
-    fig, (c0, a, b) = plt.subplots(1, 3, figsize=(7.1, 2.05), gridspec_kw={"wspace": 0.36})
+    fig, (c0, a, b) = plt.subplots(1, 3, figsize=(7.1, 1.95), gridspec_kw={"wspace": 0.36})
     heat_part(c0)
     x, A = np.array([0, 10.6]), dict(zip((60, 100, 150, 200, 260, 300), q["A (kohm) at 60, 100, 150, 200, 260, 300 K, over the clean heat part of the low density gases"][0]))
     for T, col, y in ((300, "#D55E00", 10.9), (200, "#E69F00", 5.4), (100, "#0072B2", 0.45)):
@@ -748,6 +748,12 @@ def figS9():
         de = v["p (1e13)"] > 1.46
         col = "#0072B2" if de else "#D55E00"
         b.errorbar([v["cold mobility (cm2/Vs)"]], [v["strength of the heat part"]], yerr=[v["error"]], fmt="o", color=col, mec=col, mfc=col if de else "w", ms=3.4, mew=0.9, lw=0.8)
+    y = load("new_gases.json")
+    for n in ("without AlN", "with AlN"):                     # two gases read after the line was fitted, mean of two methods, range of k as error
+        v = [y["%s, %s" % (n, m)] for m in ("Hall", "TLM")]
+        f = np.mean([q_["strength of heat, k = 0.82 (0.48, 1.16)"] for q_ in v], 0)
+        b.errorbar([np.mean([q_["cold mobility (cm2/Vs)"] for q_ in v])], [f[0]], yerr=[[f[0] - f[1]], [f[2] - f[0]]], fmt="s", color="#009E73", mec="#009E73", ms=3.8, mew=0.9, lw=0.8, zorder=5)
+    b.text(1100, 2.8, "two new gases", fontsize=8.5, va="center", ha="right", color="#009E73")
     b.set_xscale("log")
     b.set_xlim(7.5, 1300)
     b.set_ylim(0, 4.3)
@@ -858,7 +864,7 @@ def loss_of_each(a):
 
 def figS16():
     """(a) loss of each gas (loss_of_each); (b) temperature of the lowest resistance against g in single samples of other materials (materials)"""
-    fig, (a, c) = plt.subplots(1, 2, figsize=(7.1, 2.0), gridspec_kw={"wspace": 0.27, "width_ratios": [1.35, 1.0]})
+    fig, (a, c) = plt.subplots(1, 2, figsize=(7.1, 1.9), gridspec_kw={"wspace": 0.27, "width_ratios": [1.35, 1.0]})
     loss_of_each(a)
     materials(c)
     F.label(a, "(a)", x=-0.125)
