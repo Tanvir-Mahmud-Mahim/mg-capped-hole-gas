@@ -196,6 +196,7 @@ python3 scripts/run_field_test.py            # does interference stop the holes 
 python3 scripts/run_clean_loss.py            # do clean gases lose conductance in the cold too, and does the same theory fit them (about 15 min)
 python3 scripts/run_common_loss.py           # is the loss in the cold the same in all gases, and what theory expects (about 20 min)
 python3 scripts/run_turning.py              # does theory give the temperature at which a gas conducts best? the same in gated samples of MoS2, MoSe2, WSe2, ReS2 and WS2 (under 1 min)
+python3 scripts/run_turn_law.py              # why a gas turns near 65 K / g: powers of g and of the number of holes, from the balance and measured (seconds)
 python3 scripts/run_phonons.py              # what the published strength of the lattice vibrations changes (about 20 min)
 python3 scripts/run_mg_level.py           # density with a Mg level that depends on the doping (about 3 min)
 python3 scripts/run_ion_spread.py         # how uneven single random Mg ions make the gas, with the hole profile and the repulsion between the holes (about 5 min)
@@ -348,6 +349,7 @@ profiles used by the transport scripts.
 | The same eight turning points with the loss of P1 and P3 alone, which do not turn (k = 0.61 +- 0.03) | 0.48 (B) to 1.55 (Wa) times the measured ones, six within 25 %, typical factor off 1.39 (k = 0.82: 1.36); the measured points in all 40320 orders: 0.4 % as good | `run_clean_heat.py turntest` |
 | Simpler rules for them, each gas from the other seven | typical factor off 1.81 (one temperature for all), 1.88 (a power of the density), 1.16 (a constant over g); the balance with one density for all 1.21 instead of 1.36, so the expected growth with the density does not show (without B and Wa 1.21 and 1.18) | `run_clean_heat.py turntest` |
 | Measured turning point times g, eight gases | 52 to 80 K, mean 65 K, scatter 15 % | `run_clean_heat.py turning` |
+| Why a gas turns near 65 K / g. Heat part as T^1.47 (30 to 165 K), so the balance asks for g^-1.1 to g^-1.2 and p^0.68 | eight gases g^(-1.03 +- 0.13) p^(0.11 +- 0.14); without B and Wa g^(-1.16 +- 0.09) p^(0.61 +- 0.17) | `run_turn_law.py` |
 | Heat part against bulk GaN, measured from 130 to 450 K (Horita et al. 2017, data/gan_bulk_mobility.json) | 1.8 to 2.0 times the scattering of bulk holes from 130 to 230 K, both as T^1.7, 1.3 times at 290 K; 1.4 to 1.75 times the bulk value carried over to a layer as for acoustic vibrations. The constants of the usual layer formula would give 201 and 110 cm^2/Vs in bulk at 200 and 300 K (measured 86 and 31) | `run_clean_heat.py bulk` |
 | Turning points from the energy edge with the clean heat part | X1 130 K (measured 126), Wa 130 (85 to 100), C 130 (140 or more), B 90, or 130 with a quarter of it (100 to 120) | `run_clean_heat.py edge` |
 | B and C, uneven density with the clean heat part (a quarter of it in B) | spread 0.66 and 1.03, misfit 1.5 %, Hall density at 20 K 1.42 (1.40) and 1.81 (1.77) | `run_clean_heat.py patches` |

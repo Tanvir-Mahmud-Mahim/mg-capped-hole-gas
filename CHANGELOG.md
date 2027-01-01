@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0 (2027-01)
+
+- NEW: why a gas turns near 65 K / g (run_turn_law.py). The heat part grows as T^1.5, so the balance of heat and loss asks for a turning temperature that goes about as g^-1.2 and p^0.7. Eight gases: g^(-1.03 +- 0.13) and p^(0.11 +- 0.14). Without B (the balance fails) and Wa (heat acts more strongly) six gases give g^(-1.16 +- 0.09) and p^(0.61 +- 0.17). The two were left out after seeing the data.
+- Some figures are a little less tall.
+- One new test (105 in all).
+
 ## 2.3.0 (2026-12)
 
 - NEW: the logarithm of the repulsion gets the factor 1 - 4/(pi g_D) that Minkov et al., Phys. Rev. B 76, 165314 (2007), measured in InGaAs hole gases of the same conductance (run_repulsion_law.py, data/ingaas_minkov2007.json, now part of run_spin_theory.py). No number is fitted for it. P2 then loses 0.064 in g from 16 to 4.4 K, 0.062 is measured (0.12 without the factor). F = -0.38.
