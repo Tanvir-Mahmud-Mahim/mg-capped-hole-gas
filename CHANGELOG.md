@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.0 (2027-01)
+
+- CHECKS of the turning law of 2.4.0 (run_turn_law.py). Of the 28 ways to leave out two gases only B and Wa gives a clear effect of the number of holes (p^0.61, the next one p^0.28), so this effect is a hint only.
+- Other materials with a gate, power of g measured / from the balance: MoSe2 holes -0.59 / -0.35 to -0.55, ReS2 -0.53 / -0.66 to -0.94, WSe2 -1.93 / -0.4 to -1.2. The explanation works roughly in the first and fails in the other two.
+
 ## 2.4.0 (2027-01)
 
 - NEW: why a gas turns near 65 K / g (run_turn_law.py). The heat part grows as T^1.5, so the balance of heat and loss asks for a turning temperature that goes about as g^-1.2 and p^0.7. Eight gases: g^(-1.03 +- 0.13) and p^(0.11 +- 0.14). Without B (the balance fails) and Wa (heat acts more strongly) six gases give g^(-1.16 +- 0.09) and p^(0.61 +- 0.17). The two were left out after seeing the data.
