@@ -198,6 +198,7 @@ python3 scripts/run_common_loss.py           # is the loss in the cold the same 
 python3 scripts/run_turning.py              # does theory give the temperature at which a gas conducts best? the same in gated samples of MoS2, MoSe2, WSe2, ReS2 and WS2 (under 1 min)
 python3 scripts/run_turn_law.py              # why a gas turns near 65 K / g: powers of g and of the number of holes, from the balance and measured (seconds)
 python3 scripts/run_etched_gate.py            # an etched GaN p-channel against the limit that heat sets (seconds)
+python3 scripts/run_new_gases.py              # two Mg-capped gases found later, as a test of the heat part, the loss and the theory (seconds)
 python3 scripts/run_phonons.py              # what the published strength of the lattice vibrations changes (about 20 min)
 python3 scripts/run_mg_level.py           # density with a Mg level that depends on the doping (about 3 min)
 python3 scripts/run_ion_spread.py         # how uneven single random Mg ions make the gas, with the hole profile and the repulsion between the holes (about 5 min)
@@ -353,6 +354,7 @@ profiles used by the transport scripts.
 | Why a gas turns near 65 K / g. Heat part as T^1.47 (30 to 165 K), so the balance asks for g^-1.1 to g^-1.2 and p^0.68 | eight gases g^(-1.03 +- 0.13) p^(0.11 +- 0.14); without B and Wa g^(-1.16 +- 0.09) p^(0.61 +- 0.17) | `run_turn_law.py` |
 | How firm is it: two gases left out in all 28 ways; other materials with a gate | only without B and Wa a clear effect of p (next best p^0.28); power of g measured / balance: MoSe2 holes -0.59 / -0.35 to -0.55, ReS2 -0.53 / -0.66 to -0.94, WSe2 -1.93 / -0.4 to -1.2 | `run_turn_law.py` |
 | Etched GaN p-channel at 25 C (Kim et al. 2026) | 3.4 to 4.3 MOhm per square, 40 to 50 times the same layers not etched, over 100 times the heat part of 1e13 holes per cm^2 (number of holes under the gate not known) | `run_etched_gate.py` |
+| Two gases not used for the rules (Wang et al. 2023) | 50 to 225 K: misfit 3.4 to 5.6 % with one number each, 8 to 10 % without the loss; strength of heat 0.72 to 0.92 where the rule for dense gases asks for 1.8 to 2.3; 50 to 10 K: g changes by +0.04 +- 0.07, theory -0.29 to -0.33 | `run_new_gases.py` |
 | Heat part against bulk GaN, measured from 130 to 450 K (Horita et al. 2017, data/gan_bulk_mobility.json) | 1.8 to 2.0 times the scattering of bulk holes from 130 to 230 K, both as T^1.7, 1.3 times at 290 K; 1.4 to 1.75 times the bulk value carried over to a layer as for acoustic vibrations. The constants of the usual layer formula would give 201 and 110 cm^2/Vs in bulk at 200 and 300 K (measured 86 and 31) | `run_clean_heat.py bulk` |
 | Turning points from the energy edge with the clean heat part | X1 130 K (measured 126), Wa 130 (85 to 100), C 130 (140 or more), B 90, or 130 with a quarter of it (100 to 120) | `run_clean_heat.py edge` |
 | B and C, uneven density with the clean heat part (a quarter of it in B) | spread 0.66 and 1.03, misfit 1.5 %, Hall density at 20 K 1.42 (1.40) and 1.81 (1.77) | `run_clean_heat.py patches` |

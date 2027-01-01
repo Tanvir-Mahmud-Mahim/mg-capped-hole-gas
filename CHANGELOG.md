@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.7.0 (2027-01)
+
+- NEW TEST: two Mg-capped gases that were not used for the rules (Wang et al., Appl. Phys. Lett. 123, 262107 (2023); run_new_gases.py, data/gan_cold_pfet_wangyj2023.json). From 50 to 225 K the clean heat part and the loss k = 0.82 describe both with one number each, misfit 3.4 to 5.6 %, without the loss 8 to 10 %.
+- CORRECTED: the rule that heat acts 1.5 to 3.4 times as strongly where many holes meet strong disorder holds for eight of ten gases. It fails for these two (0.7 to 0.9).
+- NOT EXPLAINED: below 50 K they lose no conductance (+0.04 +- 0.07 in g to 10 K), the theory expects a loss of 0.3.
+- figS9(c) shows the two gases. run_etched_gate.py also gives the transistor of this paper (0.18 MOhm per square). Some figures are a little less tall.
+- One new test (107 in all).
+
 ## 2.6.0 (2027-01)
 
 - NEW: an etched GaN p-channel against the limit that heat sets (run_etched_gate.py, data/gan_etched_gate_kims2026.json; Kim et al., Solid-State Electron. 238, 109407 (2026)). At 25 C the channel under the gate has 3.4 to 4.3 MOhm per square, 40 to 50 times the same layers where they are not etched. The number of holes under the gate is not known.
