@@ -1,0 +1,100 @@
+{
+ "density (1e13)": 1.0,
+ "contact series over Hall, 150, 200, 250, 300 K": [
+  0.808,
+  0.905,
+  1.03,
+  1.1
+ ],
+ "g": [
+  1.36,
+  1.29,
+  1.16,
+  1.08,
+  0.848,
+  0.633,
+  0.551
+ ],
+ "65 K / g at the largest g, and the balance (K)": [
+  47.6,
+  51.0
+ ],
+ "misfit, one number, clean heat, with the loss and without (%), 50 to 200 K": [
+  3.4,
+  5.23
+ ],
+ "strength of heat and misfit with the loss; without, 50 to 200 K": [
+  [
+   1.09,
+   2.78
+  ],
+  [
+   0.78,
+   3.25
+  ]
+ ],
+ "misfit, one number, clean heat, with the loss and without (%), 50 to 250 K": [
+  7.88,
+  6.17
+ ],
+ "strength of heat and misfit with the loss; without, 50 to 250 K": [
+  [
+   1.23,
+   4.69
+  ],
+  [
+   1.01,
+   6.17
+  ]
+ ],
+ "strength of heat, 50 to 200 K, k = 0.48 and 1.16": [
+  0.974,
+  1.19
+ ],
+ "the same if the resistances were 10 % lower and higher at 150 and 200 K": [
+  0.827,
+  1.35
+ ],
+ "strength of heat from the Hall data, 150 to 230 K, k = 0.82, and misfit (%)": [
+  1.28,
+  0.883
+ ],
+ "channel under the gate, by subtraction (kOhm per square), and over the sheet not etched": {
+  "300 K": [
+   250.0,
+   5.34
+  ],
+  "2 K": [
+   21.1,
+   1.12
+  ]
+ },
+ "g without heat": {
+  "density 1.0 at all T": [
+   1.36,
+   1.42,
+   1.48,
+   1.71,
+   1.6,
+   1.25,
+   1.13
+  ],
+  "density as measured": [
+   1.36,
+   1.42,
+   1.48,
+   1.72,
+   1.5,
+   1.05,
+   0.844
+  ]
+ },
+ "g without heat: 150 to 50 K, 50 to 2 K; logarithm": [
+  -0.294,
+  -0.0542,
+  -0.287,
+  -0.84
+ ],
+ "theory 50 to 2 K, spins fixed": -0.941,
+ "theory 50 to 2 K, spins turn": -0.308
+}
