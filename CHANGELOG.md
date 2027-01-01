@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.0 (2027-01)
+
+- NEW: an etched GaN p-channel against the limit that heat sets (run_etched_gate.py, data/gan_etched_gate_kims2026.json; Kim et al., Solid-State Electron. 238, 109407 (2026)). At 25 C the channel under the gate has 3.4 to 4.3 MOhm per square, 40 to 50 times the same layers where they are not etched. The number of holes under the gate is not known.
+- One new test (106 in all).
+
 ## 2.5.0 (2027-01)
 
 - CHECKS of the turning law of 2.4.0 (run_turn_law.py). Of the 28 ways to leave out two gases only B and Wa gives a clear effect of the number of holes (p^0.61, the next one p^0.28), so this effect is a hint only.
