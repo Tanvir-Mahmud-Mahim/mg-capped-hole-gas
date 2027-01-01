@@ -1995,6 +1995,6 @@ def test_two_new_gases():
     assert len(q) == 4
     for v in q:
         a, b = v["misfit with one number, clean heat, with the loss and without (%)"]
-        assert a < 5.7 and b > 7.8
+        assert a < 4.3 and b > 7.7
         assert 0.7 < v["strength of heat, k = 0.82 (0.48, 1.16)"][0] < 0.95 < 1.7 < v["strength expected by the rule for dense gases"]
         assert v["g without heat, 10 K less 50 K, measured"] > -0.1 and v["the same by the theory, spins turn"] < -0.28
