@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.9.2 (2027-01)
+
+- Same code, data and results as 2.9.1, whose archive on Zenodo failed while Zenodo was down.
+- CORRECTED credit: Gerber et al. (Phys. Rev. B 94, 094202 (2016)) find a similar balance in granular metal films, but explain it by tunnelling between grains and not by interference. The entry of 1.79.0 and the papers said less clearly that the balance is known from thin metal films. The papers now say it correctly.
+
 ## 2.9.1 (2027-01)
 
 - NEW TEST (run_spin_splitting.py): a stronger spin splitting, 2 alpha k_F with one alpha for all gases. Yamada et al. (2024) report alpha = 0.53 meV nm (antilocalization) and 2.0 to 2.1 meV nm (beating, for a hole mass of 1.2). With 2 meV nm the mismatch of L below 50 K is gone and that of Y1 and Y2 about halved, but the six gases fit worse (2.8 %) than without any turning (2.3 %), and P2 would gain on cooling. With 0.53 they fit almost as before (2.1 %), with little effect on Y1 and Y2.
