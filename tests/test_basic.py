@@ -2035,3 +2035,26 @@ def test_one_spread_of_al_for_all():
     q = o["ratio to the wafer of P1 to P4 where that needs any: smallest, middle"]
     assert all(q[n][0] > 1.4 for n in ("C", "D, AlN below", "D, AlN on top", "E"))
     assert 1.8 < q["E"][1] < 2.1 and 1.8 < q["D, AlN below"][1] < 2.1 and q["C"][0] > 3.8
+
+
+def test_warm_holes():
+    """the strength of holes and vibrations found from the heat part gives that heat part back, and the power rises with the temperature of the holes"""
+    import numpy as np
+    import run_warm_holes as wh
+    G, T, gam, fitted = wh.strength()
+    assert np.all(G >= 0) and np.all(abs(fitted / gam - 1) < 0.05)
+    P = [wh.power(G, x, 2.0, 12.6) for x in (5, 10, 20, 40)]
+    assert P == sorted(P) and abs(wh.power(G, 2.0, 2.0, 12.6)) < 1e-30
+    assert abs(wh.hole_temperature(G, P[2], 2.0, 12.6) - 20) < 0.01
+
+
+def test_spins_with_both_levels():
+    """with the light level the spin turns faster in the plane, hardly along the axis, and the number of holes is kept"""
+    import json
+    d = json.load(open(os.path.join(HERE, "..", "results", "spin_two_levels.json")))
+    for v in d.values():
+        a, b = v["slow rates, top level alone"], v["both levels"]
+        assert abs(a[0]) < 1e-12 and abs(b[0]) < 1e-12
+        assert 2.3 < b[2] / a[2] < 3.1 and b[1] < 0.007
+    f = json.load(open(os.path.join(HERE, "..", "results", "spin_two_fit.json")))
+    assert f["six gases, one level"]["rms (%)"] < f["six gases, both levels"]["rms (%)"] < 2.1
