@@ -5,7 +5,13 @@
 - NEW TEST: a Mg-capped gas measured down to 2 K (T. Li et al., Appl. Phys. Lett. 129, 263507 (2026); run_cold_logic.py, data/gan_cold_logic_lit2026.json), called L and not used for any rule. Heat acts on it as on clean gases (1.1 times) and from 150 to 50 K it loses 0.29 in g, as the logarithm asks.
 - NOT EXPLAINED: L (g = 1.36) does not turn. 65 K / g and the balance put its turn near 50 K, but it improves down to 2 K. From 50 to 2 K its g without heat falls by 0.05, the theory with turning spins asks for 0.31. fig2(b) shows it.
 - NEW CHECK (run_al_common.py): one and the same spread of Al does not fit all wafers. With the same assumptions for all gases, D and E need about 2 times (at least 1.4) and C about 5 times (at least 3.8) the Al of P1 to P4, which would all fit one tail of 1 nm.
-- Two new tests (110 in all).
+- WARM HOLES (run_warm_holes.py): the measured heat part fixes how much power the holes can hand over. The contacts of L pass current only at a few volts at 2 K, where its holes may be at 15 to 25 K, so its lowest reading is not a clean test.
+- BOTH LEVELS (run_spin_two_levels.py, run_spin_two_fit.py): the light holes, 10 meV above, were left out of the spin rates. With them the spin in the plane turns 2.4 to 3 times faster, along the axis still less than 0.6 % per collision. The six gases then give F = -0.362 and 2.0 % (1.7 % with one level, 2.3 % without turning), and the mismatch of Y1, Y2 and L below 50 K shrinks by 20 to 40 %.
+- NOT EXPLAINED: Y1, Y2 and L ask for a loss of about 5 % in all directions (run_spin_all_ways.py). No cause was found.
+- RULED OUT (run_two_level_repulsion.py): the extra channels of the repulsion that two levels bring in silicon. In GaN the levels lie too far apart (10 meV), the six gases fit slightly worse (2.1 %) and Y1, Y2 and L change by less than 0.06.
+- RULED OUT (run_phase_loss.py): a faster loss of phase. Three times faster, the six gases fit a little better (1.65 %), but Y1, Y2 and L then ask for even more loss. Spins of Mg that flip in 10 to 30 % of the collisions help Y1 and Y2 in part, not L, and the six gases fit worse (2.1 to 2.5 %).
+- LENGTH OF THE Al TAIL (run_al_common.py): P1 to P4 and B ask for 0.8 to 0.9 nm, D and E for more than 2 nm in the middle of the ranges. 2 nm fill 0.8 to 0.9 of the gap in D and E and 0.36 in C, with the Al scattering at its strongest.
+- Four new tests (112 in all).
 
 ## 2.8.0 (2027-01)
 
