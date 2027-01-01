@@ -262,7 +262,7 @@ def lowest_resistance(a, calc=True):
     dense = load("new_platforms.json")["strength"]["Wa, lowest resistance at (K), k = 0.82"][0]      # many holes and strong disorder: heat acts more strongly
     a.axvspan(G_LO, G_HI, color="0.86", lw=0, gid="back")
     tr = {**{lab: t for _, lab, t in SAMPLES}, "Wa": "I", "X1": "U"}
-    lab = {"B": (0.50, 108, "right"), "C": (0.28, 150, "right"), "Wa": (0.75, 91, "left"), "X1": (0.73, 122, "left"), "D": (1.16, 68, "left"), "P2": (1.45, 44, "right"),
+    lab = {"B": (0.50, 108, "right"), "C": (0.28, 150, "right"), "Wa": (0.75, 91, "left"), "X1": (0.73, 122, "left"), "D": (1.16, 68, "left"), "P2": (1.53, 52, "center"),
            "P4": (1.655, 11, "center"), "E": (1.80, 53, "left"), "P1": (1.99, 13, "left"), "P3": (2.36, 12, "left")}
     for n, (x_, y_, ha) in lab.items():
         v = d[n]
@@ -278,6 +278,11 @@ def lowest_resistance(a, calc=True):
             y = dense if n == "Wa" else tu[n]["calculated, a = 1, k = 0.82"][0]
             a.plot(v["g"], y, "o", mfc="none", mec="0.25", mew=0.7, ms=4.4, zorder=5)
         a.text(x_, y_, n, fontsize=8.5, va="center", ha=ha, color=COL[tr[n]])
+    if calc:                                                     # L, not used for any rule (run_cold_logic.py): still improving at 2 K
+        q = load("cold_logic.json")
+        a.errorbar(q["g"][0], 2.0, yerr=9, uplims=True, fmt="o", color="#009E73", ms=2.8, mew=0, lw=0.8, capsize=1.8)
+        a.plot(q["g"][0], q["65 K / g at the largest g, and the balance (K)"][1], "o", mfc="none", mec="0.25", mew=0.7, ms=4.4, zorder=5)
+        a.text(1.28, 2, "L", fontsize=8.5, va="center", ha="right", color="#009E73")
     a.text(G_HI + 0.06, 164, "crossover", fontsize=8, va="center", ha="left", color="0.3")
     if calc:
         a.text(0.47, 154, "calculated", fontsize=8, va="center", ha="left", color="0.25")
@@ -730,7 +735,7 @@ def figS9():
     """what heat does: (a) scattering that heat adds to three clean gases and to holes in bulk GaN (data/gan_heat_curves.json, gan_bulk_mobility.json); (b) resistance that heat adds to seven dense gases without Mg against their cold resistance at three temperatures (results/clean_heat.json, dense), lines: A(T) (1 + R0 / R*) with one R* (results/new_platforms.json, strength);
     (c) strength of the heat part in every gas alone, 1 = as in the clean gases, against the mobility of the cold gas; line, f0 (1 + mu* / mu0) for the dense gases (the same file)"""
     d, q = load("clean_heat.json")["dense"], load("new_platforms.json")["strength"]
-    fig, (c0, a, b) = plt.subplots(1, 3, figsize=(7.1, 1.95), gridspec_kw={"wspace": 0.36})
+    fig, (c0, a, b) = plt.subplots(1, 3, figsize=(7.1, 1.9), gridspec_kw={"wspace": 0.36})
     heat_part(c0)
     x, A = np.array([0, 10.6]), dict(zip((60, 100, 150, 200, 260, 300), q["A (kohm) at 60, 100, 150, 200, 260, 300 K, over the clean heat part of the low density gases"][0]))
     for T, col, y in ((300, "#D55E00", 10.9), (200, "#E69F00", 5.4), (100, "#0072B2", 0.45)):
@@ -868,7 +873,7 @@ def loss_of_each(a):
 
 def figS16():
     """(a) loss of each gas (loss_of_each); (b) temperature of the lowest resistance against g in single samples of other materials (materials)"""
-    fig, (a, c) = plt.subplots(1, 2, figsize=(7.1, 1.9), gridspec_kw={"wspace": 0.27, "width_ratios": [1.35, 1.0]})
+    fig, (a, c) = plt.subplots(1, 2, figsize=(7.1, 1.84), gridspec_kw={"wspace": 0.27, "width_ratios": [1.35, 1.0]})
     loss_of_each(a)
     materials(c)
     F.label(a, "(a)", x=-0.125)
