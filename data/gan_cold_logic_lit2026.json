@@ -1,0 +1,98 @@
+{
+ "source": "T. Li, J. Yu et al., Appl. Phys. Lett. 129, 263507 (2026), doi 10.1063/5.0358651, published 29 December 2026: hole gas in 60 nm p-GaN (Mg 3e19 cm^-3) on 1.5 nm AlN on 10 nm p-GaN on 13 nm AlGaN on GaN, 2 to 300 K.",
+ "reading": "Fig. 2(d) (sheet resistance from contact series, kOhm) and Fig. 1(e), (f) (Hall density in 1e13 cm^-2 and mobility in cm^2/Vs), centre of each symbol found by colour in the embedded images, axes calibrated on the frame. The printed values are met: 46.9 at 300 K and 18.9 at 2 K, 1e13 at 150 K. At 150 K squares and contact series differ by 23 %. Contacts get worse on cooling (32 to 138 Ohm mm) and are not linear at 2 K (Fig. 3(c)).",
+ "contact series": {
+  "T_K": [
+   2,
+   50,
+   100,
+   150,
+   200,
+   250,
+   300
+  ],
+  "sheet resistance": [
+   18.92,
+   20.03,
+   22.2,
+   23.86,
+   30.45,
+   40.76,
+   46.87
+  ]
+ },
+ "Hall, with AlN": {
+  "T_K": [
+   150,
+   160,
+   170,
+   180,
+   190,
+   200,
+   210,
+   220,
+   230,
+   240,
+   250,
+   260,
+   270,
+   280,
+   290,
+   300
+  ],
+  "density": [
+   0.998,
+   0.999,
+   1.028,
+   1.037,
+   1.058,
+   1.079,
+   1.099,
+   1.12,
+   1.189,
+   1.228,
+   1.237,
+   1.25,
+   1.299,
+   1.36,
+   1.399,
+   1.47
+  ],
+  "mobility": [
+   21.18,
+   20.81,
+   19.58,
+   18.79,
+   17.9,
+   17.19,
+   16.37,
+   15.64,
+   14.39,
+   13.49,
+   12.8,
+   12.65,
+   12.07,
+   11.29,
+   10.77,
+   9.95
+  ]
+ },
+ "Hall density, without AlN": [
+  0.485,
+  0.486,
+  0.484,
+  0.488,
+  0.486,
+  0.477,
+  0.514,
+  0.533,
+  0.54,
+  0.543,
+  0.569,
+  0.597,
+  0.617,
+  0.644,
+  0.678,
+  0.707
+ ]
+}
