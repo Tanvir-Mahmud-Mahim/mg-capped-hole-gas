@@ -52,6 +52,38 @@ def both(names, g, p, T):
     return {"gases": list(names), "power of g": [r3(b[1]), r3(s[1])], "power of p": [r3(b[2]), r3(s[2])]}
 
 
+def pairs(g, p, T):
+    """power of p for each of the 28 ways to leave out two gases, largest first"""
+    from itertools import combinations
+    o = []
+    for q in combinations(range(len(N)), 2):
+        i = np.array([k for k in range(len(N)) if k not in q])
+        o.append((both([N[k] for k in i], g[i], p[i], T[i])["power of p"][0], [N[k] for k in q]))
+    return sorted(o, reverse=True)
+
+
+def other_materials():
+    """power of g of the turning temperature in single gated samples, measured and from the balance (heat part of a curve that does not turn, k = 0.82, nothing fitted).
+    MoSe2 holes with their printed densities and five heat parts. ReS2 and WSe2 have no printed density here, so it is taken as constant, as g^0.35 (as in MoSe2) and as g"""
+    def powers(ref, pr, c, dens):
+        v = [x for x in ch.predict(ref, pr, c, dens).values() if "ratio" in x]
+        x = np.log([a["largest g"] for a in v])
+        return [len(v)] + [r3(np.polyfit(x, np.log([a[y] for a in v]), 1)[0]) for y in ("measured (K)", "calculated (K)")]
+    d, o = ch.js("mose2_kim2026.json"), {}
+    K_ = lambda c: {n: [[T, 1e3 * v] for T, v in q] for n, q in c.items()}  # noqa: E731
+    c, best = K_(d["holes"]), K_(d["best curves"]["holes"])
+    p = {n: float(n) * 1e12 for n in c}
+    refs = {**{n: c[n] for n in c if np.array(c[n])[:, 1].argmin() == 0}, **best}
+    o["MoSe2 holes"] = {"heat part of the curve at " + n: powers(v, float(n) * 1e12, c, p) for n, v in refs.items()}
+    res, wse = ch.js("res2_pradhan2015.json")["curves"], ch.js("wse2_stanley2020.json")["curves"]
+    for name, c in (("ReS2", {k: [[T, ch.H / g] for T, g in v if g > 0] for k, v in res.items()}), ("WSe2", {str(k): [[T, ch.H / g] for T, g in v if T < 100] for k, v in enumerate(wse)})):
+        gm = {k: max(ch.H / np.array(v)[:, 1]) for k, v in c.items()}
+        b = max(gm, key=gm.get)
+        rest = {k: sorted(v) for k, v in c.items() if k != b}
+        o[name] = {"density as g^%g" % q: powers(np.array(sorted(c[b]), float), gm[b] ** q, rest, {k: gm[k] ** q for k in rest}) for q in (0, 0.35, 1)}
+    return o
+
+
 def main():
     low = json.load(open(os.path.join(R, "spacer_series.json")))["data"]["lowest resistance"]
     g, p = np.array([low[k]["g"] for k in N]), np.array([ch.PD[k] for k in N])
@@ -67,7 +99,9 @@ def main():
          "balance, closed form, power of g at p = 1e13": r3(np.polyfit(np.log(G), np.log([closed(x, 1e13, n, c) for x in G]), 1)[0]),
          "balance, closed form, power of p": r3(1 / n),
          "closed form (K), heat as in clean gases": dict(zip(N, [r3(closed(a, b, n, c)) for a, b in zip(g, p)])), "measured (K)": dict(zip(N, [r3(v) for v in T])),
-         "powers of g and p together": [both(N, g, p, T), both([k for k in N if k != "B"], g[i], p[i], T[i]), both([k for k in N if k not in ("B", "Wa")], g[j], p[j], T[j])]}
+         "powers of g and p together": [both(N, g, p, T), both([k for k in N if k != "B"], g[i], p[i], T[i]), both([k for k in N if k not in ("B", "Wa")], g[j], p[j], T[j])],
+         "power of p with two gases left out, largest first": pairs(g, p, T)[:5],
+         "other materials: curves, power of g measured, calculated": other_materials()}
     json.dump(o, open(os.path.join(R, "turn_law.json"), "w"), indent=1)
     return o
 
