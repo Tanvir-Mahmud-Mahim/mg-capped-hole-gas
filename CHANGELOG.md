@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.0 (2027-01)
+
+- fig2(d) shows Y1 and Y2 (Wang et al. 2023), which are not fitted, beside the six fitted gases, from 4 to 225 K.
+- NEW CHECK of the corrected rows of P3: the preprint of the same authors (SSRN 5265423, Fig. 4(a)) has 11.5 kOhm near 4 K and 13.3 kOhm at 24 K, as in our corrected data. The published table prints 11.4 kOhm at 24 K.
+- One new test (108 in all).
+
 ## 2.7.1 (2027-01)
 
 - The two gases of Wang et al. (2023) read again, now from the colour of the lines instead of by eye (up to 5 % different in the gas with AlN). The result stands: misfit 3.1 to 4.2 % with the loss, 7.8 to 9.8 % without, strength of heat 0.77 to 0.93, and g stays level from 50 to 10 K (+0.03 +- 0.06, theory -0.29 to -0.33).

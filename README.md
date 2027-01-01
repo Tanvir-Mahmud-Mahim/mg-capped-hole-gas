@@ -198,7 +198,7 @@ python3 scripts/run_common_loss.py           # is the loss in the cold the same 
 python3 scripts/run_turning.py              # does theory give the temperature at which a gas conducts best? the same in gated samples of MoS2, MoSe2, WSe2, ReS2 and WS2 (under 1 min)
 python3 scripts/run_turn_law.py              # why a gas turns near 65 K / g: powers of g and of the number of holes, from the balance and measured (seconds)
 python3 scripts/run_etched_gate.py            # an etched GaN p-channel against the limit that heat sets (seconds)
-python3 scripts/run_new_gases.py              # two Mg-capped gases found later, as a test of the heat part, the loss and the theory (seconds)
+python3 scripts/run_new_gases.py              # Y1 and Y2, two Mg-capped gases that take no part in the fits, as a test of the heat part, the loss and the theory (seconds)
 python3 scripts/run_phonons.py              # what the published strength of the lattice vibrations changes (about 20 min)
 python3 scripts/run_mg_level.py           # density with a Mg level that depends on the doping (about 3 min)
 python3 scripts/run_ion_spread.py         # how uneven single random Mg ions make the gas, with the hole profile and the repulsion between the holes (about 5 min)
