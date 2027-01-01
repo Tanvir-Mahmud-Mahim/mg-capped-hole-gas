@@ -1973,3 +1973,11 @@ def test_why_a_gas_turns_near_65_over_g():
     m = o["other materials: curves, power of g measured, calculated"]
     assert all(abs(v[1] + 0.59) < 0.02 and -0.57 < v[2] < -0.33 for v in m["MoSe2 holes"].values())
     assert all(v[1] - v[2] > 0.1 for v in m["ReS2"].values()) and all(v[1] - v[2] < -0.7 for v in m["WSe2"].values())
+
+
+def test_etched_gate():
+    """the etched channel of Kim et al. is far above the layers that are not etched and above the heat part"""
+    import run_etched_gate as eg
+    o = eg.main()
+    a, b = o["channel under the gate, 25 C (MOhm per square)"], o["over the layers not etched"]
+    assert 3.3 < min(a) and max(a) < 4.4 and 38 < min(b) and max(b) < 51 and min(o["channel over this heat part"]) > 100
