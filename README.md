@@ -203,6 +203,7 @@ python3 scripts/run_warm_holes.py             # how warm the holes of L get, fro
 python3 scripts/run_spin_two_levels.py        # spin turning with the light level (2 min)
 python3 scripts/run_spin_two_fit.py           # what it does to the fits (5 min)
 python3 scripts/run_two_level_repulsion.py    # test: the repulsion with two levels, as in silicon (5 min)
+python3 scripts/run_spin_splitting.py         # test: a stronger spin splitting, as reported for other GaN hole gases (5 min)
 python3 scripts/run_phase_loss.py             # test: a faster loss of phase, and spins of Mg that flip (8 min)
 python3 scripts/run_spin_all_ways.py          # test: the same loss of spin in all directions (10 min)
 python3 scripts/run_al_common.py              # would one and the same spread of Al fit all wafers (about 15 min)

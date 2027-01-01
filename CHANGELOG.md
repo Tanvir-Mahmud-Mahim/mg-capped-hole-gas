@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.1 (2027-01)
+
+- NEW TEST (run_spin_splitting.py): a stronger spin splitting, 2 alpha k_F with one alpha for all gases. Yamada et al. (2024) report alpha = 0.53 meV nm (antilocalization) and 2.0 to 2.1 meV nm (beating, for a hole mass of 1.2). With 2 meV nm the mismatch of L below 50 K is gone and that of Y1 and Y2 about halved, but the six gases fit worse (2.8 %) than without any turning (2.3 %), and P2 would gain on cooling. With 0.53 they fit almost as before (2.1 %), with little effect on Y1 and Y2.
+- CORRECTED in the papers: the text of Yamada et al. gives 2 % for the change of the resistance up to 15 T, we read 1.3 % from their figure; both are now given. Mobilities near 80 K reach 60 cm^2/Vs (P1), not 55.
+- One new test (113 in all).
+
 ## 2.9.0 (2027-01)
 
 - NEW TEST: a Mg-capped gas measured down to 2 K (T. Li et al., Appl. Phys. Lett. 129, 263507 (2026); run_cold_logic.py, data/gan_cold_logic_lit2026.json), called L and not used for any rule. Heat acts on it as on clean gases (1.1 times) and from 150 to 50 K it loses 0.29 in g, as the logarithm asks.
