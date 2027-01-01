@@ -1981,3 +1981,20 @@ def test_etched_gate():
     o = eg.main()
     a, b = o["channel under the gate, 25 C (MOhm per square)"], o["over the layers not etched"]
     assert 3.3 < min(a) and max(a) < 4.4 and 38 < min(b) and max(b) < 51 and min(o["channel over this heat part"]) > 100
+
+
+def test_two_new_gases():
+    """Wang et al. 2023, not used for the rules: heat part and loss describe them from 50 to 225 K, the rule for dense gases and the cold part fail"""
+    import numpy as np
+    import run_new_gases as ng
+    # made-up data that follow the model give their strength of heat back
+    T = np.array([50, 75, 100, 150, 200, 225.0])
+    assert abs(ng.fit(T, ng.curve(T, 1.5, ng.K, 0.8, 1.5e13), 1.5e13)[1] - 0.8) < 1e-3
+    o = ng.main()
+    q = [v for k, v in o.items() if "," in k and isinstance(v, dict)]
+    assert len(q) == 4
+    for v in q:
+        a, b = v["misfit with one number, clean heat, with the loss and without (%)"]
+        assert a < 5.7 and b > 7.8
+        assert 0.7 < v["strength of heat, k = 0.82 (0.48, 1.16)"][0] < 0.95 < 1.7 < v["strength expected by the rule for dense gases"]
+        assert v["g without heat, 10 K less 50 K, measured"] > -0.1 and v["the same by the theory, spins turn"] < -0.28
