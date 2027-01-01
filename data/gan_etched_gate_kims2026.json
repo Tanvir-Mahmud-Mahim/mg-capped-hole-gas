@@ -1,0 +1,51 @@
+{
+ "source": "S.-S. Kim, H.-S. Kim, H.-Y. Cha, Solid-State Electron. 238, 109407 (2026), doi 10.1016/j.sse.2026.109407. Transistor etched into 100 nm p-GaN (Mg 4e19 cm^-3) / 20 nm Al0.26Ga0.74N / GaN, about 10 nm of p-GaN left under a 10 nm Al2O3 gate oxide, gate 2 um long.",
+ "reading": "Fig. 7, resistance of the channel under the gate at -5 V (kOhm mm), centres of the plotted symbols, axes calibrated on the ticks, error about 0.05. It is what the authors obtain after taking contacts and access layers away. Sheet resistance where not etched (Fig. 4(c), kOhm), read by eye, error about 1.",
+ "gate length (um)": 2,
+ "T_C": [
+  25,
+  50,
+  75,
+  100,
+  125,
+  150,
+  175,
+  200
+ ],
+ "channel (kOhm mm) at 0.05, 0.03, 0.02 mA/mm": [
+  [
+   6.77,
+   7.14,
+   7.57,
+   7.97,
+   7.81,
+   7.67,
+   6.51,
+   4.84
+  ],
+  [
+   6.81,
+   7.56,
+   8.11,
+   8.18,
+   7.71,
+   7.34,
+   6.79,
+   5.72
+  ],
+  [
+   8.5,
+   9.07,
+   9.07,
+   8.7,
+   7.97,
+   7.42,
+   6.72,
+   6.01
+  ]
+ ],
+ "sheet resistance not etched (kOhm)": {
+  "25": 85.7,
+  "200": 22
+ }
+}
