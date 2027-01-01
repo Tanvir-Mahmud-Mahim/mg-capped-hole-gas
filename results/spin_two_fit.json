@@ -1,0 +1,132 @@
+{
+ "ratio both levels over one: axis, plane": {
+  "D": [
+   1.1,
+   2.69
+  ],
+  "P1": [
+   1.05,
+   2.58
+  ],
+  "P2": [
+   1.06,
+   2.53
+  ],
+  "P4": [
+   1.07,
+   2.39
+  ],
+  "P3": [
+   1.15,
+   2.66
+  ],
+  "E": [
+   1.3,
+   2.64
+  ],
+  "Y1": [
+   1.78,
+   2.95
+  ],
+  "Y2": [
+   2.04,
+   2.89
+  ],
+  "L": [
+   1.03,
+   2.79
+  ]
+ },
+ "six gases, one level": {
+  "F": -0.384,
+  "error of F": 0.00321,
+  "m": 1.0,
+  "rms (%)": 1.68,
+  "points": 35,
+  "g_D": {
+   "D": 1.96,
+   "E": 2.82,
+   "P1": 2.86,
+   "P2": 2.53,
+   "P3": 3.11,
+   "P4": 2.7
+  },
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.0638
+  ]
+ },
+ "P1, g(8 K) - g(16 K), one level": -0.0157,
+ "Y1, Y2, L, change of g to the lowest temperature, measured and calculated, one level": {
+  "Y1": [
+   -0.047,
+   -0.307
+  ],
+  "Y2": [
+   0.105,
+   -0.282
+  ],
+  "L": [
+   -0.06,
+   -0.357
+  ],
+  "L, if its holes are at 15, 20 and 25 K": [
+   -0.178,
+   -0.149,
+   -0.126
+  ]
+ },
+ "six gases, both levels": {
+  "F": -0.362,
+  "error of F": 0.00462,
+  "m": 1.0,
+  "rms (%)": 1.95,
+  "points": 35,
+  "g_D": {
+   "D": 1.79,
+   "E": 2.69,
+   "P1": 2.68,
+   "P2": 2.35,
+   "P3": 2.95,
+   "P4": 2.53
+  },
+  "P2, g(4.4 K) - g(16 K), measured, calculated": [
+   -0.0616,
+   -0.0421
+  ]
+ },
+ "P1, g(8 K) - g(16 K), both levels": -0.0114,
+ "Y1, Y2, L, change of g to the lowest temperature, measured and calculated, both levels": {
+  "Y1": [
+   -0.047,
+   -0.204
+  ],
+  "Y2": [
+   0.105,
+   -0.221
+  ],
+  "L": [
+   -0.06,
+   -0.224
+  ],
+  "L, if its holes are at 15, 20 and 25 K": [
+   -0.142,
+   -0.128,
+   -0.115
+  ]
+ },
+ "splitting of the band that would turn 5 % along the axis (meV), calculated splitting (meV)": {
+  "Y1": [
+   3.68,
+   0.128
+  ],
+  "Y2": [
+   4.49,
+   0.309
+  ],
+  "L": [
+   2.6,
+   0.56
+  ]
+ }
+}

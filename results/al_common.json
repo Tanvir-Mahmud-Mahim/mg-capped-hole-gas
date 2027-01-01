@@ -152,5 +152,31 @@
    -15.1,
    1.15
   ]
+ },
+ "length of the tail (nm) asked for in the middle of the ranges; share of the gap that 2 nm fill": {
+  "B": [
+   0.9,
+   1.6
+  ],
+  "P1": [
+   0.761,
+   1.67
+  ],
+  "C": [
+   "more than 2",
+   0.356
+  ],
+  "D, AlN below": [
+   "more than 2",
+   0.777
+  ],
+  "D, AlN on top": [
+   "more than 2",
+   0.872
+  ],
+  "E": [
+   "more than 2",
+   0.836
+  ]
  }
 }
