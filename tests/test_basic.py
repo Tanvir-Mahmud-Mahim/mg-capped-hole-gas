@@ -1967,3 +1967,9 @@ def test_why_a_gas_turns_near_65_over_g():
     assert m[0] < -1 < m[1] and all(-1.25 < v < -1.1 for v in o["balance, full calculation, power of g at p = 0.6, 1, 1.4e13"])
     b = o["powers of g and p together"][0]["power of p"]
     assert o["balance, closed form, power of p"] - b[0] > 3 * b[1]
+    # the dependence on p shows only if exactly B and Wa are left out, and other materials do not all follow
+    q = o["power of p with two gases left out, largest first"]
+    assert set(q[0][1]) == {"B", "Wa"} and q[0][0] > 0.55 and q[1][0] < 0.3
+    m = o["other materials: curves, power of g measured, calculated"]
+    assert all(abs(v[1] + 0.59) < 0.02 and -0.57 < v[2] < -0.33 for v in m["MoSe2 holes"].values())
+    assert all(v[1] - v[2] > 0.1 for v in m["ReS2"].values()) and all(v[1] - v[2] < -0.7 for v in m["WSe2"].values())
