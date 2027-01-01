@@ -1991,10 +1991,23 @@ def test_two_new_gases():
     T = np.array([50, 75, 100, 150, 200, 225.0])
     assert abs(ng.fit(T, ng.curve(T, 1.5, ng.K, 0.8, 1.5e13), 1.5e13)[1] - 0.8) < 1e-3
     o = ng.main()
-    q = [v for k, v in o.items() if "," in k and isinstance(v, dict)]
+    q = [v for v in o.values() if isinstance(v, dict) and "density (1e13)" in v]
     assert len(q) == 4
     for v in q:
         a, b = v["misfit with one number, clean heat, with the loss and without (%)"]
         assert a < 4.3 and b > 7.7
         assert 0.7 < v["strength of heat, k = 0.82 (0.48, 1.16)"][0] < 0.95 < 1.7 < v["strength expected by the rule for dense gases"]
         assert v["g without heat, 10 K less 50 K, measured"] > -0.1 and v["the same by the theory, spins turn"] < -0.28
+
+
+def test_rows_of_p3_against_the_preprint():
+    """the corrected temperatures of P3 agree with the figure of the authors' preprint, the printed ones do not"""
+    import json
+    import numpy as np
+    import run_clean_heat as ch
+    d = json.load(open(os.path.join(HERE, "..", "data", "gan_anneal_patelli2026.json")))
+    q, ours = d["check of the rows of P3"], ch.curves()["P3"][0]
+    r = np.interp(q["T_K"], ours[:, 0], ours[:, 1] / 1e3)
+    assert np.all(abs(r - q["kOhm"]) < 0.5)
+    printed = {v[0]: v[1] for v in d["tables"]["P3"]}
+    assert abs(printed[24.0] / 1e3 - q["kOhm"][2]) > 1.5
