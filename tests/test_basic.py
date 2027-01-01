@@ -2058,3 +2058,13 @@ def test_spins_with_both_levels():
         assert 2.3 < b[2] / a[2] < 3.1 and b[1] < 0.007
     f = json.load(open(os.path.join(HERE, "..", "results", "spin_two_fit.json")))
     assert f["six gases, one level"]["rms (%)"] < f["six gases, both levels"]["rms (%)"] < 2.1
+
+
+def test_stronger_spin_splitting():
+    """a splitting as large as the largest reported one removes the mismatch of L, but the six gases do not allow it"""
+    import json
+    d = json.load(open(os.path.join(HERE, "..", "results", "spin_splitting.json")))["alpha (meV nm)"]
+    c = {a: d[a]["change of g when cold, measured and calculated"] for a in d}
+    assert d["0.53"]["rms (%)"] < 2.3 < d["2.0"]["rms (%)"]
+    assert abs(c["2.0"]["L"][1] - c["2.0"]["L"][0]) < 0.02 and c["0.0"]["L"][1] < -0.2
+    assert c["2.0"]["P2"][1] > 0 > c["2.0"]["P2"][0]
