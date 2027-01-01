@@ -343,23 +343,27 @@ def without_heat(c):
     """g of the six gases above g = 1 when the heat part of clean gases of the same density is taken out, against the logarithm of the temperature, each from its own value at 100 K. Line: one slope for all, 0.82 ln(T) / pi (results/clean_heat.json, a = 1)"""
     d = load("clean_heat.json")["cold"]
     k, g1, tr = d["a = 1"]["k"][0], d["a = 1"]["g at 100 K without heat"], {q: t for _, q, t in SAMPLES}
-    T = np.array([14, 150.0])
+    T = np.array([14, 230.0])
     c.plot(T, k / np.pi * np.log(T / 100), "-", color="0.45", lw=1.0, gid="back")
     for n, m in (("P3", "o"), ("P1", "s"), ("E", "D"), ("P4", "o"), ("P2", "s"), ("D", "^")):
         v = np.array([q for q in d["g without heat"][n]])
         c.plot(v[:, 0], v[:, 1] - g1[n], m, color=COL[tr[n]], ms={"^": 3.6, "D": 2.8}.get(m, 3.0), mew=0, label=n)
+    y = load("new_gases.json")["g without heat, mean of both methods, less its value at 100 K"]          # not fitted
+    for n, m in (("Y1", "+"), ("Y2", "x")):
+        v = np.array(y[n])
+        c.plot(v[:, 0], v[:, 1], m, color="#009E73", ms=4.4, mew=1.0, label=n)
     c.set_xscale("log")
-    c.set_xlim(3.8, 165)
-    c.set_ylim(-0.68, 0.32)
-    c.xaxis.set_major_locator(FixedLocator([5, 10, 20, 50, 100]))
-    c.xaxis.set_major_formatter(FixedFormatter(["5", "10", "20", "50", "100"]))
+    c.set_xlim(3.8, 260)
+    c.set_ylim(-0.68, 0.62)
+    c.xaxis.set_major_locator(FixedLocator([5, 10, 20, 50, 100, 200]))
+    c.xaxis.set_major_formatter(FixedFormatter(["5", "10", "20", "50", "100", "200"]))
     c.xaxis.set_minor_locator(FixedLocator([4, 6, 7, 8, 9, 30, 40, 60, 70, 80, 90]))
     c.xaxis.set_minor_formatter(NullFormatter())
-    c.set_yticks([-0.6, -0.4, -0.2, 0, 0.2])
+    c.set_yticks([-0.6, -0.3, 0, 0.3, 0.6])
     c.set_xlabel("Temperature (K)")
     c.set_ylabel("Change of $g$ without heat")
     c.legend(loc="upper left", frameon=False, fontsize=9, ncol=2, columnspacing=0.8, handletextpad=0.1, borderaxespad=0.2, labelspacing=0.3)
-    c.text(150, -0.60, "line: one loss for all six", fontsize=9, ha="right", va="center", color="0.35")
+    c.text(228, -0.53, "line: one loss for all", fontsize=9, ha="right", va="center", color="0.35")
 
 
 def figS10():
@@ -753,7 +757,7 @@ def figS9():
         v = [y["%s, %s" % (n, m)] for m in ("Hall", "TLM")]
         f = np.mean([q_["strength of heat, k = 0.82 (0.48, 1.16)"] for q_ in v], 0)
         b.errorbar([np.mean([q_["cold mobility (cm2/Vs)"] for q_ in v])], [f[0]], yerr=[[f[0] - f[1]], [f[2] - f[0]]], fmt="s", color="#009E73", mec="#009E73", ms=3.8, mew=0.9, lw=0.8, zorder=5)
-    b.text(1100, 2.8, "two new gases", fontsize=8.5, va="center", ha="right", color="#009E73")
+    b.text(1100, 2.8, "Y1, Y2", fontsize=8.5, va="center", ha="right", color="#009E73")
     b.set_xscale("log")
     b.set_xlim(7.5, 1300)
     b.set_ylim(0, 4.3)

@@ -67,7 +67,11 @@ def main():
             q["resistance within 10 % of the lowest at (K)"] = [float(v) for v in T[r < 1.1 * r.min()]]
             q["65 K / g, and the balance (K)"] = [r3(65 / q["largest g"]), r3(ch.turning_point(q["largest g"], p * 1e13)[0])]
             o["%s, %s" % (n, m)] = q
-    v = [x["g without heat, 10 K less 50 K, measured"] for x in o.values()]
+    o["g without heat, mean of both methods, less its value at 100 K"] = {}
+    for n, lab in (("without AlN", "Y1"), ("with AlN", "Y2")):
+        g = np.mean([ch.H / (np.array(d[n][m]) * 1e3 - heat(T) / (ch.QE * d[n]["density, 50 to 200 K"] * 1e13)) for m in ("Hall", "TLM")], 0)
+        o["g without heat, mean of both methods, less its value at 100 K"][lab] = [[float(a_), r3(b_ - g[T == 100][0])] for a_, b_ in zip(T, g)]
+    v = [x["g without heat, 10 K less 50 K, measured"] for k_, x in o.items() if "," in k_ and "measured" in str(x)]
     o["g without heat, 10 K less 50 K, mean of four and its error"] = [r3(np.mean(v)), r3(np.std(v, ddof=1) / 2)]
     json.dump(o, open(os.path.join(R, "new_gases.json"), "w"), indent=1)
     return o
