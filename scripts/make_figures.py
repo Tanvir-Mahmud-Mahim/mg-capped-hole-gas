@@ -326,7 +326,7 @@ def taken_apart(a, n="D"):
 
 
 def fig2():
-    fig, ((a, b), (c, d)) = plt.subplots(2, 2, figsize=(7.0, 4.9), gridspec_kw={"wspace": 0.24, "hspace": 0.34})
+    fig, ((a, b), (c, d)) = plt.subplots(2, 2, figsize=(7.0, 4.4), gridspec_kw={"wspace": 0.24, "hspace": 0.34})
     curves_of_g(a)
     lowest_resistance(b)
     taken_apart(c)
@@ -386,7 +386,7 @@ def figS10():
 
 # ---------------------------------------------------------------- Fig. 3
 def fig3():
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.8), gridspec_kw={"width_ratios": [1.5, 0.95, 0.95], "wspace": 0.36})
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.45), gridspec_kw={"width_ratios": [1.5, 0.95, 0.95], "wspace": 0.36})
     # (a) what makes up the measured resistance: middle of the ranges in results/budget_xc.json (run_budget_xc.py); D, mean of both AlN placements.
     X = load("budget_xc.json")
     names = [(["P4"], "P4"), (["P3"], "P3"), (["P2"], "P2"), (["P1"], "P1"), (["E"], "E"), (["D, AlN below", "D, AlN on top"], "D"), (["C"], "C"), (["B"], "B")]
@@ -528,7 +528,7 @@ def fig4():
     above random Mg ions with no number fitted to the unevenness (bars, same range)."""
     d, im, up = load("hall_patches.json"), load("ion_maps.json"), load("uneven_predicted.json")["network"]
     up = {k: v for k, v in up.items() if k.startswith("thick")}
-    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.28), gridspec_kw={"wspace": 0.46, "width_ratios": [1.0, 1.12]})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.4, 2.05), gridspec_kw={"wspace": 0.46, "width_ratios": [1.0, 1.12]})
     blue = "#0072B2"
     cuts = {n: [im["%s %s cut=%s m=1" % (n, w, c)]["Hall_over_100K"] for w in ("thick", "thick pair") for c in ("1", "1.5", "2")] for n in "BC"}
     t = np.arange(20.0, 100.1, 1.0)
@@ -726,7 +726,7 @@ def figS9():
     """what heat does: (a) scattering that heat adds to three clean gases and to holes in bulk GaN (data/gan_heat_curves.json, gan_bulk_mobility.json); (b) resistance that heat adds to seven dense gases without Mg against their cold resistance at three temperatures (results/clean_heat.json, dense), lines: A(T) (1 + R0 / R*) with one R* (results/new_platforms.json, strength);
     (c) strength of the heat part in every gas alone, 1 = as in the clean gases, against the mobility of the cold gas; line, f0 (1 + mu* / mu0) for the dense gases (the same file)"""
     d, q = load("clean_heat.json")["dense"], load("new_platforms.json")["strength"]
-    fig, (c0, a, b) = plt.subplots(1, 3, figsize=(7.1, 2.25), gridspec_kw={"wspace": 0.36})
+    fig, (c0, a, b) = plt.subplots(1, 3, figsize=(7.1, 2.05), gridspec_kw={"wspace": 0.36})
     heat_part(c0)
     x, A = np.array([0, 10.6]), dict(zip((60, 100, 150, 200, 260, 300), q["A (kohm) at 60, 100, 150, 200, 260, 300 K, over the clean heat part of the low density gases"][0]))
     for T, col, y in ((300, "#D55E00", 10.9), (200, "#E69F00", 5.4), (100, "#0072B2", 0.45)):
@@ -858,7 +858,7 @@ def loss_of_each(a):
 
 def figS16():
     """(a) loss of each gas (loss_of_each); (b) temperature of the lowest resistance against g in single samples of other materials (materials)"""
-    fig, (a, c) = plt.subplots(1, 2, figsize=(7.1, 2.25), gridspec_kw={"wspace": 0.27, "width_ratios": [1.35, 1.0]})
+    fig, (a, c) = plt.subplots(1, 2, figsize=(7.1, 2.0), gridspec_kw={"wspace": 0.27, "width_ratios": [1.35, 1.0]})
     loss_of_each(a)
     materials(c)
     F.label(a, "(a)", x=-0.125)
@@ -1155,7 +1155,7 @@ def figS4():
     import run_mobility_edge as me
     import run_microscopic as rm
     import run_spin_theory as st
-    fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 2.0), gridspec_kw={"wspace": 0.36})
+    fig, (a, bb, c) = plt.subplots(1, 3, figsize=(7.0, 1.85), gridspec_kw={"wspace": 0.36})
     cur = low_t_curves(120.0, 80.0)
     # (a) the six gases above g = 1 with the theory and the computed spin rates (results/spin_theory.json); P3 is fitted from 16 K, its two colder readings are open
     th = load("spin_theory.json")["six gases, computed"]
@@ -1183,7 +1183,7 @@ def figS4():
         y = me.model_R(T, f["EF_meV"], f["g_meas"], f["T_min_K"], f["klc_best"])[0] * H_E2 / 1e3 + np.array([phonons.resistance({"B": 2.9e12, "C": 4.7e12}[lab], t) for t in T]) / 1e3
         bb.plot(T[T >= 30], y[T >= 30], "-", color="0.25", lw=0.8)
         bb.plot(T[T <= 30], y[T <= 30], ls=(0, (2, 1.5)), color="0.25", lw=0.8)
-        bb.text(120, arr[-1, 1] / 1e3 * {"B": 0.72, "C": 1.38}[lab], lab, fontsize=TXT + 0.4, va="center", ha="center")
+        bb.text(120, arr[-1, 1] / 1e3 * {"B": 0.72, "C": 1.5}[lab], lab, fontsize=TXT + 0.4, va="center", ha="center")
     bb.set_yscale("log")
     bb.set_xlim(0, 135)
     bb.set_ylim(20, 3500)
