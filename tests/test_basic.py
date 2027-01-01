@@ -2011,3 +2011,27 @@ def test_rows_of_p3_against_the_preprint():
     assert np.all(abs(r - q["kOhm"]) < 0.5)
     printed = {v[0]: v[1] for v in d["tables"]["P3"]}
     assert abs(printed[24.0] / 1e3 - q["kOhm"][2]) > 1.5
+
+
+def test_cold_logic_gas():
+    """Li et al. 2026, not used for the rules: the printed values are met, heat as in clean gases, the loss stops below 50 K and the gas does not turn"""
+    import json
+    import run_cold_logic as cl
+    d = json.load(open(os.path.join(HERE, "..", "data", "gan_cold_logic_lit2026.json")))
+    r = d["contact series"]["sheet resistance"]
+    assert abs(r[0] - 18.9) < 0.1 and abs(r[-1] - 46.9) < 0.1 and abs(d["Hall, with AlN"]["density"][0] - 1.0) < 0.01
+    assert r == sorted(r)
+    o = cl.main()
+    assert abs(o["strength of heat and misfit with the loss; without, 50 to 200 K"][0][0] - 1.09) < 0.02
+    a, b, la, lb = o["g without heat: 150 to 50 K, 50 to 2 K; logarithm"]
+    assert abs(a - la) < 0.03 and b > -0.08 and lb < -0.8
+    assert o["theory 50 to 2 K, spins turn"] < -0.28 and o["65 K / g at the largest g, and the balance (K)"][1] > 45
+
+
+def test_one_spread_of_al_for_all():
+    """with the same assumptions for all gases D, E and C need more Al than the wafer of P1 to P4"""
+    import json
+    o = json.load(open(os.path.join(HERE, "..", "results", "al_common.json")))
+    q = o["ratio to the wafer of P1 to P4 where that needs any: smallest, middle"]
+    assert all(q[n][0] > 1.4 for n in ("C", "D, AlN below", "D, AlN on top", "E"))
+    assert 1.8 < q["E"][1] < 2.1 and 1.8 < q["D, AlN below"][1] < 2.1 and q["C"][0] > 3.8
