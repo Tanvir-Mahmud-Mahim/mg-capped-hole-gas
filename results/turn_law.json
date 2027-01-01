@@ -1,0 +1,114 @@
+{
+ "power of T of the heat part, 30 to 165 K": 1.47,
+ "the same over 30-90, 50-165 K": [
+  1.53,
+  1.4
+ ],
+ "measured, eight gases": {
+  "power of g": -0.998,
+  "68 % range, gases drawn at random": [
+   -1.15,
+   -0.898
+  ],
+  "one gas left out": [
+   -1.14,
+   -0.923
+  ]
+ },
+ "measured T g (K)": {
+  "C": 51.5,
+  "B": 64.8,
+  "Wa": 60.6,
+  "X1": 79.8,
+  "D": 74.2,
+  "P2": 49.9,
+  "P4": 59.4,
+  "E": 67.6
+ },
+ "balance, full calculation, power of g at p = 0.6, 1, 1.4e13": [
+  -1.23,
+  -1.15,
+  -1.11
+ ],
+ "balance, closed form, power of g at p = 1e13": -1.17,
+ "balance, closed form, power of p": 0.682,
+ "closed form (K), heat as in clean gases": {
+  "C": 148.0,
+  "B": 63.2,
+  "Wa": 172.0,
+  "X1": 125.0,
+  "D": 71.7,
+  "P2": 33.8,
+  "P4": 33.2,
+  "E": 47.0
+ },
+ "measured (K)": {
+  "C": 140.0,
+  "B": 110.0,
+  "Wa": 92.5,
+  "X1": 126.0,
+  "D": 70.0,
+  "P2": 32.0,
+  "P4": 36.0,
+  "E": 40.0
+ },
+ "powers of g and p together": [
+  {
+   "gases": [
+    "C",
+    "B",
+    "Wa",
+    "X1",
+    "D",
+    "P2",
+    "P4",
+    "E"
+   ],
+   "power of g": [
+    -1.03,
+    0.128
+   ],
+   "power of p": [
+    0.114,
+    0.139
+   ]
+  },
+  {
+   "gases": [
+    "C",
+    "Wa",
+    "X1",
+    "D",
+    "P2",
+    "P4",
+    "E"
+   ],
+   "power of g": [
+    -1.03,
+    0.126
+   ],
+   "power of p": [
+    0.255,
+    0.189
+   ]
+  },
+  {
+   "gases": [
+    "C",
+    "X1",
+    "D",
+    "P2",
+    "P4",
+    "E"
+   ],
+   "power of g": [
+    -1.16,
+    0.0895
+   ],
+   "power of p": [
+    0.609,
+    0.167
+   ]
+  }
+ ]
+}
