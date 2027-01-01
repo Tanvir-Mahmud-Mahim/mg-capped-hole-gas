@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.1 (2027-01)
+
+- The two gases of Wang et al. (2023) read again, now from the colour of the lines instead of by eye (up to 5 % different in the gas with AlN). The result stands: misfit 3.1 to 4.2 % with the loss, 7.8 to 9.8 % without, strength of heat 0.77 to 0.93, and g stays level from 50 to 10 K (+0.03 +- 0.06, theory -0.29 to -0.33).
+- CORRECTED in the papers: a current in the doped top layer cannot hide the loss, since it would have to grow on cooling.
+
 ## 2.7.0 (2027-01)
 
 - NEW TEST: two Mg-capped gases that were not used for the rules (Wang et al., Appl. Phys. Lett. 123, 262107 (2023); run_new_gases.py, data/gan_cold_pfet_wangyj2023.json). From 50 to 225 K the clean heat part and the loss k = 0.82 describe both with one number each, misfit 3.4 to 5.6 %, without the loss 8 to 10 %.
