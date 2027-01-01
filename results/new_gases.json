@@ -1,0 +1,128 @@
+{
+ "without AlN, Hall": {
+  "density (1e13)": 1.5,
+  "largest g": 1.26,
+  "strength of heat, k = 0.82 (0.48, 1.16)": [
+   0.921,
+   0.759,
+   1.06
+  ],
+  "misfit (%)": 3.1,
+  "cold mobility (cm2/Vs)": 23.5,
+  "strength expected by the rule for dense gases": 1.79,
+  "misfit with one number, clean heat, with the loss and without (%)": [
+   3.4,
+   7.88
+  ],
+  "g without heat, 10 K less 50 K, measured": -0.0887,
+  "the same by the logarithm": -0.42,
+  "the same by the theory, spins fixed": -0.364,
+  "the same by the theory, spins turn": -0.29,
+  "resistance within 10 % of the lowest at (K)": [
+   10.0,
+   25.0,
+   50.0,
+   75.0,
+   100.0,
+   150.0
+  ],
+  "65 K / g, and the balance (K)": [
+   51.6,
+   88.0
+  ]
+ },
+ "without AlN, TLM": {
+  "density (1e13)": 1.5,
+  "largest g": 1.2,
+  "strength of heat, k = 0.82 (0.48, 1.16)": [
+   0.883,
+   0.709,
+   1.04
+  ],
+  "misfit (%)": 2.8,
+  "cold mobility (cm2/Vs)": 21.9,
+  "strength expected by the rule for dense gases": 1.87,
+  "misfit with one number, clean heat, with the loss and without (%)": [
+   3.47,
+   9.76
+  ],
+  "g without heat, 10 K less 50 K, measured": -0.00111,
+  "the same by the logarithm": -0.42,
+  "the same by the theory, spins fixed": -0.428,
+  "the same by the theory, spins turn": -0.326,
+  "resistance within 10 % of the lowest at (K)": [
+   10.0,
+   25.0,
+   50.0,
+   75.0,
+   100.0,
+   125.0,
+   150.0,
+   175.0
+  ],
+  "65 K / g, and the balance (K)": [
+   54.2,
+   90.0
+  ]
+ },
+ "with AlN, Hall": {
+  "density (1e13)": 2.4,
+  "largest g": 1.89,
+  "strength of heat, k = 0.82 (0.48, 1.16)": [
+   0.723,
+   0.575,
+   0.855
+  ],
+  "misfit (%)": 3.67,
+  "cold mobility (cm2/Vs)": 19.3,
+  "strength expected by the rule for dense gases": 2.05,
+  "misfit with one number, clean heat, with the loss and without (%)": [
+   5.62,
+   9.86
+  ],
+  "g without heat, 10 K less 50 K, measured": 0.224,
+  "the same by the logarithm": -0.42,
+  "the same by the theory, spins fixed": -0.331,
+  "the same by the theory, spins turn": -0.288,
+  "resistance within 10 % of the lowest at (K)": [
+   10.0,
+   75.0,
+   100.0
+  ],
+  "65 K / g, and the balance (K)": [
+   34.4,
+   67.0
+  ]
+ },
+ "with AlN, TLM": {
+  "density (1e13)": 2.4,
+  "largest g": 1.95,
+  "strength of heat, k = 0.82 (0.48, 1.16)": [
+   0.772,
+   0.58,
+   0.943
+  ],
+  "misfit (%)": 1.51,
+  "cold mobility (cm2/Vs)": 16.6,
+  "strength expected by the rule for dense gases": 2.29,
+  "misfit with one number, clean heat, with the loss and without (%)": [
+   3.51,
+   9.31
+  ],
+  "g without heat, 10 K less 50 K, measured": 0.0345,
+  "the same by the logarithm": -0.42,
+  "the same by the theory, spins fixed": -0.341,
+  "the same by the theory, spins turn": -0.294,
+  "resistance within 10 % of the lowest at (K)": [
+   25.0
+  ],
+  "65 K / g, and the balance (K)": [
+   33.3,
+   63.0
+  ]
+ },
+ "g without heat, 10 K less 50 K, mean of four and its error": [
+  0.0422,
+  0.0659
+ ]
+}

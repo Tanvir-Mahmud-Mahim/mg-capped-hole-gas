@@ -14,5 +14,9 @@
   141.0,
   142.0,
   178.0
+ ],
+ "transistor of Wang et al. (2023), channel (MOhm per square), over the layers not etched": [
+  0.182,
+  7.07
  ]
 }
