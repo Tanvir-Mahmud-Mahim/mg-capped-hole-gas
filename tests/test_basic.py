@@ -1947,3 +1947,23 @@ def test_repulsion_at_low_conductance():
         assert f["P2, g(4.4 K) - g(16 K), measured, calculated"][1] > f["P3, g(4.4 K) - g(16 K), measured, calculated"][1] > 0.1
     p = c["p1"]
     assert abs(p["measured"] - p["six gases, computed"]) < 0.005 and abs(p["measured"] - p["six gases, no link"]) > 3 * p["error if each reading is known to 0.5 %"]
+
+
+def test_why_a_gas_turns_near_65_over_g():
+    """the closed form agrees with the full calculation, and the balance gives nearly the measured power of g but too strong a dependence on the number of holes"""
+    import json
+    import numpy as np
+    import run_clean_heat as ch
+    import run_turn_law as tl
+    n, c = tl.heat_power()
+    assert 1.4 < n < 1.55
+    for g in (0.5, 1.0, 1.6):
+        assert abs(tl.closed(g, 1e13, n, c) / ch.turning_point(g, 1e13)[0] - 1) < 0.12
+    # made-up gases that follow 65 K / g exactly give the power back
+    x = np.geomspace(0.4, 1.7, 8)
+    assert abs(tl.power(x, 65 / x)["power of g"] + 1) < 1e-9
+    o = json.load(open(os.path.join(HERE, "..", "results", "turn_law.json")))
+    m = o["measured, eight gases"]["68 % range, gases drawn at random"]
+    assert m[0] < -1 < m[1] and all(-1.25 < v < -1.1 for v in o["balance, full calculation, power of g at p = 0.6, 1, 1.4e13"])
+    b = o["powers of g and p together"][0]["power of p"]
+    assert o["balance, closed form, power of p"] - b[0] > 3 * b[1]
