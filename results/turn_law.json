@@ -110,5 +110,105 @@
     0.167
    ]
   }
- ]
+ ],
+ "power of p with two gases left out, largest first": [
+  [
+   0.609,
+   [
+    "B",
+    "Wa"
+   ]
+  ],
+  [
+   0.279,
+   [
+    "C",
+    "Wa"
+   ]
+  ],
+  [
+   0.263,
+   [
+    "B",
+    "P4"
+   ]
+  ],
+  [
+   0.252,
+   [
+    "B",
+    "E"
+   ]
+  ],
+  [
+   0.247,
+   [
+    "Wa",
+    "E"
+   ]
+  ]
+ ],
+ "other materials: curves, power of g measured, calculated": {
+  "MoSe2 holes": {
+   "heat part of the curve at 2.07": [
+    10,
+    -0.587,
+    -0.348
+   ],
+   "heat part of the curve at 2.16": [
+    10,
+    -0.587,
+    -0.423
+   ],
+   "heat part of the curve at 2.24": [
+    10,
+    -0.587,
+    -0.453
+   ],
+   "heat part of the curve at 2.32": [
+    10,
+    -0.587,
+    -0.493
+   ],
+   "heat part of the curve at 6.22": [
+    10,
+    -0.587,
+    -0.55
+   ]
+  },
+  "ReS2": {
+   "density as g^0": [
+    10,
+    -0.529,
+    -0.938
+   ],
+   "density as g^0.35": [
+    10,
+    -0.529,
+    -0.859
+   ],
+   "density as g^1": [
+    10,
+    -0.529,
+    -0.664
+   ]
+  },
+  "WSe2": {
+   "density as g^0": [
+    9,
+    -1.93,
+    -0.708
+   ],
+   "density as g^0.35": [
+    9,
+    -1.93,
+    -1.15
+   ],
+   "density as g^1": [
+    9,
+    -1.93,
+    -0.384
+   ]
+  }
+ }
 }
