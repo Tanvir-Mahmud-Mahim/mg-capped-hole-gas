@@ -1,0 +1,18 @@
+{
+ "channel under the gate, 25 C (MOhm per square)": [
+  3.38,
+  3.4,
+  4.25
+ ],
+ "over the layers not etched": [
+  39.5,
+  39.7,
+  49.6
+ ],
+ "heat part of 1e13 holes, 290 K (kOhm)": 23.9,
+ "channel over this heat part": [
+  141.0,
+  142.0,
+  178.0
+ ]
+}
